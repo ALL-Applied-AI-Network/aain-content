@@ -72,6 +72,6 @@ The pulse of the chapter: a speaker or a workshop every other week, in the same 
 3. **Onto the list.** Company, topic, date, and whether they'd come back.
 :::
 
-**In the dashboard:** **Sponsors → Engagements** keeps every speaker, company and conversation in one place that outlasts the board. The event's **Share** menu makes the posts and calendar invites for the next one.
+**In the dashboard:** **Sponsors → Companies** keeps every speaker, company and conversation in one place that outlasts the board. The event's **Share** menu makes the posts and calendar invites for the next one.
 
 [Show me, 0:11](https://all-ai-network.org/public/film/how/speaker-share.mp4)
