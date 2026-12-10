@@ -7,6 +7,7 @@ import { storiesByDate, fmtDate } from "./stories";
 import { mountHired } from "./hired";
 import { mountSequencer } from "./sequence";
 import { mountTour } from "./tour";
+import { mountLoops, mountFilmButtons } from "./film-loop";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -121,5 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCounters();
   initPipeline();
   mountTour();
+  mountLoops();
+  mountFilmButtons();
   mountFx();
 });
