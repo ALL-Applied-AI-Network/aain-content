@@ -611,3 +611,9 @@ html.js-rv .vs-flow:not(.is-drawn) .vs-node { opacity: 0; transform: translateY(
 /* the one résumé that lifts out prints lit cyan: a tint (one small bitmap), no blurred glow */
 .vs-pdf .vs-bdeck img.is-me { filter: sepia(1) saturate(6) hue-rotate(150deg) brightness(1.12) !important; }
 .vs-pdf .vs-door img { opacity: .9; }
+
+/* Hero doors: the four reader pages, right under the title (same doors as the home page) */
+.vs-hero { height: auto; min-height: 100vh; min-height: 100svh; }
+.vs-hero__doors { width: 100%; margin: clamp(1.6rem, 3.6vh, 2.6rem) 0 0; }
+.vs-hero__doors .v-hdoor { aspect-ratio: 16 / 10.5; }
+@media (max-width: 1023px) { .vs-hero__doors .v-hdoor { aspect-ratio: 4 / 3.2; } }

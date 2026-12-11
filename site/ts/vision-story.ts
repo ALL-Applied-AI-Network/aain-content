@@ -705,6 +705,21 @@ function readyForPrint(): void {
     .then(() => { (window as unknown as { VS_READY: boolean }).VS_READY = true; });
 }
 
+/* ───────────────────────── hero doors: a door's clip plays while it's pointed at ───────────────────────── */
+function mountHeroDoors(): void {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll<HTMLAnchorElement>(".vs-hero__doors .v-hdoor").forEach((door) => {
+    const v = door.querySelector("video");
+    if (!v) return;
+    const on = () => { v.preload = "auto"; v.play().catch(() => {}); };
+    const off = () => { v.pause(); };
+    door.addEventListener("pointerenter", on);
+    door.addEventListener("focusin", on);
+    door.addEventListener("pointerleave", off);
+    door.addEventListener("focusout", off);
+  });
+}
+
 /* ───────────────────────── go ───────────────────────── */
 
 mountWords();
@@ -713,7 +728,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fillClusters();
   mountLogos();
   if (PDF) readyForPrint();
-  else { mountLoops(); mountFilmButtons(); }
+  else { mountLoops(); mountFilmButtons(); mountHeroDoors(); }
   mountReel();
   document.querySelectorAll<HTMLElement>("[data-vs-wires]").forEach(mountWires);
   mountWipes();
