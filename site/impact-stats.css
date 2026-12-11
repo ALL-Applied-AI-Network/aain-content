@@ -1,0 +1,116 @@
+/* ========================================================================
+   impact-stats.css: the two-number impact card, shared. Two bold numbers
+   side by side in one dark card, each over a faded isometric picture of
+   what it means (a handshake for students hired, two coin stacks under a
+   rising arrow for the higher salary). The pictures are drawn by
+   ts/impact-stats.ts, which also counts the numbers up and builds the
+   pictures in when the card comes into view.
+
+   Use it on any page:
+     <link rel="stylesheet" href="./impact-stats.css" />
+     import { mountImpactStats } from "./impact-stats"; mountImpactStats();
+
+     <div class="ist">
+       <div class="ist__cell ist__cell--hires">
+         <div class="ist__art" data-ist-art="handshake" aria-hidden="true"></div>
+         <div class="ist__n" data-ist-range="5,10">5&ndash;10</div>
+         <p class="ist__l">students a sponsor usually hires after a $5,000 Innovation&nbsp;Lab</p>
+       </div>
+       <div class="ist__cell ist__cell--pay">
+         <div class="ist__art" data-ist-art="coins" aria-hidden="true"></div>
+         <div class="ist__n" data-ist-count="38">+38%</div>
+         <p class="ist__l">higher average starting salary for active members<sup><a href="./about.html#numbers" aria-label="Where this number comes from">1</a></sup></p>
+       </div>
+     </div>
+
+   Everything is under .ist, so nothing leaks into the page around it.
+   ======================================================================== */
+
+.ist {
+  --ist-display: var(--v-display, "Space Grotesk", system-ui, sans-serif);
+  --ist-mono: var(--v-mono, "JetBrains Mono", ui-monospace, monospace);
+  --ist-ink: var(--v-ink, #f4f4f6);
+  --ist-ink-3: var(--v-ink-3, #7c7c88);
+  --ist-ease: cubic-bezier(.2, .7, .2, 1);
+  position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 26px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .09);
+  background:
+    radial-gradient(70% 120% at 0% 0%, rgba(34, 211, 238, .11), transparent 62%),
+    radial-gradient(70% 120% at 100% 100%, rgba(168, 85, 247, .13), transparent 62%),
+    #141417;
+}
+/* the hairline between the two numbers */
+.ist::before {
+  content: ""; position: absolute; z-index: 2; left: 50%; top: 14%; bottom: 14%; width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .2), transparent);
+}
+.ist__cell { position: relative; isolation: isolate; min-width: 0; padding: clamp(2rem, 4.6vw, 3.6rem) clamp(1.6rem, 4.4vw, 3.6rem) clamp(2.1rem, 4.4vw, 3.4rem); }
+
+/* ------------------------------------------------------------ the numbers */
+.ist__n {
+  position: relative; z-index: 1; display: inline-block; padding-right: .06em;
+  font: 700 clamp(4.4rem, 10.5vw, 8.6rem)/.9 var(--ist-display); letter-spacing: -.055em; font-variant-numeric: tabular-nums;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.ist__cell--hires .ist__n { background-image: linear-gradient(120deg, #a5f3fc 0%, #22d3ee 55%, #3b9bf6 100%); }
+.ist__cell--pay .ist__n { background-image: linear-gradient(120deg, #e9d5ff 0%, #a855f7 50%, #ec4899 100%); }
+.ist__l { position: relative; z-index: 1; margin: clamp(.9rem, 1.6vw, 1.25rem) 0 0; max-width: 21ch; font: 500 clamp(1.08rem, 1.55vw, 1.32rem)/1.38 var(--ist-display); letter-spacing: -.012em; color: var(--ist-ink); text-wrap: pretty; text-shadow: 0 1px 18px rgba(20, 20, 23, .9); }
+.ist__l sup { margin-left: .12em; font: 500 .6em/1 var(--ist-mono); vertical-align: super; }
+.ist__l sup a { display: inline-block; padding: .1em .2em; color: var(--ist-ink-3); text-decoration: none; border-bottom: 1px dotted currentColor; transition: color .2s; }
+.ist__l sup a:hover, .ist__l sup a:focus-visible { color: var(--ist-ink); }
+
+/* ------------------------------------------------------------ the pictures */
+/* Behind the number, low and to the right, faded toward the words so they always read first. */
+.ist__art {
+  position: absolute; z-index: 0; right: -5%; bottom: -9%; width: min(62%, 380px); aspect-ratio: 420 / 360;
+  pointer-events: none; opacity: .46;
+  -webkit-mask-image: linear-gradient(105deg, transparent 4%, rgba(0, 0, 0, .55) 30%, #000 58%);
+          mask-image: linear-gradient(105deg, transparent 4%, rgba(0, 0, 0, .55) 30%, #000 58%);
+  transform: translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -9px), 0);
+  transition: transform .9s var(--ist-ease), opacity .6s;
+}
+/* side by side, the handshake sits a little lower than the coins, so its top clears a wide "5–10" */
+@media (min-width: 701px) { .ist__cell--hires .ist__art { bottom: -14%; } }
+.ist__cell:hover .ist__art { opacity: .6; }
+.ist-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* the build: armed (script on, not yet seen) → in. The handshake's depth slides back out of its face;
+   the coins drop onto their stacks one by one; the arrow comes last. */
+.ist-x { transform: translate(var(--dx), var(--dy)); }
+.ist-coin, .ist-trend { opacity: 1; }
+.ist.is-armed:not(.is-in) .ist-x { transform: none; }
+.ist.is-armed:not(.is-in) .ist-plate, .ist.is-armed:not(.is-in) .ist-shade { opacity: 0; }
+.ist.is-armed:not(.is-in) .ist-face { opacity: 0; }
+.ist.is-armed:not(.is-in) .ist-coin { opacity: 0; transform: translateY(-46px); }
+.ist.is-armed:not(.is-in) .ist-trend { opacity: 0; }
+.ist.is-in .ist-plate, .ist.is-in .ist-shade { transition: opacity .8s ease .1s; }
+.ist.is-in .ist-face { transition: opacity .5s ease .2s; }
+.ist.is-in .ist-x { transition: transform 1s var(--ist-ease); transition-delay: calc(.35s + var(--i) * 22ms); }
+.ist.is-in .ist-coin { transition: transform .55s cubic-bezier(.3, 1.35, .5, 1), opacity .25s ease; transition-delay: calc(.25s + var(--i) * 48ms); }
+.ist.is-in .ist-trend { transition: opacity .7s ease; transition-delay: calc(.4s + var(--i) * 48ms); }
+
+/* then the handshake hovers over its plate (its shadow breathing with it) and the arrow's dots climb;
+   both rest while the card is off screen */
+.ist.is-in .ist-float { animation: ist-float 6.5s ease-in-out 1.6s infinite; }
+.ist.is-in .ist-shade--float { transform-box: fill-box; transform-origin: center; animation: ist-shade 6.5s ease-in-out 1.6s infinite; }
+.ist.is-in .ist-trend__dots { animation: ist-climb 1.4s linear infinite; }
+.ist.is-away .ist-float, .ist.is-away .ist-shade--float, .ist.is-away .ist-trend__dots { animation-play-state: paused; }
+@keyframes ist-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes ist-shade { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.9); opacity: .75; } }
+@keyframes ist-climb { to { stroke-dashoffset: -9; } }
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 700px) {
+  .ist { grid-template-columns: minmax(0, 1fr); }
+  .ist::before { left: 10%; right: 10%; top: 50%; bottom: auto; width: auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .2), transparent); }
+  .ist__cell { padding: 1.9rem 1.5rem 2rem; }
+  .ist__n { font-size: clamp(4rem, 21vw, 5.4rem); }
+  /* phones: smaller, fainter, tucked into the bottom corner so the words keep clear ground */
+  .ist__art { right: -9%; bottom: -6%; width: min(52%, 220px); opacity: .36; }
+  .ist__l { max-width: 17ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ist__art { transform: none; transition: none; }
+  .ist-x, .ist-coin, .ist-trend, .ist-plate, .ist-shade, .ist-face { transition: none !important; }
+  .ist-float, .ist-shade, .ist-trend__dots { animation: none !important; }
+}

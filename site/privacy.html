@@ -23,10 +23,13 @@
        anything in styles.css. */
     .legal-wrap { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
     .legal-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
-      opacity: .65; margin: 0 0 .75rem;
+      display: flex; align-items: center; gap: .65rem;
+      font-family: 'JetBrains Mono', monospace; font-weight: 600;
+      font-size: .74rem; letter-spacing: .2em; text-transform: uppercase;
+      color: #67e8f9; margin: 0 0 .9rem;
     }
+    .legal-eyebrow::before { content: ""; width: 1.7rem; height: 2px; border-radius: 2px; background: currentColor; }
+    @media (max-width: 480px) { .legal-eyebrow { font-size: .68rem; letter-spacing: .13em; gap: .5rem; } .legal-eyebrow::before { width: 1.2rem; } .nav__brand span { display: none; } }
     .legal-wrap h1 {
       font-family: 'Space Grotesk', sans-serif;
       font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1;
@@ -85,7 +88,7 @@
         <li><a href="./students.html">Students</a></li>
         <li><a href="./schools.html">Schools</a></li>
         <li><a href="./companies.html">Companies</a></li>
-        <li><a href="./support.html">Support</a></li>
+        <li><a href="./supporters.html">Supporters</a></li>
         <li><a href="./about.html">About</a></li>
       </ul>
       <div class="nav__cta">
@@ -238,8 +241,8 @@
           <span class="footer__brand">ALL Applied AI Network</span>
         </div>
         <p class="footer__legal">
+          ALL Applied AI Network Foundation, Inc. is a 501(c)(3) nonprofit.<br />
           Content licensed under CC BY-SA 4.0. Code licensed under MIT.<br />
-          Built at MSOE. Maintained by the ALL community.<br />
           <a href="./privacy.html">Privacy Policy</a>
         </p>
       </div>
@@ -248,7 +251,7 @@
           <li><a href="./students.html">For Students</a></li>
           <li><a href="./schools.html">For Schools</a></li>
           <li><a href="./companies.html">For Companies</a></li>
-          <li><a href="./support.html">Support Our Work</a></li>
+          <li><a href="./supporters.html">For Supporters</a></li>
         </ul>
         <ul class="footer__link-col">
           <li><a href="./impact.html">Find a Chapter</a></li>

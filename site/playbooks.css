@@ -422,7 +422,7 @@ html.js-rv .pbm__frame.in .pbm__blocktext { animation: pbm-pop 0.36s cubic-bezie
   text-transform: uppercase;
   color: var(--pb-accent);
 }
-.pbc__track::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--pb-accent); }
+.pbc__track::before { content: ""; width: 1.2rem; height: 2px; border-radius: 2px; background: var(--pb-accent); }
 .pbc__meta {
   display: inline-flex;
   align-items: center;
@@ -435,11 +435,9 @@ html.js-rv .pbm__frame.in .pbm__blocktext { animation: pbm-pop 0.36s cubic-bezie
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.12rem 0.45rem 0.12rem 0.35rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
 }
+.pbc__film svg { color: var(--pb-accent); }
 
 .pbc__title {
   display: flex;
@@ -559,7 +557,7 @@ html.js-rv .pbm__frame.in .pbm__blocktext { animation: pbm-pop 0.36s cubic-bezie
 .pb-door__btn { flex: none; }
 @media (max-width: 680px) {
   .pb-door { flex-wrap: wrap; }
-  .pb-door__btn { width: 100%; justify-content: center; }
+  .pb-door__btn { margin-left: 3.4rem; }
 }
 
 /* ---------- Contributor CTA ---------- */
@@ -597,7 +595,7 @@ html.js-rv .pbm__frame.in .pbm__blocktext { animation: pbm-pop 0.36s cubic-bezie
 
 @media (max-width: 680px) {
   .pb-contrib__inner { padding: 1.5rem 1.25rem; }
-  .pb-contrib__actions, .pb-contrib__actions .btn { width: 100%; justify-content: center; }
+  .pb-contrib__actions.al-acts { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
 }
 
 /* ========================================================================
@@ -1160,12 +1158,9 @@ html.js-rv .pbm__frame.in .pbm__blocktext { animation: pbm-pop 0.36s cubic-bezie
 /* ── The library's hero and photo cards: what these are, then the six, each with
       a real photo and the payoff it teaches. The year map lives on Start a Chapter. ── */
 .pbx-hero { padding: 5.5rem 0 0.5rem; }
-.pbx-hero__chip {
-  display: inline-block; margin-bottom: 1rem; padding: 0.38rem 0.9rem; border-radius: 999px;
-  border: 1.5px solid transparent;
-  background: linear-gradient(#0f0f13, #0f0f13) padding-box, linear-gradient(90deg, #4eaaf1, #a855f7, #d64cb8) border-box;
-  font: 600 0.72rem/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: #e9e9ee;
-}
+/* the eyebrow: a short rule and a small mono label, as on the reader pages (no pill) */
+.pbx-hero__eye { display: flex; align-items: center; gap: 0.65rem; width: fit-content; margin: 0 0 1.2rem; font: 600 0.76rem/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: #d8b4fe; }
+.pbx-hero__eye::before { content: ""; width: 1.7rem; height: 2px; border-radius: 2px; background: currentColor; }
 .pbx-hero__title { margin: 0; max-width: 46rem; font: 700 clamp(2.2rem, 1.3rem + 3vw, 3.5rem)/1.05 var(--font-display); letter-spacing: -0.03em; color: #fff; text-wrap: balance; }
 .pbx-hero__title em { font-style: normal; background: linear-gradient(90deg, #22d3ee, #a855f7 55%, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pbx-hero__sub { margin: 1rem 0 0; max-width: 40rem; font-size: 1.1rem; line-height: 1.6; color: var(--text-secondary); }
@@ -1181,10 +1176,6 @@ html.js-rv .pbm__frame.in .pbm__blocktext { animation: pbm-pop 0.36s cubic-bezie
 }
 .pbc__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .pbc--photo:hover .pbc__photo img { transform: scale(1.04); }
-.pbc__phtrack {
-  position: absolute; left: 0.8rem; top: 0.8rem; padding: 0.28rem 0.55rem; border-radius: 6px;
-  background: var(--pb-accent); color: #0a0a0d; font: 700 0.62rem/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase;
-}
 .pbc__headline { margin: 0.1rem 0 0.5rem; font: 700 1.08rem/1.3 var(--font-display); color: #fff; text-wrap: balance; }
 
 /* ========================================================================
@@ -1458,14 +1449,12 @@ html.js-rv .pbm__frame.in .pbm__blocktext { animation: pbm-pop 0.36s cubic-bezie
 .pbh__name em { font-style: normal; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pb-accent); }
 .pbh__icon { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 9px; color: var(--pb-accent); background: color-mix(in srgb, var(--pb-accent) 14%, transparent); }
 .pbh__icon svg { width: 18px; height: 18px; }
+/* reading time and film length: plain mono text, no pill */
 .pbh__meta {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  padding: 0.3rem 0.8rem; border-radius: 999px;
-  border: 1.5px solid transparent;
-  background: linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box, var(--line) border-box;
-  font-size: 0.8rem; font-weight: 500; color: var(--text-primary);
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font: 500 0.78rem/1 var(--font-mono); letter-spacing: 0.04em; color: var(--text-secondary);
 }
-.pbh__meta svg { width: 14px; height: 14px; opacity: 0.8; }
+.pbh__meta svg { width: 14px; height: 14px; opacity: 0.7; }
 
 .pbh__main { display: grid; gap: 1.5rem; padding: 1.6rem 0 1.7rem; }
 @media (min-width: 900px) { .pbh__main.has-film { grid-template-columns: minmax(0, 1fr) 21rem; align-items: center; gap: 2.25rem; } }
@@ -1502,18 +1491,22 @@ html.js-rv .pbm__frame.in .pbm__blocktext { animation: pbm-pop 0.36s cubic-bezie
 .pbh__why {
   position: relative;
   margin-top: 0.6rem;
-  padding: 1.75rem 1.4rem 1.35rem;
+  padding: 1.35rem 1.4rem 1.35rem;
   border: 1.5px solid transparent; border-radius: 16px;
   background: linear-gradient(#111116, #111116) padding-box, var(--line) border-box;
 }
+/* the panel's label: the site's dash eyebrow (a short rule, then small mono caps), no pill */
 .pbh__label {
-  position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
-  padding: 0.3rem 0.95rem; border-radius: 999px; white-space: nowrap;
-  border: 1.5px solid transparent;
-  background: linear-gradient(#111116, #111116) padding-box, var(--line) border-box;
-  font-family: var(--font-display); font-size: 0.86rem; font-weight: 600; color: #fff;
+  display: flex; align-items: center; gap: 0.65rem; width: fit-content;
+  margin: 0 0 1.15rem;
+  font: 600 0.7rem/1.3 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: #67e8f9;
 }
+.pbh__label::before { content: ""; flex: none; width: 1.6rem; height: 2px; border-radius: 2px; background: currentColor; }
+@media (min-width: 720px) { .pbh__label { margin-left: 1.25rem; } }
 .pbh__nums { display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
+/* the numbers' sources live on the About page; one quiet line points there */
+.pbh__src { display: block; width: fit-content; margin: 1rem auto 0; padding-top: 0.2rem; font: 400 0.78rem/1.4 var(--font-mono); color: #67e8f9; text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.25s, border-color 0.25s; }
+.pbh__src:hover, .pbh__src:focus-visible { color: #fff; border-bottom-color: currentColor; }
 @media (min-width: 720px) { .pbh__nums { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } }
 .pbh__num { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); align-items: center; gap: 0.9rem; }
 /* A worded value ("Under 100", "MICS 2024") sits over its label on a phone instead of beside it */
@@ -1537,4 +1530,41 @@ html.js-rv .pbm__frame.in .pbm__blocktext { animation: pbm-pop 0.36s cubic-bezie
 .playbook-layout:has(.pbh) .playbook-breadcrumb {
   width: min(60rem, calc(100vw - 2rem));
   margin-left: calc(50% - min(30rem, 50vw - 1rem));
+}
+
+/* phones: the logo carries the brand in the nav, as on every other page (playbook.html doesn't load landing.css) */
+@media (max-width: 480px) { .nav__brand span { display: none; } }
+
+/* ── Buttons, as on the reader pages: the white button with the arrow well, the icon-ring secondary, the underlined "more" link ── */
+.al-go { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 1.15rem; height: 58px; padding: 0 6px 0 1.6rem; border-radius: 999px; background: #f6f5f8; color: #111113; font: 600 1.02rem/1 "Space Grotesk", sans-serif; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 22px 50px -20px rgba(168, 85, 247, .8); transition: color .45s, box-shadow .45s, transform .2s; }
+.al-go::before { content: ""; position: absolute; z-index: -1; top: 6px; right: 6px; width: 46px; height: 46px; border-radius: 999px; background: linear-gradient(115deg, #22d3ee, #a855f7 50%, #ec4899); transition: width .6s cubic-bezier(.75, 0, .2, 1); }
+.al-go__arr { position: relative; width: 46px; height: 46px; flex: none; display: grid; place-items: center; overflow: hidden; color: #fff; border-radius: 50%; }
+.al-go__arr svg { width: 20px; height: 20px; }
+.al-go:hover, .al-go:focus-visible { color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -18px rgba(168, 85, 247, 1); }
+.al-go:hover::before, .al-go:focus-visible::before { width: calc(100% - 12px); }
+.al-go:hover .al-go__arr svg, .al-go:focus-visible .al-go__arr svg { animation: al-arrow .55s cubic-bezier(.2, .7, .2, 1); }
+.al-go:active { transform: scale(.975); }
+.al-go:focus-visible { outline: 2px solid #c084fc; outline-offset: 4px; }
+@keyframes al-arrow { 0% { transform: translateX(0); } 45% { transform: translateX(130%); } 46% { transform: translateX(-130%); } 100% { transform: translateX(0); } }
+.al-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 2.2rem; }
+.al-talk { display: inline-flex; align-items: center; gap: .9rem; color: #f4f4f6; text-decoration: none; }
+.al-talk__ic { width: 50px; height: 50px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(17, 17, 19, .4); transition: border-color .3s, background-color .3s, transform .3s cubic-bezier(.2, .7, .2, 1); }
+.al-talk__ic svg { width: 20px; height: 20px; }
+.al-talk__txt { display: flex; flex-direction: column; gap: .38rem; text-align: left; }
+.al-talk__txt small { font: 500 .7rem/1 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(244, 244, 246, .72); }
+.al-talk__txt b { display: inline-flex; align-items: center; gap: .35rem; width: fit-content; padding-bottom: 4px; font: 600 1.08rem/1 "Space Grotesk", sans-serif; letter-spacing: -.01em; color: #f4f4f6; background: linear-gradient(#c084fc, #c084fc) 0 100% / 30% 1.5px no-repeat; transition: background-size .45s cubic-bezier(.2, .7, .2, 1); }
+.al-talk__txt b svg { width: 16px; height: 16px; color: #c084fc; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.al-talk:hover, .al-talk:focus-visible { color: #f4f4f6; }
+.al-talk:hover .al-talk__ic, .al-talk:focus-visible .al-talk__ic { border-color: #c084fc; background: rgba(168, 85, 247, .28); transform: rotate(-8deg); }
+.al-talk:hover b, .al-talk:focus-visible b { background-size: 100% 1.5px; }
+.al-talk:hover b svg, .al-talk:focus-visible b svg { transform: translate(2px, -2px); }
+.al-talk:focus-visible { outline: 2px solid #c084fc; outline-offset: 6px; border-radius: 999px; }
+.al-more { display: inline-flex; align-items: center; gap: .5rem; padding: 0 0 4px; border: 0; background: linear-gradient(#22d3ee, #22d3ee) 0 100% / 0 1.5px no-repeat; color: #f4f4f6; font: 600 .98rem/1.2 "Space Grotesk", sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-size .45s cubic-bezier(.2, .7, .2, 1); }
+.al-more svg { width: 17px; height: 17px; color: #22d3ee; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.al-more:hover, .al-more:focus-visible { color: #f4f4f6; background-size: 100% 1.5px; }
+.al-more:hover svg, .al-more:focus-visible svg { transform: translateX(4px); }
+.al-more:focus-visible { outline: 2px solid #22d3ee; outline-offset: 4px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .al-go, .al-go::before, .al-talk__ic, .al-talk__txt b, .al-talk__txt b svg, .al-more, .al-more svg { transition: none; }
+  .al-go:hover .al-go__arr svg, .al-go:focus-visible .al-go__arr svg { animation: none; }
 }

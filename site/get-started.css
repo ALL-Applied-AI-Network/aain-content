@@ -189,9 +189,7 @@
   flex: 1; /* pushes CTA to the bottom so all four cards align */
 }
 
-/* Button alignment override for in-card CTA. Keeps the underlying
-   .btn--primary gradient + animation from styles.css; just normalizes
-   placement inside the card. */
+/* The in-card button (the white arrow-well button) sits at the card's foot, left-aligned */
 .gs-role-card__cta {
   align-self: flex-start;
   margin-top: 0.5rem;
@@ -266,12 +264,12 @@
 /* Override .btn--lg height inside compact cards. The marketing buttons
    inherit padding from .btn--lg which is too tall for this density;
    higher-specificity selector wins. */
-.gs-roles--compact .gs-role-card__cta.btn--lg,
-.gs-roles--compact .gs-role-card__cta {
-  padding: 0.55rem 1rem;
-  font-size: 0.85rem;
-  letter-spacing: 0;
-}
+/* the white arrow-well button, a size down to suit the compact cards */
+.gs-roles--compact .gs-role-card__cta.al-go { height: 50px; gap: 0.9rem; padding: 0 5px 0 1.3rem; font-size: 0.95rem; }
+.gs-roles--compact .gs-role-card__cta.al-go::before { top: 5px; right: 5px; width: 40px; height: 40px; }
+.gs-roles--compact .gs-role-card__cta.al-go:hover::before, .gs-roles--compact .gs-role-card__cta.al-go:focus-visible::before { width: calc(100% - 10px); }
+.gs-roles--compact .gs-role-card__cta .al-go__arr { width: 40px; height: 40px; }
+.gs-roles--compact .gs-role-card__cta .al-go__arr svg { width: 18px; height: 18px; }
 
 .gs-roles--compact .gs-roles__signin {
   margin-top: 1.25rem;
@@ -446,15 +444,59 @@
 
 /* ── The hero: one question above the three doors (the home page's three audiences) ── */
 .gs-hero { padding: calc(var(--nav-height, 56px) + clamp(2rem, 5vw, 3.25rem)) 0 0.5rem; text-align: center; }
-.gs-hero__chip {
-  display: inline-block; margin-bottom: 1rem; padding: 0.38rem 0.9rem; border-radius: 999px;
-  border: 1.5px solid transparent;
-  background: linear-gradient(#0f0f13, #0f0f13) padding-box, linear-gradient(90deg, #4eaaf1, #a855f7, #d64cb8) border-box;
-  font: 600 0.72rem/1 "JetBrains Mono", monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #e9e9ee;
-}
+/* the eyebrow: a short rule and a small mono label, as on the reader pages (no pill); centred, so a rule each side */
+.gs-hero__eye { display: flex; align-items: center; justify-content: center; gap: 0.65rem; margin: 0 0 1.1rem; font: 600 0.76rem/1 "JetBrains Mono", monospace; letter-spacing: 0.22em; text-transform: uppercase; color: #67e8f9; }
+.gs-hero__eye::before, .gs-hero__eye::after { content: ""; width: 1.7rem; height: 2px; border-radius: 2px; background: currentColor; }
 .gs-hero__title { margin: 0; font: 700 clamp(2.2rem, 1.3rem + 3vw, 3.4rem)/1.06 "Space Grotesk", sans-serif; letter-spacing: -0.03em; color: #fff; background: none; -webkit-text-fill-color: currentColor; }
 .gs-hero__title em { font-style: normal; background: linear-gradient(90deg, #22d3ee, #a855f7 55%, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-.gs-hero__sub { margin: 0.9rem auto 0; max-width: 34rem; font-size: 1.08rem; line-height: 1.6; color: var(--text-secondary); }
+.gs-hero__sub { margin: 0.9rem auto 0; max-width: 40rem; font-size: 1.08rem; line-height: 1.6; color: var(--text-secondary); text-wrap: balance; }
+/* the hero's soft glow spills past its box instead of ending in a hard band above the cards */
+.gs-hero { overflow: visible; }
+.gs-hero::before { z-index: -1; }
+/* Sign in: one short heading above the three cards, all centred together */
+.gs-signin-head { margin: 0 0 1.9rem; text-align: center; }
+.gs-signin-head .gs-hero__title { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 2.7rem); text-wrap: balance; }
 .gs-hero + .gs-roles { padding-top: 1.75rem; }
 .gs-role-card--officer .gs-role-card__kicker { letter-spacing: 0.1em; }
 .gs-role-card__body a { color: #c4b5fd; }
+
+/* Sign in: the three dashboards sit in the middle of the screen under the nav, not pinned to its top */
+.gs-roles--compact { display: flex; align-items: center; min-height: max(420px, calc(100svh - var(--nav-height, 56px))); padding: 2rem 0; box-sizing: border-box; }
+.gs-roles--compact > .container { width: 100%; }
+@media (max-width: 760px) { .gs-roles--compact { min-height: 0; } }
+/* phones: the logo carries the brand in the nav, as on every other page */
+@media (max-width: 480px) { .nav__brand span { display: none; } }
+
+/* ── Buttons, as on the reader pages: the white button with the arrow well, the icon-ring secondary, the underlined "more" link ── */
+.al-go { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 1.15rem; height: 58px; padding: 0 6px 0 1.6rem; border-radius: 999px; background: #f6f5f8; color: #111113; font: 600 1.02rem/1 "Space Grotesk", sans-serif; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 22px 50px -20px rgba(168, 85, 247, .8); transition: color .45s, box-shadow .45s, transform .2s; }
+.al-go::before { content: ""; position: absolute; z-index: -1; top: 6px; right: 6px; width: 46px; height: 46px; border-radius: 999px; background: linear-gradient(115deg, #22d3ee, #a855f7 50%, #ec4899); transition: width .6s cubic-bezier(.75, 0, .2, 1); }
+.al-go__arr { position: relative; width: 46px; height: 46px; flex: none; display: grid; place-items: center; overflow: hidden; color: #fff; border-radius: 50%; }
+.al-go__arr svg { width: 20px; height: 20px; }
+.al-go:hover, .al-go:focus-visible { color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -18px rgba(168, 85, 247, 1); }
+.al-go:hover::before, .al-go:focus-visible::before { width: calc(100% - 12px); }
+.al-go:hover .al-go__arr svg, .al-go:focus-visible .al-go__arr svg { animation: al-arrow .55s cubic-bezier(.2, .7, .2, 1); }
+.al-go:active { transform: scale(.975); }
+.al-go:focus-visible { outline: 2px solid #c084fc; outline-offset: 4px; }
+@keyframes al-arrow { 0% { transform: translateX(0); } 45% { transform: translateX(130%); } 46% { transform: translateX(-130%); } 100% { transform: translateX(0); } }
+.al-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 2.2rem; }
+.al-talk { display: inline-flex; align-items: center; gap: .9rem; color: #f4f4f6; text-decoration: none; }
+.al-talk__ic { width: 50px; height: 50px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(17, 17, 19, .4); transition: border-color .3s, background-color .3s, transform .3s cubic-bezier(.2, .7, .2, 1); }
+.al-talk__ic svg { width: 20px; height: 20px; }
+.al-talk__txt { display: flex; flex-direction: column; gap: .38rem; text-align: left; }
+.al-talk__txt small { font: 500 .7rem/1 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(244, 244, 246, .72); }
+.al-talk__txt b { display: inline-flex; align-items: center; gap: .35rem; width: fit-content; padding-bottom: 4px; font: 600 1.08rem/1 "Space Grotesk", sans-serif; letter-spacing: -.01em; color: #f4f4f6; background: linear-gradient(#c084fc, #c084fc) 0 100% / 30% 1.5px no-repeat; transition: background-size .45s cubic-bezier(.2, .7, .2, 1); }
+.al-talk__txt b svg { width: 16px; height: 16px; color: #c084fc; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.al-talk:hover, .al-talk:focus-visible { color: #f4f4f6; }
+.al-talk:hover .al-talk__ic, .al-talk:focus-visible .al-talk__ic { border-color: #c084fc; background: rgba(168, 85, 247, .28); transform: rotate(-8deg); }
+.al-talk:hover b, .al-talk:focus-visible b { background-size: 100% 1.5px; }
+.al-talk:hover b svg, .al-talk:focus-visible b svg { transform: translate(2px, -2px); }
+.al-talk:focus-visible { outline: 2px solid #c084fc; outline-offset: 6px; border-radius: 999px; }
+.al-more { display: inline-flex; align-items: center; gap: .5rem; padding: 0 0 4px; border: 0; background: linear-gradient(#22d3ee, #22d3ee) 0 100% / 0 1.5px no-repeat; color: #f4f4f6; font: 600 .98rem/1.2 "Space Grotesk", sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-size .45s cubic-bezier(.2, .7, .2, 1); }
+.al-more svg { width: 17px; height: 17px; color: #22d3ee; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.al-more:hover, .al-more:focus-visible { color: #f4f4f6; background-size: 100% 1.5px; }
+.al-more:hover svg, .al-more:focus-visible svg { transform: translateX(4px); }
+.al-more:focus-visible { outline: 2px solid #22d3ee; outline-offset: 4px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .al-go, .al-go::before, .al-talk__ic, .al-talk__txt b, .al-talk__txt b svg, .al-more, .al-more svg { transition: none; }
+  .al-go:hover .al-go__arr svg, .al-go:focus-visible .al-go__arr svg { animation: none; }
+}

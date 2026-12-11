@@ -832,3 +832,6 @@
   .tree-band__outline, .band-spine__link { transition: none; }
   .bottom-sheet { transition: none; }
 }
+
+/* phones: the logo carries the brand in the nav, as on every other page */
+@media (max-width: 480px) { .nav__brand span { display: none; } }

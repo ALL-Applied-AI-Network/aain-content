@@ -18,7 +18,6 @@
   <link rel="stylesheet" href="./landing.css" />
   <link rel="stylesheet" href="./fx.css" />
   <link rel="stylesheet" href="./impact.css" />
-  <link rel="stylesheet" href="./doors.css" />
   <link rel="stylesheet" href="./network.css" />
 </head>
 <body class="fc">
@@ -35,7 +34,7 @@
         <li><a href="./students.html">Students</a></li>
         <li><a href="./schools.html">Schools</a></li>
         <li><a href="./companies.html">Companies</a></li>
-        <li><a href="./support.html">Support</a></li>
+        <li><a href="./supporters.html">Supporters</a></li>
         <li><a href="./about.html">About</a></li>
       </ul>
       <div class="nav__cta">
@@ -49,7 +48,7 @@
   <header class="fc-hero" id="find">
     <div class="fc-hero__inner">
       <div class="fc-hero__copy">
-        <span class="fc-chip">Find a Chapter</span>
+        <p class="fc-eye">Find a Chapter</p>
         <h1 class="fc-hero__title">Find the AI chapter <em>at your school.</em></h1>
         <p class="fc-hero__sub">Chapters on ALL run speaker nights, hands-on projects with companies, and hackathons. Free to join, no sign-up to attend, and no experience needed.</p>
         <form class="fc-search" role="search" onsubmit="return false">
@@ -59,7 +58,7 @@
           </label>
           <p class="fc-search__result" id="fc-result" aria-live="polite"></p>
         </form>
-        <p class="fc-proof" id="impact-stats-strip"><span class="fc-proof__live"><i></i>Live from the dashboard</span></p>
+        <p class="fc-proof" id="impact-stats-strip"><span><b>939</b> members reached</span><span><b>33</b> events in the last 90 days</span><span class="fc-proof__k">Live from the dashboard</span></p>
       </div>
       <div class="fc-hero__globe">
         <div class="impact-hero__map impact-map fc-globe" id="us-map" aria-label="ALL Applied AI Network chapters on a globe">
@@ -97,7 +96,7 @@
         <p class="lp-lede">Coverage of the chapters and their projects, newest first. Every link goes to the piece itself.</p>
       </div>
       <div class="stories rv-group" id="stories-grid"></div>
-      <button type="button" class="btn btn--outline fc-more" id="fc-more" hidden>Show Every Story</button>
+      <button type="button" class="al-more fc-more" id="fc-more" hidden>Show Every Story</button>
     </div>
   </section>
 
@@ -123,25 +122,34 @@
           <div class="impact-partners" id="impact-partnerships"></div>
         </div>
       </div>
-      <div class="lp-actions rv">
-        <a href="https://sponsors.all-ai-network.org" rel="noopener" class="btn btn--primary btn--lg">Open the Sponsor Site &rarr;</a>
-        <a href="mailto:hello@all-ai-network.org" class="btn btn--outline btn--lg">Email the ALL Team</a>
+      <div class="al-acts rv">
+        <a class="al-go" href="https://sponsors.all-ai-network.org" rel="noopener"><span class="al-go__t">Open the Sponsor Site</span><span class="al-go__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
+        <a class="al-talk" href="mailto:hello@all-ai-network.org?subject=Backing%20a%20chapter"><span class="al-talk__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span class="al-talk__txt"><small>Or write to us</small><b>Email the ALL team<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></b></span></a>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════ CLOSE: a door for everyone ═══════════ -->
+  <!-- ═══════════ CLOSE: start one, then the reader pages as the same doors every page ends on ═══════════ -->
   <section class="lp lp--line fc-close" id="join">
     <div class="lp__inner">
       <h2 class="fc-close__t rv">No chapter at your school? <em>Start one.</em></h2>
-      <p class="fc-close__d rv">Thirty minutes to set up, no call and no dues. Or pick the door that fits you.</p>
-      <div class="doors rv-group">
-        <a class="door door--student" href="#find"><span class="door__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="door__k">Students</span><span class="door__t">Find Your Chapter &rarr;</span><span class="door__d">Every event and project you join builds your portfolio. Free to join, no sign-up to attend, no experience needed.</span></a>
-        <a class="door door--leader" href="./start-a-chapter.html"><span class="door__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span><span class="door__k">Student Leaders &amp; Educators</span><span class="door__t">Start a Chapter &rarr;</span><span class="door__d">The playbooks, the dashboard and a chapter site, set up in thirty minutes. Free: no dues, no fees, no cut.</span></a>
-        <a class="door door--company" href="https://sponsors.all-ai-network.org" rel="noopener"><span class="door__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span class="door__k">Companies</span><span class="door__t">Sponsor a Lab &rarr;</span><span class="door__d">Bring a real problem to the campuses you hire from, and meet the students who solve it.</span></a>
+      <p class="fc-close__d rv">Thirty minutes to set up, with no call and no dues.</p>
+      <div class="al-acts al-acts--center rv">
+        <a class="al-go" href="./start-a-chapter.html"><span class="al-go__t">Start a Chapter</span><span class="al-go__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
     </div>
   </section>
+  <nav class="al-also" aria-label="Pages for each reader">
+    <div class="lp__inner">
+      <p class="al-also__h">Pages for each reader</p>
+      <ul class="al-also__row al-also__row--four rv-group">
+        <li><a class="al-door" href="./students.html" style="--c:#22d3ee;--c-rgb:34,211,238"><video class="al-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-students-explain.jpg" aria-hidden="true"><source src="./public/clips/door-students-explain.mp4" type="video/mp4" /></video><span class="al-door__shade" aria-hidden="true"></span><span class="al-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="al-door__body"><span class="al-door__k">Students</span><span class="al-door__t">Build real AI projects and get hired</span></span><span class="al-door__bar" aria-hidden="true"></span></a></li>
+        <li><a class="al-door" href="./schools.html" style="--c:#a855f7;--c-rgb:168,85,247"><video class="al-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-chapter-stage.jpg" aria-hidden="true"><source src="./public/clips/door-chapter-stage.mp4" type="video/mp4" /></video><span class="al-door__shade" aria-hidden="true"></span><span class="al-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="al-door__body"><span class="al-door__k">Student Leaders &amp; Educators</span><span class="al-door__t">Bring hands-on AI to your campus</span></span><span class="al-door__bar" aria-hidden="true"></span></a></li>
+        <li><a class="al-door" href="./companies.html" style="--c:#ec4899;--c-rgb:236,72,153"><video class="al-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-lab-team.jpg" aria-hidden="true"><source src="./public/clips/door-lab-team.mp4" type="video/mp4" /></video><span class="al-door__shade" aria-hidden="true"></span><span class="al-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="al-door__body"><span class="al-door__k">Companies</span><span class="al-door__t">Meet students who already build with AI</span></span><span class="al-door__bar" aria-hidden="true"></span></a></li>
+        <li><a class="al-door" href="./supporters.html" style="--c:#f59e0b;--c-rgb:245,158,11"><video class="al-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-nilus-walk.jpg" aria-hidden="true"><source src="./public/clips/door-nilus-walk.mp4" type="video/mp4" /></video><span class="al-door__shade" aria-hidden="true"></span><span class="al-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="al-door__body"><span class="al-door__k">Supporters</span><span class="al-door__t">Help it reach every campus</span></span><span class="al-door__bar" aria-hidden="true"></span></a></li>
+      </ul>
+    </div>
+  </nav>
 
   <!-- Footer -->
   <footer class="footer">
@@ -152,8 +160,8 @@
           <span class="footer__brand">ALL Applied AI Network</span>
         </div>
         <p class="footer__legal">
+          ALL Applied AI Network Foundation, Inc. is a 501(c)(3) nonprofit.<br />
           Content licensed under CC BY-SA 4.0. Code licensed under MIT.<br />
-          Built at MSOE. Maintained by the ALL community.<br />
           <a href="./privacy.html">Privacy Policy</a>
         </p>
       </div>
@@ -162,7 +170,7 @@
           <li><a href="./students.html">For Students</a></li>
           <li><a href="./schools.html">For Schools</a></li>
           <li><a href="./companies.html">For Companies</a></li>
-          <li><a href="./support.html">Support Our Work</a></li>
+          <li><a href="./supporters.html">For Supporters</a></li>
         </ul>
         <ul class="footer__link-col">
           <li><a href="./impact.html">Find a Chapter</a></li>

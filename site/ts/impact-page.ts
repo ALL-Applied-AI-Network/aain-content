@@ -1,5 +1,6 @@
 import { storiesByDate, fmtDate } from "./stories";
 import { mountSequencer } from "./sequence";
+import { mountLoops } from "./film-loop";
 /**
  * impact-page.ts — US map + live stats from the network-api.
  *
@@ -75,15 +76,15 @@ interface NetworkStats {
 const STATS_ENDPOINT =
   "https://dashboard.all-ai-network.org/api/public/network-stats";
 
-// Last-resort offline snapshot. Refreshed manually when we update the site.
-// Real data is fetched at runtime; this only renders if the network-api is
-// down or the user is fully offline.
+// Last-resort offline snapshot (the dashboard's numbers on 2026-12-11). Refreshed
+// manually when we update the site. Real data is fetched at runtime; this only
+// renders if the network-api is down or the user is fully offline.
 const FALLBACK: NetworkStats = {
   stats: {
-    chapters_active: 1,
-    members_total: 517,
+    chapters_active: 13,
+    members_total: 939,
     members_visible: 2,
-    events_90d: 1,
+    events_90d: 33,
     states_active: 1,
     tools_in_use: [],
     updated_at: new Date().toISOString(),
@@ -100,8 +101,8 @@ const FALLBACK: NetworkStats = {
       stateId: "55",
       founded: "2020",
       url: "https://msoe-maic.com",
-      members_count: 517,
-      events_90d: 1,
+      members_count: 747,
+      events_90d: 12,
       tools: ["Claude Code", "Cursor", "PyTorch", "Python", "OpenAI API"],
       status: "active",
     },
@@ -200,7 +201,8 @@ function renderStatsStrip(stats: NetworkStats): void {
   // No chapter count (claims rule), and no state count: three states reads small
   // beside chapters from UC Berkeley to NC State and abroad.
   const n = (v: number) => v.toLocaleString();
-  el.innerHTML = `<span class="fc-proof__live"><i></i>Live from the dashboard</span><span><b>${n(stats.stats.members_total)}</b> members reached</span><span><b>${n(stats.stats.events_90d)}</b> events in the last 90 days</span>`;
+  // A plain label under the numbers says where they come from (no pulsing "live" dot).
+  el.innerHTML = `<span><b>${n(stats.stats.members_total)}</b> members reached</span><span><b>${n(stats.stats.events_90d)}</b> events in the last 90 days</span><span class="fc-proof__k">Live from the dashboard</span>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -388,7 +390,8 @@ function renderMap(topo: Topology, chapters: NetworkChapter[]): void {
         stateMarkerCount.set(ch.stateId, count + 1);
       }
 
-      const color = "#818cf8";
+      // cyan, the legend's "A chapter on ALL" dot, so the key reads straight off the globe
+      const color = "#22d3ee";
       const g = markerGroup.append("g").attr("class", "hub-marker");
       g.append("circle")
         .attr("cx", x)
@@ -489,16 +492,19 @@ function hideTooltip(el: HTMLElement): void {
 // Chapter cards (below the map)
 // ---------------------------------------------------------------------------
 
+/** The Rosie check photo has two students' names handwritten on it; this page shows the copy with that line blurred. */
+const storyImage = (src: string): string => src.replace("maic-rosie-awards-check.jpg", "maic-rosie-awards-check-nonames.jpg");
+
 function renderStories(): void {
   const el = document.getElementById("stories-grid"); if (!el) return;
   const all = storiesByDate();
   el.innerHTML = all.map((s, i) => `<a class="press" href="${s.url}" target="_blank" rel="noopener" data-tilt="4"${i >= 6 ? " hidden" : ""}>
-    <div class="press__media"><img src="${s.image}" alt="" loading="lazy"${s.pos ? ` style="object-position:${s.pos}"` : ""} />${s.kind === "video" ? '<span class="chip chip--violet">Video</span>' : ""}</div>
+    <div class="press__media"><img src="${storyImage(s.image)}" alt="" loading="lazy"${s.pos ? ` style="object-position:${s.pos}"` : ""} />${s.kind === "video" ? '<span class="chip chip--violet">Video</span>' : ""}</div>
     <div class="press__body"><div class="press__k">${s.outlet} &middot; ${fmtDate(s.date)}</div><h3 class="press__t">${s.title}</h3><p class="press__d">${s.blurb}</p><span class="press__more">${s.kind === "video" ? "Watch" : "Read"} &rarr;</span></div></a>`).join("");
   const more = document.getElementById("fc-more");
   if (more && all.length > 6) {
     more.hidden = false;
-    more.textContent = `Show All ${all.length} Stories`;
+    more.innerHTML = `Show All ${all.length} Stories<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>`;
     more.addEventListener("click", () => { el.querySelectorAll<HTMLElement>(".press[hidden]").forEach((a) => { a.hidden = false; }); more.remove(); });
   }
 }
@@ -526,14 +532,13 @@ function renderChapterCards(chapters: NetworkChapter[]): void {
           <span class="fc-start__d">Start one in about thirty minutes, with the playbooks, the dashboard and a chapter site. Free.</span>
           <span class="fc-start__go">Start a Chapter &rarr;</span>
         </a>`;
-  el.innerHTML = sorted.map((c, i) => `
+  el.innerHTML = sorted.map((c) => `
         <article class="impact-chapter-card" data-q="${escapeAttr(searchText(c))}">
           <header class="impact-chapter-card__head">
             <div>
               <h3 class="impact-chapter-card__name">${escapeHtml(c.name)}</h3>
               <p class="impact-chapter-card__sub">${escapeHtml(c.university)}${c.city && c.state ? ` &middot; ${escapeHtml(c.city)}, ${escapeHtml(placeName(c.state))}` : ""}</p>
             </div>
-            ${i === 0 && c.events_90d > 0 ? `<span class="impact-chapter-card__pill impact-chapter-card__pill--top">Most active</span>` : c.events_90d > 0 ? `<span class="impact-chapter-card__pill">Active</span>` : ""}
           </header>
           <dl class="impact-chapter-card__stats">
             <div>
@@ -546,7 +551,7 @@ function renderChapterCards(chapters: NetworkChapter[]): void {
             </div>
             ${c.founded ? `<div><dt>Founded</dt><dd>${escapeHtml(c.founded)}</dd></div>` : ""}
           </dl>
-          <div class="impact-chapter-card__pulse"><span class="pulse__dot${c.events_90d > 0 ? " is-on" : ""}"></span><span class="pulse__t">${c.events_90d > 0 ? `${c.events_90d} event${c.events_90d === 1 ? "" : "s"} in the last 90 days` : "Between events"}</span><span class="pulse__bar"><i style="width:${Math.round((100 * c.events_90d) / maxEv)}%"></i></span></div>
+          <div class="impact-chapter-card__pulse"><span class="pulse__t">${c.events_90d > 0 ? `${c.events_90d} event${c.events_90d === 1 ? "" : "s"} in the last 90 days` : "Between events"}</span><span class="pulse__bar"><i style="width:${Math.round((100 * c.events_90d) / maxEv)}%"></i></span></div>
           ${
             c.tools.length > 0
               ? `<div class="impact-chapter-card__tools">
@@ -752,6 +757,7 @@ init().catch((err) => {
 
 // the stories grid does not depend on the live network data
 document.addEventListener("DOMContentLoaded", () => {
+  mountLoops();
   renderStories();
   const grid = document.getElementById("stories-grid"); const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>(".press")) : [];
   if (grid && cards.length > 1) mountSequencer({ root: grid, tabs: cards, interval: 2600, minWidth: 900 });

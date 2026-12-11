@@ -281,18 +281,15 @@
   pointer-events: none;
 }
 
+/* a still ring round each chapter's dot (no pulsing: the globe already turns) */
 .impact-map .hub-marker__pulse {
-  animation: hub-pulse 2.5s ease-in-out infinite;
+  opacity: 0.35;
 }
 
 .impact-map .hub-marker__dot {
   transition: r 0.15s;
 }
 
-@keyframes hub-pulse {
-  0%, 100% { opacity: 0.3; r: 8; }
-  50% { opacity: 0; r: 16; }
-}
 
 /* Map tooltip */
 .impact-tooltip {
@@ -1426,12 +1423,103 @@
 
 /* activity per chapter, from the live stats */
 .impact-chapter-card__pulse { display: flex; align-items: center; gap: .55rem; margin: .8rem 0 .2rem; font: 500 .74rem/1 "JetBrains Mono", monospace; letter-spacing: .04em; color: rgba(244,244,246,.6); }
-.pulse__dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); flex: none; }
-.pulse__dot.is-on { background: #22d3ee; box-shadow: 0 0 0 3px rgba(34,211,238,.18); animation: pulse-beat 2.2s ease-in-out infinite; }
 .pulse__t { white-space: nowrap; }
 .pulse__bar { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; min-width: 40px; }
 .pulse__bar i { display: block; height: 100%; background: linear-gradient(90deg, #22d3ee, #a855f7); border-radius: 3px; transform-origin: left; animation: pulse-grow 1.1s cubic-bezier(.2,.7,.2,1) both; }
 .impact-chapter-card__pill--top { background: rgba(34,211,238,.16); color: #22d3ee; border-color: rgba(34,211,238,.5); }
-@keyframes pulse-beat { 0%, 100% { box-shadow: 0 0 0 3px rgba(34,211,238,.18); } 50% { box-shadow: 0 0 0 6px rgba(34,211,238,.06); } }
 @keyframes pulse-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .pulse__dot.is-on, .pulse__bar i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pulse__bar i { animation: none; } }
+
+/* ═══════════ Round 4: the hero's subtle eyebrow, the source label, a centred hero ═══════════ */
+/* the hero fills the screen under the nav, its content centred in what's visible */
+body.fc .fc-hero { display: flex; align-items: center; min-height: max(600px, calc(100svh - var(--nav-height, 56px))); padding: clamp(2rem, 5vh, 3.5rem) 0; box-sizing: border-box; }
+body.fc .fc-hero__inner { width: min(var(--lp-max), calc(100% - 3rem)); }
+/* the eyebrow: a short rule and a small mono label, as on the reader pages (no pill) */
+.fc-eye { display: flex; align-items: center; gap: .65rem; width: fit-content; margin: 0 0 1.3rem; font: 600 .76rem/1 var(--lp-mono); letter-spacing: .22em; text-transform: uppercase; color: #67e8f9; }
+.fc-eye::before { content: ""; width: 1.7rem; height: 2px; border-radius: 2px; background: currentColor; }
+/* where the hero's numbers come from: a quiet line under them */
+.fc-proof .fc-proof__k { order: 3; flex-basis: 100%; margin-top: .1rem; font: 500 .68rem/1 var(--lp-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--lp-ink-3, #82828e); }
+@media (max-width: 900px) {
+  body.fc .fc-hero { min-height: 0; padding: 2.4rem 0 2.2rem; }
+}
+.fc-close .al-acts { margin-top: 0; }
+.al-acts--center { display: flex; justify-content: center; }
+
+/* ── The white button with the arrow well, as on the reader pages ── */
+.al-acts { margin: 1.75rem 0 0; }
+.al-go { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 1.15rem; height: 58px; padding: 0 6px 0 1.6rem; border-radius: 999px; background: #f6f5f8; color: #111113; font: 600 1.02rem/1 var(--lp-display); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 22px 50px -20px rgba(168, 85, 247, .8); transition: color .45s, box-shadow .45s, transform .2s; }
+.al-go::before { content: ""; position: absolute; z-index: -1; top: 6px; right: 6px; width: 46px; height: 46px; border-radius: 999px; background: linear-gradient(115deg, #22d3ee, #a855f7 50%, #ec4899); transition: width .6s cubic-bezier(.75, 0, .2, 1); }
+.al-go__arr { position: relative; width: 46px; height: 46px; flex: none; display: grid; place-items: center; overflow: hidden; color: #fff; border-radius: 50%; }
+.al-go__arr svg { width: 20px; height: 20px; }
+.al-go:hover, .al-go:focus-visible { color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -18px rgba(168, 85, 247, 1); }
+.al-go:hover::before, .al-go:focus-visible::before { width: calc(100% - 12px); }
+.al-go:hover .al-go__arr svg, .al-go:focus-visible .al-go__arr svg { animation: al-arrow .55s cubic-bezier(.2, .7, .2, 1); }
+.al-go:active { transform: scale(.975); }
+.al-go:focus-visible { outline: 2px solid #c084fc; outline-offset: 4px; }
+@keyframes al-arrow { 0% { transform: translateX(0); } 45% { transform: translateX(130%); } 46% { transform: translateX(-130%); } 100% { transform: translateX(0); } }
+
+/* ── The closing doors: the same four reader doors every page ends on (schools.html is the reference) ── */
+.al-also { padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--lp-line); }
+.al-also__h { margin: 0 0 1.1rem; text-align: center; font: 600 .72rem/1 var(--lp-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--lp-ink-3, #82828e); }
+.al-also__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.al-also__row--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.al-door { position: relative; isolation: isolate; overflow: hidden; display: block; aspect-ratio: 16 / 10; border-radius: 18px; border: 1px solid rgba(var(--c-rgb), .32); background: #0b0b0d; color: #fff; text-decoration: none; transition: border-color .35s, transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s; }
+.al-door__media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85) brightness(.9); transition: transform 1.1s cubic-bezier(.2, .7, .2, 1), filter .5s; }
+.al-door__shade { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(0deg, rgba(var(--c-rgb), .38) 0%, rgba(var(--c-rgb), .08) 42%, transparent 62%),
+  linear-gradient(180deg, rgba(10, 10, 12, .06) 10%, rgba(10, 10, 12, .62) 46%, rgba(10, 10, 12, .94) 100%); }
+.al-door__body { position: absolute; left: 1.15rem; right: 1.15rem; bottom: 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+.al-door__k { font: 600 .68rem/1.2 var(--lp-mono); letter-spacing: .2em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 72%, #fff); text-shadow: 0 1px 3px rgba(0, 0, 0, .7), 0 1px 12px rgba(0, 0, 0, .6); }
+.al-door__t { font: 700 clamp(1.05rem, 1.4vw, 1.22rem)/1.2 var(--lp-display); letter-spacing: -.015em; color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, .5); text-wrap: balance; }
+.al-door__go { position: absolute; top: .85rem; right: .85rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); background: rgba(17, 17, 19, .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff; transform: rotate(-45deg); transition: background-color .35s, border-color .35s, color .35s, transform .4s cubic-bezier(.2, .7, .2, 1); }
+.al-door__go svg { width: 17px; height: 17px; }
+.al-door__bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 22%; background: var(--c); box-shadow: 0 0 14px rgba(var(--c-rgb), .9); transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+.al-door:hover, .al-door:focus-visible { border-color: var(--c); transform: translateY(-4px); box-shadow: 0 30px 60px -30px rgba(var(--c-rgb), .6); color: #fff; }
+.al-door:hover .al-door__media, .al-door:focus-visible .al-door__media { transform: scale(1.07); filter: saturate(1.05) brightness(.95); }
+.al-door:hover .al-door__go, .al-door:focus-visible .al-door__go { transform: none; background: var(--c); border-color: var(--c); color: #0b0b0d; }
+.al-door:hover .al-door__bar, .al-door:focus-visible .al-door__bar { width: 100%; }
+.al-door:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+@media (max-width: 1024px) { .al-also__row--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .al-also__row, .al-also__row--four { grid-template-columns: 1fr; } .al-door { aspect-ratio: 16 / 7.5; } }
+@media (prefers-reduced-motion: reduce) {
+  .al-go, .al-go::before, .al-door, .al-door__media, .al-door__go, .al-door__bar { transition: none; }
+  .al-go:hover .al-go__arr svg, .al-go:focus-visible .al-go__arr svg { animation: none; }
+  .al-door:hover, .al-door:focus-visible { transform: none; }
+}
+
+/* the secondary action beside the white button: an icon ring and an underlined line */
+.al-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 2.2rem; }
+.al-talk { display: inline-flex; align-items: center; gap: .9rem; color: var(--lp-ink); text-decoration: none; }
+.al-talk__ic { width: 50px; height: 50px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(17, 17, 19, .4); transition: border-color .3s, background-color .3s, transform .3s cubic-bezier(.2, .7, .2, 1); }
+.al-talk__ic svg { width: 20px; height: 20px; }
+.al-talk__txt { display: flex; flex-direction: column; gap: .38rem; text-align: left; }
+.al-talk__txt small { font: 500 .7rem/1 var(--lp-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(244, 244, 246, .72); }
+.al-talk__txt b { display: inline-flex; align-items: center; gap: .35rem; width: fit-content; padding-bottom: 4px; font: 600 1.08rem/1 var(--lp-display); letter-spacing: -.01em; color: var(--lp-ink); background: linear-gradient(#c084fc, #c084fc) 0 100% / 30% 1.5px no-repeat; transition: background-size .45s cubic-bezier(.2, .7, .2, 1); }
+.al-talk__txt b svg { width: 16px; height: 16px; color: #c084fc; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.al-talk:hover, .al-talk:focus-visible { color: var(--lp-ink); }
+.al-talk:hover .al-talk__ic, .al-talk:focus-visible .al-talk__ic { border-color: #c084fc; background: rgba(168, 85, 247, .28); transform: rotate(-8deg); }
+.al-talk:hover b, .al-talk:focus-visible b { background-size: 100% 1.5px; }
+.al-talk:hover b svg, .al-talk:focus-visible b svg { transform: translate(2px, -2px); }
+.al-talk:focus-visible { outline: 2px solid #c084fc; outline-offset: 6px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .al-talk__ic, .al-talk__txt b, .al-talk__txt b svg { transition: none; } }
+/* the doors follow the close directly, with no rule between them */
+.fc-close { padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.fc-close + .al-also { border-top: 0; padding-top: clamp(1rem, 2.5vw, 1.75rem); }
+
+/* the quiet "more" control, as on the reader pages: text, an arrow, an underline that grows on hover */
+.al-more { display: inline-flex; align-items: center; gap: .5rem; padding: 0 0 4px; border: 0; background: linear-gradient(#22d3ee, #22d3ee) 0 100% / 0 1.5px no-repeat; color: #f4f4f6; font: 600 .98rem/1.2 "Space Grotesk", sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-size .45s cubic-bezier(.2, .7, .2, 1); }
+.al-more svg { width: 17px; height: 17px; color: #22d3ee; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.al-more:hover, .al-more:focus-visible { color: #f4f4f6; background-size: 100% 1.5px; }
+.al-more:hover svg, .al-more:focus-visible svg { transform: translateX(4px); }
+.al-more:focus-visible { outline: 2px solid #22d3ee; outline-offset: 4px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .al-more, .al-more svg { transition: none; } }
+/* "Show all stories": the quiet text control, centred under the grid; its arrow points down, the way the list opens */
+.fc-more.al-more { display: flex; width: fit-content; margin: 1.75rem auto 0; }
+.fc-more.al-more:hover svg, .fc-more.al-more:focus-visible svg { transform: translateY(3px); }
+/* the doors match schools.html exactly: 64px to the footer, its title size, its label colour */
+.al-also { padding-bottom: 0; }
+.al-door__k { color: var(--c); text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
+.al-door__t { font-size: clamp(1.08rem, 1.5vw, 1.28rem); }
+/* the globe's glow: a radial gradient on its box instead of a drop-shadow on the sphere, whose rectangular filter region cut the glow off in a faint square */
+.fc .impact-map .globe-sphere { filter: none; }
+body.fc .fc-globe { background: radial-gradient(closest-side, rgba(129, 140, 248, .16) 72%, rgba(129, 140, 248, .07) 84%, rgba(129, 140, 248, .02) 94%, rgba(129, 140, 248, 0) 100%); }

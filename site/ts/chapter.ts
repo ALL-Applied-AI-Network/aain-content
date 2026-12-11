@@ -192,14 +192,13 @@ function pane(p: PlaybookMeta, tabsId: string): string {
     <article class="yx__pane" id="${tabsId}-${p.slug}" role="tabpanel" aria-labelledby="${tabsId}-tab-${p.slug}" style="--c:${p.accent}" hidden>
       <a class="yx__photo" href="${playbookHref(p.slug)}" tabindex="-1" aria-hidden="true">
         ${p.photo ? `<img src="${p.photo}" alt="" loading="lazy" decoding="async" />` : ""}
-        <span class="yx__track">${esc(p.track)}</span>
       </a>
       <div class="yx__words">
         <p class="yx__name"><span class="yx__icon" aria-hidden="true">${p.icon}</span>${esc(p.title)}<span class="yx__meta">${p.minutes} min read${film}</span></p>
         <h3 class="yx__t">${esc(p.headline ?? p.tagline)}</h3>
         <p class="yx__sub">${esc(p.tagline)}</p>
         <div class="yx__chs"><span>Inside</span>${chapters}</div>
-        <a class="btn btn--primary yx__go" href="${playbookHref(p.slug)}">Read the ${esc(p.title)} Playbook &rarr;</a>
+        <a class="al-go yx__go" href="${playbookHref(p.slug)}"><span class="al-go__t">Read the Playbook</span><span class="al-go__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
     </article>`;
 }

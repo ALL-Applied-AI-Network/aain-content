@@ -24,7 +24,7 @@ function renderCard(p: PlaybookMeta): string {
     .join("");
   const film = p.film ? `<span class="pbc__film" title="${esc(p.film.title)}"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg>Film ${esc(p.film.runtime)}</span>` : "";
   const photo = p.photo
-    ? `<a class="pbc__photo" href="${href(p.slug)}" tabindex="-1" aria-hidden="true"><img src="${p.photo}" alt="" loading="lazy" decoding="async" /><span class="pbc__phtrack">${esc(p.track)}</span></a>`
+    ? `<a class="pbc__photo" href="${href(p.slug)}" tabindex="-1" aria-hidden="true"><img src="${p.photo}" alt="" loading="lazy" decoding="async" /></a>`
     : "";
   return `
     <article class="pbc${p.photo ? " pbc--photo" : ""}" style="--pb-accent:${p.accent}">

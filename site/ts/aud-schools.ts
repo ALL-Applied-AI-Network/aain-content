@@ -1,17 +1,16 @@
 /**
  * aud-schools.ts — the Schools page (schools.html, styles in aud-schools.css).
  *
- * Reveals, count-ups and tilt come from page.ts; silent loops and the film dialog from film-loop.ts;
- * the five-weeks film from weeks-film.ts. This file adds what is particular to the page:
+ * Reveals and tilt come from page.ts; silent loops and the film dialog from film-loop.ts. This file adds
+ * what is particular to the page:
  *
- *   • the hero headline, arriving a word at a time (the em words each carry their slice of the gradient)
- *   • the hero's Lab footage, looped past the one shot whose screen names a student team
- *   • the three campus pictures, wired down into the outcomes panel by lines that draw themselves
- *   • the founding chapter's growth: a field of 600 members. It shows only the two counts we have,
- *     20 in 2020 and 600+ now: twenty lit, then one bloom to all 600 when it comes into view
- *   • the five-weeks film, held to its first chapter (Week 0): the film's own intro card carries
- *     growth figures that aren't the page's, so it is never shown; on phones a week opens it full screen
- *   • the dashboard scene, assembling itself when it scrolls in, and scaled as one piece on narrower screens
+ *   • the hero headline, arriving a word at a time (the neon line's words each carry their slice of the gradient)
+ *   • why an ALL chapter: one diagram. Its wires draw, the typical club's twenty members travel through the
+ *     network's three supports (each takes its support's colour on the way through), land one by one as the
+ *     first twenty of our founding chapter's field, and the field blooms to 600. Then a wire drops into the
+ *     outcomes and they count up. Left to right on a desktop; down a rail on a phone.
+ *   • connections: an arrow from Direct Supply's logo to what its Applied AI Director said, and the 70%
+ *   • tracking: the dashboard scene, assembling itself when it scrolls in, scaled as one piece on narrower screens
  *   • the map: live chapters from the dashboard's public endpoint, each wired back to the founding chapter
  *   • the close: the hero's Lab footage again, held to its audience shots (one file, looped by hand)
  *
@@ -19,7 +18,6 @@
  */
 import "./page";
 import { mountLoops, mountFilmButtons } from "./film-loop";
-import { mountWeeksFilm } from "./weeks-film";
 import { geoAlbers, geoContains } from "d3";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
@@ -31,20 +29,38 @@ document.documentElement.classList.add("sc-js");
 if (REDUCED) document.querySelectorAll("main [data-count], section [data-count]").forEach((el) => el.removeAttribute("data-count"));
 
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const SVGNS = "http://www.w3.org/2000/svg";
+type RGB = [number, number, number];
+type Pt = [number, number];
 
 /** The brand gradient, violet to pink, as stops we can sample. */
-const GRAD: Array<[number, [number, number, number]]> = [[0, [192, 132, 252]], [.42, [168, 85, 247]], [1, [236, 72, 153]]];
+const GRAD: Array<[number, RGB]> = [[0, [192, 132, 252]], [.42, [168, 85, 247]], [1, [236, 72, 153]]];
 /** Cyan → violet → pink for the member field: the earliest members cyan, the newest pink. */
-const FIELD: Array<[number, [number, number, number]]> = [[0, [34, 211, 238]], [.5, [168, 85, 247]], [1, [236, 72, 153]]];
-function sample(stops: typeof GRAD, t: number): [number, number, number] {
+const FIELD: Array<[number, RGB]> = [[0, [34, 211, 238]], [.5, [168, 85, 247]], [1, [236, 72, 153]]];
+function sample(stops: typeof GRAD, t: number): RGB {
   t = clamp(t);
   for (let i = 1; i < stops.length; i++) {
     const [t1, c1] = stops[i], [t0, c0] = stops[i - 1];
-    if (t <= t1) { const k = (t - t0) / (t1 - t0); return [0, 1, 2].map((j) => Math.round(c0[j] + (c1[j] - c0[j]) * k)) as [number, number, number]; }
+    if (t <= t1) { const k = (t - t0) / (t1 - t0); return [0, 1, 2].map((j) => Math.round(c0[j] + (c1[j] - c0[j]) * k)) as RGB; }
   }
   return stops[stops.length - 1][1];
 }
-const rgb = (c: [number, number, number], a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const rgb = (c: RGB, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const f1 = (n: number) => n.toFixed(1);
+
+/** Count a figure up from zero, keeping whatever sits around the number ("+38%", "50+"). */
+function countUp(el: HTMLElement, ms = 1000): void {
+  const target = Number(el.dataset.scN);
+  const m = (el.textContent || "").match(/^([^\d]*)(\d[\d,.]*)(.*)$/);
+  if (!m || !target || REDUCED) return;
+  const [, pre, , suf] = m; const t0 = performance.now();
+  const tick = (now: number) => {
+    const p = Math.min(1, (now - t0) / ms), k = 1 - Math.pow(1 - p, 3);
+    el.textContent = pre + Math.round(target * k) + suf;
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 
 /* ───────────────────────────── hero: the headline, a word at a time ───────────────────────────── */
 function splitHeadline(): void {
@@ -69,7 +85,7 @@ function splitHeadline(): void {
       const words: HTMLElement[] = [];
       const frag = wrap(n.textContent || "", n.tagName === "EM", words);
       n.textContent = ""; n.appendChild(frag);
-      // each em word gets its own slice of the gradient, so the whole phrase still reads as one sweep
+      // each em word gets its own slice of the gradient, so the whole line still reads as one sweep
       words.forEach((w, k) => {
         const a = sample(GRAD, k / words.length), b = sample(GRAD, (k + 1) / words.length);
         w.style.backgroundImage = `linear-gradient(90deg, ${rgb(a)}, ${rgb(b)})`;
@@ -81,73 +97,27 @@ function splitHeadline(): void {
   h.classList.add("is-split");
 }
 
-/* ───────────────────────────── campus: three pictures wired down into the outcomes ───────────────────────────── */
-function mountWires(): void {
-  const web = document.querySelector<HTMLElement>("[data-sc-web]");
-  const svg = web?.querySelector<SVGSVGElement>(".sc-wires");
-  const hub = web?.querySelector<HTMLElement>("[data-sc-hub]");
-  const list = web?.querySelector<HTMLElement>(".sc-pills");
-  if (!web || !svg || !hub || !list) return;
-  const nodes = Array.from(web.querySelectorAll<HTMLElement>("[data-sc-node]"));
-  let drawn = false;
+/* ───────────────────────────── the field: our founding chapter's members ───────────────────────────── */
+type Field = {
+  /** where seed i (one of the first twenty) sits, in CSS px inside the canvas */
+  seedAt(i: number): Pt;
+  /** light seed i: it pops in as a member lands on it */
+  light(i: number): void;
+  /** the other 580 arrive, spreading out from the twenty; done() runs as the last ones land */
+  bloom(done: () => void): void;
+  /** the end state at once */
+  full(): void;
+};
 
-  // offsets, not bounding boxes: the reveal and hover transforms would otherwise bend the wires
-  const build = () => {
-    if (getComputedStyle(svg).display === "none") return;
-    const W = web.offsetWidth, Hh = web.offsetHeight;
-    const ex = hub.offsetLeft + hub.offsetWidth / 2, ey = hub.offsetTop - 1;
-    const starts = nodes.map((n) => [list.offsetLeft + n.offsetLeft + n.offsetWidth / 2, list.offsetTop + n.offsetTop + n.offsetHeight + 1] as [number, number]);
-    svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
-    const paths = starts.map(([sx, sy], k) => {
-      const dy = (ey - sy) * .62;
-      const mx = ex + (k - (starts.length - 1) / 2) * 16; // the wires arrive a little apart, then meet at the socket
-      return `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${sx.toFixed(1)} ${(sy + dy).toFixed(1)}, ${mx.toFixed(1)} ${(ey - dy).toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-    });
-    const y0 = starts[0]?.[1] ?? 0;
-    svg.innerHTML = `<defs><linearGradient id="sc-wire-g" gradientUnits="userSpaceOnUse" x1="0" y1="${y0.toFixed(0)}" x2="0" y2="${ey.toFixed(0)}"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>`
-      + paths.map((d) => `<path class="sc-wire--ghost" d="${d}"/>`).join("")
-      + paths.map((d, k) => `<path class="sc-wire" data-k="${k}" d="${d}"/>`).join("")
-      + (REDUCED ? "" : paths.map((d, k) => `<circle class="sc-spark" r="3.2" opacity="0"><animateMotion dur="2.4s" begin="${(1.6 + k * .6).toFixed(1)}s" repeatCount="indefinite" path="${d}" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="2.4s" begin="${(1.6 + k * .6).toFixed(1)}s" repeatCount="indefinite"/></circle>`).join(""))
-      + starts.map(([sx, sy]) => `<circle class="sc-sock" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="5"/>`).join("");
-    svg.querySelectorAll<SVGPathElement>(".sc-wire").forEach((p, k) => {
-      const len = p.getTotalLength();
-      p.style.strokeDasharray = `${len}`;
-      p.style.strokeDashoffset = drawn || REDUCED ? "0" : `${len}`;
-      p.style.transition = drawn || REDUCED ? "none" : `stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1) ${(k * .18).toFixed(2)}s`;
-    });
-  };
-  const draw = () => {
-    if (drawn) return;
-    drawn = true;
-    svg.querySelectorAll<SVGPathElement>(".sc-wire").forEach((p) => { p.style.strokeDashoffset = "0"; });
-    window.setTimeout(() => web.classList.add("is-wired"), REDUCED ? 0 : 900);
-  };
-  build();
-  if (typeof ResizeObserver === "function") new ResizeObserver(() => build()).observe(web);
-  else addEventListener("resize", build);
-  if (REDUCED || !("IntersectionObserver" in window)) { draw(); return; }
-  const io = new IntersectionObserver((es) => {
-    if (es.some((e) => e.isIntersecting)) { requestAnimationFrame(() => requestAnimationFrame(draw)); io.disconnect(); }
-  }, { threshold: .3 });
-  io.observe(hub);
-}
-
-/* ───────────────────────────── growth: twenty members, then 600, once ───────────────────────────── */
-function mountGrowth(): void {
-  const root = document.querySelector<HTMLElement>("[data-sc-grow]");
-  const canvas = root?.querySelector<HTMLCanvasElement>(".sc-dots");
-  const field = root?.querySelector<HTMLElement>(".sc-field");
-  if (!root || !canvas || !field) return;
+function makeField(canvas: HTMLCanvasElement): Field | null {
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
+  if (!ctx) return null;
   const N = 600, START = 20;
-  const HOLD = 400, BLOOM = 1600, POP = 420; // ms: the twenty alone, the spread to 600, each dot's own arrival
-  type Dot = { x: number; y: number; rank: number; at: number; c: [number, number, number] };
-  let dots: Dot[] = [], W = 0, H = 0, dpr = 1, cell = 10;
-  let t0 = -1, done = REDUCED, raf = 0;
-
-  // a fixed pseudo-random order, so the field grows the same way every visit
+  const BLOOM = 1500, POP = 420; // ms: the spread to 600, each dot's own arrival
+  type Dot = { x: number; y: number; rank: number; at: number; c: RGB };
+  let dots: Dot[] = [], byRank: Dot[] = [], W = 0, H = 0, dpr = 1, cell = 10;
+  const litAt = new Array<number>(START).fill(-1);
+  let t0 = -1, done = false, raf = 0, onDone: (() => void) | null = null;
   const rand = (i: number) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 
   const layout = () => {
@@ -166,12 +136,13 @@ function mountGrowth(): void {
       return { i, s: d + rand(i) * .13 };
     }).sort((p, q) => p.s - q.s);
     const last = order[order.length - 1].s, first = order[START].s;
-    dots = new Array(N);
+    dots = new Array(N); byRank = new Array(N);
     order.forEach(({ i, s: sc }, rank) => {
       const cx = i % cols, cy = Math.floor(i / cols);
       // arrival time across the bloom: by distance from the seed, eased so it starts slow and opens out
       const u = rank < START ? 0 : clamp((sc - first) / Math.max(1e-6, last - first));
-      dots[i] = { x: ox + cx * cell, y: oy + cy * cell, rank, at: rank < START ? -1 : HOLD + Math.pow(u, .8) * (BLOOM - POP), c: sample(FIELD, rank / N) };
+      const d: Dot = { x: ox + cx * cell, y: oy + cy * cell, rank, at: rank < START ? -1 : Math.pow(u, .8) * (BLOOM - POP), c: sample(FIELD, rank / N) };
+      dots[i] = d; byRank[rank] = d;
     });
   };
 
@@ -180,76 +151,341 @@ function mountGrowth(): void {
     ctx.clearRect(0, 0, W, H);
     const r = Math.max(1.4, cell * .26);
     const el = done ? Infinity : t0 < 0 ? -Infinity : now - t0;
+    let busy = false;
     for (const d of dots) {
-      const a = d.at < 0 ? 1 : clamp((el - d.at) / POP);
+      let a: number;
+      if (d.rank < START) { const at = litAt[d.rank]; a = done ? 1 : at < 0 ? 0 : clamp((now - at) / POP); }
+      else a = clamp((el - d.at) / POP);
       if (a <= 0) { ctx.fillStyle = "rgba(255,255,255,.085)"; ctx.beginPath(); ctx.arc(d.x, d.y, r * .72, 0, 6.283); ctx.fill(); continue; }
       if (a < 1) { // just arrived: a short bloom ring
+        busy = true;
         ctx.fillStyle = rgb(d.c, (1 - a) * .38); ctx.beginPath(); ctx.arc(d.x, d.y, r * (1 + (1 - a) * 2.2), 0, 6.283); ctx.fill();
       }
       ctx.fillStyle = rgb(d.c, .25 + a * .75); ctx.beginPath(); ctx.arc(d.x, d.y, r * (.72 + a * .28), 0, 6.283); ctx.fill();
     }
+    return busy;
   };
 
-  const finish = () => { done = true; root.classList.add("is-full"); paint(); };
-  const frame = (now: number) => {
+  const loop = (now: number) => {
     raf = 0;
-    paint(now);
-    if (now - t0 >= HOLD + BLOOM) { finish(); return; }
-    raf = requestAnimationFrame(frame);
+    const busy = paint(now);
+    if (t0 >= 0 && !done && now - t0 >= BLOOM) { done = true; paint(); const cb = onDone; onDone = null; cb?.(); return; }
+    if (busy || (t0 >= 0 && !done)) raf = requestAnimationFrame(loop);
   };
-  const start = () => {
-    if (t0 >= 0 || done) return;
-    t0 = performance.now();
-    raf = requestAnimationFrame(frame);
-    // the meter's "→ 600+" lands as the last dots do, as one event
-    window.setTimeout(() => root.classList.add("is-full"), HOLD + BLOOM - 250);
-  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
 
   layout();
   if ("ResizeObserver" in window) new ResizeObserver(() => { layout(); paint(); }).observe(canvas);
-  if (REDUCED || !("IntersectionObserver" in window)) { finish(); return; }
   paint();
-  const io = new IntersectionObserver((es) => {
-    if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); }
-  }, { threshold: .4 });
-  io.observe(field);
-  // a tab hidden mid-bloom would stall rAF and leave it half grown: just finish
-  document.addEventListener("visibilitychange", () => { if (document.hidden && t0 >= 0 && !done) { if (raf) cancelAnimationFrame(raf); raf = 0; finish(); } });
-}
-
-/* ───────────────────────────── five weeks: hold the film to Week 0 onward; full screen on phones ───────────────────────────── */
-/** The film opens on a 21-second intro card with growth figures of its own (a different start year and
- *  total from the brief's 20 → 600+ since 2020). This page starts it at Week 0 and never lets it back
- *  before that: the source carries #t=, and any seek or "Watch again" that lands earlier is sent on. */
-function holdWeeksFilm(): void {
-  const video = document.querySelector<HTMLVideoElement>("[data-weeks-film] video[data-sc-from]");
-  if (!video) return;
-  const FROM = Number(video.dataset.scFrom) || 0;
-  const hold = () => { if (video.readyState >= 1 && video.currentTime < FROM - .05) video.currentTime = FROM; };
-  ["loadedmetadata", "seeking", "play", "timeupdate"].forEach((ev) => video.addEventListener(ev, hold));
-}
-
-/** A phone frame is ~350px wide and the film's captions are ~8px tall there: a week, or a tap that
- *  starts it, opens the film full screen so it can be read (landscape where the browser allows). */
-function phoneFullscreenFilm(): void {
-  const root = document.querySelector<HTMLElement>("[data-weeks-film]");
-  const video = root?.querySelector<HTMLVideoElement>("video");
-  if (!root || !video) return;
-  const phone = matchMedia("(max-width: 600px)");
-  type FsVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void; webkitSupportsFullscreen?: boolean };
-  const v = video as FsVideo;
-  const go = () => {
-    if (!phone.matches || video.paused || document.fullscreenElement) return;
-    const lock = () => { const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }; o?.lock?.("landscape").catch(() => {}); };
-    const ios = () => { try { v.webkitEnterFullscreen?.(); } catch { /* not ready yet: it still plays inline */ } };
-    if (typeof video.requestFullscreen === "function") video.requestFullscreen().then(lock).catch(ios);
-    else ios();
+  return {
+    seedAt: (i) => { const d = byRank[clamp(i, 0, START - 1)]; return d ? [d.x, d.y] : [W / 2, H / 2]; },
+    light: (i) => { if (i >= 0 && i < START && litAt[i] < 0) { litAt[i] = performance.now(); kick(); } },
+    bloom: (cb) => { if (done) { cb(); return; } onDone = cb; t0 = performance.now(); kick(); },
+    full: () => { if (raf) cancelAnimationFrame(raf); raf = 0; done = true; litAt.fill(0); paint(); const cb = onDone; onDone = null; cb?.(); },
   };
-  // these run after weeks-film.ts's own handlers (mounted first), which have already seeked and called play()
-  root.querySelectorAll("a[data-from], [data-weeks-hit]").forEach((el) => el.addEventListener("click", go));
 }
 
-/* ───────────────────────────── tools: the dashboard scene assembles itself ───────────────────────────── */
+/* ───────────────────────────── why an ALL chapter: the diagram ───────────────────────────── */
+function mountFlow(): void {
+  const flow = document.querySelector<HTMLElement>("[data-sc-flow]");
+  const svg = flow?.querySelector<SVGSVGElement>(".sc-flow__wires");
+  const from = flow?.querySelector<HTMLElement>("[data-sc-from]");
+  const to = flow?.querySelector<HTMLElement>("[data-sc-to]");
+  const wins = flow?.querySelector<HTMLElement>("[data-sc-wins]");
+  const canvas = to?.querySelector<HTMLCanvasElement>(".sc-dots");
+  if (!flow || !svg || !from || !to || !wins || !canvas) return;
+  const nodes = Array.from(flow.querySelectorAll<HTMLElement>("[data-sc-node]"));
+  const field = makeField(canvas);
+  if (!field || nodes.length !== 3) return;
+  const nodeRGB: RGB[] = nodes.map((n) => (getComputedStyle(n).getPropertyValue("--c-rgb") || "168,85,247").split(",").map((v) => Number(v.trim())) as RGB);
+
+  // the club's twenty people (members, then officers): each one's spot in the drawing, and which support it goes through
+  const people = [
+    ...Array.from(from.querySelectorAll<SVGCircleElement>(".sc-club__m circle")),
+    ...Array.from(from.querySelectorAll<SVGCircleElement>(".sc-club__o circle:not(.sc-club__ring)")),
+  ];
+  const byY = people.map((c, i) => ({ c, i, y: Number(c.getAttribute("cy")) })).sort((a, b) => a.y - b.y);
+  const route = new Array<number>(people.length);
+  byY.forEach((p, k) => { route[p.i] = Math.min(2, Math.floor(k / (people.length / 3))); });
+  // leave in turns, one from each support's group at a time, so all three wires carry people at once
+  const queue: number[] = [];
+  const groups = [0, 1, 2].map((k) => byY.filter((p) => route[p.i] === k).map((p) => p.i));
+  for (let j = 0; queue.length < people.length; j++) groups.forEach((g) => { if (g[j] !== undefined) queue.push(g[j]); });
+
+  let state: "idle" | "running" | "done" = "idle";
+  let horizontal = true;
+  type Trip = { d: string; events: Array<{ at: number; hide?: boolean; color?: number; hot?: number }>; to: Pt };
+  let trips: Trip[] = [];
+
+  const box = (el: Element) => {
+    const f = flow.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { l: r.left - f.left, t: r.top - f.top, r: r.right - f.left, b: r.bottom - f.top, cx: (r.left + r.right) / 2 - f.left, cy: (r.top + r.bottom) / 2 - f.top, w: r.width, h: r.height };
+  };
+  const len = (d: string) => { const p = document.createElementNS(SVGNS, "path"); p.setAttribute("d", d); measure.appendChild(p); const L = p.getTotalLength(); p.remove(); return L; };
+  const measure = document.createElementNS(SVGNS, "g");
+  measure.setAttribute("visibility", "hidden");
+
+  const build = () => {
+    const F = flow.getBoundingClientRect();
+    if (!F.width) return;
+    if (!measure.isConnected) svg.appendChild(measure); // paths are measured inside the drawing, never detached
+    const A = box(from), B = box(to), Wn = box(wins), N = nodes.map(box);
+    horizontal = B.l > A.r;
+    svg.setAttribute("viewBox", `0 0 ${f1(F.width)} ${f1(F.height)}`);
+    const cv = box(canvas);
+    const seedPt = (i: number): Pt => { const [x, y] = field.seedAt(i); return [cv.l + x, cv.t + y]; };
+    const personPt = (i: number): Pt => { const r = box(people[i]); return [r.cx, r.cy]; };
+    let wires = "", ghosts = "", socks = "", grads = "";
+    const sock = (x: number, y: number, col: string) => { socks += `<circle class="sc-sock" cx="${f1(x)}" cy="${f1(y)}" r="4.5" style="color:${col};stroke:${col}"/>`; };
+    const colOf = (k: number) => rgb(nodeRGB[k]);
+    trips = [];
+    // the outcomes: the wire drops from the chapter's box onto their rule, which then draws out both ways
+    const capB = B.b;
+
+    if (horizontal) {
+      const ex: Pt = [A.r, A.cy];
+      N.forEach((n, k) => {
+        const inP: Pt = [n.l, n.cy], outP: Pt = [n.r, n.cy], en: Pt = [B.l, B.cy + (k - 1) * 16];
+        const dx1 = (inP[0] - ex[0]) * .55, dx2 = (en[0] - outP[0]) * .55;
+        const din = `M ${f1(ex[0])} ${f1(ex[1])} C ${f1(ex[0] + dx1)} ${f1(ex[1])}, ${f1(inP[0] - dx1)} ${f1(inP[1])}, ${f1(inP[0])} ${f1(inP[1])}`;
+        const dout = `M ${f1(outP[0])} ${f1(outP[1])} C ${f1(outP[0] + dx2)} ${f1(outP[1])}, ${f1(en[0] - dx2)} ${f1(en[1])}, ${f1(en[0])} ${f1(en[1])}`;
+        grads += `<linearGradient id="sc-wi${k}" gradientUnits="userSpaceOnUse" x1="${f1(ex[0])}" y1="0" x2="${f1(inP[0])}" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.35)"/><stop offset="1" stop-color="${colOf(k)}"/></linearGradient>`;
+        ghosts += `<path class="sc-wire--ghost" d="${din}"/><path class="sc-wire--ghost" d="${dout}"/>`;
+        wires += `<path class="sc-wire" data-w="${k}" d="${din}" stroke="url(#sc-wi${k})"/><path class="sc-wire" data-w="${k + 3}" d="${dout}" stroke="${colOf(k)}"/>`;
+        sock(inP[0], inP[1], colOf(k)); sock(outP[0], outP[1], colOf(k)); sock(en[0], en[1], colOf(k));
+      });
+      sock(ex[0], ex[1], "rgba(255,255,255,.5)");
+      // each person: out of the club, along its support's wire, through the card (hidden), on to its seed
+      people.forEach((_, i) => {
+        const k = route[i], n = N[k], p = personPt(i), s = seedPt(i);
+        const inP: Pt = [n.l, n.cy], outP: Pt = [n.r, n.cy], en: Pt = [B.l, B.cy + (k - 1) * 16];
+        const dx1 = (inP[0] - ex[0]) * .55, dx2 = (en[0] - outP[0]) * .55;
+        const s0 = `M ${f1(p[0])} ${f1(p[1])} L ${f1(ex[0])} ${f1(ex[1])}`;
+        const s1 = ` C ${f1(ex[0] + dx1)} ${f1(ex[1])}, ${f1(inP[0] - dx1)} ${f1(inP[1])}, ${f1(inP[0])} ${f1(inP[1])}`;
+        const s2 = ` L ${f1(outP[0])} ${f1(outP[1])}`;
+        const s3 = ` C ${f1(outP[0] + dx2)} ${f1(outP[1])}, ${f1(en[0] - dx2)} ${f1(en[1])}, ${f1(en[0])} ${f1(en[1])} L ${f1(s[0])} ${f1(s[1])}`;
+        const L01 = len(s0 + s1), L012 = L01 + (n.r - n.l);
+        trips[i] = { d: s0 + s1 + s2 + s3, to: s, events: [{ at: L01, hide: true, hot: k }, { at: L012, hide: false, color: k }] };
+      });
+      // into the outcomes: straight down from under the chapter's caption
+      const x = B.cx;
+      wires += `<path class="sc-wire sc-wire--out" data-w="6" d="M ${f1(x)} ${f1(capB)} L ${f1(x)} ${f1(Wn.t)}" stroke="url(#sc-wo)"/>`;
+      sock(x, capB, "#a855f7"); sock(x, Wn.t, "#ec4899");
+      grads += `<linearGradient id="sc-wo" gradientUnits="userSpaceOnUse" x1="0" y1="${f1(capB)}" x2="0" y2="${f1(Wn.t)}"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient>`;
+      wins.style.setProperty("--land", `${(((x - Wn.l) / Math.max(1, Wn.w)) * 100).toFixed(1)}%`);
+    } else {
+      // a phone: one rail down the left, a stop beside each box, the people riding it down
+      const rx = Math.max(6, A.l - 14);
+      const stops = [A, ...N, B];
+      const y0 = A.cy, y1 = Wn.t + 2;
+      grads += `<linearGradient id="sc-rail" gradientUnits="userSpaceOnUse" x1="0" y1="${f1(y0)}" x2="0" y2="${f1(B.cy)}"><stop offset="0" stop-color="rgba(255,255,255,.35)"/><stop offset=".22" stop-color="${colOf(0)}"/><stop offset=".55" stop-color="${colOf(1)}"/><stop offset=".85" stop-color="${colOf(2)}"/><stop offset="1" stop-color="#ec4899"/></linearGradient>`;
+      const rail = `M ${f1(rx)} ${f1(y0)} L ${f1(rx)} ${f1(y1)}`;
+      ghosts += `<path class="sc-wire--ghost" d="${rail}"/>`;
+      wires += `<path class="sc-wire" data-w="0" d="${rail}" stroke="url(#sc-rail)"/>`;
+      stops.forEach((s, k) => {
+        const col = k === 0 ? "rgba(255,255,255,.5)" : k <= 3 ? colOf(k - 1) : "#ec4899";
+        ghosts += `<path class="sc-wire--ghost" d="M ${f1(rx)} ${f1(s.cy)} L ${f1(s.l)} ${f1(s.cy)}"/>`;
+        wires += `<path class="sc-wire" data-w="${k + 1}" d="M ${f1(rx)} ${f1(s.cy)} L ${f1(s.l)} ${f1(s.cy)}" stroke="${col}"/>`;
+        sock(rx, s.cy, col);
+      });
+      sock(rx, y1, "#ec4899");
+      people.forEach((_, i) => {
+        const p = personPt(i), s = seedPt(i);
+        const d = `M ${f1(p[0])} ${f1(p[1])} L ${f1(A.l)} ${f1(A.cy)} L ${f1(rx)} ${f1(A.cy)} L ${f1(rx)} ${f1(B.cy)} L ${f1(B.l)} ${f1(B.cy)} L ${f1(s[0])} ${f1(s[1])}`;
+        const base = Math.hypot(A.l - p[0], A.cy - p[1]) + (A.l - rx);
+        trips[i] = { d, to: s, events: N.map((n, k) => ({ at: base + (n.cy - A.cy), color: k, hot: k })) };
+      });
+      wins.style.setProperty("--land", "0%");
+    }
+
+    const drawn = state !== "idle" || REDUCED;
+    svg.innerHTML = `<defs>${grads}</defs><g class="sc-ghosts">${ghosts}</g><g class="sc-wires">${wires}</g><g class="sc-socks">${socks}</g><g class="sc-motes"></g>`;
+    svg.appendChild(measure);
+    svg.querySelectorAll<SVGPathElement>(".sc-wire").forEach((p) => {
+      const L = p.getTotalLength();
+      p.style.strokeDasharray = `${L} ${L + 1}`;
+      p.style.strokeDashoffset = drawn ? "0" : `${L}`;
+    });
+  };
+
+  const drawWires = (which: (w: number) => boolean, delay: (w: number) => number, ms = 700) => {
+    svg.querySelectorAll<SVGPathElement>(".sc-wire").forEach((p) => {
+      const w = Number(p.dataset.w);
+      if (!which(w)) return;
+      p.style.transition = `stroke-dashoffset ${ms}ms cubic-bezier(.6,0,.2,1) ${delay(w)}ms`;
+      p.style.strokeDashoffset = "0";
+    });
+  };
+
+  // the outcomes show once, either when the journey reaches them or when a reader scrolls down to them
+  // first (the journey takes about five seconds, and the row shouldn't sit empty while it plays)
+  let out = false;
+  const showOutcomes = () => {
+    if (out) return;
+    out = true;
+    flow.classList.add("is-out");
+    wins.querySelectorAll<HTMLElement>("[data-sc-n]").forEach((el) => countUp(el, 1100));
+  };
+  const finishAll = () => {
+    if (state === "done") return;
+    state = "done";
+    nodes.forEach((n) => { n.classList.add("is-lit"); n.classList.remove("is-hot"); });
+    svg.querySelector(".sc-motes")!.innerHTML = "";
+    svg.querySelectorAll<SVGPathElement>(".sc-wire").forEach((p) => { p.style.transition = "none"; p.style.strokeDashoffset = "0"; });
+    field.full();
+    out = true;
+    flow.classList.add("is-wired", "is-full", "is-out");
+  };
+
+  const toOutcomes = () => {
+    drawWires((w) => horizontal ? w === 6 : false, () => 0, 450);
+    window.setTimeout(() => { showOutcomes(); state = "done"; }, horizontal ? 380 : 120);
+  };
+
+  const run = () => {
+    if (state !== "idle") return;
+    state = "running";
+    // the wires: into the supports, then out of them to the chapter (a phone: the rail, then each stop)
+    if (horizontal) drawWires((w) => w < 6, (w) => (w < 3 ? w * 110 : 320 + (w - 3) * 110));
+    else drawWires((w) => w >= 0, (w) => (w === 0 ? 0 : 120 + (w - 1) * 140), 900);
+    nodes.forEach((n, k) => window.setTimeout(() => n.classList.add("is-lit"), (horizontal ? 480 : 380) + k * 150));
+    window.setTimeout(() => flow.classList.add("is-wired"), 700);
+    window.setTimeout(travel, 760);
+  };
+
+  // the twenty travel: one rAF loop moves every mote along its trip
+  const travel = () => {
+    if (state !== "running") return;
+    const motes = svg.querySelector<SVGGElement>(".sc-motes")!;
+    const DUR = 1450, GAP = 52;
+    const t0 = performance.now();
+    const ms = trips.map((tr, i) => {
+      const path = document.createElementNS(SVGNS, "path"); path.setAttribute("d", tr.d); measure.appendChild(path);
+      const c = document.createElementNS(SVGNS, "circle"); c.setAttribute("r", "3.8"); c.setAttribute("class", "sc-mote"); c.setAttribute("fill", "rgba(255,255,255,.92)"); c.setAttribute("opacity", "0");
+      motes.appendChild(c);
+      return { i, path, L: path.getTotalLength(), c, start: queue.indexOf(i) * GAP, ev: 0, landed: false, hidden: false };
+    });
+    const ease = (t: number) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const step = (now: number) => {
+      if (state !== "running") return;
+      let left = 0;
+      for (const m of ms) {
+        if (m.landed) continue;
+        left++;
+        const t = (now - t0 - m.start) / DUR;
+        if (t <= 0) continue;
+        if (t >= 1) {
+          m.landed = true; m.c.remove(); m.path.remove();
+          field.light(m.i);
+          continue;
+        }
+        if (m.ev === 0) people[m.i].classList.add("is-gone");
+        const l = ease(t) * m.L;
+        const evs = trips[m.i].events;
+        while (m.ev < evs.length && l >= evs[m.ev].at) {
+          const e = evs[m.ev++];
+          if (e.hide !== undefined) m.hidden = e.hide;
+          if (e.color !== undefined) m.c.setAttribute("fill", rgb(nodeRGB[e.color]));
+          if (e.hot !== undefined) { const n = nodes[e.hot]; n.classList.add("is-hot"); window.setTimeout(() => n.classList.remove("is-hot"), 260); }
+        }
+        const q = m.path.getPointAtLength(l);
+        m.c.setAttribute("cx", f1(q.x)); m.c.setAttribute("cy", f1(q.y));
+        const fadeIn = clamp(t / .06), fadeOut = clamp((1 - t) / .05);
+        m.c.setAttribute("opacity", m.hidden ? "0" : (Math.min(fadeIn, fadeOut)).toFixed(2));
+      }
+      if (left) { requestAnimationFrame(step); return; }
+      people.forEach((p) => p.classList.remove("is-gone"));
+      // all twenty are in: the chapter grows to 600, the meter's "→ 600+" lands with the last of them
+      window.setTimeout(() => {
+        window.setTimeout(() => flow.classList.add("is-full"), 1250);
+        field.bloom(() => { flow.classList.add("is-full"); window.setTimeout(toOutcomes, 120); });
+      }, 180);
+    };
+    requestAnimationFrame(step);
+  };
+
+  build();
+  let raf = 0;
+  const rebuild = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      if (state === "running") finishAll(); // a resize mid-journey: land everyone at once rather than redraw under them
+      build();
+    });
+  };
+  if (typeof ResizeObserver === "function") new ResizeObserver(rebuild).observe(flow);
+  else addEventListener("resize", rebuild);
+  // the canvas sizes itself after the fonts settle the boxes, so measure again once they're in
+  document.fonts?.ready.then(() => { if (state === "idle") build(); });
+
+  if (REDUCED || !("IntersectionObserver" in window)) { finishAll(); return; }
+  const io = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { io.disconnect(); build(); requestAnimationFrame(run); }
+  }, { threshold: .38 });
+  io.observe(flow);
+  const ioWins = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { ioWins.disconnect(); window.setTimeout(showOutcomes, 250); }
+  }, { threshold: .6 });
+  ioWins.observe(wins);
+  // a tab hidden mid-journey would stall rAF and leave it half done: just finish
+  document.addEventListener("visibilitychange", () => { if (document.hidden && state === "running") finishAll(); });
+}
+
+/* ───────────────────────────── connections: Direct Supply, and what its director said ───────────────────────────── */
+function mountCompanies(): void {
+  const co = document.querySelector<HTMLElement>("[data-sc-co]");
+  const svg = co?.querySelector<SVGSVGElement>(".sc-co__arrow");
+  const ds = co?.querySelector<HTMLElement>("[data-sc-ds]");
+  const q = co?.querySelector<HTMLElement>("[data-sc-q]");
+  if (!co || !svg || !ds || !q) return;
+  let on = false;
+  const build = () => {
+    const C = co.getBoundingClientRect(), D = ds.getBoundingClientRect(), Q = q.getBoundingClientRect();
+    if (!C.width) return;
+    const x = (v: number) => v - C.left, y = (v: number) => v - C.top;
+    svg.setAttribute("viewBox", `0 0 ${f1(C.width)} ${f1(C.height)}`);
+    let d: string, head: string, a: Pt, b: Pt;
+    if (Q.left > D.right) {
+      a = [x(D.right) + 8, y(D.top + D.height / 2)];
+      b = [x(Q.left) - 12, clamp(a[1], y(Q.top) + 48, y(Q.bottom) - 48)];
+      const dx = (b[0] - a[0]) * .5;
+      d = `M ${f1(a[0])} ${f1(a[1])} C ${f1(a[0] + dx)} ${f1(a[1])}, ${f1(b[0] - dx)} ${f1(b[1])}, ${f1(b[0])} ${f1(b[1])}`;
+      head = `M ${f1(b[0] - 9)} ${f1(b[1] - 7)} L ${f1(b[0])} ${f1(b[1])} L ${f1(b[0] - 9)} ${f1(b[1] + 7)}`;
+    } else {
+      a = [x(D.left + D.width / 2), y(D.bottom) + 8];
+      b = [clamp(a[0], x(Q.left) + 48, x(Q.right) - 48), y(Q.top) - 12];
+      const dy = (b[1] - a[1]) * .5;
+      d = `M ${f1(a[0])} ${f1(a[1])} C ${f1(a[0])} ${f1(a[1] + dy)}, ${f1(b[0])} ${f1(b[1] - dy)}, ${f1(b[0])} ${f1(b[1])}`;
+      head = `M ${f1(b[0] - 7)} ${f1(b[1] - 9)} L ${f1(b[0])} ${f1(b[1])} L ${f1(b[0] + 7)} ${f1(b[1] - 9)}`;
+    }
+    svg.innerHTML = `<defs><linearGradient id="sc-co-g" gradientUnits="userSpaceOnUse" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"><stop offset="0" stop-color="#3898ec"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>`
+      + `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="4" fill="#3898ec"/><path class="sc-co__line" d="${d}" stroke="url(#sc-co-g)"/><path class="sc-co__head" d="${head}" stroke="#a855f7"/>`;
+    const line = svg.querySelector<SVGPathElement>(".sc-co__line")!;
+    const L = line.getTotalLength();
+    line.style.strokeDasharray = `${L} ${L + 1}`;
+    line.style.strokeDashoffset = on || REDUCED ? "0" : `${L}`;
+  };
+  const go = () => {
+    if (on) return;
+    on = true;
+    co.classList.add("is-ds");
+    const line = svg.querySelector<SVGPathElement>(".sc-co__line");
+    if (line && !REDUCED) { line.style.transition = "stroke-dashoffset .95s cubic-bezier(.6,0,.2,1) .25s"; line.style.strokeDashoffset = "0"; }
+    window.setTimeout(() => {
+      co.classList.add("is-on");
+      co.querySelectorAll<HTMLElement>("[data-sc-n]").forEach((el) => countUp(el, 1000));
+    }, REDUCED ? 0 : 1050);
+  };
+  build();
+  if (typeof ResizeObserver === "function") new ResizeObserver(() => build()).observe(co);
+  else addEventListener("resize", build);
+  if (REDUCED || !("IntersectionObserver" in window)) { go(); return; }
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); build(); go(); } }, { threshold: .45 });
+  io.observe(co);
+}
+
+/* ───────────────────────────── tracking: the dashboard scene assembles itself ───────────────────────────── */
 function mountDesk(): void {
   const desk = document.querySelector<HTMLElement>("[data-sc-desk]");
   if (!desk) return;
@@ -366,9 +602,10 @@ async function mountMap(): Promise<void> {
   // labels and pins are drawn in map units, so on a phone they are scaled up to stay readable
   const scaleNow = () => clamp(640 / Math.max(1, fig.clientWidth), 1, 2);
   let K = scaleNow(), played = false;
+  // a redraw after the pins have landed (a resize) shows them still: the ripple belongs to the landing
   const pin = (p: Pin, k: number) => {
     const r = (p.key === "home" ? 7 : 5.5) * Math.sqrt(K), hr = (p.key === "home" ? 14 : 10) * Math.sqrt(K);
-    return `<g class="sc-pin${p.key === "home" ? " sc-pin--home" : ""}${played ? " is-on" : ""}" data-k="${k}" style="--hd:${(k * .35).toFixed(2)}s"><circle class="sc-pin__halo" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${hr.toFixed(1)}"/><circle class="sc-pin__dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" style="stroke-width:${(3 * Math.sqrt(K)).toFixed(1)}"/></g>`;
+    return `<g class="sc-pin${p.key === "home" ? " sc-pin--home" : ""}${played ? " is-on" : ""}" data-k="${k}">${played ? "" : `<circle class="sc-pin__halo" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${hr.toFixed(1)}"/>`}<circle class="sc-pin__dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" style="stroke-width:${(3 * Math.sqrt(K)).toFixed(1)}"/></g>`;
   };
   const label = (p: Pin | undefined, text: string, sub: string, dx: number, dy: number, anchor = "start") => {
     if (!p) return "";
@@ -459,11 +696,8 @@ document.addEventListener("DOMContentLoaded", () => {
   mountLoops();
   mountCloseLoop();
   mountFilmButtons();
-  holdWeeksFilm();
-  mountWeeksFilm();
-  phoneFullscreenFilm();
-  mountWires();
-  mountGrowth();
+  mountFlow();
+  mountCompanies();
   mountDesk();
   void mountMap();
 });

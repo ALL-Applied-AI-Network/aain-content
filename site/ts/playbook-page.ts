@@ -103,6 +103,7 @@ function renderStoryHeader(meta: PlaybookMeta): string {
       <div class="pbh__why">
         <span class="pbh__label">Why It's Worth Your Time</span>
         <div class="pbh__nums">${why}</div>
+        <a class="pbh__src" href="./about.html#numbers">Where these numbers come from &rarr;</a>
       </div>
       <section class="pbf-help pbh__band" id="start-here" aria-label="What you'll take away">
         <div class="pbf-help__t"><span>What You'll Take Away</span><small>If you read nothing else</small></div>

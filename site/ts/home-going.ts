@@ -1,14 +1,17 @@
 /**
  * home-going.ts — the home page's "Where it's going": a U.S. map that fills as the section scrolls by.
+ * It is the page's last section, so the page ends on the map and its support ask, then the footer.
  *
- * The section pins one screen (the stage) while the reader scrolls through five milestones: 2020, one club
- * at MSOE in Milwaukee; today, the chapters on the dashboard from UC Berkeley to NC State; then the goals
- * for 2027 (34 campuses in 4 states), 2028 (100 in 15) and 2031 (600 in 45). Scroll position is the clock:
+ * The section pins one screen (the stage) while the reader scrolls through five milestones: 2022, one club
+ * of 20 at MSOE in Milwaukee; today, the chapters on the dashboard from UC Berkeley to NC State; then the goals
+ * for 2027 (34 campuses in 4 states), 2028 (100 in 15) and 2031 (600 across the whole lower 48). One more
+ * short stretch past 2031 holds the full map while the support ask takes the milestones' place in the left
+ * column (the ask's button links to the supporters page). Scroll position is the clock:
  * today's chapters land one by one along arcs drawn from Milwaukee, and each goal's states fill as a field
  * of outlined dots that spreads outward from the founding chapter. Scrolling back un-fills it. The big
  * counter ticks to each milestone's number as it becomes the current one, so a reader who stops anywhere
  * sees a real milestone, never a number in between. Goals are drawn as rings by state, never as schools,
- * and the key under the map says so. After the last goal the pin lets go onto the support message.
+ * and the key under the map says so. The runway is about two screens, so the pin never feels stuck.
  *
  * The map is a hex grid of dots baked from the U.S. Census state outlines (us-atlas states-10m, Albers,
  * lower 48) with each dot tagged by its state; a finer grid for wide screens and a coarser one for phones,
@@ -17,7 +20,8 @@
  * Today's chapters come from the dashboard's public network-stats (the schools page uses the same list);
  * a chapter is drawn where its school is known, or at its state's centre when only the state is; chapters
  * outside the lower 48 aren't drawn or counted. Reduced motion: no pin, no ticking; the map shows the
- * final state (today's chapters and all three goals) and the counter rests on the 2031 goal.
+ * final state (today's chapters and all three goals), the counter rests on the 2031 goal, and the milestones
+ * and the ask both show, one under the other.
  */
 
 type Grid = { step: number; rows: string[] };
@@ -121,7 +125,7 @@ const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 
 /* the goals, by state. Which states fill first is illustrative (the key under the map says so):
-   the founding chapter's region for 2027, then outward. 2031 is 45 states and D.C. */
+   the founding chapter's region for 2027, then outward. 2031 is every state in the lower 48, and D.C. */
 const PILOT = ["WI", "IL", "MN", "IN"];
 const SCALE = ["MI", "OH", "IA", "MO", "NY", "PA", "NJ", "MA", "NC", "CA", "TX"];
 const EVERY = [
@@ -129,7 +133,7 @@ const EVERY = [
   "MD", "CT", "DC", "RI", "DE", "NH", "VT", "ME",
   "VA", "GA", "FL", "TN", "SC", "AL", "KY", "LA", "AR", "MS", "WV",
   "CO", "AZ", "UT", "OK", "NM", "NV",
-  "WA", "OR", "ID", "HI",
+  "WA", "OR", "ID", "MT", "WY", "ND", "SD", "HI",
 ];
 const STAGE_OF: Record<string, number> = {};
 EVERY.forEach((st) => { STAGE_OF[st] = 4; });
@@ -231,7 +235,10 @@ export function mountGoing(): void {
   const elN = sec.querySelector<HTMLElement>("[data-hg-n]");
   const elUnit = sec.querySelector<HTMLElement>("[data-hg-unit]");
   const today = steps.find((s) => "today" in s.dataset);
+  const ask = sec.querySelector<HTMLElement>(".hg__ask");
   const LAST = steps.length - 1;
+  /** one more stretch past the last goal: the map holds full while the ask comes in */
+  const END = ask ? LAST + 1 : LAST;
   sec.classList.add(REDUCED ? "is-still" : "is-live");
   svg.setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
   svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
@@ -280,7 +287,7 @@ export function mountGoing(): void {
       const leader = lead ? `<path class="hg-lead" d="M ${(b.x - 4 * k).toFixed(1)} ${(b.y - 5 * k).toFixed(1)} L ${(x + 4 * k).toFixed(1)} ${(y + 21 * k).toFixed(1)}" style="stroke-width:${k.toFixed(2)}"/>` : "";
       return `<g class="hg-lbl" data-for="${pins.indexOf(b)}">${leader}<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}">${text}${sub ? `<tspan class="hg-lbl__sub" x="${x.toFixed(1)}" dy="${(15 * k).toFixed(1)}">${sub}</tspan>` : ""}</text></g>`;
     };
-    svg.innerHTML = `<defs>${grads}</defs>`
+    svg.innerHTML = `<defs>${grads}<filter id="hg-soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="${(5 * k).toFixed(1)}"/></filter></defs>`
       + `<g class="hg-land">${land}</g>`
       + `<g class="hg-arcs">${away.map((b, i) => `<path class="hg-arc" d="${arcPath(b)}" stroke="url(#hg-a${i})" style="stroke-width:${(1.4 * k).toFixed(2)}"/>`).join("")}</g>`
       + `<g class="hg-pins">${pins.map(pin).join("")}</g>`
@@ -295,20 +302,57 @@ export function mountGoing(): void {
       el.style.strokeDasharray = `${len}`;
       return { el, len, pin: away[i] };
     });
+    backLabels();
     paint(true);
   };
 
-  /* ── the clock: scroll position → p, from 0 (2020) to LAST (2031), with a short hold on each milestone ── */
+  /** A soft dark pool behind each label, so the goal rings filling in under a name never cut through it.
+   *  It only shows once goals start filling (CSS: .hg[data-step]); over the grey field the text's own outline is enough. */
+  const backLabels = () => {
+    const k = unit();
+    lblEls.forEach((g) => {
+      const text = g.querySelector<SVGTextElement>("text");
+      g.querySelector(".hg-lbl__back")?.remove();
+      if (!text) return;
+      const b = text.getBBox();
+      if (!b.width) return;
+      const px = 9 * k, py = 5 * k;
+      const back = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      back.setAttribute("class", "hg-lbl__back");
+      back.setAttribute("x", (b.x - px).toFixed(1));
+      back.setAttribute("y", (b.y - py).toFixed(1));
+      back.setAttribute("width", (b.width + 2 * px).toFixed(1));
+      back.setAttribute("height", (b.height + 2 * py).toFixed(1));
+      back.setAttribute("rx", (8 * k).toFixed(1));
+      back.setAttribute("filter", "url(#hg-soft)");
+      text.before(back);
+    });
+  };
+  // the display face changes the labels' width once it loads
+  void document.fonts?.ready.then(() => backLabels());
+
+  /* ── the stage is as tall as what it holds (CSS caps it at the screen under the nav and pins it centred
+     there), so the page carries no empty screen above the map or under it ── */
+  const inner = sec.querySelector<HTMLElement>(".hg__in");
   const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-height")) || 56;
+  /** where the stage pins, from the top of the window */
+  let pinTop = navH();
+  const fit = () => {
+    if (inner) sec.style.setProperty("--hg-in", `calc(${inner.offsetHeight}px + 2 * var(--hg-pad))`);
+    pinTop = parseFloat(getComputedStyle(stage).top) || navH();
+  };
+
+  /* ── the clock: scroll position → p, from 0 (2022) through LAST (2031) to END (the ask), with a short
+     hold on each milestone ── */
   const measure = () => {
     const r = scroller.getBoundingClientRect();
     const span = r.height - stage.getBoundingClientRect().height;
-    const raw = span > 0 ? clamp((navH() - r.top) / span) : 1;
-    const u = clamp(raw * (LAST + 0.5) - 0.2, 0, LAST);
+    const raw = span > 0 ? clamp((pinTop - r.top) / span) : 1;
+    const u = clamp(raw * (END + 0.3) - 0.12, 0, END);
     const k = Math.floor(u), f = u - k;
     // the middle 70% of each stretch moves; the ends hold, so each milestone has a moment to itself
     const t = clamp((f - 0.15) / 0.7);
-    return Math.min(LAST, k + t * t * (3 - 2 * t));
+    return Math.min(END, k + t * t * (3 - 2 * t));
   };
 
   /** today's chapters: each arc draws in the stretch before its pin lands */
@@ -353,38 +397,35 @@ export function mountGoing(): void {
     list.style.setProperty("--l0", `${dotY[0].toFixed(1)}px`);
     list.style.setProperty("--l1", `${(dotY[LAST] - dotY[0]).toFixed(1)}px`);
   };
-  /** the empty band under the pinned stage's content: the support message rises into it */
-  const measureSlack = () => {
-    const inner = stage.querySelector<HTMLElement>(".hg__in");
-    if (!inner) return;
-    sec.style.setProperty("--hg-slack", `${Math.max(0, (stage.clientHeight - inner.offsetHeight) / 2).toFixed(0)}px`);
-  };
-
   const paint = (force = false) => {
+    // q is the map's clock: it stops at 2031 while p runs on into the ask
+    const q = Math.min(p, LAST);
     if (list && dotY.length) {
-      const k = Math.min(LAST - 1, Math.floor(p)), f = p - k;
+      const k = Math.min(LAST - 1, Math.floor(q)), f = q - k;
       list.style.setProperty("--lf", `${(dotY[k] + (dotY[k + 1] - dotY[k]) * f - dotY[0]).toFixed(1)}px`);
     }
     // today's arcs step back once the goals start filling, so the field reads
-    svg.style.setProperty("--arc", (0.85 - 0.5 * clamp(p - 1.4)).toFixed(3));
+    svg.style.setProperty("--arc", (0.85 - 0.5 * clamp(q - 1.4)).toFixed(3));
     for (const d of dots) {
       if (d.s < 2) continue;
-      const on = p >= d.s - 1 + 0.06 + 0.84 * d.t;
+      const on = q >= d.s - 1 + 0.06 + 0.84 * d.t;
       if (on !== d.on || force) { d.on = on; d.el?.classList.toggle("on", on); }
     }
     arcs.forEach((a) => {
-      const at = pinAt(a.pin), drawn = clamp((p - (at - 0.2)) / 0.2);
+      const at = pinAt(a.pin), drawn = clamp((q - (at - 0.2)) / 0.2);
       a.el.style.strokeDashoffset = `${(a.len * (1 - drawn)).toFixed(1)}`;
     });
-    pinEls.forEach((g, i) => g.classList.toggle("is-on", i === 0 || p >= pinAt(pins[i])));
-    lblEls.forEach((t) => { const i = Number(t.dataset.for); t.classList.toggle("is-on", i === 0 || p >= pinAt(pins[i])); });
-    svg.classList.toggle("is-full", p >= LAST - 0.02);
-    setCurrent(Math.round(p), !force && !REDUCED);
+    pinEls.forEach((g, i) => g.classList.toggle("is-on", i === 0 || q >= pinAt(pins[i])));
+    lblEls.forEach((t) => { const i = Number(t.dataset.for); t.classList.toggle("is-on", i === 0 || q >= pinAt(pins[i])); });
+    svg.classList.toggle("is-full", q >= LAST - 0.02);
+    // the ask takes the milestones' place halfway into the last stretch (reduced motion shows both)
+    sec.classList.toggle("is-ask", !REDUCED && p >= LAST + 0.5);
+    setCurrent(Math.round(q), !force && !REDUCED);
   };
 
   measureList();
-  measureSlack();
   render();
+  fit();
   setCurrent(Math.round(p), false);
 
   // the live list replaces the snapshot as soon as it arrives
@@ -401,14 +442,18 @@ export function mountGoing(): void {
   let lastW = svg.getBoundingClientRect().width;
   const onResize = () => {
     measureList();
-    measureSlack();
+    fit();
     const w = svg.getBoundingClientRect().width;
     if (Math.abs(w - lastW) < 2) { if (!REDUCED) { p = measure(); paint(); } return; }
     lastW = w;
     if (!REDUCED) p = measure();
     render();
   };
-  if (typeof ResizeObserver === "function") new ResizeObserver(onResize).observe(svg);
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(onResize).observe(svg);
+    // the column can change height on its own (the face loading, a milestone rewrapping): keep the stage fitted
+    if (inner) new ResizeObserver(() => { fit(); if (!REDUCED) { p = measure(); paint(); } }).observe(inner);
+  }
   window.addEventListener("resize", onResize, { passive: true });
   if (REDUCED) return;
 
@@ -416,4 +461,12 @@ export function mountGoing(): void {
   const tick = () => { raf = 0; const np = measure(); if (Math.abs(np - p) > 1e-4) { p = np; paint(); } };
   window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   tick();
+
+  // a keyboard reader who tabs to the ask's button before scrolling there is taken to the frame it lives in
+  ask?.addEventListener("focusin", () => {
+    if (sec.classList.contains("is-ask")) return;
+    const r = scroller.getBoundingClientRect();
+    const span = r.height - stage.getBoundingClientRect().height;
+    if (span > 0) window.scrollTo({ top: window.scrollY + r.top - pinTop + span, behavior: "auto" });
+  });
 }

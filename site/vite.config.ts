@@ -55,7 +55,7 @@ export default defineConfig({
         students: resolve(__dirname, "students.html"),
         schools: resolve(__dirname, "schools.html"),
         companies: resolve(__dirname, "companies.html"),
-        support: resolve(__dirname, "support.html"),
+        supporters: resolve(__dirname, "supporters.html"),
         // /product.html was consolidated into the home page (May 2026).
         // The product.css stylesheet stays — it carries the feature-row
         // visual-mock styles now used inline on index.html.

@@ -101,7 +101,7 @@ export const LAB_FILM: PlaybookFilm = {
   poster: "./public/film/physical-ai-lab.jpg",
   runtime: "2:16",
   title: "Physical AI for the Factory Floor",
-  blurb: "The fall 2026 Lab with Rockwell Automation and NVIDIA: the factory cell, the teams, and the finals.",
+  blurb: "The fall 2026 Lab with Rockwell Automation, NVIDIA and OpenAI, from the factory cell to the finals.",
   sound: true,
   loop: "./public/playbooks/innovation-labs/loop-robot-arm.mp4",
   loopPoster: "./public/playbooks/innovation-labs/loop-robot-arm.jpg",
@@ -139,7 +139,7 @@ export const PLAYBOOKS: PlaybookMeta[] = [
     ],
     film: {
       src: "./public/film/your-first-five-weeks.mp4",
-      poster: "./public/film/your-first-five-weeks.jpg",
+      poster: "./public/film/your-first-five-weeks-hall.jpg",
       runtime: "3:39",
       title: "Your First Five Weeks",
       blurb: "The five weeks that decide the year, week by week, with the calendar the arc runs on.",
@@ -147,7 +147,7 @@ export const PLAYBOOKS: PlaybookMeta[] = [
     headline: "Open the Year So Students Stay, and Hand On a Chapter That Outlives You",
     photo: "./public/web/officer-org-fair.jpg",
     why: [
-      { value: "600+", label: "members at the founding chapter, from 20" },
+      { value: "600+", label: "members at the founding chapter by 2025, up from 20 in 2022" },
       { value: "Under 100", label: "CS graduates a year at its school. The growth came from other majors" },
       { value: "50+", label: "papers from its research groups" },
     ],
@@ -189,7 +189,7 @@ export const PLAYBOOKS: PlaybookMeta[] = [
     headline: "Fill a Room Every Other Week, and Turn Your Speakers into Sponsors",
     photo: "./public/web/hiring-panel.jpg",
     why: [
-      { value: "600+", label: "members at the founding chapter, where the talk every other week is the front door" },
+      { value: "600+", label: "members at the founding chapter by 2025, where the talk every other week is the front door" },
       { value: "70%", label: "of Direct Supply's AI department hires came from the founding chapter, where its engineers give talks" },
       { value: "1st Lab", label: "Brady funded at the founding chapter, after the company came to speak" },
     ],

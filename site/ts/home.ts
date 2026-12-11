@@ -1,7 +1,8 @@
 /**
  * home.ts — the landing page as one story.
- * Mounts the hero mark (untouched), the typed hero title and its doors, the reveals, the two impact numbers,
- * the How it works line, the Where it's going map, and the effects (the rail, tilt).
+ * Mounts the hero mark (untouched), the typed hero title and its doors, the featured film under them, the
+ * reveals, the two-number impact card (shared: ts/impact-stats.ts), the How it works line, the Where it's going
+ * map with its support ask, and the effects (the rail, tilt).
  */
 import { mountFx } from "./fx";
 import { storiesByDate, fmtDate } from "./stories";
@@ -11,6 +12,7 @@ import { mountTour } from "./tour";
 import { mountLoops, mountFilmButtons } from "./film-loop";
 import { mountHeroWords } from "./hero-words";
 import { mountGoing } from "./home-going";
+import { mountImpactStats } from "./impact-stats";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -182,6 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroMark();
   initReveal();
   initCounters();
+  mountImpactStats();
   initSteps();
   mountGoing();
   initPipeline();

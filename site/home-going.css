@@ -1,10 +1,12 @@
 /* ========================================================================
-   home-going.css: the home page's "Where it's going" (ts/home-going.ts).
-   One screen is pinned while the section scrolls by: the milestones and a
-   big counter on the left, a U.S. dot map on the right that fills as the
-   reader moves from 2020 to the 2031 goal. Solid white is real (a chapter
-   today); a coloured ring is a goal. Then the pin lets go onto what support
-   does. Everything here is under .hg, which only the home page uses.
+   home-going.css: the home page's "Where it's going" (ts/home-going.ts),
+   the last section before the footer. One screen is pinned while the
+   section scrolls by: the milestones and a big counter on the left, a U.S.
+   dot map on the right that fills as the reader moves from 2022 to the 2031
+   goal (the whole lower 48). Solid white is real (a chapter today); a
+   coloured ring is a goal. In the last frame the support ask takes the
+   milestones' place beside the full map, then the pin lets go onto the
+   footer. Everything here is under .hg, which only the home page uses.
    ======================================================================== */
 
 .hg { position: relative; padding-top: clamp(1rem, 3vw, 2rem); }
@@ -12,9 +14,18 @@
 .hg__stage { position: relative; }
 .hg__in { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
 
-/* pinned: the stage holds one screen under the nav while the scroller's extra height is the clock */
-.hg.is-live .hg__scroll { height: calc(100svh - var(--nav-height) + 330vh); }
-.hg.is-live .hg__stage { position: sticky; top: var(--nav-height); height: calc(100svh - var(--nav-height)); display: flex; align-items: center; overflow: hidden; }
+/* pinned: the stage is as tall as what it holds (ts measures it into --hg-in, with --hg-pad above and below,
+   never more than the screen under the nav) and pins centred in that screen, while the scroller's extra
+   height is the clock: about two screens for five milestones and the ask, so it moves on every few turns of
+   the wheel. Because the stage carries no empty screen of its own, the doors above end close to the map and
+   the footer follows close under it once the pin lets go. */
+.hg.is-live {
+  --hg-pad: clamp(1.75rem, 5.5vh, 3.75rem);
+  --hg-room: calc(100svh - var(--nav-height));
+  --hg-h: min(var(--hg-in, 100svh), var(--hg-room));
+}
+.hg.is-live .hg__scroll { height: calc(var(--hg-h) + 215vh); }
+.hg.is-live .hg__stage { position: sticky; top: calc(var(--nav-height) + (var(--hg-room) - var(--hg-h)) / 2); height: var(--hg-h); display: flex; align-items: center; overflow: hidden; }
 .hg.is-still .hg__stage { padding: clamp(2rem, 5vw, 4rem) 0 clamp(1rem, 3vw, 2rem); }
 /* no script: the milestones as a list, no counter, no map */
 .hg:not(.is-live):not(.is-still) .hg__count, .hg:not(.is-live):not(.is-still) .hg__map { display: none; }
@@ -47,7 +58,7 @@
 .hg__step { position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 1rem; row-gap: .2rem; align-items: center; }
 .hg__dot { grid-row: 1; position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: #111113; border: 2px solid rgba(255, 255, 255, .28); transition: background .4s, border-color .4s, box-shadow .4s, transform .4s cubic-bezier(.2, .8, .25, 1.6); }
 .hg__y { grid-row: 1; grid-column: 2; font: 600 .68rem/1.2 var(--v-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--v-ink-3); transition: color .4s; }
-.hg__t { grid-row: 2; grid-column: 2; font: 400 clamp(.92rem, 1.1vw, 1rem)/1.35 var(--v-body); color: var(--v-ink-3); transition: color .4s; }
+.hg__t { grid-row: 2; grid-column: 2; font: 400 clamp(.92rem, 1.1vw, 1rem)/1.35 var(--v-body); color: var(--v-ink-3); text-wrap: balance; transition: color .4s; }
 .hg__step.is-on:not(.hg__step--goal) .hg__dot { background: #f4f4f6; border-color: #f4f4f6; box-shadow: 0 0 10px rgba(var(--v-cyan-rgb), .6); }
 .hg__step--goal .hg__dot { border-color: rgba(var(--g), .4); }
 .hg__step--goal .hg__y { color: rgba(var(--g), .7); }
@@ -79,14 +90,17 @@
 .hg-pin__dot { fill: #f4f4f6; filter: drop-shadow(0 0 3px rgba(var(--v-cyan-rgb), .95)); }
 .hg-pin__halo { fill: rgba(var(--v-cyan-rgb), .14); stroke: rgba(var(--v-cyan-rgb), .55); stroke-width: calc(var(--k, 1) * 1px); }
 .hg-pin--home .hg-pin__dot { fill: #fff; }
-.hg-pin--home .hg-pin__halo { transform-box: fill-box; transform-origin: center; animation: hg-pulse 2.6s ease-out infinite; }
-@keyframes hg-pulse { 0% { transform: scale(.55); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+/* the founding chapter's halo is a still ring, a little stronger than the others (no pulse) */
+.hg-pin--home .hg-pin__halo { fill: rgba(var(--v-cyan-rgb), .2); stroke: rgba(var(--v-cyan-rgb), .8); }
 .hg-lbl { opacity: 0; transition: opacity .45s ease; }
 .hg-lbl text {
   font-family: var(--v-display); font-weight: 600; font-size: calc(var(--k, 1) * 14px); letter-spacing: -.01em;
   fill: #f4f4f6; paint-order: stroke; stroke: #0e0e11; stroke-width: calc(var(--k, 1) * 4px); stroke-linejoin: round;
 }
 .hg-lead { fill: none; stroke: rgba(244, 244, 246, .5); }
+/* the soft pool behind a label (ts: backLabels), there once the goals start filling the dots under the names */
+.hg-lbl__back { fill: #111113; opacity: 0; transition: opacity .5s ease; }
+.hg[data-step="2"] .hg-lbl__back, .hg[data-step="3"] .hg-lbl__back, .hg[data-step="4"] .hg-lbl__back { opacity: .9; }
 .hg-lbl.is-on { opacity: 1; }
 .hg-lbl__sub { font-family: var(--v-mono); font-weight: 500; font-size: calc(var(--k, 1) * 10px); letter-spacing: .12em; text-transform: uppercase; fill: var(--v-ink-2); }
 
@@ -96,23 +110,40 @@
 .hg__key-pin { width: 8px; height: 8px; background: #f4f4f6; box-shadow: 0 0 8px rgba(var(--v-cyan-rgb), .95); }
 .hg__key-goal { width: 10px; height: 10px; border: 1.5px solid var(--v-violet); background: rgba(var(--v-violet-rgb), .16); }
 
-/* ------------------------------------------------- the landing: what support does */
-.hg__end { position: relative; z-index: 2; padding: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(1rem, 2.5vw, 2rem); }
-/* pinned: the message rises into the empty band under the map while the map holds at 2031, and stops just under it */
-.hg.is-live .hg__end { margin-top: calc(var(--hg-slack, 0px) * -1); }
-.hg__end-in {
-  position: relative; width: min(1120px, calc(100% - 3rem)); margin: 0 auto;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(1.5rem, 4vw, 3rem); row-gap: .75rem; align-items: center;
-  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3.25rem); border-radius: 24px; overflow: hidden;
-  border: 1px solid rgba(var(--v-amber-rgb), .3);
-  background:
-    radial-gradient(110% 160% at 100% 0%, rgba(var(--v-amber-rgb), .2), transparent 55%),
-    radial-gradient(80% 140% at 0% 100%, rgba(var(--v-pink-rgb), .12), transparent 60%),
-    #17161a;
+/* ------------------------------------------- the last frame: the support ask */
+/* the milestones and the ask share one cell, so the column never changes height when they trade places */
+.hg__swap { display: grid; }
+.hg__swap > * { grid-area: 1 / 1; min-width: 0; }
+.hg__ask { align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(.7rem, 1.8vh, 1rem); }
+.hg__ask-h { margin: 0; max-width: 17ch; font: 700 clamp(1.45rem, min(2.3vw, 4.2vh), 2rem)/1.12 var(--v-display); letter-spacing: -.026em; color: var(--v-ink); text-wrap: balance; }
+.hg__ask-p { margin: 0; max-width: 26rem; font: 400 clamp(.95rem, 1.15vw, 1.05rem)/1.55 var(--v-body); color: var(--v-ink-2); text-wrap: pretty; }
+/* pinned: the list steps up and out and the ask rises in when the reader passes 2031 (ts adds .is-ask).
+   A keyboard reader who tabs to the button sees it either way. */
+.hg.is-live .hg__steps, .hg.is-live .hg__ask { transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.hg.is-live:not(.is-ask) .hg__ask:not(:focus-within) { opacity: 0; transform: translateY(18px); pointer-events: none; }
+.hg.is-live.is-ask .hg__steps, .hg.is-live .hg__swap:has(.hg__ask:focus-within) .hg__steps { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+/* reduced motion and no script: no swap, the ask sits under the milestones */
+.hg:not(.is-live) .hg__swap > * { grid-area: auto; }
+.hg:not(.is-live) .hg__ask { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
+
+/* the button: the schools and supporters pages' pill, in the supporters' amber. A white pill with an amber
+   well holding the arrow; on hover the well floods the pill and the arrow runs through. */
+.hg__go {
+  position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 1.1rem;
+  height: 58px; margin-top: clamp(.2rem, .8vh, .5rem); padding: 0 6px 0 1.55rem; border-radius: 999px;
+  background: #f6f5f8; color: #111113; font: 600 1.02rem/1 var(--v-display); letter-spacing: -.01em; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 22px 50px -20px rgba(var(--v-amber-rgb), .95);
+  transition: box-shadow .45s, transform .25s;
 }
-.hg__end-h { grid-column: 1; margin: 0; max-width: 24ch; font: 700 clamp(1.6rem, 3vw, 2.35rem)/1.1 var(--v-display); letter-spacing: -.028em; color: var(--v-ink); text-wrap: balance; }
-.hg__end-p { grid-column: 1; margin: 0; max-width: 40rem; font: 400 clamp(1rem, 1.25vw, 1.1rem)/1.6 var(--v-body); color: var(--v-ink-2); }
-.hg__end-btn { grid-column: 2; grid-row: 1 / span 2; white-space: nowrap; }
+.hg__go::before { content: ""; position: absolute; z-index: -1; top: 6px; right: 6px; width: 46px; height: 46px; border-radius: 999px; background: linear-gradient(115deg, #f59e0b, #fbbf24 60%, #fcd34d); transition: width .6s cubic-bezier(.75, 0, .2, 1); }
+.hg__go-arr { position: relative; flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; color: #111113; }
+.hg__go-arr svg { width: 19px; height: 19px; }
+.hg__go:hover, .hg__go:focus-visible { box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -16px rgba(var(--v-amber-rgb), 1); }
+.hg__go:hover::before, .hg__go:focus-visible::before { width: calc(100% - 12px); }
+.hg__go:hover .hg__go-arr svg, .hg__go:focus-visible .hg__go-arr svg { animation: hg-arrow .55s cubic-bezier(.2, .7, .2, 1); }
+.hg__go:active { transform: scale(.975); }
+.hg__go:focus-visible { outline: 2px solid #fbbf24; outline-offset: 4px; }
+@keyframes hg-arrow { 0% { transform: none; } 45% { transform: translateX(150%); } 46% { transform: translateX(-150%); } 100% { transform: none; } }
 
 /* ------------------------------------------------------------- responsive */
 @media (max-width: 900px) {
@@ -127,17 +158,23 @@
   .hg__y { grid-row: 1; font-size: .62rem; }
   .hg__t { grid-row: 1; grid-column: 3; font-size: .86rem; }
   .hg__key { gap: .35rem 1.1rem; font-size: .72rem; }
-  .hg__end-in { grid-template-columns: minmax(0, 1fr); }
-  .hg__end-btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .6rem; }
-  /* a shorter runway on phones: about two-thirds of a screen per milestone */
-  .hg.is-live .hg__scroll { height: calc(100svh - var(--nav-height) + 270vh); }
+  .hg__ask { gap: .6rem; }
+  .hg__ask-h { font-size: clamp(1.3rem, 5.4vw, 1.6rem); max-width: 20ch; }
+  .hg__ask-p { font-size: .92rem; }
+  .hg__go { height: 54px; font-size: .98rem; }
+  .hg__go::before, .hg__go-arr { width: 42px; height: 42px; }
+  /* a shorter runway on phones */
+  .hg.is-live .hg__scroll { height: calc(var(--hg-h) + 190vh); }
 }
 /* phones on their side, and anything too short to hold the stage: no pin, the map as it ends */
 @media (max-height: 540px) {
   .hg.is-live .hg__scroll { height: auto; }
-  .hg.is-live .hg__stage { position: relative; height: auto; padding: 3rem 0 1rem; overflow: visible; }
+  .hg.is-live .hg__stage { position: relative; top: auto; height: auto; padding: 3rem 0 1rem; overflow: visible; }
+  .hg.is-live .hg__swap > * { grid-area: auto; }
+  .hg.is-live .hg__steps, .hg.is-live .hg__ask, .hg.is-live .hg__ask:not(:focus-within) { opacity: 1; transform: none; pointer-events: auto; }
+  .hg.is-live .hg__ask { margin-top: 1.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hg__dot, .hg__y, .hg__t, .hg__when, .hg-land circle.g, .hg-pin, .hg-lbl { transition: none; }
-  .hg-pin--home .hg-pin__halo, .hg__svg.is-full .hg-land circle.g.on { animation: none; }
+  .hg__dot, .hg__y, .hg__t, .hg__when, .hg-land circle.g, .hg-pin, .hg-lbl, .hg__go, .hg__go::before { transition: none; }
+  .hg__svg.is-full .hg-land circle.g.on, .hg__go:hover .hg__go-arr svg { animation: none; }
 }

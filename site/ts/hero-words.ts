@@ -1,13 +1,13 @@
 /**
  * hero-words.ts: the home hero's typed title and the four video doors under it.
  *
- * "Real AI work ___" types for students. / at schools. / with companies. / on every campus. in turn,
- * on its own line under "Real AI work". Each phrase lights its own door (the clip plays, the colour bar
+ * "Real AI experience ___" types for students. / at schools. / with companies. / on every campus. in turn,
+ * on its own line under "Real AI experience". Each phrase lights its own door (the clip plays, the colour bar
  * runs the width); "on every campus." is what support pays for, so it lights the Supporters door.
  * Pointing at or focusing a door types that door's phrase instead, and the cycle picks up again a moment
  * after the pointer leaves. The cycle and the clips stop while the hero is off screen or the tab is hidden.
  *
- * The title's size is checked against the longest phrase, so no phrase ever wraps to a third line and the
+ * The title's size is checked against its first line and the longest phrase, so neither ever wraps and the
  * layout never moves as the phrases change length. Reduced motion: no typing, no clips; the title rests on
  * "on every campus." with the Supporters door lit.
  */
@@ -21,9 +21,11 @@ const CYCLE: { word: string; key: Key }[] = [
 const REST = CYCLE[CYCLE.length - 1];
 const TYPE = 62, DELETE = 30, HOLD = 2300, GAP = 240, RESUME = 1400;
 
-/** Shrinks the title (never grows it past its CSS size) until the longest phrase fits on one line. */
+/** Shrinks the title (never grows it past its CSS size) until its first line and the longest phrase each
+ *  fit on one line. */
 function fitTitle(title: HTMLElement, text: HTMLElement): void {
   title.style.removeProperty("font-size");
+  const lead = title.querySelector<HTMLElement>(".hh__lead");
   const keep = text.textContent;
   let widest = 0;
   for (const c of CYCLE) {
@@ -33,7 +35,7 @@ function fitTitle(title: HTMLElement, text: HTMLElement): void {
   text.textContent = keep;
   const cursor = (text.nextElementSibling as HTMLElement | null)?.getBoundingClientRect().width ?? 0;
   const room = title.clientWidth;
-  const need = widest + cursor + 6;
+  const need = Math.max(widest + cursor + 6, (lead?.getBoundingClientRect().width ?? 0) + 2);
   if (room > 0 && need > room) {
     const size = parseFloat(getComputedStyle(title).fontSize);
     title.style.fontSize = `${Math.floor(size * (room / need) * 10) / 10}px`;
@@ -46,7 +48,6 @@ export function mountHeroWords(): void {
   const title = text?.closest<HTMLElement>(".hero__title");
   const hero = text?.closest<HTMLElement>(".hero");
   const doors = Array.from(document.querySelectorAll<HTMLAnchorElement>(".hero [data-door]"));
-  const allDoors = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-door]"));
   if (!text || !wrap || !title || !hero) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -117,11 +118,8 @@ export function mountHeroWords(): void {
   const stop = () => { running = false; clear(); doors.forEach((d) => d.querySelector("video")?.pause()); };
 
   // a door the reader points at types its own phrase and holds it
-  allDoors.forEach((d) => {
-    const v = d.querySelector("video");
-    const inHero = !!d.closest(".hero");
+  doors.forEach((d) => {
     const enter = () => {
-      if (!inHero) { if (v) void v.play().catch(() => {}); return; }
       const key = d.dataset.door as Key;
       const w = CYCLE.find((c) => c.key === key);
       if (!w) return;
@@ -130,7 +128,6 @@ export function mountHeroWords(): void {
       if (shown !== w.word) swap(w.word, key, () => {}); else light(key);
     };
     const leave = () => {
-      if (!inHero) { v?.pause(); return; }
       held = null;
       if (running) resume(RESUME); else clear();
     };

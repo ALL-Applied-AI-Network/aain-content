@@ -1,18 +1,20 @@
 /**
  * aud-companies.ts: companies.html.
  *
- * page.ts brings the reveals (.rv), the count-ups ([data-count]) and fx (the résumé deck, tilt).
- * This adds, all off under prefers-reduced-motion (posters and end states instead):
+ * page.ts brings the reveals (.rv), the count-ups ([data-count]) and fx (tilt). This adds, all off under
+ * prefers-reduced-motion (posters, end states and the first photo instead):
  *   mountHero     the hero's real-footage loop (a [data-loop], so film-loop.ts plays it only while it is on
- *                 screen) fades in over its poster once it is actually playing
+ *                 screen) fades in over its poster once it is actually playing; the neon line's words each
+ *                 paint their own slice of one line-wide gradient, so the words can land one at a time
  *   holdLoops     every silent loop on the page waits while the film dialog is open, then picks up again
- *   mountRun      "How a Lab runs": a progress line that draws as you scroll, each step lighting as the
- *                 line reaches it; on wide screens the steps' loops move into one sticky frame that
- *                 crossfades between them, with the time meter under it, and the active step is the one
- *                 whose text sits nearest the frame's centre (so the text beside the frame is the step it shows).
- *                 A figure that is showing gets .is-play: its loop runs, the finals photo settles, and the
- *                 hire mock's logos land round the lit résumé
- *   mountDeckLit  three tags land beside the deck once its lit sheet has pulled out of the pile
+ *   mountPanel    the "How a Lab runs" panel starts the width of the Labs card above it and widens to the
+ *                 page as it scrolls up (--open, 0 to 1; wide screens only)
+ *   mountRun      the steps: a line from tile to tile fills as you scroll and lights each tile it reaches;
+ *                 each picture opens up as it arrives, and its loop plays only while it is on screen
+ *   mountSlides   step 3's slideshow from Lab finals: one photo at a time, a slow zoom, a bar per photo that
+ *                 fills while it shows; the bars are buttons, and it waits while off screen or behind the film
+ *                 (the hire band under it gets .is-seen the first time it shows: its logos land round the
+ *                 lit résumé)
  * plus the shared hired-at marquee, silent loops ([data-loop]) and the film dialog ([data-film-open]).
  */
 import "./page";
@@ -22,6 +24,10 @@ import { mountLoops, mountFilmButtons } from "./film-loop";
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const filmOpen = () => !!document.querySelector("dialog[open]");
+
+// With motion, the pictures wait half-open until they arrive (CSS keys off html.co-js). Without JS, or under
+// reduced motion, they are simply there.
+if (!REDUCED && "IntersectionObserver" in window) document.documentElement.classList.add("co-js");
 
 // Reduced motion shows every number at its value. page.ts counts [data-count] up from 0 on its own
 // DOMContentLoaded; this module body runs before that event, so taking the attribute off here leaves
@@ -43,14 +49,47 @@ function onFrame(fn: () => void): () => void {
   return req;
 }
 
+/** How much of an element is on screen, 0 to 1 of its own height. */
+function seenShare(el: Element): number {
+  const r = el.getBoundingClientRect();
+  if (r.height <= 0) return 0;
+  return clamp((Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / r.height);
+}
+
 /* ───────────────────────────── the hero ───────────────────────────── */
 /** The poster paints first; the loop fades in over it once a real frame is moving (never under reduced
  *  motion, where film-loop.ts never starts it and the poster stays). */
-function mountHero(v: HTMLVideoElement): void {
-  if (REDUCED) return;
-  const on = () => v.classList.add("is-on");
-  if (!v.paused && v.readyState >= 3) on();
-  else v.addEventListener("playing", on, { once: true });
+function mountHero(v: HTMLVideoElement | null): void {
+  if (v && !REDUCED) {
+    const on = () => v.classList.add("is-on");
+    if (!v.paused && v.readyState >= 3) on();
+    else v.addEventListener("playing", on, { once: true });
+  }
+  // the neon line: each word moves on its own, so each paints its own slice of a gradient sized to the
+  // whole line and shifted by the word's left edge (offsetLeft is layout, so the entrance transforms don't skew it)
+  const line = document.querySelector<HTMLElement>("[data-co-neon]");
+  if (!line) return;
+  const words = Array.from(line.querySelectorAll<HTMLElement>(".co-w"));
+  const paint = () => {
+    if (!words.length) return;
+    // words on a second visual line (phones) start their own run of the gradient
+    const rows = new Map<number, HTMLElement[]>();
+    words.forEach((w) => { const k = w.offsetTop; rows.set(k, [...(rows.get(k) ?? []), w]); });
+    const width = Math.max(1, ...Array.from(rows.values()).map((ws) => {
+      const l = Math.min(...ws.map((w) => w.offsetLeft));
+      return Math.max(...ws.map((w) => w.offsetLeft + w.offsetWidth)) - l;
+    }));
+    rows.forEach((ws) => {
+      const left = Math.min(...ws.map((w) => w.offsetLeft));
+      ws.forEach((w) => {
+        w.style.backgroundSize = `${width}px 100%`;
+        w.style.backgroundPosition = `${-(w.offsetLeft - left)}px 0`;
+      });
+    });
+  };
+  paint();
+  document.fonts?.ready.then(paint);
+  addEventListener("resize", paint, { passive: true });
 }
 
 /** film-loop.ts plays each [data-loop] while it is on screen; while the film dialog is open, hold them all
@@ -58,11 +97,6 @@ function mountHero(v: HTMLVideoElement): void {
 function holdLoops(): void {
   if (REDUCED) return;
   const loops = () => Array.from(document.querySelectorAll<HTMLVideoElement>("video[data-loop][data-loop-on]"));
-  const onScreen = (v: HTMLVideoElement) => {
-    const r = v.getBoundingClientRect();
-    const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-    return r.height > 0 && seen / r.height >= 0.25;
-  };
   let held = false;
   onDialog(() => {
     const open = filmOpen();
@@ -70,131 +104,117 @@ function holdLoops(): void {
     held = open;
     loops().forEach((v) => {
       if (open) v.pause();
-      else if (onScreen(v) && !document.hidden) void v.play().catch(() => {});
+      else if (seenShare(v) >= 0.25 && !document.hidden) void v.play().catch(() => {});
     });
   });
+}
+
+/* ───────────────────────────── the panel the Labs card opens into ───────────────────────────── */
+function mountPanel(panel: HTMLElement): void {
+  const wide = matchMedia("(min-width: 961px)");
+  const update = () => {
+    if (REDUCED || !wide.matches) { panel.style.removeProperty("--open"); return; }
+    const top = panel.getBoundingClientRect().top;
+    // it opens while its top edge rises through the bottom 30% of the screen, so it is fully open (and
+    // lined up with the cards above) before anyone stops to read it
+    const p = clamp((innerHeight - top) / (innerHeight * 0.3));
+    const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; // ease in-out
+    panel.style.setProperty("--open", e.toFixed(4));
+  };
+  wide.addEventListener("change", update);
+  onFrame(update);
 }
 
 /* ───────────────────────────── how a Lab runs ───────────────────────────── */
 function mountRun(root: HTMLElement): void {
-  const steps = Array.from(root.querySelectorAll<HTMLElement>(".co-step"));
+  const steps = Array.from(root.querySelectorAll<HTMLElement>(".co-st"));
   if (!steps.length) return;
-  const figs = steps.map((s) => s.querySelector<HTMLElement>(".co-step__media")!);
-  const vids = figs.map((f) => f.querySelector<HTMLVideoElement>("video")); // null for the photo and the mock
-  const nodes = steps.map((s) => s.querySelector<HTMLElement>(".co-step__node")!);
-  const txts = steps.map((s) => s.querySelector<HTMLElement>(".co-step__txt")!);
-  const list = root.querySelector<HTMLElement>(".co-run__steps")!;
-  const line = root.querySelector<HTMLElement>(".co-run__line")!;
-  const frame = root.querySelector<HTMLElement>(".co-run__frame")!;
-  const hud = root.querySelector<HTMLElement>(".co-run__hud")!;
-  const idx = root.querySelector<HTMLElement>("[data-co-idx]");
-  const when = root.querySelector<HTMLElement>("[data-co-when]");
-  const meterV = root.querySelector<HTMLElement>("[data-co-meter]");
-  const meter = root.querySelector<HTMLElement>(".co-meter");
-  const wide = matchMedia("(min-width: 1000px)");
-  const N = steps.length;
+  const tiles = steps.map((s) => s.querySelector<HTMLElement>(".co-st__tile")!);
+  const lines = steps.map((s) => s.querySelector<HTMLElement>(".co-st__line"));
+  const media = Array.from(root.querySelectorAll<HTMLElement>(".co-st__media, .co-hire"));
+  const vids = Array.from(root.querySelectorAll<HTMLVideoElement>("video[data-co-vid]"));
+  vids.forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; });
 
-  vids.forEach((v) => { if (v) { v.muted = true; v.playsInline = true; v.loop = true; } });
-  // with motion, the mock's logos wait off its frame until it shows (no JS or reduced motion: the settled end state)
-  if (!REDUCED) root.classList.add("is-live");
-
-  let cinema = false, active = -1, inView = false;
-  const onScreen = new Set<Element>();
-
-  /** Which figures are showing right now: the active one in the frame, or whichever are on screen. Their
-   *  loops run (never under reduced motion, or behind the film dialog) and they get .is-play. */
-  const sync = () => {
-    figs.forEach((f, i) => {
-      const showing = cinema ? inView && i === active : onScreen.has(f);
-      f.classList.toggle("is-play", showing);
-      // seen: in the frame, while it is the active step; in the column, from the first time it shows
-      f.classList.toggle("is-seen", cinema ? i === active : showing || f.classList.contains("is-seen"));
-      const v = vids[i];
-      if (!v) return;
-      const want = showing && !REDUCED && !document.hidden && !filmOpen();
-      if (want && v.paused) void v.play().catch(() => {});
-      else if (!want && !v.paused) v.pause();
+  // the line and the tiles: a probe a little below mid-screen
+  const update = () => {
+    const probe = innerHeight * 0.6;
+    tiles.forEach((t, i) => {
+      const r = t.getBoundingClientRect();
+      steps[i].classList.toggle("is-lit", REDUCED || r.top + r.height / 2 <= probe);
+    });
+    lines.forEach((l) => {
+      if (!l) return;
+      const r = l.getBoundingClientRect();
+      l.style.setProperty("--f", (REDUCED ? 1 : clamp((probe - r.top) / Math.max(1, r.height))).toFixed(4));
     });
   };
+  onFrame(update);
 
-  const setActive = (i: number) => {
-    if (i === active) return;
-    active = i;
-    steps.forEach((s, j) => s.classList.toggle("is-active", j === i));
-    figs.forEach((f, j) => f.classList.toggle("is-on", j === i));
-    if (idx) idx.textContent = `${String(i + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
-    if (when) when.textContent = steps[i].dataset.when ?? "";
-    if (meterV) meterV.textContent = steps[i].dataset.meter ?? "";
-    meter?.style.setProperty("--m", steps[i].dataset.m ?? String((i + 1) / N));
-    sync();
-  };
+  if (!("IntersectionObserver" in window)) return;
+  // each picture opens up once, the first time a good part of it is on screen
+  const reveal = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("is-in");
+    if (e.target.classList.contains("co-hire")) e.target.classList.add("is-seen");
+    reveal.unobserve(e.target);
+  }), { threshold: 0.3, rootMargin: "0px 0px -6% 0px" });
+  media.forEach((m) => reveal.observe(m));
 
-  /** The line spans first node to last. Narrow: a probe a little below mid-screen lights each node it passes.
-   *  Wide: `pos` is k when step k's text sits level with the frame's centre; the active step is the nearest
-   *  one, and the line reaches a node just as its step takes over the frame. */
-  const update = () => {
-    const listTop = list.getBoundingClientRect().top;
-    const centres = nodes.map((n) => { const r = n.getBoundingClientRect(); return r.top + r.height / 2; });
-    const first = centres[0], last = centres[N - 1], span = Math.max(1, last - first);
-    line.style.top = `${first - listTop}px`;
-    line.style.height = `${Math.max(0, last - first)}px`;
-    if (!cinema) {
-      const probe = innerHeight * 0.62;
-      line.style.setProperty("--fill", (REDUCED ? 1 : clamp((probe - first) / span)).toFixed(4));
-      let a = 0;
-      centres.forEach((c, i) => { steps[i].classList.toggle("is-lit", REDUCED || c <= probe + 1); if (c <= probe + 1) a = i; });
-      setActive(a);
-      return;
-    }
-    const fr = frame.getBoundingClientRect();
-    const T = fr.top + fr.height / 2;
-    const tc = txts.map((t) => { const r = t.getBoundingClientRect(); return r.top + r.height / 2; });
-    let k = 0;
-    while (k < N - 2 && T > tc[k + 1]) k++;
-    const pos = k + (T - tc[k]) / Math.max(1, tc[k + 1] - tc[k]);
-    const a = Math.round(clamp(pos, 0, N - 1));
-    const q = pos + 0.5; // the line runs half a step ahead, so it arrives at a node as that step takes over
-    const qi = Math.floor(clamp(q, 0, N - 1.0001));
-    const y = q <= 0 ? first : q >= N - 1 ? last : centres[qi] + (q - qi) * (centres[qi + 1] - centres[qi]);
-    line.style.setProperty("--fill", (REDUCED ? 1 : clamp((y - first) / span)).toFixed(4));
-    steps.forEach((s, i) => s.classList.toggle("is-lit", REDUCED || i <= q + 0.001));
-    setActive(a);
-  };
-
-  /** Wide: the figures live in the sticky frame. Narrow (and no JS): each in its own step. */
-  const layout = () => {
-    const want = wide.matches;
-    if (want === cinema) return;
-    cinema = want;
-    root.classList.toggle("is-cinema", cinema);
-    figs.forEach((f, i) => { if (cinema) frame.insertBefore(f, hud); else steps[i].appendChild(f); });
-    active = -1;
-    update();
-  };
-
-  if ("IntersectionObserver" in window) {
-    const figIO = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); }); sync(); }, { threshold: 0.5 });
-    figs.forEach((f) => figIO.observe(f));
-    new IntersectionObserver((es) => { inView = es[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(root);
-  }
+  // the loops run only while they are on screen (never under reduced motion, or behind the film)
+  const seen = new Set<HTMLVideoElement>();
+  const sync = () => vids.forEach((v) => {
+    const want = seen.has(v) && !REDUCED && !document.hidden && !filmOpen();
+    if (want && v.paused) { if (v.preload === "none") v.preload = "auto"; void v.play().catch(() => {}); }
+    else if (!want && !v.paused) v.pause();
+  });
+  const io = new IntersectionObserver((es) => { es.forEach((e) => { const v = e.target as HTMLVideoElement; if (e.isIntersecting) seen.add(v); else seen.delete(v); }); sync(); }, { threshold: 0.35 });
+  vids.forEach((v) => io.observe(v));
   document.addEventListener("visibilitychange", sync);
   onDialog(sync);
-  wide.addEventListener("change", layout);
-  layout();
-  if (!cinema) update();
-  onFrame(update);
 }
 
-/* ───────────────────────────── the deck's tags ───────────────────────────── */
-function mountDeckLit(wrap: HTMLElement): void {
-  const deck = wrap.querySelector<HTMLElement>("[data-deck]");
-  if (!deck || REDUCED) { wrap.classList.add("is-lit"); return; }
-  // the same progress fx.ts's deck reads: the lit sheet is fully out from about 0.9
-  onFrame(() => {
-    const r = deck.getBoundingClientRect();
-    const p = clamp((innerHeight - r.top) / (r.height + innerHeight * 0.25));
-    wrap.classList.toggle("is-lit", p > 0.9);
-  });
+/* ───────────────────────────── step 3's slideshow ───────────────────────────── */
+function mountSlides(root: HTMLElement): void {
+  const slides = Array.from(root.querySelectorAll<HTMLElement>(".co-slide"));
+  const dots = Array.from(root.querySelectorAll<HTMLButtonElement>(".co-slides__dots button"));
+  if (slides.length < 2) return;
+  const DUR = 4500;
+  root.style.setProperty("--dur", `${DUR}ms`);
+  let at = 0, timer = 0, inView = false;
+
+  const show = (i: number) => {
+    at = (i + slides.length) % slides.length;
+    slides.forEach((s, j) => s.classList.toggle("is-on", j === at));
+    dots.forEach((d, j) => {
+      d.setAttribute("aria-current", String(j === at));
+      d.classList.toggle("is-done", j < at);
+    });
+    // restart the zoom and the bar on the photo now showing
+    const img = slides[at].querySelector("img");
+    if (img) { img.style.animation = "none"; void img.offsetWidth; img.style.animation = ""; }
+  };
+  const running = () => inView && !REDUCED && !document.hidden && !filmOpen();
+  const schedule = () => {
+    clearTimeout(timer);
+    root.classList.toggle("is-play", running());
+    if (running()) timer = window.setTimeout(() => { show(at + 1); schedule(); }, DUR);
+  };
+
+  dots.forEach((d, j) => d.addEventListener("click", () => { show(j); schedule(); }));
+  // the next photos load ahead of time once the slideshow is near
+  const warm = () => slides.forEach((s) => { const img = s.querySelector("img"); if (img) img.loading = "eager"; });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((es) => { if (es[0].isIntersecting) warm(); }, { rootMargin: "600px 0px" }).observe(root);
+    new IntersectionObserver((es) => {
+      const was = inView;
+      inView = es[0].isIntersecting;
+      if (inView && !was) { show(at); }
+      schedule();
+    }, { threshold: 0.4 }).observe(root);
+  }
+  document.addEventListener("visibilitychange", schedule);
+  onDialog(schedule);
+  show(0);
 }
 
 /** The count-ups keep their real value in the HTML (no-JS, reduced motion); with motion they start at 0. */
@@ -209,13 +229,14 @@ document.addEventListener("DOMContentLoaded", () => {
   zeroCounters();
   const hired = document.querySelector<HTMLElement>("[data-hired]");
   if (hired) mountHired(hired, REDUCED);
-  const hero = document.querySelector<HTMLVideoElement>("video[data-co-hero]");
-  if (hero) mountHero(hero);
+  mountHero(document.querySelector<HTMLVideoElement>("video[data-co-hero]"));
   mountLoops();
   mountFilmButtons();
   holdLoops();
+  const panel = document.querySelector<HTMLElement>("[data-co-panel]");
+  if (panel) mountPanel(panel);
   const run = document.querySelector<HTMLElement>("[data-co-run]");
   if (run) mountRun(run);
-  const deck = document.querySelector<HTMLElement>("[data-co-deck]");
-  if (deck) mountDeckLit(deck);
+  const slides = document.querySelector<HTMLElement>("[data-co-slides]");
+  if (slides) mountSlides(slides);
 });
