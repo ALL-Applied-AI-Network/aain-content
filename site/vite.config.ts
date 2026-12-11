@@ -58,6 +58,8 @@ export default defineConfig({
         companies: resolve(__dirname, "companies.html"),
         support: resolve(__dirname, "support.html"),
         share: resolve(__dirname, "share.html"),
+        // Where ALL is going: the vision, told as one scrolling story for anyone.
+        vision: resolve(__dirname, "vision.html"),
         // /product.html was consolidated into the home page (May 2026).
         // The product.css stylesheet stays — it carries the feature-row
         // visual-mock styles now used inline on index.html.

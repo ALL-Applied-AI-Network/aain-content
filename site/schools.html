@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For Schools · ALL Applied AI Network</title>
-  <meta name="description" content="Start a free, student-run AI chapter with the playbooks, platform and company partners to run real AI projects every semester." />
+  <meta name="description" content="Start a free, student-run AI chapter in about thirty minutes, with the dashboard and six playbooks our founding chapter uses." />
   <link rel="canonical" href="https://all-ai-network.org/schools.html" />
   <meta property="og:title" content="For Schools · ALL Applied AI Network" />
-  <meta property="og:description" content="Start a free, student-run AI chapter with the playbooks, platform and company partners to run real AI projects every semester." />
+  <meta property="og:description" content="Start a free, student-run AI chapter in about thirty minutes, with the dashboard and six playbooks our founding chapter uses." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://all-ai-network.org/schools.html" />
   <meta property="og:site_name" content="ALL Applied AI Network" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="For Schools · ALL Applied AI Network" />
-  <meta name="twitter:description" content="Start a free, student-run AI chapter with the playbooks, platform and company partners to run real AI projects every semester." />
+  <meta name="twitter:description" content="Start a free, student-run AI chapter in about thirty minutes, with the dashboard and six playbooks our founding chapter uses." />
   <meta name="twitter:image" content="https://all-ai-network.org/public/social/og-schools.png" />
   <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,6 +27,10 @@
   <link rel="stylesheet" href="./home.css" />
   <link rel="stylesheet" href="./fx.css" />
   <link rel="stylesheet" href="./vision.css" />
+  <link rel="stylesheet" href="./product.css" />
+  <link rel="stylesheet" href="./mocks.css" />
+  <link rel="stylesheet" href="./aud-schools.css" />
+  <script>document.documentElement.classList.add("sc-pre")</script>
 </head>
 <body class="v-page">
   <nav class="nav">
@@ -50,56 +54,301 @@
     </div>
   </nav>
 
-  <header class="v-ahero v-p--school">
-    <div class="v-in v-ahero__grid">
-      <div class="rv">
-        <div class="v-tag"><span class="v-tag__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>Student leaders &amp; educators</div>
-        <h1>Bring hands-on AI to your campus, <em>in a chapter that outlasts graduation.</em></h1>
-        <p class="v-ahero__sub">Start a free, student-run ALL chapter with the playbooks, platform and company partners to run real AI projects every semester, open to students in any major.</p>
-        <div class="v-actions"><a class="v-btn v-btn--p" href="./start-a-chapter.html">Start a Chapter<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="v-btn v-btn--o" href="mailto:hello@all-ai-network.org?subject=Bringing%20ALL%20to%20our%20campus">Faculty? Talk with us<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a></div>
-      </div>
-      <div class="v-ahero__media rv"><img src="./public/web/maic-projects-kickoff.jpg" alt="A full room at a chapter&rsquo;s projects kickoff" loading="eager" /><span class="v-ahero__cap">A projects kickoff at the founding chapter</span></div>
+  <!-- ═══════════ HERO: a packed room, the promise, two ways in ═══════════ -->
+  <header class="sc-hero" id="top">
+    <div class="sc-hero__media" aria-hidden="true">
+      <video class="sc-hero__vid" data-loop muted loop playsinline preload="auto" poster="./public/clips/chapter-crowd.jpg">
+        <source src="./public/clips/chapter-crowd.mp4" type="video/mp4" />
+      </video>
     </div>
+    <div class="sc-hero__scrim" aria-hidden="true"></div>
+    <div class="sc-hero__in">
+      <p class="sc-tag"><span class="sc-tag__dot" aria-hidden="true"></span>Student Leaders &amp; Educators</p>
+      <h1 class="sc-hero__h" data-sc-words>Bring hands-on AI to your campus, <em>in a chapter that outlasts graduation.</em></h1>
+      <div class="sc-acts">
+        <a class="sc-go" href="./start-a-chapter.html"><span class="sc-go__t">Start a Chapter</span><span class="sc-go__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="sc-talk" href="mailto:hello@all-ai-network.org?subject=Bringing%20ALL%20to%20our%20campus"><span class="sc-talk__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span class="sc-talk__txt"><small>For faculty and university leaders</small><b>Talk with us<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></b></span></a>
+      </div>
+    </div>
+    <button type="button" class="sc-hero__film" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor: the fall 2026 Innovation Lab">
+      <span class="sc-hero__film-thumb" aria-hidden="true"><video data-loop muted loop playsinline preload="metadata" poster="./public/clips/lab-conveyor.jpg"><source src="./public/clips/lab-conveyor.mp4" type="video/mp4" /></video><span class="sc-play"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg></span></span>
+      <span class="sc-hero__film-txt"><small>See an Innovation Lab</small><b>Watch the Physical AI Lab</b><i>2:16 &middot; with sound</i></span>
+    </button>
+    <a class="sc-hero__cue" href="#campus" aria-label="Scroll to what a chapter brings to a campus"><span aria-hidden="true"></span></a>
   </header>
-  <section class="v-sec v-sec--tight v-p--school"><div class="v-in v-wh">
-      <article class="v-wh__row rv">
-        <div class="v-wh__k">Why<b>01</b></div>
-        <div class="v-wh__txt"><h2>Students in every major need AI. Few get to practice it.</h2><p>Coursework teaches the ideas. A chapter gives students the practice: real problems, teammates, and the companies that hire.</p><p>It&rsquo;s run by students, so it keeps going after its founders graduate. Here&rsquo;s what that did at our founding chapter.</p><p class="v-src"><sup>1</sup> Spring 2025 MSOE graduates (n&nbsp;=&nbsp;87), from founding-chapter data gathered with MSOE&rsquo;s Career Connections Center: active members (two or more club events in a semester, or one project event) against MSOE graduates who weren&rsquo;t members, across majors.</p></div>
-        <div class="v-wh__vis"><div class="v-mini"><div><b>20 &rarr; 600+</b><span>members at the founding chapter</span></div><div><b>+38%</b><span>higher average starting salary for active members<sup>1</sup></span></div><div><b>50+</b><span>papers from its research groups</span></div><div><b>5&ndash;10</b><span>students a sponsor usually hires after an Innovation Lab</span></div></div></div>
-      </article>
-      <article class="v-wh__row rv">
-        <div class="v-wh__k">How<b>02</b></div>
-        <div class="v-wh__txt"><h2>Running in thirty minutes, with a plan for the whole year.</h2><p>Onboarding takes about thirty minutes, with no call and no dues. You leave with a roster, a live chapter site and your first event published.</p></div>
-        <div class="v-wh__vis"><ol class="v-steps"><li><span><b>Start the chapter</b>Sign up, add your officers, publish a first event.</span></li><li><span><b>Run the semester</b>Six playbooks: speaker nights, teams, hackathons, Innovation Labs, research groups and sponsorship.</span></li><li><span><b>Bring in companies</b>Sponsors find your chapter on the network and fund Labs through your chapter&rsquo;s page. We take no cut.</span></li><li><span><b>Hand it on</b>Rosters, records and officer roles carry over, so next year&rsquo;s officers start where you left off.</span></li></ol></div>
-      </article>
-      <article class="v-wh__row rv">
-        <div class="v-wh__k">What you get<b>03</b></div>
-        <div class="v-wh__txt"><h2>The tools a chapter needs, for free.</h2><p>Every chapter gets the same dashboard the founding chapter runs on, and the same playbooks.</p></div>
-        <div class="v-wh__vis"><button type="button" class="v-film__frame" style="border-radius:14px;overflow:hidden;width:100%" data-film-open data-src="./public/film/dashboard-tour.mp4" data-poster="./public/film/dashboard-tour.jpg" data-title="Running a student AI chapter on ALL"><img src="./public/film/dashboard-tour.jpg" alt="" loading="lazy" /><span class="v-film__play"><span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><polygon points="7 4 20 12 7 20 7 4" fill="currentColor"/></svg>Tour the dashboard &middot; 1:25</span></span></button><ul class="v-gets"><li><b>Events and check-in</b>Event pages and QR check-in at the door.</li><li><b>Member records</b>Who came, who built what, all in one place.</li><li><b>Money</b>Sponsor gifts, reimbursements and prizes, approved by officers.</li><li><b>A chapter website</b>Live the day you start.</li></ul></div>
-      </article>
-  </div></section>
-  <section class="v-sec v-sec--tight v-p--school">
-    <div class="v-in" style="text-align:center">
-      <p class="v-eyebrow rv">The network</p>
-      <h2 class="v-h2 rv">Chapters from UC Berkeley to NC State.</h2>
-      <p class="v-lede rv" style="margin-inline:auto">Every chapter runs on the same playbooks and platform, so a new chapter starts where the founding chapter is now.</p>
-      <div class="v-actions rv" style="justify-content:center"><a class="v-btn v-btn--o" href="./impact.html">See every chapter<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="v-btn v-btn--o" href="./playbooks.html">Read the playbooks<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+
+  <!-- ═══════════ 1 · WHAT A CHAPTER BRINGS: three pictures, wired down into the outcomes ═══════════ -->
+  <section class="sc-sec sc-campus" id="campus">
+    <div class="sc-in">
+      <div class="sc-head rv">
+        <p class="sc-eye">What a chapter brings</p>
+        <h2 class="sc-h2">Real AI projects on campus, <em>and the jobs they lead to.</em></h2>
+      </div>
+      <div class="sc-web" data-sc-web>
+        <ul class="sc-pills rv-group" aria-label="What a chapter brings to a campus">
+          <li class="sc-pill" data-sc-node>
+            <video class="sc-pill__media" data-loop muted loop playsinline preload="metadata" poster="./public/clips/students-explain.jpg" aria-hidden="true"><source src="./public/clips/students-explain.mp4" type="video/mp4" /></video>
+            <div class="sc-pill__txt">
+              <h3>Hands-on AI, in any major</h3>
+              <p>Teams build on real problems. No experience needed.</p>
+            </div>
+          </li>
+          <li class="sc-pill" data-sc-node>
+            <video class="sc-pill__media" data-loop muted loop playsinline preload="metadata" poster="./public/clips/sponsor-talk.jpg" aria-hidden="true"><source src="./public/clips/sponsor-talk.mp4" type="video/mp4" /></video>
+            <div class="sc-pill__txt">
+              <h3>Companies bring problems</h3>
+              <p>Their engineers mentor the teams and judge the finals.</p>
+            </div>
+          </li>
+          <li class="sc-pill" data-sc-node>
+            <img class="sc-pill__media sc-pill__media--still" src="./public/playbooks/getting-started/org-fair.jpg" alt="The founding chapter&rsquo;s table at the campus org fair" width="1136" height="853" loading="lazy" />
+            <div class="sc-pill__txt">
+              <h3>New members every fall</h3>
+              <p>The roster and records stay when officers graduate.</p>
+            </div>
+          </li>
+        </ul>
+        <svg class="sc-wires" aria-hidden="true" focusable="false"></svg>
+        <aside class="sc-out rv" data-sc-hub aria-labelledby="sc-out-h">
+          <p class="sc-out__k" id="sc-out-h">Student outcomes at our founding chapter</p>
+          <div class="sc-out__row">
+            <div class="sc-out__big">
+              <b class="sc-grad" data-count="38">+38%</b>
+              <span>higher average starting salary for active members<sup><a href="#sc-fn1" aria-label="Footnote 1">1</a></sup></span>
+            </div>
+            <div class="sc-out__stat"><b>5&ndash;10</b><span>students a sponsor usually hires after an Innovation Lab</span></div>
+            <div class="sc-out__stat"><b data-count="70">70%</b><span>of Direct Supply&rsquo;s AI-team hires came through the founding chapter</span></div>
+          </div>
+          <div class="sc-out__hired">
+            <p class="sc-out__k sc-out__k--logos">Members have been hired at</p>
+            <ul class="sc-logos">
+              <li><img src="./public/logos/hired/spacex.svg" alt="SpaceX" width="140" height="18" style="height:21px" loading="lazy" /></li>
+              <li><img src="./public/logos/hired/nasa.svg" alt="NASA" width="48" height="40" style="height:40px" loading="lazy" /></li>
+              <li><img src="./public/logos/hired/nvidia.svg" alt="NVIDIA" width="128" height="24" style="height:24px" loading="lazy" /></li>
+              <li><img src="./public/logos/hired/google.svg" alt="Google" width="77" height="25" style="height:25px" loading="lazy" /></li>
+              <li class="sc-logos__lift"><img src="./public/logos/hired/milwaukee-bucks.svg" alt="Milwaukee Bucks" width="40" height="40" style="height:40px" loading="lazy" /></li>
+              <li><img src="./public/logos/hired/target.svg" alt="Target" width="29" height="40" style="height:40px" loading="lazy" /></li>
+              <li><img src="./public/logos/hired/direct-supply.svg" alt="Direct Supply" width="102" height="25" style="height:25px;filter:brightness(1.8)" loading="lazy" /></li>
+              <li><img src="./public/logos/hired/milwaukee-tool.svg" alt="Milwaukee Tool" width="80" height="36" style="height:36px" loading="lazy" /></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+      <p class="sc-fn rv" id="sc-fn1"><sup>1</sup> Spring 2025 MSOE graduates (n&nbsp;=&nbsp;87), from founding-chapter data gathered with MSOE&rsquo;s Career Connections Center: active members (two or more club events in a semester, or one project event) against MSOE graduates who weren&rsquo;t members, across majors.</p>
     </div>
   </section>
-  <section class="v-sec v-sec--tight v-p--school">
-    <div class="v-in">
-      <div class="v-cta rv">
-        <div><h2>Start your chapter.</h2><p>Free for students and schools, and about thirty minutes to set up. Faculty and university leaders: we&rsquo;re glad to talk through what a chapter could look like on your campus.</p></div>
-        <div class="v-cta__side"><a class="v-btn v-btn--p" href="./start-a-chapter.html">Start a Chapter<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="v-btn v-btn--o" href="./playbooks.html">Read the Playbooks</a><button type="button" class="v-btn v-btn--o" data-copy-link><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Share this page</span></button>
-          <div class="v-cta__mail">or write to <a href="mailto:hello@all-ai-network.org?subject=Bringing%20ALL%20to%20our%20campus">hello@all-ai-network.org</a></div>
+
+  <!-- ═══════════ 2 · GROWTH YOU CAN WATCH: one screen. A field of 600 members beside three loops. The field
+       shows only the two counts we have: twenty lit, then it blooms to 600+ once, as one event. ═══════════ -->
+  <section class="sc-sec sc-grow" id="growth">
+    <div class="sc-in">
+      <div class="sc-head rv">
+        <p class="sc-eye">Growth you can watch</p>
+        <h2 class="sc-h2">From 20 members <em>to 600+.</em></h2>
+        <p class="sc-lede">Our founding chapter at MSOE wrote the playbooks as it grew. A new chapter starts with all six.</p>
+      </div>
+      <div class="sc-grow__grid" data-sc-grow>
+        <div class="sc-field rv">
+          <div class="sc-meter" aria-hidden="true">
+            <span class="sc-meter__a"><b>20</b><small>2020</small></span>
+            <span class="sc-meter__arr"><svg viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1 6h36"/><path d="m32 1 5 5-5 5"/></svg></span>
+            <span class="sc-meter__b"><b>600+</b><small>today</small></span>
+            <span class="sc-meter__u">members</span>
+          </div>
+          <p class="sc-sr">Our founding chapter grew from 20 members in 2020 to more than 600 today.</p>
+          <canvas class="sc-dots" aria-hidden="true"></canvas>
+          <p class="sc-field__cap"><i aria-hidden="true"></i>Each dot is one member</p>
+        </div>
+        <ul class="sc-stages rv-group">
+          <li class="sc-stage">
+            <div class="sc-stage__media"><video data-loop muted loop playsinline preload="metadata" poster="./public/clips/speaker-hall.jpg" aria-hidden="true"><source src="./public/clips/speaker-hall.mp4" type="video/mp4" /></video></div>
+            <div class="sc-stage__txt">
+              <p class="sc-stage__k">Speaker nights</p>
+              <p class="sc-stage__n">40&ndash;50<small>a night</small></p>
+              <p class="sc-stage__d">to hear engineers from Direct Supply, Kohl&rsquo;s and Generac.</p>
+            </div>
+          </li>
+          <li class="sc-stage">
+            <div class="sc-stage__media"><video data-loop muted loop playsinline preload="metadata" poster="./public/clips/nourishnet.jpg" aria-hidden="true"><source src="./public/clips/nourishnet.mp4" type="video/mp4" /></video></div>
+            <div class="sc-stage__txt">
+              <p class="sc-stage__k">Research</p>
+              <p class="sc-stage__n">50+<small>papers</small></p>
+              <p class="sc-stage__d">from its research groups.</p>
+            </div>
+          </li>
+          <li class="sc-stage sc-stage--now" data-sc-now>
+            <div class="sc-stage__media"><video data-loop muted loop playsinline preload="metadata" poster="./public/clips/chapter-stage.jpg" aria-hidden="true"><source src="./public/clips/chapter-stage.mp4" type="video/mp4" /></video></div>
+            <div class="sc-stage__txt">
+              <p class="sc-stage__k">Now</p>
+              <p class="sc-stage__n">600+<small>members</small></p>
+              <p class="sc-stage__d">six years in.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 3 · THE FIRST FIVE WEEKS: the film is the clock, the weeks are its chapters (ts/weeks-film.ts) ═══════════ -->
+  <section class="sc-sec sc-weeks" id="weeks">
+    <div class="sc-in">
+      <div class="sc-head sc-head--split rv">
+        <div>
+          <p class="sc-eye">Getting Started playbook</p>
+          <h2 class="sc-h2">Your first five weeks, <em>already planned.</em></h2>
+        </div>
+        <p class="sc-lede">Pick a week to jump to it in the film.</p>
+      </div>
+      <div class="weeks-film sc-wf rv" data-weeks-film data-arc-from="191.88" data-arc-to="204.69">
+        <div class="weeks-film__frame sc-wf__frame">
+          <video class="weeks-film__video" id="weeks-film-video" controls muted playsinline preload="none"
+                 poster="./public/web/maic-first-event.jpg" data-sc-from="21.23"
+                 aria-label="Your First Five Weeks: the weeks below, as a silent film">
+            <source src="./public/film/your-first-five-weeks.mp4#t=21.23" type="video/mp4" />
+            <p>Your browser cannot play this video. <a href="./public/film/your-first-five-weeks.mp4">Download it</a>.</p>
+          </video>
+          <button class="weeks-film__hit" type="button" data-weeks-hit hidden aria-controls="weeks-film-video" aria-label="Play the film">
+            <span class="weeks-film__pill" data-weeks-pill>Play</span>
+          </button>
+        </div>
+        <ol class="weeks weeks--six sc-wf__chaps" aria-label="Jump to a week in the film">
+          <li><a class="week week--chap" href="./public/film/your-first-five-weeks.mp4#t=21.23" data-from="21.23" aria-controls="weeks-film-video"><span class="sr-only">Play the film from </span><span class="week__k">Week 0</span><span class="week__t">Get names at the org fair.</span><span class="seq__bar" aria-hidden="true"></span></a></li>
+          <li><a class="week week--chap" href="./public/film/your-first-five-weeks.mp4#t=65.54" data-from="65.54" aria-controls="weeks-film-video"><span class="sr-only">Play the film from </span><span class="week__k">Week 1</span><span class="week__t">Lay out the year&rsquo;s plan.</span><span class="seq__bar" aria-hidden="true"></span></a></li>
+          <li><a class="week week--chap" href="./public/film/your-first-five-weeks.mp4#t=95.88" data-from="95.88" aria-controls="weeks-film-video"><span class="sr-only">Play the film from </span><span class="week__k">Week 2</span><span class="week__t">Explain how to join a project.</span><span class="seq__bar" aria-hidden="true"></span></a></li>
+          <li><a class="week week--chap" href="./public/film/your-first-five-weeks.mp4#t=116.08" data-from="116.08" aria-controls="weeks-film-video"><span class="sr-only">Play the film from </span><span class="week__k">Week 3</span><span class="week__t">Host a great speaker.</span><span class="seq__bar" aria-hidden="true"></span></a></li>
+          <li><a class="week week--chap" href="./public/film/your-first-five-weeks.mp4#t=141.35" data-from="141.35" aria-controls="weeks-film-video"><span class="sr-only">Play the film from </span><span class="week__k">Week 5</span><span class="week__t">Reveal the teams and mentors.</span><span class="seq__bar" aria-hidden="true"></span></a></li>
+          <li><a class="week week--chap" href="./public/film/your-first-five-weeks.mp4#t=165.69" data-from="165.69" aria-controls="weeks-film-video"><span class="sr-only">Play the film from </span><span class="week__k">After week 5</span><span class="week__t">An event every two weeks.</span><span class="seq__bar" aria-hidden="true"></span></a></li>
+        </ol>
+      </div>
+      <a class="sc-more rv" href="./start-a-chapter.html#weeks">The whole plan on Start a Chapter<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ═══════════ 4 · THE TOOLS: the dashboard as one assembled scene, then the six playbooks ═══════════ -->
+  <section class="sc-sec sc-tools" id="tools">
+    <div class="sc-in">
+      <div class="sc-head rv">
+        <p class="sc-eye">What you get</p>
+        <h2 class="sc-h2">Everything a chapter runs on, <em>free.</em></h2>
+        <p class="sc-lede">Your chapter gets the dashboard and playbooks our founding chapter uses. Onboarding takes about thirty minutes, with no call and no dues.</p>
+      </div>
+      <div class="sc-desk" data-sc-desk>
+        <div class="sc-desk__glow" aria-hidden="true"></div>
+        <div class="sc-desk__stage">
+        <figure class="sc-piece sc-piece--site" style="--d:0">
+          <figcaption class="sc-piece__tag"><b>01</b>Your chapter site</figcaption>
+          <div class="sc-piece__body mockwrap" data-tilt="4">
+            <div class="site-mock" aria-hidden="true">
+              <div class="site-mock__chrome"><span class="site-mock__chrome-dot"></span><span class="site-mock__chrome-dot"></span><span class="site-mock__chrome-dot"></span><code class="site-mock__chrome-url">maic.all-ai-network.org</code></div>
+              <div class="site-mock__body">
+                <div class="site-mock__hero"><div class="site-mock__eyebrow">Milwaukee School of Engineering</div><div class="site-mock__h1">MSOE AI Club</div><div class="site-mock__sub">Real applied AI, taught by people who do it for a living.</div></div>
+                <div class="sc-site-ev"><span><i>Next event</i><b>Speaker Night</b><small>Thursday &middot; 6:30</small></span><span class="sc-site-ev__join">RSVP</span></div>
+                <div class="site-mock__stats"><div><strong>600+</strong><span>Members</span></div><div><strong>50+</strong><span>Papers</span></div><div><strong>2020</strong><span>Founded</span></div></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <figure class="sc-piece sc-piece--qr" style="--d:1">
+          <figcaption class="sc-piece__tag"><b>02</b>QR check-in</figcaption>
+          <div class="sc-piece__body mockwrap" data-tilt="6">
+            <div class="qr-mock" aria-hidden="true">
+              <div class="qr-mock__poster">
+                <div class="qr-mock__poster-head">Scan to check in</div>
+                <div class="qr-mock__qr"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="100" height="100" fill="#fff"/><g fill="#0a0a0c"><rect x="6" y="6" width="22" height="22"/><rect x="11" y="11" width="12" height="12" fill="#fff"/><rect x="14" y="14" width="6" height="6"/><rect x="72" y="6" width="22" height="22"/><rect x="77" y="11" width="12" height="12" fill="#fff"/><rect x="80" y="14" width="6" height="6"/><rect x="6" y="72" width="22" height="22"/><rect x="11" y="77" width="12" height="12" fill="#fff"/><rect x="14" y="80" width="6" height="6"/><rect x="38" y="6" width="4" height="4"/><rect x="46" y="6" width="4" height="4"/><rect x="54" y="6" width="4" height="4"/><rect x="38" y="14" width="4" height="4"/><rect x="54" y="14" width="4" height="4"/><rect x="38" y="22" width="4" height="4"/><rect x="46" y="22" width="4" height="4"/><rect x="6" y="38" width="4" height="4"/><rect x="14" y="38" width="4" height="4"/><rect x="22" y="38" width="4" height="4"/><rect x="6" y="46" width="4" height="4"/><rect x="22" y="46" width="4" height="4"/><rect x="6" y="54" width="4" height="4"/><rect x="14" y="54" width="4" height="4"/><rect x="38" y="38" width="4" height="4"/><rect x="46" y="38" width="4" height="4"/><rect x="54" y="38" width="4" height="4"/><rect x="62" y="38" width="4" height="4"/><rect x="70" y="38" width="4" height="4"/><rect x="38" y="46" width="4" height="4"/><rect x="54" y="46" width="4" height="4"/><rect x="70" y="46" width="4" height="4"/><rect x="46" y="54" width="4" height="4"/><rect x="62" y="54" width="4" height="4"/><rect x="38" y="62" width="4" height="4"/><rect x="46" y="62" width="4" height="4"/><rect x="62" y="62" width="4" height="4"/><rect x="70" y="62" width="4" height="4"/><rect x="78" y="62" width="4" height="4"/><rect x="86" y="62" width="4" height="4"/><rect x="38" y="70" width="4" height="4"/><rect x="54" y="70" width="4" height="4"/><rect x="62" y="70" width="4" height="4"/><rect x="78" y="70" width="4" height="4"/><rect x="38" y="78" width="4" height="4"/><rect x="46" y="78" width="4" height="4"/><rect x="62" y="78" width="4" height="4"/><rect x="70" y="78" width="4" height="4"/><rect x="86" y="78" width="4" height="4"/><rect x="38" y="86" width="4" height="4"/><rect x="54" y="86" width="4" height="4"/><rect x="70" y="86" width="4" height="4"/><rect x="86" y="86" width="4" height="4"/></g></svg></div>
+                <div class="qr-mock__poster-foot">Speaker night &middot; +10 pts</div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <figure class="sc-piece sc-piece--req" style="--d:2">
+          <figcaption class="sc-piece__tag"><b>03</b>Ask the network</figcaption>
+          <div class="sc-piece__body mockwrap" data-tilt="5">
+            <div class="hub-mock" aria-hidden="true">
+              <div class="hub-mock__head">Requests &middot; Your Chapter</div>
+              <div class="hub-mock__row"><span class="hub-mock__name">A speaker &middot; Oct 9</span><span class="hub-mock__status hub-mock__status--ok">Matched</span></div>
+              <div class="hub-mock__row"><span class="hub-mock__name">Judges &middot; Lab showcase</span><span class="hub-mock__status hub-mock__status--ok">Introduced</span></div>
+              <div class="hub-mock__row"><span class="hub-mock__name">A problem to work on</span><span class="hub-mock__status hub-mock__status--pending">Looking</span></div>
+            </div>
+          </div>
+        </figure>
+        <figure class="sc-piece sc-piece--run" style="--d:3">
+          <figcaption class="sc-piece__tag"><b>04</b>One page per project</figcaption>
+          <div class="sc-piece__body mockwrap" data-tilt="5">
+            <div class="hub-mock" aria-hidden="true">
+              <div class="hub-mock__head">Fall Innovation Lab &middot; Run Sheet</div>
+              <div class="hub-mock__row"><span class="hub-mock__name">Sign-up &middot; 64 signed up</span><span class="hub-mock__status hub-mock__status--ok">Open</span></div>
+              <div class="hub-mock__row"><span class="hub-mock__name">Teams &middot; a repo per team</span><span class="hub-mock__status hub-mock__status--ok">Set</span></div>
+              <div class="hub-mock__row"><span class="hub-mock__name">One-pager due Oct 20</span><span class="hub-mock__status hub-mock__status--pending">Next</span></div>
+            </div>
+          </div>
+        </figure>
+        <button type="button" class="sc-tour" data-film-open data-src="./public/film/dashboard-tour.mp4" data-poster="./public/film/dashboard-tour.jpg" data-title="Running a student AI chapter on ALL: the dashboard tour">
+          <span class="sc-play" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg></span>
+          <span>Watch the dashboard tour</span><small>1:25</small>
+        </button>
         </div>
       </div>
-      <div class="v-also">
-        <p class="v-also__h">Not you? Find your page</p>
-        <div class="v-doors"><a class="v-door v-p--student" href="./students.html"><span class="v-door__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="v-door__txt"><span class="v-door__k">Students</span><span class="v-door__t">Build real AI projects and get hired</span></span><span class="v-door__go"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="v-door v-p--company" href="./companies.html"><span class="v-door__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span class="v-door__txt"><span class="v-door__k">Companies</span><span class="v-door__t">Meet students who already build with AI</span></span><span class="v-door__go"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="v-door v-p--support" href="./support.html"><span class="v-door__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></svg></span><span class="v-door__txt"><span class="v-door__k">Supporters</span><span class="v-door__t">Help it reach every campus</span></span><span class="v-door__go"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+
+      <div class="sc-books">
+        <div class="sc-books__head rv">
+          <h3>Six playbooks, from the chapter that ran them first.</h3>
+          <a class="sc-more" href="./playbooks.html">All six on one page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </div>
+        <ul class="sc-books__row rv-group">
+          <li><a class="sc-book" href="./playbook.html?path=playbooks/getting-started/index.md" style="--c:#22d3ee"><img src="./public/playbooks/getting-started/first-event.jpg" alt="" loading="lazy" /><span class="sc-book__t">Getting Started</span></a></li>
+          <li><a class="sc-book" href="./playbook.html?path=playbooks/speaker-series/index.md" style="--c:#60a5fa"><img src="./public/playbooks/speaker-series/hiring-panel.jpg" alt="" loading="lazy" /><span class="sc-book__t">Speaker Series</span></a></li>
+          <li><a class="sc-book" href="./playbook.html?path=playbooks/innovation-labs/index.md" style="--c:#a78bfa"><img src="./public/playbooks/innovation-labs/showcase-winners.jpg" alt="" loading="lazy" /><span class="sc-book__t">Innovation Labs</span></a></li>
+          <li><a class="sc-book" href="./playbook.html?path=playbooks/hackathons/index.md" style="--c:#f472b6"><img src="./public/playbooks/hackathons/building.jpg" alt="" loading="lazy" /><span class="sc-book__t">Hackathons</span></a></li>
+          <li><a class="sc-book" href="./playbook.html?path=playbooks/research-groups/index.md" style="--c:#4ade80"><img src="./public/playbooks/research-groups/mentor-pitch.jpg" alt="" loading="lazy" /><span class="sc-book__t">Research Groups</span></a></li>
+          <li><a class="sc-book" href="./playbook.html?path=playbooks/sponsorship/index.md" style="--c:#fbbf24"><img src="./public/playbooks/sponsorship/brady-kickoff.jpg" alt="" loading="lazy" /><span class="sc-book__t">Sponsorship</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
+
+  <!-- ═══════════ 5 · ALREADY SPREADING: live chapters on a map, wired back to the founding chapter ═══════════ -->
+  <section class="sc-sec sc-spread" id="spreading">
+    <div class="sc-in">
+      <div class="sc-head sc-head--split rv">
+        <div>
+          <p class="sc-eye">Already spreading</p>
+          <h2 class="sc-h2">Chapters from UC&nbsp;Berkeley <em>to NC&nbsp;State.</em></h2>
+        </div>
+        <div>
+          <p class="sc-lede">Each one gets the same playbooks and dashboard you&rsquo;d start with.</p>
+          <a class="sc-more" href="./impact.html">Find a chapter near you<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <figure class="sc-map rv" data-sc-map>
+        <svg class="sc-map__svg" viewBox="0 0 960 560" role="img" aria-label="A map of the United States with chapters lit from California to North Carolina, each linked back to the founding chapter in Milwaukee"></svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══════════ CLOSE: the ask, over the room, then the other readers ═══════════ -->
+  <section class="sc-close" id="start">
+    <div class="sc-close__media" aria-hidden="true">
+      <video data-loop muted loop playsinline preload="metadata" poster="./public/clips/atrium.jpg"><source src="./public/clips/atrium.mp4" type="video/mp4" /></video>
+    </div>
+    <div class="sc-close__in rv">
+      <h2 class="sc-close__h">Start yours <em>this semester.</em></h2>
+      <p class="sc-close__sub">Sign up, bring your roster, and put your first event on the calendar.</p>
+      <div class="sc-acts sc-acts--center">
+        <a class="sc-go" href="./start-a-chapter.html"><span class="sc-go__t">Start a Chapter</span><span class="sc-go__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="sc-talk" href="mailto:hello@all-ai-network.org?subject=Bringing%20ALL%20to%20our%20campus"><span class="sc-talk__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span class="sc-talk__txt"><small>For faculty and university leaders</small><b>Talk with us<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></b></span></a>
+      </div>
+    </div>
+  </section>
+  <nav class="sc-also" aria-label="Pages for other readers">
+    <div class="sc-in">
+      <p class="sc-also__h">Pages for everyone else</p>
+      <ul class="sc-also__row rv-group">
+        <li><a class="sc-door" href="./students.html" style="--c:#22d3ee;--c-rgb:34,211,238"><video class="sc-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/food.jpg" aria-hidden="true"><source src="./public/clips/food.mp4" type="video/mp4" /></video><span class="sc-door__shade" aria-hidden="true"></span><span class="sc-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="sc-door__body"><span class="sc-door__k">Students</span><span class="sc-door__t">Join a chapter and build</span></span><span class="sc-door__bar" aria-hidden="true"></span></a></li>
+        <li><a class="sc-door" href="./companies.html" style="--c:#ec4899;--c-rgb:236,72,153"><video class="sc-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/panel.jpg" aria-hidden="true"><source src="./public/clips/panel.mp4" type="video/mp4" /></video><span class="sc-door__shade" aria-hidden="true"></span><span class="sc-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="sc-door__body"><span class="sc-door__k">Companies</span><span class="sc-door__t">Bring a real problem to a Lab</span></span><span class="sc-door__bar" aria-hidden="true"></span></a></li>
+        <li><a class="sc-door" href="./support.html" style="--c:#f59e0b;--c-rgb:245,158,11"><video class="sc-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-nilus-walk.jpg" aria-hidden="true"><source src="./public/clips/door-nilus-walk.mp4" type="video/mp4" /></video><span class="sc-door__shade" aria-hidden="true"></span><span class="sc-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="sc-door__body"><span class="sc-door__k">Supporters</span><span class="sc-door__t">Help more campuses start one</span></span><span class="sc-door__bar" aria-hidden="true"></span></a></li>
+      </ul>
+    </div>
+  </nav>
 
   <footer class="footer">
     <div class="footer__inner">
@@ -144,6 +393,6 @@
     const toggle = document.getElementById('nav-toggle'), links = document.getElementById('nav-links');
     if (toggle && links) toggle.addEventListener('click', () => links.classList.toggle('nav__links--open'));
   </script>
-  <script type="module" src="./ts/vision-page.ts"></script>
+  <script type="module" src="./ts/aud-schools.ts"></script>
 </body>
 </html>

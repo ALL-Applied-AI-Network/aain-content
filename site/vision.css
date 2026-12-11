@@ -333,3 +333,85 @@ a.v-chip:hover { background: rgba(var(--p-rgb), .2); }
 /* small type inside the why/how/what text column keeps its own look (the column's p rule is broader) */
 .v-wh__txt p.v-src { margin-top: 1rem; font: 400 .78rem/1.55 var(--v-mono); color: var(--v-ink-3); }
 .v-wh__txt p.v-eyebrow { margin: 0 0 .9rem; font: 600 .74rem/1 var(--v-mono); letter-spacing: .22em; color: var(--p); }
+
+/* =======================================================================
+   Home hero, round 2: the typed title is back ("Real AI work for students.
+   / schools. / companies. / ALL."), the impact statement is the one line
+   under it, and the four doors are video doors across the hero. The word
+   being typed lights its door: that door's clip plays and its colour bar
+   runs the width of the card. Hovering a door types its word instead.
+   ======================================================================= */
+.hero.v-hero-home { flex-direction: column; justify-content: center; align-items: stretch; min-height: 92vh; padding: 2.5rem 0 2.75rem; }
+.hero.v-hero-home .hero__title { font-size: clamp(2.6rem, 5.4vw, 4.1rem); line-height: 1.04; margin-bottom: 1.1rem; }
+.hero.v-hero-home .hero__subtitle { max-width: 30rem; margin-bottom: 0; font-size: 1.12rem; line-height: 1.6; color: rgba(240, 240, 242, .82); }
+.hero.v-hero-home .hero__rotating-word { min-width: 5.6em; }
+/* the typed word takes the colour of the door it lights */
+.hero__rotating-word[data-key="student"] .hero__rotating-word-text { background: linear-gradient(135deg, #67e8f9, #22d3ee); -webkit-background-clip: text; background-clip: text; }
+.hero__rotating-word[data-key="school"] .hero__rotating-word-text { background: linear-gradient(135deg, #c084fc, #a855f7); -webkit-background-clip: text; background-clip: text; }
+.hero__rotating-word[data-key="company"] .hero__rotating-word-text { background: linear-gradient(135deg, #f472b6, #ec4899); -webkit-background-clip: text; background-clip: text; }
+.hero__rotating-word[data-key="support"] .hero__rotating-word-text { background: linear-gradient(90deg, #22d3ee, #a855f7 50%, #ec4899); -webkit-background-clip: text; background-clip: text; }
+@media (min-width: 1024px) {
+  /* the mark keeps the upper right; the doors take the bottom of the hero */
+  .hero.v-hero-home .hero-3d--home { bottom: 210px; }
+}
+
+.v-hdoors { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: min(calc(1120px - 3rem), calc(100% - 3rem)); margin: clamp(2rem, 4vh, 3rem) auto 0; }
+.v-hdoor {
+  position: relative; display: block; overflow: hidden; isolation: isolate;
+  aspect-ratio: 16 / 10.5; border-radius: 16px; color: #fff; text-decoration: none;
+  background: #0d0d10; border: 1px solid rgba(255, 255, 255, .12);
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1), border-color .45s, box-shadow .45s;
+}
+.v-hdoor video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+  filter: saturate(.55) brightness(.6); transform: scale(1.02); transition: filter .7s ease, transform 6s ease-out; }
+.v-hdoor__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 10, 12, .05) 30%, rgba(10, 10, 12, .88) 100%); }
+.v-hdoor__body { position: absolute; left: 1rem; right: 1rem; bottom: 1.05rem; display: flex; flex-direction: column; gap: .3rem; }
+.v-hdoor__k { font: 700 clamp(1.15rem, 1.7vw, 1.45rem)/1 var(--v-display); letter-spacing: -.02em; color: #fff; }
+.v-hdoor__t { font: 400 .86rem/1.35 var(--v-body); color: rgba(255, 255, 255, .78); }
+.v-hdoor__d { margin-top: .25rem; font: 400 .82rem/1.45 var(--v-body); color: rgba(255, 255, 255, .62); }
+.v-hdoor__go { position: absolute; top: .8rem; right: .8rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(10, 10, 12, .45); border: 1px solid rgba(255, 255, 255, .22); color: #fff; backdrop-filter: blur(6px);
+  transform: rotate(-45deg); transition: transform .45s cubic-bezier(.2, .7, .2, 1), background .45s, border-color .45s; }
+.v-hdoor__go svg { width: 15px; height: 15px; }
+.v-hdoor__bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 22%; background: var(--p); box-shadow: 0 0 14px rgba(var(--p-rgb), .9); transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+/* lit: the word in the title is this door's word, or the reader is pointing at it */
+.v-hdoor.is-live, .v-hdoor:hover, .v-hdoor:focus-visible {
+  border-color: rgba(var(--p-rgb), .75);
+  box-shadow: 0 0 0 1px rgba(var(--p-rgb), .35), 0 22px 60px -24px rgba(var(--p-rgb), .85);
+}
+.v-hdoor.is-live video, .v-hdoor:hover video, .v-hdoor:focus-visible video { filter: saturate(1.05) brightness(.82); transform: scale(1.08); }
+.v-hdoor.is-live .v-hdoor__bar, .v-hdoor:hover .v-hdoor__bar, .v-hdoor:focus-visible .v-hdoor__bar { width: 100%; }
+.v-hdoor:hover, .v-hdoor:focus-visible { transform: translateY(-4px); }
+.v-hdoor.is-live .v-hdoor__go, .v-hdoor:hover .v-hdoor__go, .v-hdoor:focus-visible .v-hdoor__go { transform: rotate(0); background: var(--p); border-color: var(--p); color: #0b0b0d; }
+.v-hdoor:focus-visible { outline: 2px solid var(--p); outline-offset: 3px; }
+
+/* the closing row: the same doors, taller, with a sentence each */
+.v-hdoors--close { width: 100%; margin-top: 2rem; text-align: left; }
+.v-hdoors--close .v-hdoor { aspect-ratio: 4 / 4.6; }
+
+@media (max-width: 1023px) {
+  .v-hdoors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v-hdoors--close .v-hdoor { aspect-ratio: 16 / 12; }
+}
+@media (max-width: 768px) {
+  .hero.v-hero-home { min-height: 0; padding: 2rem 0 1.5rem; }
+  .hero.v-hero-home .hero__title { font-size: clamp(2.2rem, 10.5vw, 2.8rem); }
+  .hero.v-hero-home .v-hdoors { order: 2; gap: 10px; margin-top: 1.5rem; }
+  .hero.v-hero-home #hero-3d.hero-3d--home { order: 3; }
+  .v-hdoor { aspect-ratio: 16 / 12; border-radius: 13px; }
+  .v-hdoor__body { left: .8rem; right: .8rem; bottom: .8rem; }
+  .v-hdoor__t { font-size: .78rem; }
+  .v-hdoor__go { width: 1.8rem; height: 1.8rem; top: .6rem; right: .6rem; }
+  .v-hdoors--close { grid-template-columns: 1fr; }
+  .v-hdoors--close .v-hdoor { aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-hdoor, .v-hdoor video, .v-hdoor__bar, .v-hdoor__go { transition: none; }
+}
+/* the doors are the picture: taller, so the hero fills the first screen without a hole under them */
+@media (min-width: 1024px) {
+  .hero.v-hero-home { min-height: calc(100vh - 56px); max-height: 1100px; padding: 2rem 0 2.5rem; }
+  .hero.v-hero-home .v-hdoors .v-hdoor { aspect-ratio: 4 / 3.2; }
+  .hero.v-hero-home .hero-3d--home { bottom: 300px; }
+}
+.v-hdoors--close .v-hdoor { aspect-ratio: 4 / 4.2; }

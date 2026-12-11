@@ -8,6 +8,7 @@ import { mountHired } from "./hired";
 import { mountSequencer } from "./sequence";
 import { mountTour } from "./tour";
 import { mountLoops, mountFilmButtons } from "./film-loop";
+import { mountHeroWords } from "./hero-words";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -123,6 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initPipeline();
   mountTour();
   mountLoops();
+  mountHeroWords();
   mountFilmButtons();
   mountFx();
 });

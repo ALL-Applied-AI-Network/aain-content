@@ -26,7 +26,9 @@
   <link rel="stylesheet" href="./landing.css" />
   <link rel="stylesheet" href="./home.css" />
   <link rel="stylesheet" href="./fx.css" />
+  <link rel="stylesheet" href="./story.css" />
   <link rel="stylesheet" href="./vision.css" />
+  <link rel="stylesheet" href="./aud-companies.css" />
 </head>
 <body class="v-page">
   <nav class="nav">
@@ -50,67 +52,309 @@
     </div>
   </nav>
 
-  <header class="v-ahero v-p--company">
-    <div class="v-in v-ahero__grid">
-      <div class="rv">
-        <div class="v-tag"><span class="v-tag__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>Companies</div>
-        <h1>Meet students who already build with AI. <em>Bring them a real problem.</em></h1>
-        <p class="v-ahero__sub">In an Innovation Lab, student teams spend four to eight weeks on a problem from your work. Your engineers mentor and judge, and you hire the people you watched build.</p>
-        <div class="v-actions"><a class="v-btn v-btn--p" href="mailto:hello@all-ai-network.org?subject=An%20Innovation%20Lab">Talk With Us About a Lab<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a><a class="v-btn v-btn--o" href="https://sponsors.all-ai-network.org/labs" rel="noopener">How Labs work</a></div>
-      </div>
-      <div class="v-ahero__media rv"><button type="button" class="v-film__frame" style="width:100%;height:100%" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor"><video data-loop muted loop playsinline preload="metadata" poster="./public/playbooks/innovation-labs/loop-robot-arm.jpg" aria-hidden="true"><source src="./public/playbooks/innovation-labs/loop-robot-arm.mp4" type="video/mp4" /></video><span class="v-film__play"><span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><polygon points="7 4 20 12 7 20 7 4" fill="currentColor"/></svg>Watch the Lab &middot; 2:16</span></span></button></div>
+  <!-- ═══════════ HERO: the Lab's students, full bleed. Two loops from the fall 2026 Physical AI Lab
+       crossfade, slower than life (aria-hidden, ts/aud-companies.ts mountReel): a team at the robot
+       cell (held about 5 s), then the whole cohort in the auditorium. Each clip plays from its own
+       data-start to data-end; --pm is its framing on phones. Phones skip the cohort (data-wide-only):
+       in a portrait frame its rows of faces sit behind the headline, so the team clip dissolves into
+       itself instead. ═══════════ -->
+  <header class="co-hero" aria-labelledby="co-hero-h">
+    <div class="co-hero__media" data-co-reel aria-hidden="true">
+      <img class="co-hero__poster co-hero__team" style="--pm:62% 40%" src="./public/clips/lab-team.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async" />
+      <video class="co-hero__v co-hero__team" style="--pm:62% 40%" data-reel data-start="0" data-rate="0.6" muted playsinline preload="auto"><source src="./public/clips/lab-team.mp4" type="video/mp4" /></video>
+      <video class="co-hero__v" style="--pm:50% 60%" data-reel data-wide-only data-start="1.6" data-end="4.5" data-rate="0.8" muted playsinline preload="auto"><source src="./public/clips/lab-finals-crowd.mp4" type="video/mp4" /></video>
     </div>
+    <div class="co-hero__scrim" aria-hidden="true"></div>
+    <div class="co-hero__in">
+      <p class="co-kicker"><span class="co-kicker__dot" aria-hidden="true"></span>For companies<span class="co-kicker__sep" aria-hidden="true"></span>Innovation Labs</p>
+      <h1 class="co-hero__h" id="co-hero-h">
+        <span class="co-hero__l1"><span class="co-w" style="--i:0">Meet</span> <span class="co-w" style="--i:1">students</span> <span class="co-w" style="--i:2">who</span> <span class="co-w" style="--i:3">already</span> <span class="co-w" style="--i:4">build</span> <span class="co-w" style="--i:5">with</span> <span class="co-w" style="--i:6">AI.</span></span>
+        <span class="co-hero__l2"><span class="co-w" style="--i:8">Bring</span> <span class="co-w" style="--i:9">them</span> <span class="co-w" style="--i:10">a</span> <span class="co-w co-hero__mark" style="--i:11">real problem.</span></span>
+      </h1>
+      <div class="co-acts">
+        <a class="co-btn" href="mailto:hello@all-ai-network.org?subject=An%20Innovation%20Lab"><span class="co-btn__t">Talk with us about a Lab</span><span class="co-btn__k" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+        <button type="button" class="co-film" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor">
+          <span class="co-film__thumb" aria-hidden="true"><img src="./public/film/physical-ai-lab.jpg" alt="" width="1280" height="720" /><span class="co-film__play"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="co-film__txt"><span class="co-film__t">Watch a Lab</span><span class="co-film__m">2:16 &middot; with sound</span></span>
+        </button>
+      </div>
+    </div>
+    <p class="co-hero__cap" aria-hidden="true"><span></span>Physical AI Innovation Lab &middot; fall 2026</p>
   </header>
-  <section class="v-sec v-sec--tight v-p--company"><div class="v-in v-wh">
-      <article class="v-wh__row rv">
-        <div class="v-wh__k">Why<b>01</b></div>
-        <div class="v-wh__txt"><h2>A r&eacute;sum&eacute; can&rsquo;t show you how someone builds.</h2><p>Applications per posting doubled from 2022 to 2025 as AI tools took over applying, and they all read alike.</p><p>An Innovation Lab lets you watch a team work on your problem for weeks before you make an offer. 70% of Direct Supply&rsquo;s AI team hires came through our founding chapter.</p><p class="v-src">Greenhouse, <a href="https://www.greenhouse.com/recruiting-benchmarks" target="_blank" rel="noopener">The Hire Standard</a>, 2026 &middot; Harvard Business Review, <a href="https://hbr.org/2026/06/ai-has-broken-hiring-heres-how-to-fix-it" target="_blank" rel="noopener">&ldquo;AI Has Broken Hiring&rdquo;</a>, 2026</p></div>
-        <div class="v-wh__vis"><blockquote class="v-quote"><p>&ldquo;We&rsquo;ve hired more quality candidates through Innovation Labs than any career fair we&rsquo;ve attended. The students come in with real project experience, not just coursework.&rdquo;</p><cite><img src="./public/logos/direct_supply_tile.png" alt="Direct Supply" />Applied AI Director, Direct Supply</cite></blockquote></div>
-      </article>
-      <article class="v-wh__row rv">
-        <div class="v-wh__k">How<b>02</b></div>
-        <div class="v-wh__txt"><h2>About ten to fifteen hours of your team&rsquo;s time.</h2><p>You bring the problem, and the chapter runs the Lab. Most Labs run $5,000 to $15,000, and all of it goes to student prizes and food. We take no cut, and students own their code.</p></div>
-        <div class="v-wh__vis"><ol class="v-steps"><li><span><b>Bring a problem</b>One to three real problems, each doable in about two months, with a sample or synthetic dataset.</span></li><li><span><b>Kick it off</b>About an hour to present. One or two engineers answer questions along the way.</span></li><li><span><b>Judge the finals</b>Two or three judges at the final showcase, a few hours.</span></li><li><span><b>Hire</b>Meet the teams you watched. Sponsors usually hire 5 to 10 students per Lab.</span></li></ol></div>
-      </article>
-      <article class="v-wh__row rv">
-        <div class="v-wh__k">What you get<b>03</b></div>
-        <div class="v-wh__txt"><h2>Prototypes, people you&rsquo;ve seen work, and your name on campus.</h2><p>Juno sponsored one Lab while it was still pre-revenue and hired seven of the students it watched. Rockwell Automation and NVIDIA&rsquo;s fall 2026 Physical AI Lab drew more than 400 sign-ups.</p></div>
-        <div class="v-wh__vis"><div class="v-mini"><div><b>7</b><span>students Juno hired from one $5,000 Lab</span></div><div><b>400+</b><span>signed up for the fall 2026 Physical AI Lab</span></div><div><b>42</b><span>teams turned in final projects</span></div><div><b>5&ndash;10</b><span>hires per Lab at the founding chapter</span></div></div></div>
-      </article>
-  </div></section>
-  <section class="v-sec v-sec--tight v-p--company" id="community">
-    <div class="v-in">
-      <div class="v-wh__row rv" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
-        <div class="v-wh__txt">
-          <p class="v-eyebrow">Nonprofits and public groups</p>
-          <h2>No budget? Bring the problem anyway.</h2>
-          <p>Community organizations bring problems to chapter hackathons too. At Hacksgiving, students have built for the Next Step Clinic, Discovery World and the Milwaukee Domes Alliance.</p>
-          <div class="v-actions"><a class="v-btn v-btn--o" href="mailto:hello@all-ai-network.org?subject=A%20problem%20for%20a%20chapter%20to%20work%20on">Tell Us About Your Problem<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a></div>
+
+  <!-- ═══════════ THE PROBLEM, FROM YOUR SIDE: the résumé deck (fx.ts mountDeck) drives 116 → 244;
+       when its one lit sheet pulls out, three tags say what lit it. ═══════════ -->
+  <section class="co-sec co-problem" id="hiring" aria-labelledby="co-problem-h">
+    <div class="co-in co-problem__grid">
+      <div class="co-problem__copy rv">
+        <p class="co-eyebrow">Hiring right now</p>
+        <h2 class="co-h2" id="co-problem-h">244 applications a posting, and they all read alike.</h2>
+        <p class="co-lede">AI tools write and send applications now. A r&eacute;sum&eacute; can&rsquo;t show you who has built something real, or how they work on a team.</p>
+        <div class="nums co-nums" role="img" aria-label="Applications per job posting: 116 in 2022, 244 in 2025">
+          <div class="nums__n">116</div>
+          <div class="nums__arrow" aria-hidden="true">&rarr;</div>
+          <div class="nums__n nums__n--hot co-nums__hot" data-deck-count data-deck-from="116" data-deck-to="244">244</div>
+          <div class="nums__l"><b>2022</b></div>
+          <div></div>
+          <div class="nums__l"><b>2025</b></div>
+          <div class="nums__cap">applications per job posting</div>
         </div>
-        <figure class="v-pic" style="margin:0"><img src="./public/web/group-photo.jpg" alt="Hacksgiving participants" loading="lazy" /><figcaption>Hacksgiving: a weekend of building for local nonprofits</figcaption></figure>
+        <p class="co-src">Greenhouse, <a href="https://www.greenhouse.com/recruiting-benchmarks" target="_blank" rel="noopener">The Hire Standard</a>, 2026 &middot; Harvard Business Review, <a href="https://hbr.org/2026/06/ai-has-broken-hiring-heres-how-to-fix-it" target="_blank" rel="noopener">&ldquo;AI Has Broken Hiring&rdquo;</a>, 2026</p>
+      </div>
+      <div class="co-deckwrap rv" data-co-deck>
+        <div class="deck co-deck" data-deck="./public/art/sheet-a.png,./public/art/sheet-b.png,./public/art/sheet-c.png" aria-hidden="true"></div>
+        <ul class="co-lit" aria-label="What the lit one has that the rest don't">
+          <li style="--d:0s"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Built on your problem</li>
+          <li style="--d:.12s"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Mentored by your engineers</li>
+          <li style="--d:.24s"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Demoed to your judges</li>
+        </ul>
       </div>
     </div>
   </section>
-  <section class="v-sec v-sec--tight v-proof">
-    <div class="hired" role="region" aria-labelledby="hired-h">
-      <h3 class="hired__h rv" id="hired-h">Our members have been hired at</h3>
+
+  <!-- ═══════════ HOW A LAB RUNS, SHOWN: four stages. On wide screens the stage pictures sit in one
+       sticky frame that crossfades as the progress line draws past each step; on narrow screens
+       each step carries its own. Step 04 is a mock, not footage: the lit résumé from the deck above,
+       with the logos of companies our members have been hired at landing round it (ts/hired.ts lists
+       where each comes from). ts/aud-companies.ts mountRun. ═══════════ -->
+  <section class="co-sec co-runsec" id="how" aria-labelledby="co-run-h">
+    <div class="co-in">
+      <div class="co-head rv">
+        <p class="co-eyebrow">How a Lab runs</p>
+        <h2 class="co-h2" id="co-run-h">Watch them build for weeks before you make an offer.</h2>
+        <p class="co-lede co-lede--run">About 10 to 15 hours of your team&rsquo;s time in all. The student chapter runs the rest.</p>
+      </div>
+
+      <div class="co-run" data-co-run>
+        <div class="co-run__col">
+          <div class="co-run__line" aria-hidden="true"><span class="co-run__fill"></span></div>
+          <ol class="co-run__steps">
+            <li class="co-step" data-when="Day one" data-meter="About an hour at kickoff" data-m=".1">
+              <div class="co-step__txt">
+                <span class="co-step__node" aria-hidden="true"></span>
+                <span class="co-step__n">01<span class="co-step__w"> &middot; Day one</span></span>
+                <h3 class="co-step__t">Kickoff</h3>
+                <p class="co-step__d">You present one to three real problems from your work to the chapter.</p>
+                <span class="co-cost"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About an hour at kickoff</span>
+              </div>
+              <figure class="co-step__media">
+                <video muted playsinline preload="metadata" poster="./public/clips/sponsor-talk.jpg" aria-hidden="true"><source src="./public/clips/sponsor-talk.mp4" type="video/mp4" /></video>
+                <figcaption>A sponsor walks the room through its problem at kickoff</figcaption>
+              </figure>
+            </li>
+            <li class="co-step" data-when="Four to eight weeks" data-meter="Plus one or two engineer mentors" data-m=".62">
+              <div class="co-step__txt">
+                <span class="co-step__node" aria-hidden="true"></span>
+                <span class="co-step__n">02<span class="co-step__w"> &middot; Four to eight weeks</span></span>
+                <h3 class="co-step__t">Teams build</h3>
+                <p class="co-step__d">Student teams turn your problem into working code.</p>
+                <span class="co-cost"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>One or two engineer mentors</span>
+              </div>
+              <figure class="co-step__media">
+                <video muted playsinline preload="metadata" poster="./public/clips/students-explain.jpg" aria-hidden="true"><source src="./public/clips/students-explain.mp4" type="video/mp4" /></video>
+                <figcaption>Two students walk through their build at a hackathon</figcaption>
+              </figure>
+            </li>
+            <li class="co-step" data-when="Final week" data-meter="Plus two or three judges" data-m=".88">
+              <div class="co-step__txt">
+                <span class="co-step__node" aria-hidden="true"></span>
+                <span class="co-step__n">03<span class="co-step__w"> &middot; Final week</span></span>
+                <h3 class="co-step__t">Finals</h3>
+                <p class="co-step__d">Teams demo what they built to your judges, and the winners take home the prizes.</p>
+                <span class="co-cost"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Two or three judges</span>
+              </div>
+              <figure class="co-step__media co-step__media--photo">
+                <img class="co-step__img" src="./public/playbooks/innovation-labs/showcase-winners.jpg" alt="" width="1400" height="982" loading="lazy" decoding="async" />
+                <figcaption>A winning team with its prize at the first Innovation Lab, 2024</figcaption>
+              </figure>
+            </li>
+            <li class="co-step" data-when="After finals" data-meter="About 10 to 15 hours in all" data-m="1">
+              <div class="co-step__txt">
+                <span class="co-step__node" aria-hidden="true"></span>
+                <span class="co-step__n">04<span class="co-step__w"> &middot; After finals</span></span>
+                <h3 class="co-step__t">Hire</h3>
+                <p class="co-step__d">Make offers to the students you watched work on your problem.</p>
+              </div>
+              <figure class="co-step__media co-hire">
+                <span class="co-hire__card" aria-hidden="true"><img class="co-hire__sheet" src="./public/art/sheet-a.png" alt="" width="420" height="420" loading="lazy" decoding="async" /></span>
+                <ul class="co-hire__logos" aria-hidden="true">
+                  <li style="--x:45%;--y:24%;--mx:20%;--my:45%;--fx:-70px;--fy:-50px;--fr:-9deg;--d:0ms"><span><img src="./public/logos/hired/direct-supply.svg" alt="" width="90" height="22" style="--h:22;filter:brightness(1.8)" loading="lazy" /></span></li>
+                  <li style="--x:66%;--y:17%;--mx:84%;--my:12%;--fx:10px;--fy:-80px;--fr:6deg;--d:80ms"><span><img src="./public/logos/hired/juno.svg" alt="" width="79" height="20" style="--h:20" loading="lazy" /></span></li>
+                  <li style="--x:88%;--y:27%;--mx:84%;--my:35%;--fx:80px;--fy:-50px;--fr:8deg;--d:160ms"><span><img src="./public/logos/hired/rockwell-automation.svg" alt="" width="95" height="22" style="--h:22" loading="lazy" /></span></li>
+                  <li style="--x:90%;--y:53%;--mx:88%;--my:59%;--fx:90px;--fy:0px;--fr:-7deg;--d:240ms"><span><img src="./public/logos/hired/brady.png" alt="" width="29" height="34" style="--h:34" loading="lazy" /></span></li>
+                  <li style="--x:87%;--y:79%;--mx:84%;--my:83%;--fx:80px;--fy:50px;--fr:6deg;--d:320ms"><span><img src="./public/logos/hired/johnson-controls-on-dark.svg" alt="" width="56" height="34" style="--h:34" loading="lazy" /></span></li>
+                  <li style="--x:66%;--y:90%;--mx:52%;--my:93%;--fx:0px;--fy:80px;--fr:-6deg;--d:400ms"><span><img src="./public/logos/hired/generac.svg" alt="" width="91" height="20" style="--h:20" loading="lazy" /></span></li>
+                  <li style="--x:45%;--y:82%;--mx:20%;--my:70%;--fx:-80px;--fy:50px;--fr:7deg;--d:480ms"><span><img src="./public/logos/hired/milwaukee-tool.svg" alt="" width="67" height="30" style="--h:30" loading="lazy" /></span></li>
+                </ul>
+                <figcaption class="co-hire__claim"><span class="co-hire__k">Sponsors usually hire</span> <b class="co-hire__n">5 to 10</b> <span class="co-hire__u">students after a Lab</span></figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+
+        <!-- wide screens only: the step figures move in here, one shown at a time -->
+        <div class="co-run__stage">
+          <div class="co-run__frame">
+            <div class="co-run__hud" aria-hidden="true"><span class="co-run__idx" data-co-idx>01 / 04</span><span class="co-run__when" data-co-when>Day one</span></div>
+          </div>
+          <div class="co-meter" aria-hidden="true">
+            <div class="co-meter__top"><span class="co-meter__k">From your team</span><b class="co-meter__v" data-co-meter>About an hour at kickoff</b></div>
+            <div class="co-meter__bar"><i></i><span></span><span></span><span></span></div>
+            <p class="co-meter__note">The student chapter runs the rest.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- where a Lab's money goes, drawn: one source splits into prizes and food; the stub to ALL
+           stays dashed and empty. Two drawings (wide and tall), one shown; the text is the label. -->
+      <div class="co-flow rv" role="img" aria-label="Labs have run $5,000 to $15,000, all of it to student prizes and food. ALL takes no cut.">
+        <svg class="co-flow__svg co-flow__svg--wide" viewBox="0 0 1000 252" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="co-fg-w" gradientUnits="userSpaceOnUse" x1="390" y1="0" x2="690" y2="0"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+            <mask id="co-fm-w" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="252"><path class="co-flow__reveal" d="M390 126 C 540 126, 540 214, 690 214" pathLength="1"/></mask>
+          </defs>
+          <path class="co-flow__path" d="M390 126 C 540 126, 540 38, 690 38" pathLength="1"/>
+          <path class="co-flow__path co-flow__path--2" d="M390 126 L 690 126" pathLength="1"/>
+          <path class="co-flow__stub" d="M390 126 C 540 126, 540 214, 690 214" mask="url(#co-fm-w)"/>
+          <circle class="co-flow__dot" r="6" style="offset-path: path('M390 126 C 540 126, 540 38, 690 38')"/>
+          <circle class="co-flow__dot co-flow__dot--2" r="6" style="offset-path: path('M390 126 L 690 126')"/>
+          <g class="co-flow__src"><rect x="1" y="61" width="388" height="130" rx="20"/><text x="34" y="108" class="co-flow__k">LABS HAVE RUN</text><text x="34" y="156" class="co-flow__big">$5,000 to $15,000</text></g>
+          <g class="co-flow__to"><rect x="690" y="6" width="309" height="64" rx="16"/><text x="722" y="46" class="co-flow__t">Student prizes</text></g>
+          <g class="co-flow__to co-flow__to--2"><rect x="690" y="94" width="309" height="64" rx="16"/><text x="722" y="134" class="co-flow__t">Food</text></g>
+          <g class="co-flow__none"><rect x="690" y="182" width="309" height="64" rx="16"/><text x="722" y="222" class="co-flow__t">ALL</text><text x="975" y="221" text-anchor="end" class="co-flow__nil">TAKES NO CUT</text></g>
+        </svg>
+        <svg class="co-flow__svg co-flow__svg--tall" viewBox="0 0 340 344" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="co-fg-t" gradientUnits="userSpaceOnUse" x1="0" y1="104" x2="0" y2="256"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+            <mask id="co-fm-t" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="344"><path class="co-flow__reveal" d="M170 104 C 170 180, 284 180, 284 256" pathLength="1"/></mask>
+          </defs>
+          <path class="co-flow__path" d="M170 104 C 170 180, 56 180, 56 256" pathLength="1"/>
+          <path class="co-flow__path co-flow__path--2" d="M170 104 L 170 256" pathLength="1"/>
+          <path class="co-flow__stub" d="M170 104 C 170 180, 284 180, 284 256" mask="url(#co-fm-t)"/>
+          <circle class="co-flow__dot" r="5" style="offset-path: path('M170 104 C 170 180, 56 180, 56 256')"/>
+          <circle class="co-flow__dot co-flow__dot--2" r="5" style="offset-path: path('M170 104 L 170 256')"/>
+          <g class="co-flow__src"><rect x="1" y="1" width="338" height="103" rx="18"/><text x="26" y="40" class="co-flow__k">LABS HAVE RUN</text><text x="26" y="80" class="co-flow__big">$5,000 to $15,000</text></g>
+          <g class="co-flow__to"><rect x="2" y="256" width="108" height="86" rx="14"/><text x="56" y="292" text-anchor="middle" class="co-flow__t">Student</text><text x="56" y="315" text-anchor="middle" class="co-flow__t">prizes</text></g>
+          <g class="co-flow__to co-flow__to--2"><rect x="116" y="256" width="108" height="86" rx="14"/><text x="170" y="304" text-anchor="middle" class="co-flow__t">Food</text></g>
+          <g class="co-flow__none"><rect x="230" y="256" width="108" height="86" rx="14"/><text x="284" y="294" text-anchor="middle" class="co-flow__t">ALL</text><text x="284" y="318" text-anchor="middle" class="co-flow__nil">NO CUT</text></g>
+        </svg>
+      </div>
+      <p class="co-own rv"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Students own their code.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ PROOF: the old home's "Get seen" cards (tilt), the Physical AI Lab with its film,
+       and the hired-at marquee (ts/hired.ts). ═══════════ -->
+  <section class="co-sec co-proof" id="proof" aria-labelledby="co-proof-h">
+    <div class="co-in">
+      <div class="co-head rv">
+        <p class="co-eyebrow">The proof</p>
+        <h2 class="co-h2" id="co-proof-h">70% of Direct Supply&rsquo;s AI team hires came through our founding chapter.</h2>
+      </div>
+
+      <div class="co-cards rv">
+        <article class="show co-card co-ds" data-tilt="4">
+          <div class="co-ds__head"><img class="co-ds__tile" src="./public/logos/direct_supply_tile.png" alt="Direct Supply" width="56" height="56" loading="lazy" /><span class="co-k">Direct Supply &middot; hiring</span></div>
+          <blockquote class="co-ds__q">&ldquo;We&rsquo;ve hired more quality candidates through Innovation Labs than any career fair we&rsquo;ve attended. The students come in with real project experience, not just coursework.&rdquo;<cite>Applied AI Director, Direct Supply</cite></blockquote>
+          <div class="co-ds__stat">
+            <div class="co-arc" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="120" height="120" focusable="false"><circle class="co-arc__bg" cx="60" cy="60" r="50"/><circle class="co-arc__v" cx="60" cy="60" r="50"/></svg>
+              <span class="co-arc__n">70%</span>
+            </div>
+            <p class="co-ds__num"><span class="co-vh">70% </span>of the hires on its AI team</p>
+          </div>
+        </article>
+
+        <article class="show co-card co-juno" data-tilt="5">
+          <div class="co-juno__media">
+            <img src="./public/playbooks/innovation-labs/lab-juno.jpg" alt="Students on stage at the Innovation Lab Juno sponsored" width="1000" height="593" loading="lazy" />
+            <span class="co-juno__logo"><img src="./public/logos/hired/juno.svg" alt="Juno" width="95" height="24" loading="lazy" /></span>
+          </div>
+          <div class="co-juno__body">
+            <span class="co-k">Juno &middot; hiring</span>
+            <p class="co-juno__hero"><b data-count="7">7</b><span>students hired from one Lab</span></p>
+            <p class="co-juno__sub">$5,000 Lab &middot; sponsored while pre&#8209;revenue</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="co-lab rv">
+        <button type="button" class="co-lab__frame" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor" aria-label="Play the Physical AI Lab film, 2 minutes 16 seconds, with sound">
+          <video data-loop muted loop playsinline preload="none" poster="./public/clips/lab-conveyor.jpg" aria-hidden="true"><source src="./public/clips/lab-conveyor.mp4" type="video/mp4" /></video>
+          <span class="co-lab__play" aria-hidden="true"><span class="co-lab__ring"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="co-lab__len">Watch the film &middot; 2:16</span></span>
+        </button>
+        <div class="co-lab__body">
+          <p class="co-k co-k--pink">Fall 2026 &middot; Innovation Lab</p>
+          <h3 class="co-lab__t">Physical AI for the Factory Floor</h3>
+          <p class="co-lab__d">Rockwell Automation and NVIDIA sponsored it. Teams from MSOE and UW&#8209;Milwaukee trained robots in a digital twin at UWM&rsquo;s Connected Systems Institute.</p>
+          <div class="co-lab__logos"><img src="./public/logos/hired/rockwell-automation.svg" alt="Rockwell Automation" width="113" height="26" loading="lazy" /><img src="./public/logos/hired/nvidia.svg" alt="NVIDIA" width="139" height="26" loading="lazy" /></div>
+          <div class="co-lab__nums">
+            <div><b data-count="400">400+</b><span>students signed up</span></div>
+            <div><b data-count="42">42</b><span>teams turned in final projects</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hired co-hired" role="region" aria-labelledby="co-hired-h">
+      <h3 class="hired__h rv" id="co-hired-h">Our members have been hired at</h3>
       <div class="hired__rows" data-hired></div>
     </div>
   </section>
-  <section class="v-sec v-sec--tight v-p--company">
-    <div class="v-in">
-      <div class="v-cta rv">
-        <div><h2>Bring a problem to a Lab.</h2><p>Tell us what your team is working on, and we&rsquo;ll match it with a chapter and a semester.</p></div>
-        <div class="v-cta__side"><a class="v-btn v-btn--p" href="mailto:hello@all-ai-network.org?subject=An%20Innovation%20Lab">Email Us About a Lab<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></a><a class="v-btn v-btn--o" href="https://sponsors.all-ai-network.org" rel="noopener">Visit the Sponsor Site</a><button type="button" class="v-btn v-btn--o" data-copy-link><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Share this page</span></button>
-          <div class="v-cta__mail">or write to <a href="mailto:hello@all-ai-network.org?subject=An%20Innovation%20Lab">hello@all-ai-network.org</a></div>
+
+  <!-- ═══════════ CLOSE: a packed chapter room, the two ways in, then the other readers' pages ═══════════ -->
+  <section class="co-close" aria-labelledby="co-close-h">
+    <div class="co-close__media" aria-hidden="true">
+      <video data-loop muted loop playsinline preload="none" poster="./public/clips/chapter-crowd.jpg"><source src="./public/clips/chapter-crowd.mp4" type="video/mp4" /></video>
+    </div>
+    <div class="co-close__scrim" aria-hidden="true"></div>
+    <div class="co-in co-close__in rv">
+      <h2 class="co-close__h" id="co-close-h">Your next hires are in rooms like this.</h2>
+      <div class="co-acts co-acts--center">
+        <a class="co-btn" href="mailto:hello@all-ai-network.org?subject=An%20Innovation%20Lab"><span class="co-btn__t">Talk with us about a Lab</span><span class="co-btn__k" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+        <a class="co-btn co-btn--ghost" href="https://sponsors.all-ai-network.org" rel="noopener"><span class="co-btn__t">Visit the sponsor site</span><span class="co-btn__k" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+      </div>
+      <p class="co-close__mail">or write to <a href="mailto:hello@all-ai-network.org?subject=An%20Innovation%20Lab">hello@all-ai-network.org</a></p>
+    </div>
+  </section>
+
+  <!-- ═══════════ NONPROFITS: Hacksgiving, three years, three prints that fan out. After the close, so
+       the run from proof to the hiring close stays unbroken. #community is the link share.html sends
+       to this reader. ═══════════ -->
+  <section class="co-sec co-np" id="community" aria-labelledby="co-np-h">
+    <div class="co-in co-np__grid">
+      <div class="co-np__copy rv">
+        <p class="co-eyebrow co-eyebrow--ink">Nonprofits</p>
+        <h2 class="co-h2" id="co-np-h">Nonprofits bring us problems too.</h2>
+        <p class="co-lede">At Hacksgiving, the hackathon our founding chapter runs at MSOE, students have built for three local nonprofits.</p>
+        <div class="co-acts">
+          <a class="co-btn co-btn--ghost" href="mailto:hello@all-ai-network.org?subject=A%20problem%20for%20a%20chapter%20to%20work%20on"><span class="co-btn__t">Tell us about your problem</span><span class="co-btn__k" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
         </div>
       </div>
-      <div class="v-also">
-        <p class="v-also__h">Not you? Find your page</p>
-        <div class="v-doors"><a class="v-door v-p--student" href="./students.html"><span class="v-door__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="v-door__txt"><span class="v-door__k">Students</span><span class="v-door__t">Build real AI projects and get hired</span></span><span class="v-door__go"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="v-door v-p--school" href="./schools.html"><span class="v-door__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span><span class="v-door__txt"><span class="v-door__k">Schools</span><span class="v-door__t">Bring hands-on AI to your campus</span></span><span class="v-door__go"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="v-door v-p--support" href="./support.html"><span class="v-door__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></svg></span><span class="v-door__txt"><span class="v-door__k">Supporters</span><span class="v-door__t">Help it reach every campus</span></span><span class="v-door__go"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
+      <div class="co-prints rv" data-co-prints>
+        <a class="co-print" style="--x:-54%;--y:12%;--r:-6deg;--x0:-6%;--r0:-3deg;--d:.05s" href="https://www.msoe.edu/about-msoe/news/details/inaugural-hacksgiving-hackathon-uses-generative-a-i-to-support-nonprofit-clinic/" target="_blank" rel="noopener" aria-label="Hacksgiving 2023, built for Next Step Clinic (MSOE News, opens in a new tab)">
+          <span class="co-print__img"><img src="./public/web/educator-hackathon.jpg" alt="" width="1400" height="787" loading="lazy" /></span>
+          <span class="co-print__cap"><span class="chip co-print__yr">2023</span><span class="co-print__who">Next Step Clinic</span><span class="co-print__src">MSOE News &#8599;</span></span>
+        </a>
+        <a class="co-print" style="--x:0%;--y:-13%;--r:-1deg;--x0:0%;--r0:0deg;--d:.18s" href="https://www.msoe.edu/about-msoe/news/details/hacksgiving-2024-supports-discovery-world/" target="_blank" rel="noopener" aria-label="Hacksgiving 2024, built for Discovery World (MSOE News, opens in a new tab)">
+          <span class="co-print__img"><img src="./public/clips/atrium.jpg" alt="" width="1280" height="720" loading="lazy" /></span>
+          <span class="co-print__cap"><span class="chip co-print__yr">2024</span><span class="co-print__who">Discovery World</span><span class="co-print__src">MSOE News &#8599;</span></span>
+        </a>
+        <a class="co-print" style="--x:54%;--y:12%;--r:5deg;--x0:6%;--r0:3deg;--d:.3s" href="https://www.msoe.edu/about-msoe/news/details/third-annual-hacksgiving-hackathon-supports-milwaukee-domes-alliance/" target="_blank" rel="noopener" aria-label="Hacksgiving 2025, built for the Milwaukee Domes Alliance (MSOE News, opens in a new tab)">
+          <span class="co-print__img"><img src="./public/web/group-photo.jpg" alt="" width="1200" height="610" loading="lazy" /></span>
+          <span class="co-print__cap"><span class="chip co-print__yr">2025</span><span class="co-print__who">Milwaukee Domes Alliance</span><span class="co-print__src">MSOE News &#8599;</span></span>
+        </a>
       </div>
     </div>
   </section>
+
+  <div class="co-others" role="navigation" aria-label="Pages for other readers">
+    <div class="co-in co-others__in">
+      <a class="co-other" style="--c:#22d3ee" href="./students.html"><span class="co-other__k">Students</span><span class="co-other__t">Build real AI projects and get hired</span><svg class="co-other__go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="co-other" style="--c:#a855f7" href="./schools.html"><span class="co-other__k">Student Leaders &amp; Educators</span><span class="co-other__t">Bring hands-on AI to your campus</span><svg class="co-other__go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="co-other" style="--c:#f59e0b" href="./support.html"><span class="co-other__k">Supporters</span><span class="co-other__t">Help ALL reach more campuses</span><svg class="co-other__go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="footer__inner">
@@ -155,6 +399,6 @@
     const toggle = document.getElementById('nav-toggle'), links = document.getElementById('nav-links');
     if (toggle && links) toggle.addEventListener('click', () => links.classList.toggle('nav__links--open'));
   </script>
-  <script type="module" src="./ts/vision-page.ts"></script>
+  <script type="module" src="./ts/aud-companies.ts"></script>
 </body>
 </html>
