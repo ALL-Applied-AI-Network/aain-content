@@ -51,15 +51,11 @@ export default defineConfig({
         // Required by Google and LinkedIn before either will issue OAuth
         // credentials — both demand a reachable privacy policy URL.
         privacy: resolve(__dirname, "privacy.html"),
-        // One page per reader (Dec 2026): why, how, what, and how to reach us. share.html is the
-        // list of those links with a ready-made intro for each, for anyone forwarding ALL.
+        // One page per reader (Dec 2026): why, how, what, and how to reach us.
         students: resolve(__dirname, "students.html"),
         schools: resolve(__dirname, "schools.html"),
         companies: resolve(__dirname, "companies.html"),
         support: resolve(__dirname, "support.html"),
-        share: resolve(__dirname, "share.html"),
-        // Where ALL is going: the vision, told as one scrolling story for anyone.
-        vision: resolve(__dirname, "vision.html"),
         // /product.html was consolidated into the home page (May 2026).
         // The product.css stylesheet stays — it carries the feature-row
         // visual-mock styles now used inline on index.html.
