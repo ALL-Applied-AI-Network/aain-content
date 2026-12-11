@@ -51,10 +51,12 @@
     </div>
   </nav>
 
-  <!-- ═══════════ HERO: the real world, then the ask ═══════════ -->
+  <!-- ═══════════ HERO: real footage of four projects, then the ask ═══════════
+       The reel at the foot names the project on screen. Each item's data-at lists the clip's shots of that
+       project in seconds (from the cuts in hero-support.mp4); ts/aud-support.ts lights the one playing. -->
   <header class="su-hero" id="top">
-    <video class="su-hero__video" data-loop muted loop playsinline preload="auto" poster="./public/clips/nilus-walk.jpg" aria-hidden="true">
-      <source src="./public/clips/nilus-walk.mp4" type="video/mp4" />
+    <video class="su-hero__video" data-loop data-su-reel-video muted loop playsinline preload="auto" poster="./public/clips/hero-support.jpg" aria-hidden="true">
+      <source src="./public/clips/hero-support.mp4" type="video/mp4" />
     </video>
     <div class="su-hero__scrim" aria-hidden="true"></div>
     <div class="su-in su-hero__inner">
@@ -63,79 +65,109 @@
         <a class="su-btn su-btn--solid" data-su-magnet href="mailto:hello@all-ai-network.org?subject=Supporting%20ALL"><span class="su-btn__fill" aria-hidden="true"></span><span class="su-btn__label">Talk with us</span><span class="su-btn__well" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
         <a class="su-btn su-btn--glass" data-su-magnet href="./#next"><span class="su-btn__fill" aria-hidden="true"></span><span class="su-btn__label">See where ALL is going</span><span class="su-btn__well" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
       </div>
-      <p class="su-hero__cap"><span class="su-hero__live" aria-hidden="true"></span><b>Chile</b><span>Students built the models behind these artificial glaciers.</span></p>
     </div>
+    <nav class="su-in su-reel" aria-label="The student projects in this footage" data-su-reel>
+      <a class="su-reel__i" href="#story-food" data-su-story="0" data-at="3.37-5.03 8.03-9.47 11.37-14.03"><span class="su-reel__k"><b>01</b>With the UN</span><span class="su-reel__t">Early warning of food crises</span></a>
+      <a class="su-reel__i" href="#story-water" data-su-story="1" data-at="0-3.37 9.47-11.37 14.03-17.53"><span class="su-reel__k"><b>02</b>Chile</span><span class="su-reel__t">Glaciers that store water for the dry season</span></a>
+      <a class="su-reel__i" href="#story-cancer" data-su-story="2" data-at="5.03-8.03"><span class="su-reel__k"><b>03</b>Cancer research</span><span class="su-reel__t">Finding immune cells in biopsy images</span></a>
+      <a class="su-reel__i" href="#story-robot" data-su-story="3" data-at="17.53-20"><span class="su-reel__k"><b>04</b>Robotics</span><span class="su-reel__t">A robot that sees the field on its own</span></a>
+    </nav>
   </header>
 
-  <!-- ═══════════ 1 · WHAT IT MAKES POSSIBLE: a moving spotlight of real outcomes (stories.ts) ═══════════ -->
+  <!-- ═══════════ 1 · WHO THE WORK HAS HELPED: a spotlight of real projects, each opening on who it helped ═══════════
+       The four impact stories play their own real footage (data-su-clip): only the open card plays, from its first shot,
+       and on a wide screen the spotlight moves on when that clip ends (ts/aud-support.ts). The hero's reel links here. -->
   <section class="su-sec su-made" id="possible" aria-labelledby="su-made-h">
     <div class="su-in">
       <div class="su-head su-head--split rv">
         <div>
           <p class="su-eyebrow">What students have built</p>
-          <h2 class="su-h2" id="su-made-h">What students build when they get the chance.</h2>
+          <h2 class="su-h2" id="su-made-h">Who their work has helped.</h2>
         </div>
         <div class="su-spotnav" aria-label="Browse the stories" role="group">
           <button type="button" class="su-spotnav__b" data-su-step="-1" aria-label="Previous story"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button>
-          <span class="su-spotnav__n"><b data-su-cur>01</b> / 05</span>
+          <span class="su-spotnav__n"><b data-su-cur>01</b> / 07</span>
           <button type="button" class="su-spotnav__b" data-su-step="1" aria-label="Next story"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
         </div>
       </div>
       <div class="su-spot rv" data-su-spot>
-        <article class="su-card is-open">
-          <video class="su-card__media" data-loop muted loop playsinline preload="metadata" poster="./public/clips/rosie-problem.jpg" style="--pc:82% 50%" aria-hidden="true"><source src="./public/clips/rosie-problem.mp4" type="video/mp4" /></video>
+        <article class="su-card is-open" id="story-food">
+          <video class="su-card__media" data-su-clip muted playsinline preload="metadata" poster="./public/clips/story-nourishnet.jpg" style="--po:50% 50%;--pc:50% 50%" aria-hidden="true"><source src="./public/clips/story-nourishnet.mp4" type="video/mp4" /></video>
           <span class="su-card__shade" aria-hidden="true"></span>
           <span class="su-card__n" aria-hidden="true">01</span>
-          <span class="su-card__vt" aria-hidden="true">Food prices, with the UN</span>
+          <span class="su-card__vt" aria-hidden="true">Food crises</span>
           <div class="su-card__body">
             <span class="su-card__tag">Research &middot; UN FAO</span>
-            <h3 class="su-card__t">Forecasting food prices with the UN</h3>
-            <p class="su-card__d">Students built food-price forecasting with the UN&rsquo;s Food and Agriculture Organization.<span class="su-card__more"> It became a published paper.</span></p>
+            <h3 class="su-card__t">Early warning for food crises</h3>
+            <p class="su-card__d">Students built models that forecast food prices, working with the UN&rsquo;s Food and Agriculture Organization.<span class="su-card__more"> The project won Best Student Paper at MICS 2024 and third place at the 2024 Rosie Supercomputer Super Challenge. ALL&rsquo;s founder mentored the team.</span></p>
             <a class="su-card__go" href="https://vimeo.com/946650435" target="_blank" rel="noopener">Watch the talk<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
         </article>
-        <article class="su-card">
-          <img class="su-card__media" src="./public/art/nilus.webp" alt="An ice stupa, a cone of frozen water, in the Chilean Andes" loading="lazy" style="--z:1.45;--o:0% 55%;--po:0% 50%;--pc:30% 40%" />
+        <article class="su-card" id="story-water">
+          <video class="su-card__media" data-su-clip muted playsinline preload="metadata" poster="./public/clips/story-nilus.jpg" style="--po:52% 50%;--pc:50% 50%" aria-hidden="true"><source src="./public/clips/story-nilus.mp4" type="video/mp4" /></video>
           <span class="su-card__shade" aria-hidden="true"></span>
           <span class="su-card__n" aria-hidden="true">02</span>
-          <span class="su-card__vt" aria-hidden="true">Artificial glaciers</span>
+          <span class="su-card__vt" aria-hidden="true">Water in Chile</span>
           <span class="su-card__logos"><img class="is-tall" src="./public/logos/hired/nilus-white.png" alt="Nilus" /></span>
           <div class="su-card__body">
             <span class="su-card__tag">Research &middot; Chile</span>
-            <h3 class="su-card__t">Models for artificial glaciers</h3>
-            <p class="su-card__d">Students built the models behind a startup&rsquo;s ice stupas, then flew to Chile to see them.</p>
+            <h3 class="su-card__t">Water for Chile&rsquo;s dry season</h3>
+            <p class="su-card__d">Nilus grows artificial glaciers in the Andes. Students built the models behind where and when to grow them.<span class="su-card__more"> Two of them then helped Nilus build a real-time glacier dashboard.</span></p>
             <a class="su-card__go" href="https://www.msoe.edu/about-msoe/news/details/msoe-students-use-ai-to-create-man-made-glaciers/" target="_blank" rel="noopener">Read on MSOE News<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
         </article>
-        <article class="su-card">
-          <img class="su-card__media" src="./public/web/group-photo.jpg" alt="Hacksgiving teams together after building for the Milwaukee Domes Alliance" loading="lazy" style="--po:50% 40%;--pc:50% 40%" />
+        <article class="su-card" id="story-cancer">
+          <video class="su-card__media" data-su-clip muted playsinline preload="metadata" poster="./public/clips/story-cancer.jpg" style="--po:68% 50%;--pc:62% 50%" aria-hidden="true"><source src="./public/clips/story-cancer.mp4" type="video/mp4" /></video>
           <span class="su-card__shade" aria-hidden="true"></span>
           <span class="su-card__n" aria-hidden="true">03</span>
+          <span class="su-card__vt" aria-hidden="true">Cancer research</span>
+          <div class="su-card__body">
+            <span class="su-card__tag">Research &middot; Rosie supercomputer</span>
+            <h3 class="su-card__t">Helping pathologists study ovarian cancer</h3>
+            <p class="su-card__d">Students used MSOE&rsquo;s Rosie supercomputer to train a model that finds lymphocytes, a kind of immune cell, in ovarian biopsy images.</p>
+          </div>
+        </article>
+        <article class="su-card" id="story-robot">
+          <video class="su-card__media" data-su-clip muted playsinline preload="metadata" poster="./public/clips/story-vex.jpg" style="--po:46% 50%;--pc:70% 50%" aria-hidden="true"><source src="./public/clips/story-vex.mp4" type="video/mp4" /></video>
+          <span class="su-card__shade" aria-hidden="true"></span>
+          <span class="su-card__n" aria-hidden="true">04</span>
+          <span class="su-card__vt" aria-hidden="true">Robot vision</span>
+          <div class="su-card__body">
+            <span class="su-card__tag">Robotics &middot; VEX U</span>
+            <h3 class="su-card__t">Robot vision for a world-champion team</h3>
+            <p class="su-card__d">The club worked with Raider Robotics, MSOE&rsquo;s VEX U team, on computer vision so their robot could see the field on its own.<span class="su-card__more"> The project won first place and $5,000 at the 2022 Rosie Supercomputer Super Challenge.</span></p>
+            <a class="su-card__go" href="https://www.msoe.edu/about-msoe/news/details/msoe-raider-robotics-named-world-champions/" target="_blank" rel="noopener">Read on MSOE News<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          </div>
+        </article>
+        <article class="su-card" id="story-nonprofits">
+          <img class="su-card__media" src="./public/web/group-photo.jpg" alt="Hacksgiving teams together after building for the Milwaukee Domes Alliance" loading="lazy" style="--po:50% 40%;--pc:50% 40%" />
+          <span class="su-card__shade" aria-hidden="true"></span>
+          <span class="su-card__n" aria-hidden="true">05</span>
           <span class="su-card__vt" aria-hidden="true">Nonprofits</span>
           <div class="su-card__body">
-            <span class="su-card__tag">Hacksgiving &middot; Nonprofits</span>
+            <span class="su-card__tag">Hacksgiving &middot; Milwaukee</span>
             <h3 class="su-card__t">AI tools for Milwaukee nonprofits</h3>
             <p class="su-card__d">At Hacksgiving, students build AI tools for a local nonprofit.<span class="su-card__more"> They built for Next Step Clinic in 2023, Discovery World in 2024 and the Milwaukee Domes Alliance in 2025.</span></p>
             <a class="su-card__go" href="https://www.msoe.edu/about-msoe/news/details/third-annual-hacksgiving-hackathon-supports-milwaukee-domes-alliance/" target="_blank" rel="noopener">Read on MSOE News<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           </div>
         </article>
-        <article class="su-card">
-          <video class="su-card__media" data-loop muted loop playsinline preload="metadata" poster="./public/clips/lab-conveyor.jpg" aria-hidden="true"><source src="./public/clips/lab-conveyor.mp4" type="video/mp4" /></video>
+        <article class="su-card" id="story-lab">
+          <video class="su-card__media" data-su-clip muted playsinline preload="metadata" poster="./public/clips/lab-conveyor.jpg" style="--po:50% 50%;--pc:40% 50%" aria-hidden="true"><source src="./public/clips/lab-conveyor.mp4" type="video/mp4" /></video>
           <span class="su-card__shade" aria-hidden="true"></span>
-          <span class="su-card__n" aria-hidden="true">04</span>
+          <span class="su-card__n" aria-hidden="true">06</span>
           <span class="su-card__vt" aria-hidden="true">Factory robots</span>
           <span class="su-card__logos"><img src="./public/playbooks/innovation-labs/logo-rockwell.svg" alt="Rockwell Automation" /><img src="./public/playbooks/innovation-labs/logo-nvidia.svg" alt="NVIDIA" /></span>
           <div class="su-card__body">
             <span class="su-card__tag">Innovation Lab &middot; Fall 2026</span>
             <h3 class="su-card__t">Training factory robots</h3>
-            <p class="su-card__d">Rockwell Automation and NVIDIA sponsored the Physical AI Lab.<span class="su-card__more"> 400+ students signed up and 42 teams submitted final projects.</span></p>
+            <p class="su-card__d">Rockwell Automation and NVIDIA sponsored the Physical AI Lab.<span class="su-card__more"> 400+ students from MSOE and UW-Milwaukee signed up, and 42 teams submitted final projects.</span></p>
             <button type="button" class="su-card__go" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><polygon points="7 4 20 12 7 20 7 4" fill="currentColor"/></svg>Watch the Lab &middot; 2:16</button>
           </div>
         </article>
-        <article class="su-card">
+        <article class="su-card" id="story-hires">
           <img class="su-card__media" src="./public/playbooks/innovation-labs/lab-juno.jpg" alt="Students on stage at the Innovation Lab Juno sponsored" loading="lazy" style="--po:50% 40%;--pc:50% 40%" />
           <span class="su-card__shade" aria-hidden="true"></span>
-          <span class="su-card__n" aria-hidden="true">05</span>
+          <span class="su-card__n" aria-hidden="true">07</span>
           <span class="su-card__vt" aria-hidden="true">Hired from a Lab</span>
           <span class="su-card__logos"><img src="./public/logos/hired/juno.svg" alt="Juno" /></span>
           <div class="su-card__body">
@@ -377,27 +409,24 @@
     </div>
   </section>
 
-  <!-- ═══════════ 5 · CLOSE: pass it on, then the other doors ═══════════ -->
-  <section class="su-sec su-close" id="share" aria-labelledby="su-close-h">
+  <!-- ═══════════ 5 · CLOSE: talk with us, then the other doors ═══════════
+       The mock is the email itself: a mailto to hello@ with the same subject and opening line. -->
+  <section class="su-sec su-close" id="talk" aria-labelledby="su-close-h">
     <div class="su-in su-close__grid">
       <div class="su-close__copy rv">
-        <p class="su-eyebrow">Pass it on</p>
-        <h2 class="su-h2" id="su-close-h">Send ALL to someone.</h2>
+        <p class="su-eyebrow">Talk with us</p>
+        <h2 class="su-h2" id="su-close-h">Tell us how you&rsquo;d like to help.</h2>
+        <p class="su-lede">Write to us at <a href="mailto:hello@all-ai-network.org?subject=Supporting%20ALL">hello@all-ai-network.org</a>.</p>
         <div class="su-actions">
-          <button type="button" class="su-btn su-btn--solid" data-su-magnet data-su-copy="https://all-ai-network.org/support.html"><span class="su-btn__fill" aria-hidden="true"></span><span class="su-btn__label" data-su-copy-label>Copy the link</span><span class="su-btn__well" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></button>
-          <a class="su-btn su-btn--glass" data-su-magnet href="./share.html"><span class="su-btn__fill" aria-hidden="true"></span><span class="su-btn__label">Links for everyone</span><span class="su-btn__well" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+          <a class="su-btn su-btn--solid" data-su-magnet href="mailto:hello@all-ai-network.org?subject=Supporting%20ALL"><span class="su-btn__fill" aria-hidden="true"></span><span class="su-btn__label">Talk with us</span><span class="su-btn__well" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+          <button type="button" class="su-btn su-btn--glass" data-su-magnet data-su-copy="https://all-ai-network.org/support.html"><span class="su-btn__fill" aria-hidden="true"></span><span class="su-btn__label" data-su-copy-label>Copy the page link</span><span class="su-btn__well" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span></button>
         </div>
-        <p class="su-close__mail">Or write to us at <a href="mailto:hello@all-ai-network.org?subject=Supporting%20ALL">hello@all-ai-network.org</a></p>
       </div>
-      <a class="su-mail rv" data-su-mail href="mailto:?subject=Students%20building%20AI%20on%20real%20problems&amp;body=Thought%20of%20you%20when%20I%20saw%20this.%20ALL%20gets%20students%20building%20AI%20on%20real%20problems%20from%20companies%2C%20and%20it%E2%80%99s%20bringing%20that%20to%20every%20school.%0A%0Ahttps%3A%2F%2Fall-ai-network.org%2Fsupport.html" aria-label="Email this page to someone">
+      <a class="su-mail rv" data-su-mail href="mailto:hello@all-ai-network.org?subject=Supporting%20ALL&amp;body=Hi%20ALL%2C%20I%E2%80%99d%20like%20to%20help.%20When%20could%20we%20talk%3F" aria-label="Write to hello@all-ai-network.org">
         <span class="su-mail__bar" aria-hidden="true"><i></i><i></i><i></i><span>New message</span></span>
-        <span class="su-mail__row" aria-hidden="true"><span>To</span><b class="su-mail__to">someone who should see this</b></span>
-        <span class="su-mail__row" aria-hidden="true"><span>Subject</span><b>Students building AI on real problems</b></span>
-        <span class="su-mail__text" aria-hidden="true"><span class="su-mail__full">Thought of you when I saw this. ALL gets students building AI on real problems from companies, and it&rsquo;s bringing that to every school.</span><span class="su-mail__typed"><span data-su-type="Thought of you when I saw this. ALL gets students building AI on real problems from companies, and it&rsquo;s bringing that to every school.">Thought of you when I saw this. ALL gets students building AI on real problems from companies, and it&rsquo;s bringing that to every school.</span><i class="su-mail__caret"></i></span></span>
-        <span class="su-mail__card" aria-hidden="true">
-          <img src="./public/social/og-support.png" alt="" loading="lazy" />
-          <span><b>Support Our Work &middot; ALL Applied AI Network</b><span>all-ai-network.org/support</span></span>
-        </span>
+        <span class="su-mail__row" aria-hidden="true"><span>To</span><b class="su-mail__to">hello@all-ai-network.org</b></span>
+        <span class="su-mail__row" aria-hidden="true"><span>Subject</span><b>Supporting ALL</b></span>
+        <span class="su-mail__text" aria-hidden="true"><span class="su-mail__full">Hi ALL, I&rsquo;d like to help. When could we talk?</span><span class="su-mail__typed"><span data-su-type="Hi ALL, I&rsquo;d like to help. When could we talk?">Hi ALL, I&rsquo;d like to help. When could we talk?</span><i class="su-mail__caret"></i></span></span>
         <span class="su-mail__send" aria-hidden="true"><span class="su-mail__sendb">Send<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span></span>
       </a>
     </div>

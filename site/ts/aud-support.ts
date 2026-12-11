@@ -2,8 +2,10 @@
  * aud-support.ts — support.html, the page for donors, foundations and champions.
  *
  * The story runs top to bottom, and every beat has a moving picture:
- *   hero        the Nilus loop; the headline's words rise in one at a time
- *   possible    a spotlight that walks across five real outcomes (shared sequencer), each linking to its coverage
+ *   hero        real footage of four student projects; the headline's words rise in one at a time, and the reel at
+ *               the foot lights the project on screen (its shot times are in the HTML) and opens its story below
+ *   possible    a spotlight across seven projects, each opening on who it helped. The four with footage play their own
+ *               clip from the first shot when opened, and on a wide screen the spotlight moves on when the clip ends
  *   growing     a map that lights the founding chapter, draws out to UC Berkeley and NC State, then pops in today's
  *               other chapters from the live feed (unlabelled); the member count climbs 20 → 600+. The 2031 goal lives
  *               in the next section only.
@@ -12,13 +14,12 @@
  *               The goals are the plan's; the on-its-own line is illustrative. A two-way switch flips between them.
  *   help        four photo cards on silent loops, stepping up like stairs; a line draws along their tops
  *               (a snake through a 2×2 grid on tablets, down the left edge on phones)
- *   close       a message being written to a friend, with the page's own link card; the mock is a mailto link
+ *   close       talk with us: the email to hello@ being written; the mock is the mailto link itself
  *
  * Reveals, counters and tilt come from page.ts. Reduced motion: every graphic shows its end state, no loops play.
  */
 import "./page";
 import { mountLoops, mountFilmButtons } from "./film-loop";
-import { mountSequencer } from "./sequence";
 import { mountHired } from "./hired";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -124,48 +125,195 @@ function mountMagnets(): void {
   });
 }
 
-/* ─────────────── the spotlight: one outcome open at a time ───────────────
-   The shared sequencer walks it on wide screens and stops for good on a click. Pointing at a card opens it too,
-   but only on real pointer movement: a card widening under a still cursor must never open the next one. */
-function mountSpot(): void {
+/* ─────────────── the spotlight: one project open at a time ───────────────
+   Wide screens walk it on their own, the same rules as the shared sequencer (ts/sequence.ts): one rAF clock over a
+   single predicate, hover read from real pointer movement, a click or an arrow stops it for good, below 900px it
+   stays manual. What differs is the clock: a card with footage stays open for its whole clip (the clip is the story,
+   in order), and its progress bar is the clip's playhead. Only the open card's clip plays; on a phone, where every
+   card is open in a swiped row, whichever clips are on screen play. Photo cards hold for PHOTO_MS. */
+type Spot = { show: (i: number) => void };
+
+function mountSpot(): Spot | null {
   const root = document.querySelector<HTMLElement>("[data-su-spot]");
-  if (!root) return;
+  if (!root) return null;
   const cards = Array.from(root.querySelectorAll<HTMLElement>(".su-card"));
+  if (!cards.length) return null;
   const counter = document.querySelector<HTMLElement>("[data-su-cur]");
-  let at = 0;
-  const show = (i: number) => { at = i; if (counter) counter.textContent = String(i + 1).padStart(2, "0"); };
-  const seq = mountSequencer({ root, tabs: cards, interval: 5200, minWidth: 900, onOpen: show });
+  const clips = cards.map((c) => c.querySelector<HTMLVideoElement>("video[data-su-clip]"));
+  const bars = cards.map((c) => {
+    const b = document.createElement("span"); b.className = "seq__bar"; b.setAttribute("aria-hidden", "true"); c.appendChild(b); return b;
+  });
+  const PHOTO_MS = 6500, MIN_W = 900;
+  let cur = 0, elapsed = 0, last = 0, prevT = 0;
+  let manual = false, narrow = innerWidth < MIN_W, inView = false, hovering = false;
+  const onPhone = new Set<HTMLVideoElement>();
+
+  clips.forEach((v) => { if (v) { v.muted = true; v.playsInline = true; v.loop = true; } });
+  /** may footage play at all */
+  const live = () => !REDUCED && inView && !document.hidden;
+  /** does the spotlight move on by itself */
+  const auto = () => live() && !manual && !narrow && !hovering;
+  const syncClips = () => clips.forEach((v, i) => {
+    if (!v) return;
+    const want = live() && (narrow ? onPhone.has(v) : i === cur);
+    if (want && v.paused) void v.play().catch(() => {});
+    else if (!want && !v.paused) v.pause();
+  });
+  const setBar = (i: number, p: number) => bars[i].style.setProperty("--p", p.toFixed(3));
+  const open = (i: number) => {
+    const fresh = i !== cur || !cards[i].classList.contains("is-open");
+    cur = i; elapsed = 0; prevT = 0;
+    cards.forEach((c, j) => c.classList.toggle("is-open", j === i));
+    bars.forEach((_, j) => setBar(j, 0));
+    if (counter) counter.textContent = String(i + 1).padStart(2, "0");
+    // a card opened on a wide screen starts its clip from the first shot
+    const v = clips[i];
+    if (v && fresh && !narrow) { try { v.currentTime = 0; } catch { /* not loaded yet: it starts at 0 anyway */ } }
+    syncClips();
+  };
+  const stop = () => { manual = true; root.classList.remove("is-auto"); bars.forEach((_, j) => setBar(j, 0)); };
+
+  const frame = (now: number) => {
+    requestAnimationFrame(frame);
+    const dt = last ? Math.min(now - last, 250) : 0; last = now;
+    if (manual || narrow || REDUCED) return;
+    const v = clips[cur];
+    if (!auto()) {
+      // paused by a hover: the clip keeps playing and looping, the bar keeps showing where it is
+      if (v && live() && v.duration > 0) setBar(cur, v.currentTime / v.duration);
+      if (v) prevT = v.currentTime;
+      return;
+    }
+    root.classList.add("is-auto");
+    elapsed += dt;
+    if (v) {
+      const d = v.duration, t = v.currentTime;
+      // the clip has looped back to its start: its story is told, open the next one
+      const wrapped = d > 0 && prevT > d * 0.6 && t < prevT - 0.5;
+      // a clip that never gets going (blocked, or a slow network) still hands on after a while
+      const stalled = elapsed > (d > 0 ? d * 1000 + 4000 : 14000);
+      prevT = t;
+      if (wrapped || stalled) { open((cur + 1) % cards.length); return; }
+      if (d > 0) setBar(cur, t / d);
+    } else {
+      if (elapsed >= PHOTO_MS) { open((cur + 1) % cards.length); return; }
+      setBar(cur, elapsed / PHOTO_MS);
+    }
+  };
+
+  if (!REDUCED && "IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => { inView = entries[entries.length - 1].isIntersecting; syncClips(); }, { threshold: 0.2 }).observe(root);
+    const phoneIO = new IntersectionObserver((entries) => {
+      for (const e of entries) { const v = e.target as HTMLVideoElement; if (e.isIntersecting) onPhone.add(v); else onPhone.delete(v); }
+      syncClips();
+    }, { threshold: 0.5 });
+    clips.forEach((v) => { if (v) phoneIO.observe(v); });
+    // real movement only: a card widening under a still cursor must not count as hovering
+    window.addEventListener("mousemove", (e) => { hovering = root.contains(e.target as Node); }, { passive: true });
+    document.addEventListener("visibilitychange", () => { last = 0; syncClips(); });
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener("resize", () => {
+    const n = innerWidth < MIN_W; if (n === narrow) return;
+    narrow = n;
+    if (narrow) root.classList.remove("is-auto");
+    syncClips();
+  }, { passive: true });
+
+  // a click on a card is a choice: it opens and the walk stops for good
+  cards.forEach((c, i) => c.addEventListener("click", () => { stop(); if (i !== cur) open(i); }));
+  // a keyboard reader tabbing into the row stops the walk (so the focused link never fades out under them),
+  // and tabbing onto a closed card's link opens that card
+  cards.forEach((c, i) => c.addEventListener("focusin", () => { stop(); if (!c.classList.contains("is-open")) open(i); }));
+  const scrollRowTo = (i: number, instant = false) => {
+    if (innerWidth < MIN_W) root.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: instant || REDUCED ? "auto" : "smooth" });
+  };
   // the arrows beside the heading: on a wide screen they open the next card; on a phone they swipe the row
   document.querySelectorAll<HTMLButtonElement>("[data-su-step]").forEach((b) => b.addEventListener("click", () => {
-    const n = (at + Number(b.dataset.suStep) + cards.length) % cards.length;
-    seq.stop(); seq.open(n);
-    if (innerWidth < 900) root.scrollTo({ left: cards[n].offsetLeft - cards[0].offsetLeft, behavior: REDUCED ? "auto" : "smooth" });
+    const n = (cur + Number(b.dataset.suStep) + cards.length) % cards.length;
+    stop(); open(n); scrollRowTo(n);
   }));
   // on a phone the row is swiped by hand; the counter follows whichever card is in front
   let sraf = 0;
   root.addEventListener("scroll", () => {
-    if (sraf || innerWidth >= 900) return;
+    if (sraf || innerWidth >= MIN_W) return;
     sraf = requestAnimationFrame(() => {
       sraf = 0;
       const x = root.scrollLeft + cards[0].offsetLeft;
       let best = 0;
       cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - x) < Math.abs(cards[best].offsetLeft - x)) best = i; });
-      if (best !== at) show(best);
+      if (best !== cur) { cur = best; if (counter) counter.textContent = String(best + 1).padStart(2, "0"); }
     });
   }, { passive: true });
+  // pointing at a closed card opens it, after a beat, without stopping the walk
   let pending = 0, want = -1;
   root.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || innerWidth < 900) return;
+    if (e.pointerType !== "mouse" || innerWidth < MIN_W) return;
     const card = (e.target as Element).closest<HTMLElement>(".su-card");
     const i = card ? cards.indexOf(card) : -1;
     if (i < 0 || card!.classList.contains("is-open") || i === want) return;
     want = i; window.clearTimeout(pending);
-    pending = window.setTimeout(() => { seq.open(i); want = -1; }, 130);
+    pending = window.setTimeout(() => { open(i); want = -1; }, 130);
   });
   root.addEventListener("pointerleave", () => { window.clearTimeout(pending); want = -1; });
-  // a keyboard reader tabbing into the row stops the walk for good (so the focused link never fades out under them),
-  // and tabbing onto a closed card's link opens that card
-  cards.forEach((c, i) => c.addEventListener("focusin", () => { seq.stop(); if (!c.classList.contains("is-open")) seq.open(i); }));
+
+  open(0);
+  return {
+    /** from the hero's reel: bring the section up and open that story, as a deliberate choice */
+    show(i: number) {
+      stop(); open(i);
+      // on a phone, put the card at the front of its row at once (the row is off screen, and a second smooth scroll
+      // started alongside the page's is dropped by the browser), then bring the section up
+      scrollRowTo(i, true);
+      document.getElementById("possible")?.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+    },
+  };
+}
+
+/* ─────────────── hero: the reel names the project on screen ───────────────
+   Each item carries its shots as "start-end" seconds (data-at). While the footage plays, a frame callback finds the
+   shot under the playhead, lights its project and fills that item's line through the shot. */
+function mountReel(spot: Spot | null): void {
+  const reel = document.querySelector<HTMLElement>("[data-su-reel]");
+  const video = document.querySelector<HTMLVideoElement>("[data-su-reel-video]");
+  if (!reel) return;
+  const items = Array.from(reel.querySelectorAll<HTMLAnchorElement>("[data-at]"));
+  const shots = items.map((a) => (a.dataset.at ?? "").trim().split(/\s+/).map((r) => r.split("-").map(Number) as [number, number]));
+  let on = -1;
+  const paint = () => {
+    const t = video ? video.currentTime : 0;
+    let hit = -1, p = 0;
+    shots.forEach((list, i) => list.forEach(([a, b]) => { if (t >= a && t < b) { hit = i; p = (t - a) / (b - a); } }));
+    if (hit < 0) { hit = on >= 0 ? on : 0; p = 1; }
+    if (hit !== on) {
+      items.forEach((a, i) => { a.classList.toggle("is-on", i === hit); if (i !== hit) a.style.setProperty("--p", "0"); });
+      on = hit;
+    }
+    items[hit].style.setProperty("--p", p.toFixed(3));
+  };
+  paint();
+  items.forEach((a) => a.addEventListener("click", (e) => {
+    if (!spot) return;
+    e.preventDefault();
+    spot.show(Number(a.dataset.suStory) || 0);
+  }));
+  // no footage running (reduced motion): the poster's project stays lit with its line full
+  if (!video || REDUCED) { items[on]?.style.setProperty("--p", "1"); return; }
+  // paint on every video frame while it plays (rAF where the frame callback isn't supported)
+  type FrameVideo = HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => number };
+  const v = video as FrameVideo;
+  // one chain of callbacks at a time: a callback left waiting through a pause picks the chain up again
+  let running = false, waiting = false;
+  const tick = () => {
+    waiting = false;
+    paint();
+    if (!running) return;
+    waiting = true;
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(tick); else requestAnimationFrame(tick);
+  };
+  v.addEventListener("playing", () => { running = true; if (!waiting) tick(); });
+  v.addEventListener("pause", () => { running = false; });
+  v.addEventListener("seeked", paint);
 }
 
 /* ─────────────── the map: founding chapter → coast to coast → today's chapters ─────────────── */
@@ -319,7 +467,7 @@ function mountTrack(): void {
   void document.fonts?.ready.then(draw);
 }
 
-/* ─────────────── the close: a message to a friend, typed out ─────────────── */
+/* ─────────────── the close: the note to hello@, typed out ─────────────── */
 function mountMail(): void {
   const mail = document.querySelector<HTMLElement>("[data-su-mail]");
   const line = mail?.querySelector<HTMLElement>("[data-su-type]");
@@ -368,7 +516,7 @@ function mountCopy(): void {
 document.addEventListener("DOMContentLoaded", () => {
   mountWords();
   mountMagnets();
-  mountSpot();
+  mountReel(mountSpot());
   const hired = document.querySelector<HTMLElement>("[data-hired]");
   if (hired) mountHired(hired, REDUCED);
   mountMap();

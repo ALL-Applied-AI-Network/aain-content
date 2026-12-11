@@ -3,9 +3,9 @@
  *
  * page.ts brings the reveals (.rv), the count-ups ([data-count]) and fx (the résumé deck, tilt).
  * This adds, all off under prefers-reduced-motion (posters and end states instead):
- *   mountReel     the hero: two Lab loops crossfading, each played from data-start to data-end at its
- *                 own speed (data-rate). Phones drop the data-wide-only clip and dissolve the team clip
- *                 into a copy of itself; the reel pauses while the film dialog is open
+ *   mountHero     the hero's real-footage loop (a [data-loop], so film-loop.ts plays it only while it is on
+ *                 screen) fades in over its poster once it is actually playing
+ *   holdLoops     every silent loop on the page waits while the film dialog is open, then picks up again
  *   mountRun      "How a Lab runs": a progress line that draws as you scroll, each step lighting as the
  *                 line reaches it; on wide screens the steps' loops move into one sticky frame that
  *                 crossfades between them, with the time meter under it, and the active step is the one
@@ -43,75 +43,36 @@ function onFrame(fn: () => void): () => void {
   return req;
 }
 
-/* ───────────────────────────── the hero reel ───────────────────────────── */
-function mountReel(root: HTMLElement): void {
+/* ───────────────────────────── the hero ───────────────────────────── */
+/** The poster paints first; the loop fades in over it once a real frame is moving (never under reduced
+ *  motion, where film-loop.ts never starts it and the poster stays). */
+function mountHero(v: HTMLVideoElement): void {
   if (REDUCED) return;
-  // phones: a portrait frame puts the cohort's rows of faces behind the headline, so that clip goes,
-  // and the team clip hands over to a copy of itself (a dissolve, never a jump back to its first frame)
-  if (matchMedia("(max-width: 600px)").matches) {
-    root.querySelectorAll<HTMLVideoElement>("video[data-wide-only]").forEach((v) => v.remove());
-    const left = root.querySelectorAll<HTMLVideoElement>("video[data-reel]");
-    if (left.length === 1) left[0].after(left[0].cloneNode(true));
-  }
-  const vids = Array.from(root.querySelectorAll<HTMLVideoElement>("video[data-reel]"));
-  if (!vids.length) return;
-  const FADE = 0.5; // seconds on screen, matches the CSS opacity transition
-  // where each clip ends: data-end (to stop short of a cut in the source), else its real end
-  const end = (v: HTMLVideoElement) => { const e = parseFloat(v.dataset.end || ""); return v.duration ? (e > 0 ? Math.min(e, v.duration) : v.duration) : Infinity; };
-  // a start past the clip's end (a clip re-cut shorter) falls back to its first frame
-  const start = (v: HTMLVideoElement) => { const s = parseFloat(v.dataset.start || "0"); return v.duration && s >= end(v) - 0.5 ? 0 : s; };
-  vids.forEach((v) => {
-    v.muted = true; v.playsInline = true; v.loop = false;
-    // a touch slower than life reads calmer behind a headline
-    v.defaultPlaybackRate = v.playbackRate = parseFloat(v.dataset.rate || "1");
-  });
+  const on = () => v.classList.add("is-on");
+  if (!v.paused && v.readyState >= 3) on();
+  else v.addEventListener("playing", on, { once: true });
+}
 
-  let cur = -1, busy = false, visible = true;
-  const show = (i: number) => vids.forEach((v, j) => v.classList.toggle("is-on", j === i));
-
-  /** Seek a clip to its start, play it, and only fade it in once a real frame is up. */
-  const cue = (i: number) => {
-    const v = vids[i];
-    busy = true;
-    const go = () => {
-      v.playbackRate = v.defaultPlaybackRate;
-      v.play().then(() => {
-        const prev = cur; cur = i; show(i);
-        window.setTimeout(() => { if (prev >= 0 && prev !== cur) vids[prev].pause(); busy = false; }, FADE * 1000);
-      }).catch(() => { busy = false; });
-    };
-    const seekThenGo = () => {
-      if (Math.abs(v.currentTime - start(v)) < 0.05) { go(); return; }
-      v.addEventListener("seeked", go, { once: true });
-      v.currentTime = start(v);
-    };
-    if (v.readyState >= 1) seekThenGo(); else v.addEventListener("loadedmetadata", seekThenGo, { once: true });
+/** film-loop.ts plays each [data-loop] while it is on screen; while the film dialog is open, hold them all
+ *  (the film has the sound and the attention), then restart the ones still on screen when it closes. */
+function holdLoops(): void {
+  if (REDUCED) return;
+  const loops = () => Array.from(document.querySelectorAll<HTMLVideoElement>("video[data-loop][data-loop-on]"));
+  const onScreen = (v: HTMLVideoElement) => {
+    const r = v.getBoundingClientRect();
+    const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    return r.height > 0 && seen / r.height >= 0.25;
   };
-
-  vids.forEach((v, i) => {
-    // hand over to the next clip a fade's length (on screen, so at this clip's speed) before this one
-    // ends, so there is never a black frame; and never play past data-end into the source's next shot
-    v.addEventListener("timeupdate", () => {
-      if (!v.duration) return;
-      const left = (end(v) - v.currentTime) / (v.playbackRate || 1);
-      // any clip, current or fading out, freezes at its end rather than run into the next shot
-      const live = visible && !document.hidden && !filmOpen();
-      if (left <= 0.02 && vids.length > 1) { v.pause(); if (i === cur && live && !busy) cue((i + 1) % vids.length); return; }
-      if (i === cur && live && !busy && left <= FADE + 0.25) cue((i + 1) % vids.length);
+  let held = false;
+  onDialog(() => {
+    const open = filmOpen();
+    if (open === held) return;
+    held = open;
+    loops().forEach((v) => {
+      if (open) v.pause();
+      else if (onScreen(v) && !document.hidden) void v.play().catch(() => {});
     });
-    v.addEventListener("ended", () => { if (i === cur && !busy) cue((i + 1) % vids.length); });
   });
-
-  const resume = () => {
-    if (!visible || document.hidden || filmOpen()) { vids.forEach((v) => v.pause()); return; }
-    if (cur < 0) { if (!busy) cue(0); return; }
-    void vids[cur].play().catch(() => {});
-  };
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((es) => { visible = es[0].isIntersecting; resume(); }, { threshold: 0.05 }).observe(root);
-  } else resume();
-  document.addEventListener("visibilitychange", resume);
-  onDialog(resume);
 }
 
 /* ───────────────────────────── how a Lab runs ───────────────────────────── */
@@ -248,10 +209,11 @@ document.addEventListener("DOMContentLoaded", () => {
   zeroCounters();
   const hired = document.querySelector<HTMLElement>("[data-hired]");
   if (hired) mountHired(hired, REDUCED);
+  const hero = document.querySelector<HTMLVideoElement>("video[data-co-hero]");
+  if (hero) mountHero(hero);
   mountLoops();
   mountFilmButtons();
-  const reel = document.querySelector<HTMLElement>("[data-co-reel]");
-  if (reel) mountReel(reel);
+  holdLoops();
   const run = document.querySelector<HTMLElement>("[data-co-run]");
   if (run) mountRun(run);
   const deck = document.querySelector<HTMLElement>("[data-co-deck]");

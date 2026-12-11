@@ -3,12 +3,12 @@
    and the faculty and university leaders who back one). Every class starts
    with sc-. Behaviour lives in ts/aud-schools.ts.
 
-   The story, top to bottom: a packed room and the promise (hero), what a
+   The story, top to bottom: the Physical AI Lab and the promise (hero), what a
    chapter brings to a campus (three loops wired into the outcomes), the
    founding chapter's growth (a field of members that blooms from 20 to 600+),
    the first five weeks (the film is the clock), what you get (the dashboard
    as one assembled scene, then the six playbooks), the chapters already on
-   the map, and the ask.
+   the map, and the ask over the Lab's packed hall.
    ======================================================================== */
 
 :root {
@@ -44,20 +44,24 @@
 .sc-more:hover svg, .sc-more:focus-visible svg { transform: translateX(4px); }
 .sc-more:focus-visible { outline: 2px solid var(--sc-hi); outline-offset: 4px; border-radius: 4px; }
 
-/* ================================================================== HERO */
-.sc-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(600px, calc(100svh - var(--nav-height, 56px))); background: #0b0b0d; }
+/* ================================================================== HERO
+   One screen under the nav. The bottom edge carries two things side by side: the scroll cue in the middle
+   and the Lab film chip on the right, centred on the same line. The content block is centred in the space
+   between the nav and the top of that chip: the bottom padding is the top padding plus the chip's band
+   (chip + its inset), so the gap over the kicker equals the gap from the actions down to the chip, and
+   the chip can't cover a word. The footage is the Physical AI Lab, cut shot to shot (hard cuts, so the
+   loop point doesn't show). */
+.sc-hero { --sc-chip-h: 86px; --sc-chip-in: clamp(1.25rem, 3.2vh, 2.1rem); --sc-pad: clamp(2rem, 5vh, 3.5rem);
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: max(560px, calc(100svh - var(--nav-height, 56px))); background: #0b0b0d; }
 .sc-hero__media { position: absolute; inset: 0; z-index: -2; }
-.sc-hero__vid { width: 100%; height: 100%; object-fit: cover; object-position: 55% 45%; display: block; transform: scale(1.06); animation: sc-drift 26s ease-in-out infinite alternate; }
-@keyframes sc-drift { from { transform: scale(1.06) translate3d(0, 0, 0); } to { transform: scale(1.12) translate3d(-1.2%, -1%, 0); } }
+.sc-hero__vid { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
 .sc-hero__scrim { position: absolute; inset: 0; z-index: -1; background:
-  radial-gradient(70% 70% at 8% 100%, rgba(var(--sc-rgb), .32), transparent 60%),
-  linear-gradient(90deg, rgba(11, 11, 13, .9) 0%, rgba(11, 11, 13, .78) 38%, rgba(11, 11, 13, .34) 70%, rgba(11, 11, 13, .4) 100%),
-  linear-gradient(0deg, #111113 0%, rgba(17, 17, 19, 0) 34%),
-  linear-gradient(180deg, rgba(17, 17, 19, .55) 0%, rgba(17, 17, 19, 0) 22%); }
-.sc-hero__in { width: min(1180px, calc(100% - 3rem)); margin: 0 auto; padding: 4rem 0 clamp(5rem, 13vh, 8.5rem); }
-.sc-tag { display: inline-flex; align-items: center; gap: .6rem; margin: 0 0 1.6rem; padding: .48rem .9rem .48rem .7rem; border-radius: 999px; border: 1px solid rgba(var(--sc-rgb), .5); background: rgba(17, 17, 19, .5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 600 .74rem/1 var(--sc-mono); letter-spacing: .16em; text-transform: uppercase; color: #e9d5ff; }
-.sc-tag__dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--sc); box-shadow: 0 0 0 4px rgba(var(--sc-rgb), .22), 0 0 14px rgba(var(--sc-rgb), .9); animation: sc-blip 2.4s ease-in-out infinite; }
-@keyframes sc-blip { 50% { box-shadow: 0 0 0 7px rgba(var(--sc-rgb), .08), 0 0 20px rgba(var(--sc-rgb), .9); } }
+  radial-gradient(60% 75% at 0% 50%, rgba(var(--sc-rgb), .2), transparent 70%),
+  linear-gradient(90deg, rgba(11, 11, 13, .9) 0%, rgba(11, 11, 13, .86) 46%, rgba(11, 11, 13, .74) 68%, rgba(11, 11, 13, .44) 100%),
+  linear-gradient(0deg, #111113 0%, rgba(17, 17, 19, .55) 14%, rgba(17, 17, 19, 0) 34%),
+  linear-gradient(180deg, rgba(17, 17, 19, .6) 0%, rgba(17, 17, 19, 0) 20%); }
+.sc-hero__in { width: min(1180px, calc(100% - 3rem)); margin: 0 auto; padding: var(--sc-pad) 0 calc(var(--sc-pad) + var(--sc-chip-h) + var(--sc-chip-in)); }
+.sc-hero__k { display: flex; width: fit-content; margin-bottom: 1.5rem; color: #d8b4fe; text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
 .sc-hero__h { margin: 0; max-width: 15.5em; font: 700 clamp(2.6rem, 5.7vw, 5.15rem)/1 var(--sc-display); letter-spacing: -.045em; color: #fff; text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
 .sc-hero__h em { font-style: normal; background: var(--sc-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -70,8 +74,8 @@ html.sc-pre .sc-hero__h.is-split { opacity: 1; animation: none; }
 .sc-hero__h.is-split em .sc-w { -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .08em; margin-bottom: -.08em; }
 @keyframes sc-word { to { opacity: 1; transform: none; filter: none; } }
 @keyframes sc-unhide { to { opacity: 1; } }
-html.sc-pre .sc-hero .sc-acts, html.sc-pre .sc-tag, html.sc-pre .sc-hero__film { opacity: 0; animation: sc-rise .9s var(--sc-ease) forwards; }
-html.sc-pre .sc-tag { animation-delay: .05s; }
+html.sc-pre .sc-hero .sc-acts, html.sc-pre .sc-hero__k, html.sc-pre .sc-hero__film { opacity: 0; animation: sc-rise .9s var(--sc-ease) forwards; }
+html.sc-pre .sc-hero__k { animation-delay: .05s; }
 html.sc-pre .sc-hero .sc-acts { animation-delay: 1.05s; }
 html.sc-pre .sc-hero__film { animation-delay: 1.4s; }
 @keyframes sc-rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
@@ -94,7 +98,7 @@ html.sc-pre .sc-hero__film { animation-delay: 1.4s; }
 .sc-talk__ic { width: 50px; height: 50px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(17, 17, 19, .4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color .3s, background-color .3s, transform .3s var(--sc-ease); }
 .sc-talk__ic svg { width: 20px; height: 20px; }
 .sc-talk__txt { display: flex; flex-direction: column; gap: .38rem; text-align: left; }
-.sc-talk__txt small { font: 500 .7rem/1 var(--sc-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(244, 244, 246, .66); }
+.sc-talk__txt small { font: 500 .7rem/1 var(--sc-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(244, 244, 246, .72); text-shadow: 0 1px 10px rgba(0, 0, 0, .7); }
 .sc-talk__txt b { display: inline-flex; align-items: center; gap: .35rem; width: fit-content; padding-bottom: 4px; font: 600 1.1rem/1 var(--sc-display); letter-spacing: -.01em; background: linear-gradient(var(--sc-hi), var(--sc-hi)) 0 100% / 30% 1.5px no-repeat; transition: background-size .45s var(--sc-ease); }
 .sc-talk__txt b svg { width: 16px; height: 16px; color: var(--sc-hi); transition: transform .3s var(--sc-ease); }
 .sc-talk:hover .sc-talk__ic, .sc-talk:focus-visible .sc-talk__ic { border-color: var(--sc-hi); background: rgba(var(--sc-rgb), .28); transform: rotate(-8deg); }
@@ -103,7 +107,7 @@ html.sc-pre .sc-hero__film { animation-delay: 1.4s; }
 .sc-talk:focus-visible { outline: 2px solid var(--sc-hi); outline-offset: 6px; border-radius: 999px; }
 
 /* ------------------------------------------------------------ hero: the Lab film, and the cue */
-.sc-hero__film { position: absolute; right: max(1.5rem, calc((100% - 1180px) / 2)); bottom: clamp(5rem, 13vh, 8.5rem); display: flex; align-items: center; gap: .95rem; padding: .55rem 1.15rem .55rem .55rem; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(17, 17, 19, .55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; text-align: left; cursor: pointer; font: inherit; transition: border-color .3s, background-color .3s, transform .3s var(--sc-ease); }
+.sc-hero__film { position: absolute; right: max(1.5rem, calc((100% - 1180px) / 2)); bottom: var(--sc-chip-in); box-sizing: border-box; height: var(--sc-chip-h); display: flex; align-items: center; gap: .95rem; padding: .55rem 1.15rem .55rem .55rem; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(17, 17, 19, .55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; text-align: left; cursor: pointer; font: inherit; transition: border-color .3s, background-color .3s, transform .3s var(--sc-ease); }
 .sc-hero__film:hover, .sc-hero__film:focus-visible { border-color: rgba(var(--sc-rgb), .8); background: rgba(30, 20, 40, .7); transform: translateY(-3px); }
 .sc-hero__film:focus-visible { outline: 2px solid var(--sc-hi); outline-offset: 3px; }
 .sc-hero__film-thumb { position: relative; width: 104px; height: 66px; flex: none; border-radius: 11px; overflow: hidden; }
@@ -116,7 +120,7 @@ html.sc-pre .sc-hero__film { animation-delay: 1.4s; }
 .sc-hero__film-txt small { font: 500 .64rem/1 var(--sc-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sc-hi); }
 .sc-hero__film-txt b { font: 600 1rem/1.15 var(--sc-display); }
 .sc-hero__film-txt i { font: 400 .72rem/1 var(--sc-mono); font-style: normal; color: rgba(244, 244, 246, .6); }
-.sc-hero__cue { position: absolute; left: 50%; bottom: 1.6rem; width: 26px; height: 42px; margin-left: -13px; border-radius: 14px; border: 1.5px solid rgba(255, 255, 255, .35); }
+.sc-hero__cue { position: absolute; left: 50%; bottom: calc(var(--sc-chip-in) + (var(--sc-chip-h) - 42px) / 2); width: 26px; height: 42px; margin-left: -13px; border-radius: 14px; border: 1.5px solid rgba(255, 255, 255, .35); }
 .sc-hero__cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: sc-cue 2s var(--sc-ease) infinite; }
 @keyframes sc-cue { 0% { opacity: 0; transform: translateY(-2px); } 30% { opacity: 1; } 80% { opacity: 0; transform: translateY(14px); } 100% { opacity: 0; } }
 
@@ -177,11 +181,10 @@ html.sc-pre .sc-hero__film { animation-delay: 1.4s; }
 .sc-meter__a, .sc-meter__b { display: flex; flex-direction: column; gap: .55rem; }
 .sc-meter__a b { font: 700 clamp(2.6rem, 4.2vw, 3.6rem)/.9 var(--sc-display); letter-spacing: -.045em; color: #22d3ee; text-shadow: 0 0 28px rgba(34, 211, 238, .35); }
 .sc-meter__b b { font: 700 clamp(3.6rem, 6.4vw, 5.5rem)/.86 var(--sc-display); letter-spacing: -.055em; background: var(--sc-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
-.sc-meter__a small, .sc-meter__b small, .sc-meter__u { font: 600 .66rem/1 var(--sc-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--sc-ink-3); }
+.sc-meter__a small, .sc-meter__b small { font: 600 .66rem/1 var(--sc-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--sc-ink-3); }
 .sc-meter__arr { align-self: flex-end; margin-bottom: calc(.66rem + .55rem + clamp(.9rem, 1.6vw, 1.3rem)); color: var(--sc-ink-3); line-height: 0; }
 .sc-meter__arr svg { width: clamp(30px, 3vw, 42px); height: auto; }
 .sc-meter__arr path { stroke-dasharray: 44; stroke-dashoffset: 0; transition: stroke-dashoffset .6s var(--sc-ease); }
-.sc-meter__u { margin-left: auto; align-self: flex-start; padding: .45rem .7rem; border-radius: 999px; border: 1px solid var(--sc-line); }
 .sc-meter__b { transition: opacity .7s var(--sc-ease), transform .8s var(--sc-ease), filter .7s var(--sc-ease); }
 /* before the bloom: twenty, and nothing after the arrow but the space it will take */
 html.sc-js .sc-grow__grid:not(.is-full) .sc-meter__b { opacity: 0; transform: translate3d(-.35em, .12em, 0); filter: blur(8px); }
@@ -219,6 +222,20 @@ html.sc-js .sc-grow__grid:not(.is-full) .sc-meter__arr path { stroke-dashoffset:
 .sc-wf .weeks-film__pill { border-color: rgba(var(--sc-rgb), .6); }
 .sc-wf .weeks-film__pill::before { color: var(--sc-hi); }
 .sc-weeks .sc-more { margin-top: 1.6rem; }
+/* beside the film the six weeks stack into one column: a rail runs down their left side with a stop at
+   each week, so they read as one sequence. The weeks the film has already passed light their stop and
+   the rail down to the next one; the week it is on gets the bright stop. Only in this stacked layout:
+   below 1141px they become a grid, and a rail through a grid would zig-zag. */
+@media (min-width: 1141px) {
+  .sc-wf .sc-wf__chaps { --rail-x: -.95rem; padding-left: 1.45rem; }
+  .sc-wf .sc-wf__chaps > li { position: relative; }
+  .sc-wf .sc-wf__chaps > li:not(:last-child)::before { content: ""; position: absolute; left: var(--rail-x); top: 50%; width: 2px; height: calc(100% + .5rem); margin-left: -1px; border-radius: 2px;
+    background: linear-gradient(180deg, var(--sc-hi), var(--sc)) 0 0 / 100% 0% no-repeat, rgba(255, 255, 255, .1); transition: background-size .6s var(--sc-ease); }
+  .sc-wf .sc-wf__chaps > li::after { content: ""; position: absolute; left: var(--rail-x); top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; box-sizing: border-box; background: #111113; border: 1.5px solid rgba(255, 255, 255, .28); transition: background-color .4s, border-color .4s, box-shadow .4s; }
+  .sc-wf .sc-wf__chaps > li:has(~ li > .is-open)::before, .sc-wf.is-arc .sc-wf__chaps > li::before { background-size: 100% 100%; }
+  .sc-wf .sc-wf__chaps > li:has(~ li > .is-open)::after, .sc-wf.is-arc .sc-wf__chaps > li::after { background-color: var(--sc); border-color: var(--sc); }
+  .sc-wf .sc-wf__chaps > li:has(> .is-open)::after { background-color: #fff; border-color: var(--sc-hi); box-shadow: 0 0 0 4px rgba(var(--sc-rgb), .25), 0 0 14px rgba(var(--sc-rgb), .9); }
+}
 
 /* ================================================== 4 · WHAT YOU GET */
 .sc-desk { --k: 1; position: relative; height: calc(610px * var(--k)); margin-top: .5rem; }
@@ -242,7 +259,6 @@ html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 0; transform: translate(var
 .sc-piece--req { --r: 2deg; --fx: 90px; --fy: -30px; --fr: 10deg; --fl: 7.5s; right: 0; top: 0; width: 33.5%; z-index: 2; }
 .sc-piece--run { --r: -1.5deg; --fx: 80px; --fy: 70px; --fr: -8deg; --fl: 9s; right: 1.5%; bottom: 0; width: 33.5%; z-index: 3; }
 .sc-piece__tag { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 .65rem; padding: .4rem .7rem; border-radius: 999px; border: 1px solid rgba(var(--sc-rgb), .45); background: #16151b; font: 600 .68rem/1 var(--sc-mono); letter-spacing: .14em; text-transform: uppercase; color: #ede4ff; white-space: nowrap; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .8); }
-.sc-piece__tag b { color: var(--sc-hi); font-weight: 700; }
 .sc-piece__body { border-radius: .9rem; }
 .sc-desk .site-mock { box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(var(--sc-rgb), .25); }
 .sc-desk .site-mock__body { background: radial-gradient(ellipse 80% 50% at 20% 10%, rgba(var(--sc-rgb), .25), transparent 60%), #0a0a0c; }
@@ -290,7 +306,9 @@ html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 0; transform: translate(var
 .sc-spread .sc-head--split .sc-more { margin-top: 1rem; }
 .sc-map { position: relative; max-width: 1060px; margin: -.5rem auto 0; }
 .sc-map__svg { display: block; width: 100%; height: auto; overflow: visible; }
-.sc-map__svg:empty { display: none; } /* no script, no map: the heading and link still say it */
+/* no script, no map: the heading and link still say it. With script, the empty frame keeps the map's
+   space while the land and the live chapter list load, so nothing below jumps when it draws */
+html:not(.sc-js) .sc-map__svg:empty { display: none; }
 .sc-land { fill: rgba(255, 255, 255, .16); }
 .sc-arc { fill: none; stroke-width: 1.8; stroke-linecap: round; opacity: .9; }
 .sc-pin__halo { fill: rgba(var(--sc-rgb), .25); transform-box: fill-box; transform-origin: center; }
@@ -306,12 +324,17 @@ html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 0; transform: translate(var
 
 /* ================================================== CLOSE */
 .sc-close { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-height: clamp(540px, 76vh, 760px); margin-top: clamp(2rem, 4vw, 3rem); padding: 5rem 0; text-align: center; }
-.sc-close__media { position: absolute; inset: 0; z-index: -2; }
-.sc-close__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc-close__media { position: absolute; inset: 0; z-index: -2; background: #0b0b0d; }
+.sc-close__media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 1.2s var(--sc-ease); }
+/* the close plays the hero's footage from its audience shots on (ts: data-sc-seg); it has no poster, so it
+   stays dark until the first of those frames is ready instead of flashing the hero's opening whiteboard */
+html.sc-js .sc-close__media video:not(.is-ready) { opacity: 0; }
+/* the edge fades sit on top of the glow, so the section melts into the page at both edges instead of
+   ending on a purple seam */
 .sc-close::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(180deg, #111113 0%, rgba(17, 17, 19, 0) 22%, rgba(17, 17, 19, 0) 72%, #111113 100%),
   radial-gradient(60% 70% at 50% 55%, rgba(17, 17, 19, .55), rgba(17, 17, 19, .9) 100%),
-  radial-gradient(50% 50% at 50% 100%, rgba(var(--sc-rgb), .3), transparent 70%),
-  linear-gradient(180deg, #111113 0%, rgba(17, 17, 19, 0) 22%, rgba(17, 17, 19, 0) 78%, #111113 100%); }
+  radial-gradient(50% 50% at 50% 88%, rgba(var(--sc-rgb), .3), transparent 70%); }
 .sc-close::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(42% 40% at 50% 48%, rgba(12, 12, 16, .5), rgba(12, 12, 16, 0) 100%); }
 .sc-close__in { width: min(900px, calc(100% - 3rem)); }
 .sc-close__h { margin: 0; font: 700 clamp(2.8rem, 7vw, 5.6rem)/.98 var(--sc-display); letter-spacing: -.05em; color: #fff; text-wrap: balance; text-shadow: 0 4px 40px rgba(0, 0, 0, .5); }
@@ -355,9 +378,10 @@ html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 0; transform: translate(var
   .sc-wf .week--chap .week__k { width: auto; white-space: nowrap; }
 }
 @media (max-width: 1000px) {
-  /* the Lab film card leaves the CTA row's line and sits under it, so it can never cover "Talk with us" */
-  .sc-hero__film { position: relative; right: auto; bottom: auto; align-self: flex-start; margin: -3rem 0 3rem max(1.5rem, calc((100% - 1180px) / 2)); }
-  .sc-hero__in { padding-bottom: 4.5rem; }
+  /* no room beside the content: the Lab film chip joins the stack under the two actions, and the whole
+     stack (kicker to chip) is what gets centred, with the same space above and below it */
+  .sc-hero__in { padding: 2.75rem 0 0; }
+  .sc-hero__film { position: relative; right: auto; bottom: auto; align-self: flex-start; margin: 2.1rem 0 2.75rem max(1.5rem, calc((100% - 1180px) / 2)); }
   .sc-hero__cue { display: none; }
 }
 @media (max-width: 900px) {
@@ -383,6 +407,13 @@ html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 0; transform: translate(var
   .sc-desk__glow { inset: 0 -1.5rem; }
 }
 @media (max-width: 700px) {
+  /* the hero copy spans the whole width here, so the footage sits under all of it: an even, darker veil
+     keeps the slides and signs in the Lab shots from reading through the headline */
+  .sc-hero__scrim { background:
+    radial-gradient(90% 50% at 0% 60%, rgba(var(--sc-rgb), .2), transparent 70%),
+    linear-gradient(90deg, rgba(11, 11, 13, .86) 0%, rgba(11, 11, 13, .76) 100%),
+    linear-gradient(0deg, #111113 0%, rgba(17, 17, 19, 0) 26%),
+    linear-gradient(180deg, rgba(17, 17, 19, .5) 0%, rgba(17, 17, 19, 0) 18%); }
   /* the three pictures become a swipe row, and one line drops from it into the outcomes */
   .sc-web { gap: 2.6rem; }
   .sc-pills { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1.5rem; padding: 0 1.5rem .3rem; scroll-padding-inline: 1.5rem; scrollbar-width: none; }
@@ -409,7 +440,6 @@ html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 0; transform: translate(var
   .sc-meter__a, .sc-meter__b { gap: .4rem; }
   .sc-meter__arr { margin-bottom: calc(.66rem + .4rem + .75rem); }
   .sc-meter__arr svg { width: 26px; }
-  .sc-meter__u { padding: .35rem .55rem; font-size: .58rem; }
   .sc-dots { margin: .8rem 0 .6rem; }
   .sc-stage { grid-template-columns: 40% minmax(0, 1fr); border-radius: 16px; }
   .sc-stage__media { min-height: 118px; }
@@ -419,8 +449,7 @@ html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 0; transform: translate(var
   .sc-stage__d { font-size: .86rem; line-height: 1.35; }
   /* the map bleeds to the screen edges */
   .sc-map { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); max-width: none; }
-  /* the close: keep the clip's own screen out from behind the copy, and calm the field under it */
-  .sc-close__media video { object-position: 86% 50%; }
+  /* the close: calm the field under the copy */
   .sc-close::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 46% at 50% 50%, rgba(12, 12, 16, .8), rgba(12, 12, 16, 0) 100%); }
 }
 @media (max-width: 480px) {
@@ -429,6 +458,7 @@ html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 0; transform: translate(var
   .sc-acts { gap: 1.3rem; }
   .sc-go { height: 58px; }
   .sc-hero__film { margin-left: 1.25rem; margin-right: 1.25rem; }
+  .sc-hero__k { margin-bottom: 1.15rem; }
   .sc-pills { margin: 0 -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; grid-auto-columns: 80%; }
   .sc-out__big b { font-size: 4.4rem; }
   .sc-out__stat b { font-size: 2.3rem; }
@@ -438,14 +468,14 @@ html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 0; transform: translate(var
 
 /* ================================================== REDUCED MOTION: the end state, still */
 @media (prefers-reduced-motion: reduce) {
-  .sc-hero__vid { animation: none; transform: none; }
-  html.sc-pre .sc-hero__h, html.sc-pre .sc-hero .sc-acts, html.sc-pre .sc-tag, html.sc-pre .sc-hero__film { opacity: 1; animation: none; }
+  html.sc-pre .sc-hero__h, html.sc-pre .sc-hero .sc-acts, html.sc-pre .sc-hero__k, html.sc-pre .sc-hero__film { opacity: 1; animation: none; }
   .sc-hero__h.is-split .sc-w { opacity: 1; transform: none; filter: none; animation: none; }
-  .sc-tag__dot, .sc-hero__cue span, .sc-map.is-on .sc-pin__halo, .sc-pill__media--still { animation: none; }
+  .sc-hero__cue span, .sc-map.is-on .sc-pin__halo, .sc-pill__media--still { animation: none; }
   .sc-desk.is-in .sc-piece { animation: none; }
   html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 1; transform: rotate(var(--r, 0deg)); }
   .sc-piece, .sc-stage, .sc-go, .sc-go::before, .sc-talk__ic, .sc-book, .sc-book img, .sc-door, .sc-door__media, .sc-door__go, .sc-door__bar, .sc-pill, .sc-pill::after, .sc-pill__media, .sc-meter__b, .sc-meter__arr path, .sc-stage { transition: none; }
   .sc-go:hover .sc-go__arr svg { animation: none; }
+  .sc-wf .sc-wf__chaps > li::before, .sc-wf .sc-wf__chaps > li::after { transition: none; }
   .sc-pill:hover, .sc-door:hover, .sc-door:focus-visible { transform: none; }
   html.sc-js .sc-grow__grid:not(.is-full) .sc-meter__b { opacity: 1; transform: none; filter: none; }
   html.sc-js .sc-grow__grid:not(.is-full) .sc-meter__arr path { stroke-dashoffset: 0; }

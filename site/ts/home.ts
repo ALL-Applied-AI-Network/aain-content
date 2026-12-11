@@ -1,6 +1,7 @@
 /**
  * home.ts — the landing page as one story.
- * Mounts the hero mark (untouched), the pipeline tabs, the reveals, the counters, and the effects (the deck, the rail, tilt).
+ * Mounts the hero mark (untouched), the typed hero title and its doors, the reveals, the two impact numbers,
+ * the How it works line, the Where it's going map, and the effects (the rail, tilt).
  */
 import { mountFx } from "./fx";
 import { storiesByDate, fmtDate } from "./stories";
@@ -9,6 +10,7 @@ import { mountSequencer } from "./sequence";
 import { mountTour } from "./tour";
 import { mountLoops, mountFilmButtons } from "./film-loop";
 import { mountHeroWords } from "./hero-words";
+import { mountGoing } from "./home-going";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -29,26 +31,85 @@ function initReveal(): void {
   els.forEach((el) => io.observe(el));
 }
 
-/** Count-up for any element with data-count (prefix/suffix kept from its text). */
+/** Count-up for the impact numbers. The page carries the real figures (no-JS, crawlers and reduced motion
+ *  read them as they are); with motion they start from zero and count up as they come into view.
+ *  data-count="38" on "+38%" keeps the text around the number; data-count-range="5,10" counts both ends. */
 function initCounters(): void {
-  const els = document.querySelectorAll<HTMLElement>("[data-count]");
-  if (!els.length || !("IntersectionObserver" in window)) return;
+  const els = Array.from(document.querySelectorAll<HTMLElement>("[data-count], [data-count-range]"));
+  if (!els.length || REDUCED || !("IntersectionObserver" in window)) return;
+  type Run = (k: number) => string;
+  const runs = new Map<HTMLElement, Run>();
+  els.forEach((el) => {
+    const text = el.textContent || "";
+    if (el.dataset.countRange) {
+      const [a, b] = el.dataset.countRange.split(",").map(Number);
+      const dash = text.match(/[^\d]+/)?.[0] ?? "\u2013";
+      runs.set(el, (k) => `${Math.round(a * k)}${dash}${Math.round(b * k)}`);
+    } else {
+      const target = parseFloat(el.dataset.count || "0");
+      const m = text.match(/^([^\d]*)(\d[\d,.]*)(.*)$/); const pre = m ? m[1] : "", suf = m ? m[3] : "";
+      runs.set(el, (k) => pre + Math.round(target * k).toLocaleString() + suf);
+    }
+    el.textContent = runs.get(el)!(0);
+  });
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       const el = e.target as HTMLElement; io.unobserve(el);
-      const target = parseFloat(el.dataset.count || "0"); const text = el.textContent || "";
-      const m = text.match(/^([^\d]*)(\d[\d,\.]*)(.*)$/); const pre = m ? m[1] : "", suf = m ? m[3] : "";
-      const t0 = performance.now(), dur = 1100;
+      const run = runs.get(el)!; const t0 = performance.now(), dur = 1300;
       const tick = (now: number) => {
         const p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 3);
-        el.textContent = pre + Math.round(target * k).toLocaleString() + suf;
+        el.textContent = run(k);
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     }
   }, { threshold: 0.6 });
   els.forEach((el) => io.observe(el));
+}
+
+/** How it works: one line runs through the three numbered steps and draws itself as the steps scroll into
+ *  view; each step's node lights when the line reaches it. Across on wide screens, down the left on phones.
+ *  Reduced motion: drawn and lit from the start. */
+function initSteps(): void {
+  const root = document.querySelector<HTMLElement>("[data-hw-steps]");
+  if (!root) return;
+  const steps = Array.from(root.querySelectorAll<HTMLElement>(".hw-step"));
+  const nodes = steps.map((s) => s.querySelector<HTMLElement>(".hw-step__node"));
+  if (steps.length < 2 || nodes.some((n) => !n)) return;
+  let vertical = false, len = 1, y0 = 0, stops: number[] = [];
+  const layout = () => {
+    const r = root.getBoundingClientRect();
+    const c = nodes.map((n) => { const b = n!.getBoundingClientRect(); return { x: b.left + b.width / 2 - r.left, y: b.top + b.height / 2 - r.top }; });
+    vertical = Math.abs(c[1].x - c[0].x) < 4;
+    root.classList.toggle("is-v", vertical);
+    const last = c[c.length - 1];
+    len = Math.max(1, vertical ? last.y - c[0].y : last.x - c[0].x);
+    y0 = c[0].y;
+    root.style.setProperty("--x0", `${c[0].x.toFixed(1)}px`);
+    root.style.setProperty("--y0", `${c[0].y.toFixed(1)}px`);
+    root.style.setProperty("--len", `${len.toFixed(1)}px`);
+    stops = c.map((q) => (vertical ? q.y - c[0].y : q.x - c[0].x) / len);
+  };
+  const progress = () => {
+    if (REDUCED) return 1;
+    const r = root.getBoundingClientRect(), vh = innerHeight;
+    // across: drawn while the row rises from near the bottom of the screen to a third of the way down;
+    // down: the line keeps pace with the reader, filled to 60% of the screen's height
+    return vertical ? Math.max(0, Math.min(1, (vh * 0.6 - (r.top + y0)) / len)) : Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.52)));
+  };
+  const paint = () => {
+    const p = progress();
+    root.style.setProperty("--p", p.toFixed(4));
+    steps.forEach((s, i) => s.classList.toggle("is-on", p > 0.001 && p >= stops[i] - 0.002));
+  };
+  layout(); paint();
+  root.classList.add("is-ready");
+  let raf = 0;
+  const frame = () => { raf = 0; paint(); };
+  window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
+  if (typeof ResizeObserver === "function") new ResizeObserver(() => { layout(); paint(); }).observe(root);
+  else window.addEventListener("resize", () => { layout(); paint(); });
 }
 
 /** The pipeline: one step open at a time, sequencing until someone clicks. Shared sequencer; the only extra
@@ -121,6 +182,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroMark();
   initReveal();
   initCounters();
+  initSteps();
+  mountGoing();
   initPipeline();
   mountTour();
   mountLoops();

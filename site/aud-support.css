@@ -77,26 +77,30 @@
 .su-btn--glass:hover .su-btn__label, .su-btn--glass:hover .su-btn__well,
 .su-btn--glass:focus-visible .su-btn__label, .su-btn--glass:focus-visible .su-btn__well { color: #111113; }
 
-/* ================================================================ HERO */
+/* ================================================================ HERO
+   The hero fills the screen under the fixed nav (body already pads the nav's height). Two rows: the headline and
+   buttons centred in the first, the reel along the foot in the second, so the gap above the copy matches the gap
+   between the copy and the reel at any height. */
 .su-hero {
   position: relative; isolation: isolate; overflow: hidden;
-  display: flex; align-items: flex-end;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto;
   min-height: max(36rem, calc(100svh - var(--nav-height, 56px)));
   background: #0b0b0d;
 }
-.su-hero__video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.su-hero__video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* the footage is mostly bright snow: an even dim, a deep left edge under the copy, and a dark foot for the reel */
 .su-hero__scrim {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(0deg, #111113 0%, rgba(17, 17, 19, .9) 16%, rgba(17, 17, 19, .5) 42%, rgba(17, 17, 19, 0) 68%),
-    linear-gradient(90deg, rgba(17, 17, 19, .72) 0%, rgba(17, 17, 19, .3) 42%, rgba(17, 17, 19, 0) 66%),
-    linear-gradient(180deg, rgba(17, 17, 19, .45) 0%, rgba(17, 17, 19, 0) 18%);
+    linear-gradient(0deg, #111113 0%, rgba(17, 17, 19, .88) 13%, rgba(17, 17, 19, .35) 32%, rgba(17, 17, 19, 0) 48%),
+    linear-gradient(90deg, rgba(12, 12, 14, .8) 0%, rgba(12, 12, 14, .62) 38%, rgba(12, 12, 14, .12) 72%, rgba(12, 12, 14, 0) 100%),
+    rgba(12, 12, 14, .22);
 }
-.su-hero__inner { position: relative; padding: 0 0 clamp(3rem, 9vh, 6.5rem); }
+.su-hero__inner { align-self: center; padding: clamp(1.5rem, 4vh, 3rem) 0; }
 .su-hero__t {
-  max-width: 14ch; margin: 0 0 clamp(2.5rem, 5vh, 3.4rem); color: #fff; text-wrap: balance;
+  max-width: 14ch; margin: 0 0 clamp(2rem, 4.5vh, 3rem); color: #fff; text-wrap: balance;
   font: 700 clamp(2.7rem, 6.3vw, 5.7rem)/.98 var(--su-display); letter-spacing: -.038em;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, .35);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .45);
   /* hidden until the words are split, with a failsafe in case the script never arrives */
   opacity: 0; animation: su-show 0s linear 1.4s forwards;
 }
@@ -116,27 +120,35 @@
 @keyframes su-rise { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .su-hero__actions { opacity: 1; translate: none; animation: none; } }
 
-/* the caption names the place in the clip: bottom right beside the buttons on a wide screen,
-   one line under them from tablet down (it never sits on top of a button) */
-.su-hero__cap {
-  position: absolute; right: 0; bottom: clamp(3rem, 9vh, 6.5rem);
-  display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; row-gap: .35rem; max-width: 17rem; margin: 0;
-  font: 400 .86rem/1.45 var(--su-body); color: var(--su-ink-2);
+/* the reel: the four projects in the footage, in the spotlight's order and numbering. The one on screen is lit and
+   its line fills through the shot; each item opens that project's story below. */
+.su-reel {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem;
+  padding-bottom: clamp(1.6rem, 4.5vh, 2.8rem);
   opacity: 0; animation: su-rise .9s var(--su-ease) 1.3s forwards;
 }
-.su-hero__cap b { grid-column: 2; font: 500 .68rem/1 var(--su-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--su-ink); }
-.su-hero__cap span:last-child { grid-column: 2; }
-.su-hero__live { grid-row: 1; align-self: center; width: .45rem; height: .45rem; border-radius: 50%; background: var(--su-amber); box-shadow: 0 0 10px rgba(var(--su-amber-rgb), .9); }
-@media (prefers-reduced-motion: reduce) { .su-hero__cap { opacity: 1; animation: none; } }
-@media (max-width: 960px) {
-  .su-hero__cap { position: static; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .55rem; max-width: 34rem; margin-top: 1.5rem; font-size: .84rem; }
-  .su-hero__cap b, .su-hero__cap span:last-child { grid-column: auto; }
-  .su-hero__live { align-self: center; }
+@media (prefers-reduced-motion: reduce) { .su-reel { opacity: 1; animation: none; } }
+.su-reel__i, .su-reel__i:hover, .su-reel__i:focus-visible {
+  position: relative; display: flex; flex-direction: column; gap: .5rem; padding-top: 1rem;
+  color: var(--su-ink); text-decoration: none;
 }
+.su-reel__i { opacity: .5; transition: opacity .45s var(--su-ease); }
+.su-reel__i:hover, .su-reel__i:focus-visible { opacity: .85; }
+.su-reel__i.is-on { opacity: 1; }
+.su-reel__i:focus-visible { outline: 2px solid var(--su-gold); outline-offset: 4px; border-radius: 4px; }
+/* the track, and the fill for the shot that is playing */
+.su-reel__i::before, .su-reel__i::after { content: ""; position: absolute; top: 0; left: 0; height: 2px; border-radius: 2px; }
+.su-reel__i::before { right: 0; background: rgba(255, 255, 255, .22); }
+.su-reel__i::after { width: calc(var(--p, 0) * 100%); background: var(--su-amber); box-shadow: 0 0 10px rgba(var(--su-amber-rgb), .6); opacity: 0; transition: opacity .3s; }
+.su-reel__i.is-on::after { opacity: 1; }
+.su-reel__k { display: flex; align-items: baseline; gap: .6rem; font: 500 .68rem/1 var(--su-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--su-ink-2); }
+.su-reel__k b { font-weight: 600; letter-spacing: .12em; color: var(--su-gold); }
+.su-reel__t { font: 500 .98rem/1.35 var(--su-body); color: #fff; text-wrap: balance; text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
 
 /* ================================================================ 1 · THE SPOTLIGHT */
 .su-made { padding-bottom: clamp(3rem, 6vw, 5rem); }
-.su-spot { display: flex; gap: .75rem; height: clamp(440px, 40vw, 580px); margin-top: clamp(2rem, 4vw, 3rem); }
+/* seven cards: the open one takes about 60% of the row, the closed ones keep room for their number and side label */
+.su-spot { display: flex; gap: .75rem; height: clamp(440px, 38vw, 560px); margin-top: clamp(2rem, 4vw, 3rem); }
 .su-card {
   --c: var(--su-amber);
   position: relative; isolation: isolate; overflow: hidden; flex: 1 1 0; min-width: 0;
@@ -144,7 +156,7 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
   transition: flex-grow .8s var(--su-swing), box-shadow .5s;
 }
-.su-card.is-open { flex-grow: 4.4; cursor: default; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 80px -40px rgba(0, 0, 0, .9); }
+.su-card.is-open { flex-grow: 9; cursor: default; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 80px -40px rgba(0, 0, 0, .9); }
 .su-card__media {
   position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
   object-position: var(--pc, 50% 50%);
@@ -156,7 +168,7 @@
 .su-card:not(.is-open):hover .su-card__media { filter: saturate(.85) brightness(.8); }
 .su-card__shade {
   position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(0deg, rgba(10, 10, 12, .96) 0%, rgba(10, 10, 12, .72) 30%, rgba(10, 10, 12, .1) 62%, rgba(10, 10, 12, .1) 84%, rgba(10, 10, 12, .55) 100%);
+  background: linear-gradient(0deg, rgba(10, 10, 12, .96) 0%, rgba(10, 10, 12, .8) 30%, rgba(10, 10, 12, .38) 50%, rgba(10, 10, 12, .1) 64%, rgba(10, 10, 12, .1) 84%, rgba(10, 10, 12, .55) 100%);
 }
 .su-card__n { position: absolute; top: 1.15rem; left: 1.25rem; font: 600 .76rem/1 var(--su-mono); letter-spacing: .16em; color: var(--su-gold); text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
 .su-card__vt {
@@ -297,19 +309,21 @@
 
 /* the sequence, when the script is running: home → the two arcs → the coasts → the other chapters pop in, nearest first.
    A dot that arrives late (the feed is slow) gets its own short delay from the script. */
-.su-map.is-live .su-map__dots circle { opacity: 0; transform: scale(0); transition: opacity .4s, transform .55s cubic-bezier(.3, 1.6, .5, 1); transition-delay: var(--dl, calc(2.1s + var(--d) * .9s)); }
+.su-map.is-live .su-map__dots circle { opacity: 0; transform: scale(0); }
 .su-map.is-live .su-map__dots circle.is-pre { opacity: 0 !important; transform: scale(0) !important; transition: none !important; }
-.su-map.is-live .su-map__arc { stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1.15s var(--su-swing) .95s, opacity 0s .95s; }
-.su-map.is-live .su-map__pin--w, .su-map.is-live .su-map__pin--e { transform: scale(0); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1) 1.95s; }
-.su-map.is-live .su-map__pin--home, .su-map.is-live .su-map__halo { opacity: 0; transition: opacity .6s .2s; }
-.su-map.is-live .su-map__lbl, .su-map.is-live .su-key { opacity: 0; translate: 0 6px; transition: opacity .6s, translate .6s var(--su-ease); }
-.su-map.is-live .su-map__lbl--home, .su-map.is-live .su-key--home { transition-delay: .45s; }
-.su-map.is-live .su-map__lbl--w, .su-map.is-live .su-map__lbl--e, .su-map.is-live .su-key--now { transition-delay: 2.05s; }
-.su-map.is-live.is-on .su-map__dots circle { opacity: 1; transform: scale(1); }
-.su-map.is-live.is-on .su-map__arc { stroke-dashoffset: 0; opacity: 1; }
-.su-map.is-live.is-on .su-map__pin--w, .su-map.is-live.is-on .su-map__pin--e { transform: scale(1); }
-.su-map.is-live.is-on .su-map__pin--home, .su-map.is-live.is-on .su-map__halo { opacity: 1; }
-.su-map.is-live.is-on .su-map__lbl, .su-map.is-live.is-on .su-key { opacity: 1; translate: 0 0; }
+.su-map.is-live .su-map__arc { stroke-dashoffset: 1; opacity: 0; }
+.su-map.is-live .su-map__pin--w, .su-map.is-live .su-map__pin--e { transform: scale(0); }
+.su-map.is-live .su-map__pin--home, .su-map.is-live .su-map__halo { opacity: 0; }
+.su-map.is-live .su-map__lbl, .su-map.is-live .su-key { opacity: 0; translate: 0 6px; }
+/* the timings belong to the way in only: the hidden state lands at once when the script starts, so a reader who
+   reaches the map in the first seconds never sees the coasts lit, fading out, then lighting again */
+.su-map.is-live.is-on .su-map__dots circle { opacity: 1; transform: scale(1); transition: opacity .4s, transform .55s cubic-bezier(.3, 1.6, .5, 1); transition-delay: var(--dl, calc(2.1s + var(--d) * .9s)); }
+.su-map.is-live.is-on .su-map__arc { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 1.15s var(--su-swing) .95s, opacity 0s .95s; }
+.su-map.is-live.is-on .su-map__pin--w, .su-map.is-live.is-on .su-map__pin--e { transform: scale(1); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1) 1.95s; }
+.su-map.is-live.is-on .su-map__pin--home, .su-map.is-live.is-on .su-map__halo { opacity: 1; transition: opacity .6s .2s; }
+.su-map.is-live.is-on .su-map__lbl, .su-map.is-live.is-on .su-key { opacity: 1; translate: 0 0; transition: opacity .6s, translate .6s var(--su-ease); }
+.su-map.is-live.is-on .su-map__lbl--home, .su-map.is-live.is-on .su-key--home { transition-delay: .45s; }
+.su-map.is-live.is-on .su-map__lbl--w, .su-map.is-live.is-on .su-map__lbl--e, .su-map.is-live.is-on .su-key--now { transition-delay: 2.05s; }
 .su-map.is-on .su-map__ring { animation: su-ring 2.6s var(--su-ease) infinite; }
 @keyframes su-ring { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .su-map.is-on .su-map__ring { animation: none; opacity: 0; } }
@@ -557,11 +571,10 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
 }
 .su-close__grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
 .su-close__copy .su-actions { margin-top: 2.2rem; }
-.su-close__mail { margin: 1.4rem 0 0; font: 400 .95rem/1.5 var(--su-body); color: var(--su-ink-3); }
-.su-close__mail a { color: var(--su-ink); text-decoration: underline; text-decoration-color: rgba(var(--su-amber-rgb), .6); text-underline-offset: 4px; }
-.su-close__mail a:hover { color: var(--su-gold); }
+.su-close__copy .su-lede a { color: var(--su-ink); text-decoration: underline; text-decoration-color: rgba(var(--su-amber-rgb), .6); text-underline-offset: 4px; }
+.su-close__copy .su-lede a:hover { color: var(--su-gold); }
 
-/* the whole mock is a mailto link with this page in it: the pulsing Send button does what it says */
+/* the whole mock is the mailto link to hello@: the pulsing Send button does what it says */
 .su-mail {
   position: relative; display: block; padding-bottom: 1.2rem; border-radius: 18px; overflow: hidden; color: var(--su-ink); text-decoration: none; cursor: pointer;
   background: linear-gradient(180deg, #1d1d22, #151518);
@@ -588,14 +601,6 @@ html.js-rv .su-mail.rv.in:hover, .su-mail:hover { transform: perspective(1400px)
 .su-mail__caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -.18em; background: var(--su-amber); animation: su-caret 1s steps(1) infinite; }
 @keyframes su-caret { 50% { opacity: 0; } }
 .su-mail.is-sent .su-mail__caret { display: none; }
-.su-mail__card {
-  display: grid; grid-template-columns: 42% 1fr; align-items: center; margin: 0 1.2rem; border-radius: 12px; overflow: hidden;
-  background: #111113; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
-}
-.su-mail__card img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
-.su-mail__card > span { display: flex; flex-direction: column; gap: .4rem; padding: .7rem 1rem; }
-.su-mail__card b { font: 600 .9rem/1.25 var(--su-display); color: var(--su-ink); }
-.su-mail__card > span > span { font: 500 .7rem/1 var(--su-mono); letter-spacing: .06em; color: #8e8e9a; }
 .su-mail__send { display: flex; justify-content: flex-end; margin: 1rem 1.2rem 0; }
 .su-mail__sendb {
   display: inline-flex; align-items: center; gap: .5rem; height: 2.3rem; padding: 0 1rem 0 1.1rem; border-radius: 9px;
@@ -605,9 +610,7 @@ html.js-rv .su-mail.rv.in:hover, .su-mail:hover { transform: perspective(1400px)
 .su-mail__sendb svg { transition: transform .4s var(--su-ease); }
 .su-mail:hover .su-mail__sendb, .su-mail:focus-visible .su-mail__sendb { background: var(--su-gold); }
 .su-mail:hover .su-mail__sendb svg, .su-mail:focus-visible .su-mail__sendb svg { transform: translate(2px, -2px); }
-.su-mail.is-live .su-mail__card { opacity: 0; translate: 0 18px; scale: .97; transition: opacity .6s, translate .7s var(--su-ease), scale .7s var(--su-ease); }
 .su-mail.is-live .su-mail__send { opacity: .35; transition: opacity .5s .5s; }
-.su-mail.is-live.is-sent .su-mail__card { opacity: 1; translate: 0 0; scale: 1; }
 .su-mail.is-live.is-sent .su-mail__send { opacity: 1; }
 .su-mail.is-sent .su-mail__sendb { animation: su-nudge 2.8s var(--su-ease) 1.2s infinite; }
 @keyframes su-nudge { 0%, 70%, 100% { box-shadow: 0 0 0 0 rgba(var(--su-amber-rgb), .55); } 85% { box-shadow: 0 0 0 10px rgba(var(--su-amber-rgb), 0); } }
@@ -636,15 +639,18 @@ html.js-rv .su-mail.rv.in:hover, .su-mail:hover { transform: perspective(1400px)
 }
 @media (max-width: 700px) {
   .su-hero { min-height: max(34rem, calc(100svh - var(--nav-height, 56px))); }
-  /* the ice edge on the left, the student in the RESEARCHER hoodie walks into the middle of the frame */
-  .su-hero__video { object-position: 56% 30%; }
+  /* a narrow window on a wide clip: the middle of the frame, where every shot keeps its subject */
+  .su-hero__video { object-position: 50% 50%; }
   .su-hero__scrim {
     background:
-      linear-gradient(0deg, #111113 0%, rgba(17, 17, 19, .92) 26%, rgba(17, 17, 19, .9) 45%, rgba(17, 17, 19, .5) 60%, rgba(17, 17, 19, 0) 80%),
-      linear-gradient(180deg, rgba(17, 17, 19, .5) 0%, rgba(17, 17, 19, 0) 20%);
+      linear-gradient(0deg, #111113 0%, rgba(17, 17, 19, .9) 22%, rgba(17, 17, 19, .45) 40%, rgba(17, 17, 19, .4) 100%),
+      rgba(12, 12, 14, .25);
   }
-  .su-hero__inner { padding-bottom: 2.4rem; }
-  .su-hero__t { margin-bottom: 2rem; }
+  .su-hero__t { margin-bottom: 1.8rem; }
+  .su-reel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; padding-bottom: 1.6rem; }
+  .su-reel__i { padding-top: .8rem; gap: .4rem; }
+  .su-reel__k { font-size: .62rem; letter-spacing: .14em; }
+  .su-reel__t { font-size: .84rem; line-height: 1.3; }
   .su-btn { height: 3.4rem; font-size: .98rem; }
   .su-hero__actions .su-btn { width: 100%; justify-content: space-between; }
   .su-map__lbl { font-size: .74rem; }
@@ -658,6 +664,5 @@ html.js-rv .su-mail.rv.in:hover, .su-mail:hover { transform: perspective(1400px)
   .su-close__copy .su-actions .su-btn { width: 100%; justify-content: space-between; }
   .su-mail__row { grid-template-columns: 4rem 1fr; padding-inline: 1rem; }
   .su-mail__text { padding-inline: 1rem; }
-  .su-mail__card { grid-template-columns: 1fr; margin-inline: 1rem; }
   .su-mail__send { margin-inline: 1rem; }
 }

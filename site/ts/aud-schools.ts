@@ -5,6 +5,7 @@
  * the five-weeks film from weeks-film.ts. This file adds what is particular to the page:
  *
  *   • the hero headline, arriving a word at a time (the em words each carry their slice of the gradient)
+ *   • the hero's Lab footage, looped past the one shot whose screen names a student team
  *   • the three campus pictures, wired down into the outcomes panel by lines that draw themselves
  *   • the founding chapter's growth: a field of 600 members. It shows only the two counts we have,
  *     20 in 2020 and 600+ now: twenty lit, then one bloom to all 600 when it comes into view
@@ -12,6 +13,7 @@
  *     growth figures that aren't the page's, so it is never shown; on phones a week opens it full screen
  *   • the dashboard scene, assembling itself when it scrolls in, and scaled as one piece on narrower screens
  *   • the map: live chapters from the dashboard's public endpoint, each wired back to the founding chapter
+ *   • the close: the hero's Lab footage again, held to its audience shots (one file, looped by hand)
  *
  * Every piece shows its end state under prefers-reduced-motion, and the page reads in full without JS.
  */
@@ -315,10 +317,12 @@ async function mountMap(): Promise<void> {
     fetch("./public/world-110m.json").then((r) => r.json() as Promise<Topology>).catch(() => null),
     liveSchools(),
   ]);
-  if (!topo) return;
+  // the frame holds the map's space while this loads (aud-schools.css); with no land to draw, give it back
+  const giveUp = () => { svg.style.display = "none"; };
+  if (!topo) { giveUp(); return; }
   const countries = feature(topo, topo.objects.countries as GeometryCollection) as unknown as GeoJSON.FeatureCollection;
   const usa = countries.features.find((f) => String(f.id) === "840");
-  if (!usa || usa.geometry.type !== "MultiPolygon") return;
+  if (!usa || usa.geometry.type !== "MultiPolygon") { giveUp(); return; }
   // the lower 48 only: Alaska and Hawaii would shrink the map, and no chapter is there yet
   const lower48: GeoJSON.Feature = { type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: (usa.geometry as GeoJSON.MultiPolygon).coordinates.filter((poly) => {
     const ring = poly[0]; const lon = ring.reduce((s, p) => s + p[0], 0) / ring.length, lat = ring.reduce((s, p) => s + p[1], 0) / ring.length;
@@ -420,10 +424,40 @@ async function mountMap(): Promise<void> {
   io.observe(fig);
 }
 
+/* ───────────────────────────── close: the hero's footage, held to its audience shots ───────────────────────────── */
+/** The close reuses the hero's clip (one file, already cached) but plays only from data-sc-seg on: the Q&A,
+ *  the room, the packed hall. data-sc-seg is a cut in the clip, so going back to it is a hard cut like every
+ *  other shot change. The browser's own loop would go back to the hero's whiteboard, so this loops by hand.
+ *  Under reduced motion it never plays and rests on one frame of the packed hall (data-sc-still). */
+function mountCloseLoop(): void {
+  const v = document.querySelector<HTMLVideoElement>("video[data-sc-seg]");
+  if (!v) return;
+  const SEG = Number(v.dataset.scSeg) || 0;
+  const STILL = Number(v.dataset.scStill) || SEG;
+  v.loop = false; // mountLoops (run first) turns loop on for every [data-loop]
+  const ready = () => v.classList.add("is-ready");
+  if (REDUCED) {
+    const still = () => { v.currentTime = STILL; };
+    v.addEventListener("seeked", ready, { once: true });
+    if (v.readyState >= 1) still(); else v.addEventListener("loadedmetadata", still, { once: true });
+    return;
+  }
+  const toSeg = () => { if (v.readyState >= 1 && (v.ended || v.currentTime < SEG - .05)) v.currentTime = SEG; };
+  v.addEventListener("seeked", () => { if (v.currentTime >= SEG - .05) ready(); });
+  v.addEventListener("loadedmetadata", toSeg);
+  v.addEventListener("play", toSeg); // play() on an ended video rewinds it to 0 first
+  v.addEventListener("ended", () => {
+    v.currentTime = SEG;
+    if ("loop" in v.dataset && !document.hidden) void v.play().catch(() => {});
+  });
+  toSeg();
+}
+
 /* ───────────────────────────── go ───────────────────────────── */
 splitHeadline();
 document.addEventListener("DOMContentLoaded", () => {
   mountLoops();
+  mountCloseLoop();
   mountFilmButtons();
   holdWeeksFilm();
   mountWeeksFilm();

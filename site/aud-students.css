@@ -12,31 +12,40 @@
 /* ───────────────────────────── buttons: a tactile key, not a glowing pill ───────────────────────────── */
 .st-btn { --bh: 52px; position: relative; display: inline-flex; align-items: center; gap: 1rem; height: var(--bh); padding: 0 6px 0 1.25rem; border: 0; border-radius: 12px; font: 600 1rem/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; cursor: pointer; overflow: hidden; isolation: isolate; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, background-color .3s ease, color .3s ease; -webkit-tap-highlight-color: transparent; }
 .st-btn__t { position: relative; }
-.st-btn__key { position: relative; flex: none; display: grid; place-items: center; width: calc(var(--bh) - 12px); height: calc(var(--bh) - 12px); border-radius: 8px; overflow: hidden; transition: background-color .3s ease, color .3s ease; }
-.st-btn__key svg { grid-area: 1 / 1; transition: transform .5s cubic-bezier(.7,0,.2,1); }
-.st-btn__key svg:last-child { transform: translateX(-170%); }
-.st-btn:hover .st-btn__key svg:first-child, .st-btn:focus-visible .st-btn__key svg:first-child { transform: translateX(170%); }
-.st-btn:hover .st-btn__key svg:last-child, .st-btn:focus-visible .st-btn__key svg:last-child { transform: none; }
+/* the key: on hover a soft-edged fill sweeps across it from the left while its icon moves, never swapping:
+   the arrow glides forward a few pixels, the plus swells a little (a turn would pass through an ×) */
+.st-btn__key { --key-fill: rgba(34,211,238,.22); position: relative; isolation: isolate; flex: none; display: grid; place-items: center; width: calc(var(--bh) - 12px); height: calc(var(--bh) - 12px); border-radius: 8px; overflow: hidden; transition: color .35s ease .05s; }
+.st-btn__key::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; z-index: -1; width: 240%; background: linear-gradient(90deg, var(--key-fill) 42%, transparent 72%); transform: translateX(-100%); transition: transform .55s cubic-bezier(.22,.8,.24,1); }
+.st-btn:hover .st-btn__key::before, .st-btn:focus-visible .st-btn__key::before { transform: translateX(0); }
+.st-btn__key svg { display: block; transition: transform .45s cubic-bezier(.22,.8,.24,1); }
+.st-btn:hover .st-btn__key svg, .st-btn:focus-visible .st-btn__key svg { transform: translateX(3px); }
+.st-btn:hover .st-btn__key--plus svg, .st-btn:focus-visible .st-btn__key--plus svg { transform: scale(1.18); }
 .st-btn:focus-visible { outline: 2px solid var(--st-ink); outline-offset: 3px; }
+/* the label keeps its colour on hover (styles.css turns every hovered link light blue, which vanished on the cyan) */
+.st-btn--p:hover, .st-btn--p:focus-visible { color: #04161b; }
+.st-btn--o:hover, .st-btn--o:focus-visible { color: var(--st-ink); }
 .st-btn:active { transform: translateY(1px) scale(.99); }
 /* primary: solid cyan, a dark key, a highlight on the top edge, a sheen that crosses on hover */
 .st-btn--p { background: var(--st-cyan); color: #04161b; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.18), 0 1px 0 rgba(0,0,0,.5), 0 14px 34px -14px rgba(34,211,238,.8); }
 .st-btn--p .st-btn__key { background: #08191e; color: var(--st-cyan); }
-.st-btn--p::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.6) 48%, transparent 66%); transform: translateX(-110%); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+/* the sheen crosses once, left to right, on the way in; on the way out it is already off the edge and resets unseen */
+.st-btn--p::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.6) 48%, transparent 66%); transform: translateX(-110%); transition: none; }
 .st-btn--p:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.18), 0 1px 0 rgba(0,0,0,.5), 0 20px 44px -14px rgba(34,211,238,.95); }
-.st-btn--p:hover::before { transform: translateX(110%); }
+.st-btn--p:hover::before { transform: translateX(110%); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 /* outline: glass with a hairline that turns cyan; the key fills */
 .st-btn--o { background: rgba(255,255,255,.04); color: var(--st-ink); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.st-btn--o .st-btn__key { background: rgba(255,255,255,.09); color: var(--st-ink); }
+.st-btn--o .st-btn__key { --key-fill: var(--st-cyan); background: rgba(255,255,255,.09); color: var(--st-ink); }
 .st-btn--o:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--st-cyan); }
-.st-btn--o:hover .st-btn__key { background: var(--st-cyan); color: #04161b; }
+.st-btn--o:hover .st-btn__key, .st-btn--o:focus-visible .st-btn__key { color: #04161b; }
 .st-btn--lg { --bh: 60px; font-size: 1.1rem; padding-left: 1.5rem; gap: 1.2rem; border-radius: 14px; }
 
 /* ───────────────────────────── hero ───────────────────────────── */
-/* no overflow clip here: the school list hangs below the hero, over the next section (.st-hero__media clips the loop) */
-.st-hero { position: relative; z-index: 2; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(calc(100vh - var(--nav-height, 56px)), 900px); min-height: min(calc(100svh - var(--nav-height, 56px)), 900px); padding: clamp(6rem, 14vh, 9rem) 0 clamp(3.5rem, 9vh, 6rem); background: #0c0c0e; }
+/* no overflow clip here: the school list hangs below the hero, over the next section (.st-hero__media clips the loop).
+   The hero fills the screen under the fixed nav and its words sit in the middle of it (equal padding top and
+   bottom, centred); the film card is pinned in the bottom corner, clear of them. */
+.st-hero { position: relative; z-index: 2; isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - var(--nav-height, 56px)); min-height: calc(100svh - var(--nav-height, 56px)); padding: clamp(2rem, 6vh, 4.5rem) 0; background: #0c0c0e; }
 .st-hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
-.st-hero__video { width: 100%; height: 100%; object-fit: cover; object-position: 70% 38%; display: block; transform: scale(1.02); animation: st-drift 22s ease-in-out infinite alternate; }
+.st-hero__video { width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; display: block; transform: scale(1.02); animation: st-drift 22s ease-in-out infinite alternate; }
 @keyframes st-drift { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.06) translate3d(-1%, -.6%, 0); } }
 .st-hero__scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
@@ -93,7 +102,7 @@
 .st-hero__alt:hover b::after { transform: translateX(3px); }
 
 /* the film: a small card in the corner of the frame */
-.st-hero__film { position: absolute; z-index: 2; right: max(1.5rem, calc((100% - 1180px) / 2)); bottom: clamp(3.5rem, 9vh, 6rem); display: flex; align-items: center; gap: .9rem; padding: 6px 1.1rem 6px 6px; border: 0; border-radius: 14px; background: rgba(16,16,19,.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 20px 50px rgba(0,0,0,.4); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--st-ink); font: inherit; text-align: left; cursor: pointer; transition: box-shadow .25s, transform .25s cubic-bezier(.2,.8,.2,1); }
+.st-hero__film { position: absolute; z-index: 2; right: max(1.5rem, calc((100% - 1180px) / 2)); bottom: clamp(1.5rem, 5vh, 3.5rem); display: flex; align-items: center; gap: .9rem; padding: 6px 1.1rem 6px 6px; border: 0; border-radius: 14px; background: rgba(16,16,19,.6); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 20px 50px rgba(0,0,0,.4); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--st-ink); font: inherit; text-align: left; cursor: pointer; transition: box-shadow .25s, transform .25s cubic-bezier(.2,.8,.2,1); }
 .st-hero__film:hover, .st-hero__film:focus-visible { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(34,211,238,.7), 0 24px 54px rgba(0,0,0,.45); outline: none; }
 .st-hero__thumb { position: relative; flex: none; width: 104px; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; background: #000; }
 .st-hero__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
@@ -113,13 +122,31 @@
 .st-problem .nums > :nth-child(5) { display: none; }
 .st-problem .nums > :nth-child(6) { grid-column: 3; grid-row: 2; }
 .st-problem .hired { margin-top: clamp(4rem, 8vw, 6rem); }
+/* the résumé pile (aud-students.ts initPile draws it): the card is story.css's .deck frame; the canvas fills it,
+   and the two counts ride beside the pile at the heights they mark */
+.st-pile { transition: border-color 1s ease, box-shadow 1s ease; }
+.st-pile.is-lit { border-color: rgba(34,211,238,.28); box-shadow: 0 40px 90px rgba(0,0,0,.5), 0 0 0 1px rgba(34,211,238,.08), 0 0 80px -20px rgba(34,211,238,.25); }
+.st-pile__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.st-pile__tag { position: absolute; left: 0; top: 0; display: flex; align-items: baseline; gap: .45rem; padding-right: .1rem; white-space: nowrap; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.st-pile__tag b { font: 700 1.3rem/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.03em; color: rgba(244,244,246,.9); font-variant-numeric: tabular-nums; }
+.st-pile__tag i { font: 600 .64rem/1 "JetBrains Mono", monospace; font-style: normal; letter-spacing: .12em; color: rgba(244,244,246,.55); }
+.st-pile__tag--now b { color: var(--st-cyan); text-shadow: 0 0 18px rgba(34,211,238,.45); }
+.st-pile__tag--now i { color: rgba(103,232,249,.8); opacity: 0; transition: opacity .5s ease; }
+.st-pile__tag--now.is-done i { opacity: 1; }
+@media (max-width: 960px) {
+  .st-pile__tag b { font-size: 1.08rem; }
+  .st-pile__tag i { font-size: .58rem; }
+}
+@media (max-width: 760px) { .st-problem .st-pile { height: min(96vw, 440px); } }
 .st-hired__but { background: linear-gradient(90deg, #22d3ee, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 /* the tiles fade out before they reach the section rail on the left (and the edge on the right) */
 .st-hired .hired__rows { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 110px, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 110px, #000 calc(100% - 110px), transparent); }
 @media (max-width: 760px) { .st-hired .hired__rows { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent); } }
 
-/* ───────────────────────────── how it works: additions to the pipe ───────────────────────────── */
+/* ───────────────────────────── what is a chapter: additions to the pipe ───────────────────────────── */
 .st-how .lp__head { margin-bottom: .5rem; }
+/* "A free, student-run AI club" on one line and "at your school." under it ("AI club" is kept together on phones too) */
+@media (min-width: 760px) { .st-how .lp-h2 em { display: block; } }
 .st-how .pipe__step:focus-visible { outline: 2px solid var(--st-cyan); outline-offset: 3px; }
 /* the step photos stay readable: the shade only sits under the words, and closed steps dim a little, not to mud */
 .st-how .pipe__step::before { background: linear-gradient(180deg, rgba(10,10,11,.05) 0%, rgba(10,10,11,0) 30%, rgba(10,10,11,.55) 58%, rgba(10,10,11,.94) 100%); }
@@ -384,10 +411,12 @@ html .st-walk__stage.is-run .st-prof__skills span { opacity: 1; transform: none;
   .st-press__card--big { grid-column: 1 / -1; grid-row: auto; min-height: 440px; }
 }
 @media (max-width: 760px) {
-  .st-hero { min-height: 0; padding: 0 0 2.5rem; justify-content: flex-start; }
-  .st-hero__media { position: relative; inset: auto; z-index: 0; height: 66vw; min-height: 250px; max-height: 420px; margin-bottom: -6.5rem; }
-  .st-hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,19,.35) 0%, rgba(17,17,19,0) 16%, rgba(17,17,19,0) 42%, rgba(17,17,19,.7) 70%, #111113 96%); }
-  .st-hero__video { object-position: 40% 35%; }
+  /* phones: one screen. The loop is a band across the top that grows to take whatever the words leave,
+     so the headline lands near the middle of the screen and the film card ends the screen */
+  .st-hero { padding: 0 0 2.25rem; justify-content: flex-start; }
+  .st-hero__media { position: relative; inset: auto; z-index: 0; flex: 1 0 auto; min-height: max(56vw, 210px); margin-bottom: -6.5rem; }
+  .st-hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,19,.35) 0%, rgba(17,17,19,0) 16%, rgba(17,17,19,0) 46%, rgba(17,17,19,.7) 72%, #111113 96%); }
+  .st-hero__video { position: absolute; inset: 0; object-position: 45% 40%; }
   .st-hero__scrim { display: none; }
   .st-hero { background: #111113; }
   .st-hero__in { width: calc(100% - 2.5rem); }
@@ -433,8 +462,9 @@ html .st-walk__stage.is-run .st-prof__skills span { opacity: 1; transform: none;
   .st-find, .st-hero__alt, .st-hero__film, .st-find__out { animation: none; }
   .st-hero__h .st-w { opacity: 1; transform: none; filter: none; transition: none; }
   .st-kick__dot, .st-hero__play svg { animation: none; }
-  .st-btn, .st-btn__key svg, .st-btn--p::before, .st-press__card > video, .st-press__card > img, .st-prof::before { transition: none; }
+  .st-btn, .st-btn__key, .st-btn__key svg, .st-btn__key::before, .st-btn--p::before, .st-btn--p:hover::before, .st-pile, .st-press__card > video, .st-press__card > img, .st-prof::before { transition: none; }
   .st-btn:hover { transform: none; }
+  .st-btn:hover .st-btn__key svg, .st-btn:focus-visible .st-btn__key svg { transform: none; }
   .st-next__v, .st-juno__bg { transition: none; }
   .st-scan__toast, .st-scan__ok, .st-scan__qr::after, .st-press__card > img.st-press__still { animation: none; }
   .st-next__a:hover .st-next__v, .st-next__a:focus-visible .st-next__v, .st-juno:hover .st-juno__bg { transform: none; }

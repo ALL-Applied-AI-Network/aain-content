@@ -1,0 +1,143 @@
+/* ========================================================================
+   home-going.css: the home page's "Where it's going" (ts/home-going.ts).
+   One screen is pinned while the section scrolls by: the milestones and a
+   big counter on the left, a U.S. dot map on the right that fills as the
+   reader moves from 2020 to the 2031 goal. Solid white is real (a chapter
+   today); a coloured ring is a goal. Then the pin lets go onto what support
+   does. Everything here is under .hg, which only the home page uses.
+   ======================================================================== */
+
+.hg { position: relative; padding-top: clamp(1rem, 3vw, 2rem); }
+.hg__scroll { position: relative; }
+.hg__stage { position: relative; }
+.hg__in { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+
+/* pinned: the stage holds one screen under the nav while the scroller's extra height is the clock */
+.hg.is-live .hg__scroll { height: calc(100svh - var(--nav-height) + 330vh); }
+.hg.is-live .hg__stage { position: sticky; top: var(--nav-height); height: calc(100svh - var(--nav-height)); display: flex; align-items: center; overflow: hidden; }
+.hg.is-still .hg__stage { padding: clamp(2rem, 5vw, 4rem) 0 clamp(1rem, 3vw, 2rem); }
+/* no script: the milestones as a list, no counter, no map */
+.hg:not(.is-live):not(.is-still) .hg__count, .hg:not(.is-live):not(.is-still) .hg__map { display: none; }
+.hg:not(.is-live):not(.is-still) .hg__in { grid-template-columns: minmax(0, 1fr); padding: 4rem 0 1rem; }
+
+/* ---------------------------------------------------------------- the copy */
+.hg__copy .v-eyebrow { margin-bottom: clamp(.7rem, 1.8vh, 1rem); }
+.hg__copy .v-h2 { font-size: clamp(1.9rem, min(3.2vw, 5.6vh), 2.75rem); margin: 0 0 clamp(1rem, 3.4vh, 2rem); }
+
+.hg__count { display: flex; flex-direction: column; align-items: flex-start; margin: 0 0 clamp(1rem, 3.4vh, 2rem); }
+.hg__when { font: 600 .76rem/1 var(--v-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--hgc, var(--v-ink-2)); transition: color .5s; }
+.hg__n {
+  margin: clamp(.35rem, 1vh, .6rem) 0 clamp(.3rem, .8vh, .5rem); padding-right: .06em;
+  font: 700 clamp(4rem, min(8.6vw, 15vh), 7.6rem)/.86 var(--v-display); letter-spacing: -.055em; font-variant-numeric: tabular-nums;
+  background-image: linear-gradient(120deg, #ffffff, var(--hgn, #b4b4c0));
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.hg__unit { font: 500 clamp(1rem, 1.35vw, 1.15rem)/1.2 var(--v-display); color: var(--v-ink); }
+.hg[data-step="1"] { --hgc: var(--v-cyan); --hgn: #22d3ee; }
+.hg[data-step="2"] { --hgc: var(--v-cyan); --hgn: #22d3ee; }
+.hg[data-step="3"] { --hgc: #c084fc; --hgn: #a855f7; }
+.hg[data-step="4"] { --hgc: #f472b6; --hgn: #ec4899; }
+
+/* the milestones: one line down the dots (measured by home-going.ts, so a row can wrap), filled as far
+   as the reader has come. A solid dot happened; a ring is a goal, and stays a ring when the map reaches it. */
+.hg__steps { position: relative; display: grid; gap: clamp(.35rem, 1.1vh, .7rem); list-style: none; margin: 0; padding: 0; }
+.hg__steps::before, .hg__steps::after { content: ""; position: absolute; left: 6px; top: var(--l0, 8px); width: 2px; border-radius: 2px; }
+.hg__steps::before { height: var(--l1, 0); background: rgba(255, 255, 255, .1); }
+.hg__steps::after { height: var(--lf, 0); background: linear-gradient(180deg, #f4f4f6, var(--v-cyan) 35%, var(--v-violet) 70%, var(--v-pink)); box-shadow: 0 0 10px rgba(var(--v-cyan-rgb), .45); }
+.hg__step { position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 1rem; row-gap: .2rem; align-items: center; }
+.hg__dot { grid-row: 1; position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: #111113; border: 2px solid rgba(255, 255, 255, .28); transition: background .4s, border-color .4s, box-shadow .4s, transform .4s cubic-bezier(.2, .8, .25, 1.6); }
+.hg__y { grid-row: 1; grid-column: 2; font: 600 .68rem/1.2 var(--v-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--v-ink-3); transition: color .4s; }
+.hg__t { grid-row: 2; grid-column: 2; font: 400 clamp(.92rem, 1.1vw, 1rem)/1.35 var(--v-body); color: var(--v-ink-3); transition: color .4s; }
+.hg__step.is-on:not(.hg__step--goal) .hg__dot { background: #f4f4f6; border-color: #f4f4f6; box-shadow: 0 0 10px rgba(var(--v-cyan-rgb), .6); }
+.hg__step--goal .hg__dot { border-color: rgba(var(--g), .4); }
+.hg__step--goal .hg__y { color: rgba(var(--g), .7); }
+.hg__step--goal.is-on .hg__dot { border-color: rgb(var(--g)); background: rgba(var(--g), .18); box-shadow: 0 0 12px rgba(var(--g), .7); }
+.hg__step.is-on .hg__t { color: var(--v-ink-2); }
+.hg__step.is-cur .hg__dot { transform: scale(1.3); }
+.hg__step.is-cur .hg__y { color: var(--v-ink); }
+.hg__step--goal.is-cur .hg__y { color: rgb(var(--g)); }
+.hg__step.is-cur .hg__t { color: var(--v-ink); }
+.hg.is-still .hg__step.is-cur .hg__dot { transform: none; }
+
+/* ---------------------------------------------------------------- the map */
+/* the map runs past the column into the page's right margin (up to 200px), so it can be the picture */
+.hg__map { position: relative; margin: 0 max(-200px, min(0px, calc((1120px - 100vw) / 2 + 1.5rem))) 0 0; min-width: 0; }
+.hg__svg { display: block; width: 100%; height: auto; aspect-ratio: 924 / 580; overflow: visible; }
+.hg-land circle { fill: rgba(255, 255, 255, .15); }
+.hg-land circle.g { stroke: transparent; transform-box: fill-box; transform-origin: center; transition: fill .45s ease, stroke .45s ease, transform .6s cubic-bezier(.2, .8, .25, 1.55); }
+.hg-land circle[data-s="2"] { --gc: var(--v-cyan-rgb); }
+.hg-land circle[data-s="3"] { --gc: var(--v-violet-rgb); }
+.hg-land circle[data-s="4"] { --gc: var(--v-pink-rgb); }
+.hg-land circle.g.on { transform: scale(1.6); fill: rgba(var(--gc), .16); stroke: rgb(var(--gc)); }
+/* reaching 2031 sends one slow wave of light across every goal */
+.hg__svg.is-full .hg-land circle.g.on { animation: hg-wave 1.6s ease-out both; animation-delay: calc(var(--d, 0) * 1s); }
+@keyframes hg-wave { 0%, 100% { fill: rgba(var(--gc), .16); } 35% { fill: rgba(var(--gc), .55); } }
+
+.hg-arc { fill: none; stroke-linecap: round; opacity: var(--arc, .85); }
+.hg-pin { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.2); transition: opacity .3s ease, transform .55s cubic-bezier(.2, .8, .25, 1.7); }
+.hg-pin.is-on { opacity: 1; transform: none; }
+.hg-pin__dot { fill: #f4f4f6; filter: drop-shadow(0 0 3px rgba(var(--v-cyan-rgb), .95)); }
+.hg-pin__halo { fill: rgba(var(--v-cyan-rgb), .14); stroke: rgba(var(--v-cyan-rgb), .55); stroke-width: calc(var(--k, 1) * 1px); }
+.hg-pin--home .hg-pin__dot { fill: #fff; }
+.hg-pin--home .hg-pin__halo { transform-box: fill-box; transform-origin: center; animation: hg-pulse 2.6s ease-out infinite; }
+@keyframes hg-pulse { 0% { transform: scale(.55); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+.hg-lbl { opacity: 0; transition: opacity .45s ease; }
+.hg-lbl text {
+  font-family: var(--v-display); font-weight: 600; font-size: calc(var(--k, 1) * 14px); letter-spacing: -.01em;
+  fill: #f4f4f6; paint-order: stroke; stroke: #0e0e11; stroke-width: calc(var(--k, 1) * 4px); stroke-linejoin: round;
+}
+.hg-lead { fill: none; stroke: rgba(244, 244, 246, .5); }
+.hg-lbl.is-on { opacity: 1; }
+.hg-lbl__sub { font-family: var(--v-mono); font-weight: 500; font-size: calc(var(--k, 1) * 10px); letter-spacing: .12em; text-transform: uppercase; fill: var(--v-ink-2); }
+
+.hg__key { display: flex; flex-wrap: wrap; gap: .45rem 1.6rem; margin-top: clamp(.6rem, 1.6vh, 1rem); font: 400 .78rem/1.3 var(--v-mono); color: var(--v-ink-3); }
+.hg__key span { display: inline-flex; align-items: center; gap: .55rem; }
+.hg__key i { flex: none; display: block; border-radius: 50%; }
+.hg__key-pin { width: 8px; height: 8px; background: #f4f4f6; box-shadow: 0 0 8px rgba(var(--v-cyan-rgb), .95); }
+.hg__key-goal { width: 10px; height: 10px; border: 1.5px solid var(--v-violet); background: rgba(var(--v-violet-rgb), .16); }
+
+/* ------------------------------------------------- the landing: what support does */
+.hg__end { position: relative; z-index: 2; padding: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(1rem, 2.5vw, 2rem); }
+/* pinned: the message rises into the empty band under the map while the map holds at 2031, and stops just under it */
+.hg.is-live .hg__end { margin-top: calc(var(--hg-slack, 0px) * -1); }
+.hg__end-in {
+  position: relative; width: min(1120px, calc(100% - 3rem)); margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(1.5rem, 4vw, 3rem); row-gap: .75rem; align-items: center;
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3.25rem); border-radius: 24px; overflow: hidden;
+  border: 1px solid rgba(var(--v-amber-rgb), .3);
+  background:
+    radial-gradient(110% 160% at 100% 0%, rgba(var(--v-amber-rgb), .2), transparent 55%),
+    radial-gradient(80% 140% at 0% 100%, rgba(var(--v-pink-rgb), .12), transparent 60%),
+    #17161a;
+}
+.hg__end-h { grid-column: 1; margin: 0; max-width: 24ch; font: 700 clamp(1.6rem, 3vw, 2.35rem)/1.1 var(--v-display); letter-spacing: -.028em; color: var(--v-ink); text-wrap: balance; }
+.hg__end-p { grid-column: 1; margin: 0; max-width: 40rem; font: 400 clamp(1rem, 1.25vw, 1.1rem)/1.6 var(--v-body); color: var(--v-ink-2); }
+.hg__end-btn { grid-column: 2; grid-row: 1 / span 2; white-space: nowrap; }
+
+/* ------------------------------------------------------------- responsive */
+@media (max-width: 900px) {
+  .hg__in { grid-template-columns: minmax(0, 1fr); gap: clamp(.9rem, 2.4vh, 1.5rem); }
+  .hg__copy .v-h2 { font-size: clamp(1.6rem, 6.4vw, 2.2rem); margin-bottom: clamp(.7rem, 2vh, 1.2rem); }
+  .hg__count { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: .7rem; margin-bottom: clamp(.6rem, 1.8vh, 1.1rem); }
+  .hg__when { flex-basis: 100%; }
+  .hg__n { font-size: clamp(3.2rem, 15vw, 4.6rem); margin: .3rem 0 0; }
+  .hg__map { margin-right: 0; }
+  .hg__steps { gap: .3rem; }
+  .hg__step { grid-template-columns: 14px 4.6rem minmax(0, 1fr); column-gap: .7rem; }
+  .hg__y { grid-row: 1; font-size: .62rem; }
+  .hg__t { grid-row: 1; grid-column: 3; font-size: .86rem; }
+  .hg__key { gap: .35rem 1.1rem; font-size: .72rem; }
+  .hg__end-in { grid-template-columns: minmax(0, 1fr); }
+  .hg__end-btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .6rem; }
+  /* a shorter runway on phones: about two-thirds of a screen per milestone */
+  .hg.is-live .hg__scroll { height: calc(100svh - var(--nav-height) + 270vh); }
+}
+/* phones on their side, and anything too short to hold the stage: no pin, the map as it ends */
+@media (max-height: 540px) {
+  .hg.is-live .hg__scroll { height: auto; }
+  .hg.is-live .hg__stage { position: relative; height: auto; padding: 3rem 0 1rem; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hg__dot, .hg__y, .hg__t, .hg__when, .hg-land circle.g, .hg-pin, .hg-lbl { transition: none; }
+  .hg-pin--home .hg-pin__halo, .hg__svg.is-full .hg-land circle.g.on { animation: none; }
+}

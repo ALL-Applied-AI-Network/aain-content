@@ -54,22 +54,22 @@
     </div>
   </nav>
 
-  <!-- ═══════════ HERO: the build, on loop; the headline lands word by word; find your chapter in place ═══════════ -->
+  <!-- ═══════════ HERO: real Lab footage on loop (hard cuts); the headline lands word by word; find your chapter in place ═══════════ -->
   <header class="st-hero">
     <div class="st-hero__media" aria-hidden="true">
-      <video class="st-hero__video" data-loop muted loop playsinline preload="auto" poster="./public/clips/students-explain.jpg"><source src="./public/clips/students-explain.mp4" type="video/mp4" /></video>
+      <video class="st-hero__video" data-loop muted loop playsinline preload="auto" poster="./public/clips/hero-students.jpg"><source src="./public/clips/hero-students.mp4" type="video/mp4" /></video>
     </div>
     <div class="st-hero__scrim" aria-hidden="true"></div>
     <div class="st-hero__in">
       <p class="st-kick"><span class="st-kick__dot" aria-hidden="true"></span>For students</p>
-      <h1 class="st-hero__h" data-st-words><span class="st-hero__l1">Build real AI projects.</span> <span class="st-hero__l2">Get seen by the&nbsp;people hiring.</span></h1>
+      <h1 class="st-hero__h" data-st-words><span class="st-hero__l1">Build real AI projects</span> <span class="st-hero__l2">with the people hiring.</span></h1>
       <form class="st-find" role="search" action="./impact.html#chapters" data-st-find>
         <label class="st-find__box" for="st-q">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
           <span class="st-sr">Your school</span>
           <input id="st-q" name="q" type="search" placeholder="Type your school" autocomplete="off" spellcheck="false" aria-controls="st-find-out" aria-autocomplete="list" />
         </label>
-        <button class="st-btn st-btn--p" type="submit"><span class="st-btn__t">Find Your Chapter</span><span class="st-btn__key" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
+        <button class="st-btn st-btn--p" type="submit"><span class="st-btn__t">Find Your Chapter</span><span class="st-btn__key" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
         <div class="st-find__out" id="st-find-out" aria-live="polite" hidden></div>
       </form>
       <a class="st-hero__alt" href="./start-a-chapter.html">No chapter at your school? <b>Start one for free</b></a>
@@ -80,7 +80,7 @@
     </button>
   </header>
 
-  <!-- ═══════════ THE PROBLEM: the pile of look-alike résumés, then where members got hired ═══════════ -->
+  <!-- ═══════════ THE PROBLEM: the pile of look-alike résumés grows 116 → 244 with the counter, yours pulls out; then where members got hired ═══════════ -->
   <section class="lp st-problem" id="problem" data-rail="The problem">
     <div class="lp__inner deckgrid">
       <div class="rv">
@@ -90,7 +90,7 @@
         <div class="nums" aria-label="Applications per job posting: 116 in 2022, 244 in 2025">
           <div class="nums__n">116</div>
           <div class="nums__arrow" aria-hidden="true">&rarr;</div>
-          <div class="nums__n nums__n--hot" data-deck-count data-deck-from="116" data-deck-to="244">244</div>
+          <div class="nums__n nums__n--hot" data-pile-count>244</div>
           <div class="nums__l"><b>2022</b></div>
           <div></div>
           <div class="nums__l"><b>2025</b></div>
@@ -98,21 +98,21 @@
         </div>
         <p class="lp-src">Greenhouse, <a href="https://www.greenhouse.com/recruiting-benchmarks" target="_blank" rel="noopener">The Hire Standard</a>, 2026 &middot; Harvard Business Review, <a href="https://hbr.org/2026/06/ai-has-broken-hiring-heres-how-to-fix-it" target="_blank" rel="noopener">&ldquo;AI Has Broken Hiring&rdquo;</a>, 2026</p>
       </div>
-      <div class="deck rv" data-deck="./public/art/sheet-a.png,./public/art/sheet-b.png,./public/art/sheet-c.png" aria-hidden="true"></div>
+      <div class="deck st-pile rv" data-st-pile aria-hidden="true"><canvas class="st-pile__cv"></canvas><span class="st-pile__tag" data-pile-tag="then"><b>116</b><i>2022</i></span><span class="st-pile__tag st-pile__tag--now" data-pile-tag="now"><b data-pile-n>244</b><i>2025</i></span></div>
     </div>
     <!-- the answer to the pile: where members have been hired (ts/hired.ts; logo files in public/logos/hired) -->
     <div class="hired st-hired" role="region" aria-labelledby="hired-h">
-      <h3 class="hired__h rv" id="hired-h"><span class="st-hired__but">But</span> our members have been hired at</h3>
+      <h3 class="hired__h rv" id="hired-h"><span class="st-hired__but">And yet</span> our members have been hired at</h3>
       <div class="hired__rows" data-hired></div>
     </div>
   </section>
 
-  <!-- ═══════════ HOW IT WORKS: four steps, each opening onto what came out of it ═══════════ -->
-  <section class="lp st-how" id="how" data-rail="How it works">
+  <!-- ═══════════ WHAT IS A CHAPTER: four steps, each opening onto what came out of it ═══════════ -->
+  <section class="lp st-how" id="how" data-rail="What is a chapter">
     <div class="lp__inner">
       <div class="lp__head rv">
-        <p class="lp-eyebrow">How it works</p>
-        <h2 class="lp-h2">From your first event to <em>the people hiring.</em></h2>
+        <p class="lp-eyebrow">What is a chapter?</p>
+        <h2 class="lp-h2">A free, student-run <span class="st-nowrap">AI club</span> <em>at your school.</em></h2>
       </div>
       <div class="pipe rv-group" role="tablist" aria-label="The four steps" data-st-pipe>
         <button class="pipe__step is-open" type="button" role="tab" aria-selected="true" aria-controls="st-pane-0" id="st-step-0">
@@ -270,7 +270,7 @@
       </div>
       <div class="st-press rv-group">
         <a class="st-press__card st-press__card--big" href="https://www.msoe.edu/about-msoe/news/details/msoe-students-use-ai-to-create-man-made-glaciers/" target="_blank" rel="noopener" data-tilt="3">
-          <video data-loop muted loop playsinline preload="metadata" poster="./public/clips/nilus-walk.jpg" aria-hidden="true"><source src="./public/clips/nilus-walk.mp4" type="video/mp4" /></video>
+          <video data-loop muted loop playsinline preload="metadata" poster="./public/clips/story-nilus.jpg" aria-hidden="true"><source src="./public/clips/story-nilus.mp4" type="video/mp4" /></video>
           <span class="st-press__body">
             <span class="st-press__k">MSOE News &middot; Oct 2025</span>
             <span class="st-press__t">AI for artificial glaciers</span>
@@ -307,8 +307,8 @@
       <button class="close-band__sheet rv" type="button" aria-label="Light it up"><span class="sheet__float"><img src="./public/art/sheet-a.png" alt="" draggable="false" /><span class="sheet__twinkle" aria-hidden="true"></span><span class="sheet__twinkle" aria-hidden="true"></span><span class="sheet__twinkle" aria-hidden="true"></span><span class="sheet__twinkle" aria-hidden="true"></span></span><span class="sheet__burst" aria-hidden="true"></span></button>
       <h2 class="rv">Make yours the <span class="close-band__neon">application</span> that lights&nbsp;up.</h2>
       <div class="st-close__acts rv">
-        <a class="st-btn st-btn--p st-btn--lg" href="./impact.html#chapters"><span class="st-btn__t">Find Your Chapter</span><span class="st-btn__key" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
-        <a class="st-btn st-btn--o st-btn--lg" href="./start-a-chapter.html"><span class="st-btn__t">Start a Chapter</span><span class="st-btn__key" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></a>
+        <a class="st-btn st-btn--p st-btn--lg" href="./impact.html#chapters"><span class="st-btn__t">Find Your Chapter</span><span class="st-btn__key" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+        <a class="st-btn st-btn--o st-btn--lg" href="./start-a-chapter.html"><span class="st-btn__t">Start a Chapter</span><span class="st-btn__key st-btn__key--plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></a>
       </div>
       <a class="st-tree rv" href="./tree.html"><span class="st-tree__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="5" r="2.2"/><circle cx="5.5" cy="18" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6.6 16M12 11.5l5.4 4.5"/></svg></span><span class="st-tree__t">Start learning today with the <b>Learning Tree</b></span><svg class="st-tree__arr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
