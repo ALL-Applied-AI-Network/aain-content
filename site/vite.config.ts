@@ -51,6 +51,24 @@ export default defineConfig({
         // Required by Google and LinkedIn before either will issue OAuth
         // credentials — both demand a reachable privacy policy URL.
         privacy: resolve(__dirname, "privacy.html"),
+        // The rest of the legal set (privacy model of 2026-10-12). All are
+        // generated from the reviewed Markdown by
+        // scripts/build-legal-pages.mjs; edit the Markdown, not the HTML.
+        // The dashboard and sponsor site link /terms, /privacy and
+        // /partner-terms by those exact paths.
+        terms: resolve(__dirname, "terms.html"),
+        cookies: resolve(__dirname, "cookies.html"),
+        partnerTerms: resolve(__dirname, "partner-terms.html"),
+        talentTerms: resolve(__dirname, "talent-terms.html"),
+        sponsorTerms: resolve(__dirname, "sponsor-terms.html"),
+        dpa: resolve(__dirname, "dpa.html"),
+        subprocessors: resolve(__dirname, "subprocessors.html"),
+        security: resolve(__dirname, "security.html"),
+        accessibility: resolve(__dirname, "accessibility.html"),
+        eventCodeOfConduct: resolve(__dirname, "event-code-of-conduct.html"),
+        // Redirect stubs: the documents' own older addresses.
+        talentDataAgreement: resolve(__dirname, "talent-data-agreement.html"),
+        sponsorDonorTerms: resolve(__dirname, "sponsor-donor-terms.html"),
         // /product.html was consolidated into the home page (May 2026).
         // The product.css stylesheet stays — it carries the feature-row
         // visual-mock styles now used inline on index.html.

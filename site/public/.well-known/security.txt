@@ -1,0 +1,11 @@
+# Security contact for ALL Applied AI Network
+# (ALL Applied AI Network Foundation and ALL Applied AI Network LLC).
+# Please report vulnerabilities privately by email. Our vulnerability
+# disclosure policy, including safe harbor for good-faith research, is at
+# the Policy URL below.
+
+Contact: mailto:security@all-ai-network.org
+Expires: 2027-10-11T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://all-ai-network.org/.well-known/security.txt
+Policy: https://all-ai-network.org/security

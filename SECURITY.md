@@ -6,12 +6,12 @@ If you discover a security vulnerability in this repository (e.g., in build scri
 
 **Do not open a public issue.**
 
-Email **support@all-ai-network.org** with:
+Email **security@all-ai-network.org** with:
 - A description of the vulnerability
 - Steps to reproduce
 - Potential impact
 
-We will acknowledge receipt within 48 hours and provide an estimated timeline for a fix.
+We reply within two business days. Our full vulnerability disclosure policy, including safe harbor for good-faith research, is at [all-ai-network.org/security](https://all-ai-network.org/security), and our contact details are also published at [all-ai-network.org/.well-known/security.txt](https://all-ai-network.org/.well-known/security.txt).
 
 ## Scope
 

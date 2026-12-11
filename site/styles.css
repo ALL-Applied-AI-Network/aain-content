@@ -1744,6 +1744,40 @@ body:has(.tree-page) {
   color: var(--text-primary);
 }
 
+/* Titled link groups (Explore, Legal) — the Legal list is kept in sync by
+   scripts/build-legal-pages.mjs. */
+.footer__group {
+  min-width: 9.5rem;
+}
+
+.footer__group .footer__link-col li {
+  line-height: 1.45;
+}
+
+.footer__group-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.6rem;
+}
+
+.footer__link-col a[aria-current="page"] {
+  color: var(--text-primary);
+}
+
+@media (max-width: 480px) {
+  .footer__links {
+    gap: 1.5rem;
+  }
+
+  .footer__group {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+}
+
 /* ---------- Animations ---------- */
 @keyframes fadeInUp {
   from {

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security &mdash; ALL Applied AI Network</title>
+  <meta name="description" content="How ALL Applied AI Network protects the information in its websites and apps, what happens if something goes wrong, and how security researchers can report a vulnerability, with binding safe-harbor protection." />
+  <link rel="canonical" href="https://all-ai-network.org/security" />
+  <meta property="og:title" content="Security — ALL Applied AI Network" />
+  <meta property="og:description" content="How ALL Applied AI Network protects the information in its websites and apps, what happens if something goes wrong, and how security researchers can report a vulnerability, with binding safe-harbor protection." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://all-ai-network.org/security" />
+  <meta property="og:site_name" content="ALL Applied AI Network" />
+  <meta property="og:image" content="https://all-ai-network.org/public/social/all-network-2026-09.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ALL Applied AI Network — Learn AI. Build something real. Students collaborating on a project." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Security — ALL Applied AI Network" />
+  <meta name="twitter:description" content="How ALL Applied AI Network protects the information in its websites and apps, what happens if something goes wrong, and how security researchers can report a vulnerability, with binding safe-harbor protection." />
+  <meta name="twitter:image" content="https://all-ai-network.org/public/social/all-network-2026-09.png" />
+  <meta name="twitter:image:alt" content="ALL Applied AI Network — Learn AI. Build something real. Students collaborating on a project." />
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./legal.css" />
+</head>
+<body class="legal-body">
+
+  <a class="legal-skip" href="#legal-content">Skip to content</a>
+
+  <nav class="nav" aria-label="Main">
+    <div class="nav__inner">
+      <a href="./" class="nav__brand">
+        <img src="./public/all-logo-transparent.png" alt="ALL Logo" class="nav__logo" />
+        <span>ALL Applied AI Network</span>
+      </a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false">&#9776;</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="./">Home</a></li>
+        <li><a href="./impact.html">The Network</a></li>
+        <li><a href="./start-a-chapter.html">Start a Chapter</a></li>
+        <li><a href="./tree.html">Learn</a></li>
+        <li><a href="./about.html">About</a></li>
+      </ul>
+      <div class="nav__cta">
+        <a href="https://dashboard.all-ai-network.org/sign-in" class="nav__cta-link" rel="noopener" title="Already have an account?">Sign in</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="legal-content" class="legal" tabindex="-1">
+    <header class="legal-hero">
+      <p class="legal-eyebrow">Legal</p>
+      <h1>Security</h1>
+      <p class="legal-meta"><span>Effective <time datetime="2026-12-11">December 11, 2026</time></span><span class="legal-meta__dot" aria-hidden="true">&middot;</span><span>Version 2026-12-11</span></p>
+    </header>
+
+    <div class="legal-layout">
+      <nav class="legal-toc" aria-labelledby="legal-toc-title">
+        <details class="legal-toc__details" open>
+          <summary class="legal-toc__summary"><span id="legal-toc-title">Contents</span></summary>
+          <ol class="legal-toc__list">
+            <li><a href="#s1"><span class="legal-toc__num">1</span><span class="legal-toc__text">Scope and definitions</span></a></li>
+            <li><a href="#s2"><span class="legal-toc__num">2</span><span class="legal-toc__text">Where your information lives</span></a></li>
+            <li><a href="#s3"><span class="legal-toc__num">3</span><span class="legal-toc__text">Encryption</span></a></li>
+            <li><a href="#s4"><span class="legal-toc__num">4</span><span class="legal-toc__text">Access control</span></a></li>
+            <li><a href="#s5"><span class="legal-toc__num">5</span><span class="legal-toc__text">Two-step sign-in</span></a></li>
+            <li><a href="#s6"><span class="legal-toc__num">6</span><span class="legal-toc__text">Our team and least privilege</span></a></li>
+            <li><a href="#s7"><span class="legal-toc__num">7</span><span class="legal-toc__text">Monitoring and logging</span></a></li>
+            <li><a href="#s8"><span class="legal-toc__num">8</span><span class="legal-toc__text">Backups and recovery</span></a></li>
+            <li><a href="#s9"><span class="legal-toc__num">9</span><span class="legal-toc__text">Files you upload</span></a></li>
+            <li><a href="#s10"><span class="legal-toc__num">10</span><span class="legal-toc__text">Protecting your account</span></a></li>
+            <li><a href="#s11"><span class="legal-toc__num">11</span><span class="legal-toc__text">If something goes wrong</span></a></li>
+            <li><a href="#s12"><span class="legal-toc__num">12</span><span class="legal-toc__text">Vulnerability disclosure policy</span></a></li>
+            <li><a href="#s13"><span class="legal-toc__num">13</span><span class="legal-toc__text">Contact and legal notes</span></a></li>
+            <li><a href="#thanks"><span class="legal-toc__num" aria-hidden="true"></span><span class="legal-toc__text">Thanks</span></a></li>
+          </ol>
+        </details>
+      </nav>
+
+      <article class="legal-doc">
+<aside class="legal-inshort legal-inshort--lead" aria-label="In short"><p class="legal-inshort__label" aria-hidden="true">In short</p>
+<p>Our database, files and application servers are in the United States, with established providers. Your information is encrypted on its way to and from our sites, and our providers encrypt it where it&#39;s stored. Our servers check every request to make sure the person asking is allowed to see or change the data, and browsers can&#39;t read or change our member, event or partner records directly. Card numbers never touch our servers. Two-step sign-in is available to everyone, and it&#39;s required for ALL&#39;s network administrators, for our partner-concierge staff on the Sponsor Site&#39;s administration pages and for company administrators on the Sponsor Site. If you find a security problem, email <strong><a href="mailto:security@all-ai-network.org">security@all-ai-network.org</a></strong>. We&#39;ll reply within two business days, and we won&#39;t pursue legal action against good-faith research that follows the policy in section 12.</p>
+</aside>
+<h2 id="s1">1. Scope and definitions</h2>
+<p id="s1-1"><strong>1.1 Who we are.</strong> <strong>&quot;ALL,&quot; &quot;we,&quot; &quot;us&quot; and &quot;our&quot;</strong> mean ALL Applied AI Network Foundation (the <strong>&quot;Foundation&quot;</strong>) and ALL Applied AI Network, LLC (the <strong>&quot;LLC&quot;</strong>). The LLC is a separate company owned by Ben Paulson, the Foundation&#39;s founder. It gets no student data and charges nothing until a written agreement approved by the Foundation&#39;s directors who have no interest in the LLC is signed.</p>
+<p id="s1-2"><strong>1.2 What this page covers.</strong> This page covers:</p>
+<ul>
+<li>our public website at all-ai-network.org (the <strong>&quot;Public Site&quot;</strong>);</li>
+<li>the member and chapter dashboard at dashboard.all-ai-network.org (the <strong>&quot;Dashboard&quot;</strong>);</li>
+<li>the partner site at sponsors.all-ai-network.org (the <strong>&quot;Sponsor Site&quot;</strong>); and</li>
+<li>the chapter websites and member pages we host at addresses ending in .all-ai-network.org (<strong>&quot;Chapter Sites&quot;</strong>).</li>
+</ul>
+<p>Together these are the <strong>&quot;Services.&quot;</strong> ALL Applied AI Network Foundation operates all of them, including the Sponsor Site. ALL Applied AI Network, LLC does not operate any of the Services.</p>
+<p id="s1-3"><strong>1.3 How this page fits with our other terms.</strong> Sections 1 to 11 describe our security practices as of the date above. Section 12 is our vulnerability disclosure policy, and section 13.2 explains which parts of this page are binding commitments. Our <a href="./privacy.html">Privacy Policy</a> explains what personal information we collect and why. Our <a href="./subprocessors.html">Subprocessors</a> page lists every provider that handles it.</p>
+<h2 id="s2">2. Where your information lives</h2>
+<aside class="legal-inshort" aria-label="In short"><p class="legal-inshort__label" aria-hidden="true">In short</p>
+<p>In the United States, with established providers.</p>
+</aside>
+<ul>
+<li><strong>Database and files:</strong> Supabase, in Amazon Web Services&#39; us-east-1 region (Northern Virginia).</li>
+<li><strong>Dashboard, Sponsor Site and Chapter Sites:</strong> Vercel. Our application servers run in Vercel&#39;s Washington, D.C.-area region.</li>
+<li><strong>Public Site:</strong> GitHub Pages.</li>
+<li><strong>Accounts and sign-in:</strong> Clerk.</li>
+<li><strong>Payments and chapter cards:</strong> Stripe. The Foundation and the LLC have separate Stripe accounts.</li>
+<li><strong>Email:</strong> Resend for the emails the Services send and for the replies people send by email to conversations on the Services, and Google Workspace for our team&#39;s mailboxes.</li>
+<li><strong>Exports of uploaded files:</strong> any export we make goes to a restricted Foundation Google Drive (section 8). Google may process it in other countries where it operates.</li>
+</ul>
+<h2 id="s3">3. Encryption</h2>
+<aside class="legal-inshort" aria-label="In short"><p class="legal-inshort__label" aria-hidden="true">In short</p>
+<p>Encrypted in transit everywhere; encrypted at rest by our providers.</p>
+</aside>
+<p id="s3-1"><strong>3.1 In transit.</strong> Every Service is served only over HTTPS. A request made over plain HTTP is redirected to HTTPS. The Dashboard, Sponsor Site and Chapter Sites also tell browsers to use only HTTPS for the next two years (HTTP Strict Transport Security). Our servers connect to our providers over encrypted connections.</p>
+<p id="s3-2"><strong>3.2 At rest.</strong> Supabase encrypts our database and stored files at rest. Our hosting provider encrypts the configuration settings that hold our service keys. Our other core providers describe how they encrypt stored data on their security pages, which are linked from our <a href="./subprocessors.html">Subprocessors</a> page.</p>
+<p id="s3-3"><strong>3.3 Sign-in and passwords.</strong> You sign in with a one-time code sent to your email address or with a supported sign-in service, and Clerk handles every sign-in. Creating an account may also ask you to choose a password. On both the Dashboard and the Sponsor Site, an account that has a password can sign in with it or ask for an emailed code instead. Passwords go straight from your browser to Clerk, which stores them in hashed form. They never reach our servers or our database.</p>
+<p id="s3-4"><strong>3.4 Payment cards and bank details.</strong> Card numbers and bank account details never touch our servers:</p>
+<ul>
+<li>Gifts, sponsorships and event funding are paid on Stripe&#39;s own checkout pages, and a bank account used to pay is verified on Stripe&#39;s pages.</li>
+<li>A chapter card&#39;s full number is shown only inside Stripe-hosted fields, and only to the chapter administrator the card was issued to.</li>
+<li>We store only a chapter card&#39;s last four digits and expiry date.</li>
+<li>Stripe is certified as a PCI Level 1 Service Provider.</li>
+</ul>
+<h2 id="s4">4. Access control</h2>
+<aside class="legal-inshort" aria-label="In short"><p class="legal-inshort__label" aria-hidden="true">In short</p>
+<p>Our servers check who you are and what you&#39;re allowed to do on every request, and browsers can&#39;t read or change our records directly. Your profile page is public unless you take it down. One switch in Settings, under &quot;Who can see your profile,&quot; is on unless you turn it off, and only you can change it. Turning it off takes your page down and hides you from the team lists on public event pages, from event sponsors&#39; named lists, from company search and from company messages. The Sponsor Site&#39;s student search isn&#39;t open to company accounts. Money never gets a company more than the event view that every organization a chapter invites gets.</p>
+</aside>
+<p id="s4-1"><strong>4.1 Every request is checked on our servers.</strong> When you use the Dashboard or the Sponsor Site, our servers confirm your sign-in with Clerk. They then check what your role allows (member, chapter officer or administrator, event sponsor, company member or administrator, or ALL network administrator) before returning or changing any data. Chapter information is limited to that chapter&#39;s officers, and company information to that company&#39;s members. The one exception is the officer directory: officers of approved chapters can look up the officers of other chapters listed in it, with their names, roles, contact email addresses and LinkedIn links, including officers a chapter doesn&#39;t show on its website, and the email addresses that chapter&#39;s dashboard administrators sign in with. ALL&#39;s network administrators can help any chapter. Our servers re-check an administrator&#39;s identity on every such request.</p>
+<p>An event sponsor a chapter invites can also open that event&#39;s sponsor workspace through a private link, without signing in. The link works only for that event and that invitation, our servers check it on every request, and it stops working once the invitation expires, is declined or is revoked by the chapter. Whoever holds the link sees what that sponsor sees in the workspace (section 4.3).</p>
+<p id="s4-2"><strong>4.2 The database refuses direct access.</strong> Every table that holds member, guest, chapter, event, partner or payment records has row-level security switched on, with no rule that lets a browser-facing role read or write a row, and those roles hold no other privileges on those tables. So a browser can&#39;t read or change those records. Only our own servers, and the named network administrators who maintain them (section 6.3), can. Our servers use a key that is never included in code sent to browsers. Uploaded files are covered in section 9.</p>
+<p id="s4-3"><strong>4.3 Who sees student profiles.</strong> The <a href="./privacy.html">Privacy Policy</a> has the full details. In brief:</p>
+<ul>
+<li><p><strong>Public pages.</strong> Every member gets a public profile page at an address ending in .all-ai-network.org. It is published when the account is created and shows the sections the member leaves on, until the member takes it down or turns off the switch below. Chapter leaderboards and member lists are public too. They show each person&#39;s full name, points and badges, whatever the switch says. The credits on projects a chapter shows on its site also name each contributor in full, whatever the switch says. A public event page lists each team&#39;s members by full name only if they have an account and their switch is on; everyone else on a team is counted, not named.</p>
+</li>
+<li><p><strong>The switch.</strong> Every account holder has one switch in Settings, under <strong>&quot;Who can see your profile.&quot;</strong> It reads <strong>&quot;Visible to everyone&quot;</strong> when it is on and <strong>&quot;Hidden&quot;</strong> when it is off, and it is on by default. Turning it off takes effect immediately. It takes down the member&#39;s profile page, removes the member&#39;s name from the teams shown on public event pages (they are only counted there), removes the member from the named lists event sponsors see (sponsors see only a count), removes the member from the Sponsor Site&#39;s student search, and stops companies from writing to the member. Only the member can change the switch; no officer, administrator or ALL staff member can change it for them, including through View as (section 6.5).</p>
+</li>
+<li><p><strong>Which companies ALL approves.</strong> ALL approves a company automatically when the person who signs it up has verified an email address at the domain of the company&#39;s own website, as the company gives it at sign-up. The person verifies the address either by entering a one-time code sent to it or by signing in with a Google or Microsoft account that uses it. A company signed up with a free email address (for example, a Gmail address), a .edu address or any other address that does not match the company&#39;s website domain waits until an ALL network administrator approves it, and so do some other sign-ups, for example when another account at the same domain is already waiting or has had its approval withdrawn. Companies that already had accounts when we began approving companies were approved at that time. Approval follows criteria the Foundation sets. It is not an endorsement of the company and does not check its conduct, and ALL may suspend or withdraw it at any time.</p>
+</li>
+<li><p><strong>What companies can see.</strong> The Sponsor Site&#39;s student search, its student profile pages and company-started messages to students are not open to company accounts. Companies see them marked &quot;Coming Soon,&quot; and only ALL staff use them. A company can see a student in these ways:</p>
+<ul>
+<li><strong>As an event sponsor.</strong> The sponsors of an event see, for each person registered for it or on one of its teams, the full name, team and project of account holders whose switch is on, and the first name and last initial of people without an account. Account holders whose switch is off are only counted. That view is the same for every organization a chapter invites to the event, whether or not it gives money. While an event&#39;s competition is running, teams&#39; work is held back from sponsors until it&#39;s over.</li>
+<li><strong>When a student reaches out.</strong> A student who presses &quot;I&#39;m Interested&quot; on a company&#39;s job or internship post can choose to show that company their name, photo, school, skills, LinkedIn, GitHub, public page (if it&#39;s published) and a note, but never their email address. While the student&#39;s switch is on, the company may then write to the student through ALL. A student who shares interest in a company&#39;s project brief sends that company their name, email address, skills, LinkedIn, GitHub and note. Raising a hand and sharing interest are the student&#39;s own choice and don&#39;t depend on the switch.</li>
+<li><strong>Through messages on ALL.</strong> Messages to a student in a company&#39;s name go through ALL, and the student&#39;s email address stays hidden. A student can decline a conversation, unsubscribe from one company&#39;s messages, or turn off the switch to stop them all.</li>
+</ul>
+<p>A gift, or the people a company lists in its own event workspace, never change what a company can see. A sponsorship benefit such as a judging seat can bring a company into a chapter&#39;s event, and the company then sees that event exactly as every other organization the chapter invites to it does, and nothing more.</p>
+</li>
+<li><p><strong>What companies don&#39;t get.</strong> Apart from what anyone can see on a public profile page or leaderboard, companies never receive from ALL a student&#39;s phone number, check-in history (apart from the event at which a company met the student, shown on the student search ALL&#39;s staff use for it), answers to check-in, RSVP, registration or join forms, registration custom fields, or notes officers keep. An event&#39;s sponsors can see what a team submits for that event, including its answers to the submission form, with email and phone fields removed and email addresses in the text hidden. A company receives a student&#39;s email address from ALL only when the student shares interest in that company&#39;s project brief.</p>
+</li>
+</ul>
+<p id="s4-4"><strong>4.4 Protection against cross-site attacks.</strong></p>
+<ul>
+<li>Each site accepts only sign-in tokens issued for that site.</li>
+<li>Each site refuses requests from other websites that try to act on your behalf using your sign-in.</li>
+<li>Dashboard and Sponsor Site pages can&#39;t be embedded in other websites, except a few public widgets and account-status pages designed to be shown on chapter sites, personal pages and our public website.</li>
+<li>Notifications sent to us about payments (from Stripe), code hosting (from GitHub), accounts (from Clerk) and emailed replies (from Resend) are verified by signature before we act on them.</li>
+<li>When someone pastes an event link or links a public calendar feed, our servers fetch it with protections that stop the request from reaching private networks.</li>
+</ul>
+<p id="s4-5"><strong>4.5 Limits on abuse.</strong> We limit how often our inquiry and sponsor forms, uploads, checkouts, sponsor offers, check-ins, RSVPs and project submissions can be used, cap the automatic emails sent for each event and chapter, and limit how often members can use features that call outside services, such as the resume builder. Clerk runs an automatic bot check when someone creates an account.</p>
+<h2 id="s5">5. Two-step sign-in</h2>
+<aside class="legal-inshort" aria-label="In short"><p class="legal-inshort__label" aria-hidden="true">In short</p>
+<p>Available to everyone. Required for ALL&#39;s network administrators, for our partner-concierge staff on the Sponsor Site&#39;s administration pages and for company administrators on the Sponsor Site. Never required to take part.</p>
+</aside>
+<p id="s5-1"><strong>5.1 Available to everyone.</strong> Anyone with an account can turn on two-step sign-in: in Settings on the Dashboard, or on the Account page on the Sponsor Site. It uses an authenticator app plus single-use backup codes. We don&#39;t offer text-message codes, which are easier to intercept.</p>
+<p id="s5-2"><strong>5.2 Required for three roles.</strong> Two-step sign-in is required for:</p>
+<ul>
+<li><strong>ALL&#39;s network administrators</strong>, to use the Dashboard&#39;s network administration tools;</li>
+<li><strong>ALL&#39;s partner-concierge administrators</strong>, to use the Sponsor Site&#39;s administration pages, including View as for companies (section 6.5); and</li>
+<li><strong>company administrators on the Sponsor Site</strong>, to manage their company&#39;s team, billing, pledges and event funding, and to answer event invitations.</li>
+</ul>
+<p>Until someone in one of these roles turns it on, those tools show a setup screen or a prompt to set it up, and they won&#39;t work until it&#39;s on. ALL&#39;s staff use talent search, write to students for companies and record hires on the Sponsor Site after signing in with a verified email address on our staff list; those staff tools don&#39;t ask for two-step sign-in. Chapter officers and other company members can turn it on, and we encourage them to, but it isn&#39;t required.</p>
+<p id="s5-3"><strong>5.3 Never a barrier to taking part.</strong> Two-step sign-in is never required to check in at an event, RSVP, fill out a form or use a student account.</p>
+<h2 id="s6">6. Our team and least privilege</h2>
+<aside class="legal-inshort" aria-label="In short"><p class="legal-inshort__label" aria-hidden="true">In short</p>
+<p>A small number of named people have administrative access, and each person gets only the access their role needs. We record every time an administrator signs in as a member to troubleshoot a problem.</p>
+</aside>
+<p id="s6-1"><strong>6.1 Named network administrators.</strong> ALL&#39;s network administrators are a small, named group of people. Network administrator access is granted only to the email addresses on a short list that names each of them, only when that address is verified on the person&#39;s own account, and only with two-step sign-in. Each administrator is listed by their Foundation (all-ai-network.org) address, and for now the list also includes personal addresses that belong to some of the same people. Chapter officers have access only to their own chapter, and company members only to their own company.</p>
+<p id="s6-2"><strong>6.2 Provider accounts.</strong> Access to our hosting, database, payment, sign-in, email and code accounts is limited to the people who need it. The people who administer those accounts use two-step sign-in, though our GitHub organization doesn&#39;t yet require it of every member. We remove access promptly when someone&#39;s role changes or they leave.</p>
+<p id="s6-3"><strong>6.3 Secrets.</strong> The keys our servers use to reach our database, payment, email and other providers are kept in our hosting provider&#39;s encrypted settings. Until we finish moving development to a separate database (planned for March 2027), the named network administrators who maintain the Services also hold database credentials on the computers they use for that work, which must use full-disk encryption. Keys are never stored in our source code or sent to browsers. We replace a key if we suspect it may have been exposed.</p>
+<p id="s6-4"><strong>6.4 Scoped integrations and chapter keys.</strong> ALL&#39;s GitHub App works only inside ALL&#39;s own GitHub organization, where it creates each event project team&#39;s repository as a private repository. A team&#39;s repository stays private while its event runs, and afterward ALL makes it public only with the team&#39;s consent, as our <a href="./terms.html">Terms of Use</a> describe. The team repositories of one past event, the Fall 2026 Innovation Lab, were made public after it ended. Anyone can see a public repository, including its full commit history and the names and email addresses recorded in its commits. The only keys that appear in code sent to browsers are the public identifiers Stripe and Clerk designed to be public. Every key that grants access to one of our accounts is kept out of browsers and out of our source code.</p>
+<p>A chapter can have an API key for its website and, if a chapter administrator creates one, an AI agent key that connects an AI tool the chapter chooses to the chapter&#39;s data. We store each of these keys only in hashed form and show it once, when it&#39;s made. Each one works only for its own chapter and is limited to 1,000 requests an hour. An AI agent key stops working after 90 days, or as soon as the administrator who made it is no longer one, and we record the changes made through it. What an AI tool reads through its key goes to the AI provider the chapter chose, under that provider&#39;s terms (see our <a href="./subprocessors.html">Subprocessors</a> page).</p>
+<p id="s6-5"><strong>6.5 Support access (View as).</strong> Network administrators can use View as to sign in to a member&#39;s dashboard account as that member to troubleshoot a problem. Like the other network administration tools, it requires two-step sign-in (section 5.2). While signed in this way, administrators can see and do what the member can, except as described below. Before it starts, we record which administrator signed in to which account and when, and it refuses to start if that record can&#39;t be written. While it lasts, we also record each request it makes that could change something (the kind of request and the time, never its content) and when it ends. It uses a one-time sign-in link that expires within two minutes, shows a banner on every page while it lasts, and never works on another network administrator&#39;s account. Inside a View as session the Dashboard refuses money actions, acceptance of the chapter agreement, API keys, account merges and deletions, and the member&#39;s own choices about sharing: the sharing switch, publishing the member&#39;s profile page, sharing interest in a company&#39;s project, raising a hand on a job post, replying to or declining a company&#39;s message, and asking a chapter to confirm a record with the member&#39;s name.</p>
+<p>ALL&#39;s partner-concierge administrators can use a similar View as on the Sponsor Site to sign in as a company&#39;s administrator and help it. It requires the same two-step sign-in, is recorded the same way, and refuses money actions. Separately, a network administrator can merge two accounts that belong to the same person, as a member can also do in Settings, and we record which administrator did it.</p>
+<h2 id="s7">7. Monitoring and logging</h2>
+<aside class="legal-inshort" aria-label="In short"><p class="legal-inshort__label" aria-hidden="true">In short</p>
+<p>We rely on our providers&#39; logs and protections, and we&#39;re honest about our size.</p>
+</aside>
+<p id="s7-1"><strong>7.1 Logs and provider protections.</strong> Our providers keep logs of activity on our systems. Those include Vercel&#39;s request logs, Supabase&#39;s database logs, Clerk&#39;s sign-in records and Stripe&#39;s payment records. We review these logs when we investigate a problem. Our providers also defend against common attacks: Vercel and GitHub filter denial-of-service traffic, Clerk detects bots, and Stripe runs fraud screening. They notify us of security events that affect our accounts. Our own servers also email our team when server errors spike or a scheduled job fails.</p>
+<p id="s7-2"><strong>7.2 Our size.</strong> We&#39;re a small nonprofit team. We don&#39;t run a round-the-clock security operations center, so we design the Services to limit what any single failure can expose (section 4), and we respond to reports and alerts as quickly as we can.</p>
+<p id="s7-3"><strong>7.3 Keeping less data.</strong> The less we keep, the less there is to lose. IP addresses and browser details that we store in our own database or files are deleted within 90 days, and we don&#39;t put IP addresses in the names or addresses of uploaded files. The contents of our email-send log are deleted within 90 days. We delete the answers people give on an event&#39;s RSVP, registration and check-in forms 12 months after the event, and answers to dietary, allergy or accessibility questions, and to questions an organizer marks for early deletion, 30 days after it, while keeping the record of who signed up or attended. We anonymize roster entries for people without accounts after three years with no activity. Members can delete their account in Settings, which erases or anonymizes their personal information and deletes their sign-in account. Our providers keep their own logs and copies on their own schedules, such as the copies Resend keeps of the emails it sends and receives for us. The <a href="./privacy.html">Privacy Policy</a> has the full retention schedule.</p>
+<p id="s7-4"><strong>7.4 Certifications and testing.</strong> ALL doesn&#39;t hold its own SOC 2 or ISO 27001 certification. Our core providers (Supabase, Vercel, Clerk and Stripe) maintain their own independent audit reports and certifications, which they describe on the security pages linked from our <a href="./subprocessors.html">Subprocessors</a> page. We review the security of our own code at least once a year and after major changes. Our most recent review, completed in November 2026, checked the live configuration of the Services and reviewed the code of the Dashboard and Sponsor Site features added since our previous full review in September 2026. Both were internal reviews, not independent assessments. We haven&#39;t commissioned an independent penetration test.</p>
+<h2 id="s8">8. Backups and recovery</h2>
+<p>Supabase backs up our database daily, and we can restore from any of the last seven daily backups, so deleted information can stay in database backups for up to seven days. Database backups don&#39;t include uploaded files. When we export the files we store, the export goes only to a restricted Foundation Google Drive that only our network administrators can reach, and we keep no more than the two most recent exports, neither more than about six months old. A deleted file can therefore stay in an export for up to about six months, until that export is replaced. We restore from a backup or an export only to recover from a disaster, and after any restore we take steps to apply again the deletions made since that copy was taken. Our source code is kept in version control on GitHub, so we can rebuild and redeploy any Service from a known-good version.</p>
+<h2 id="s9">9. Files you upload</h2>
+<aside class="legal-inshort" aria-label="In short"><p class="legal-inshort__label" aria-hidden="true">In short</p>
+<p>Documents are kept in private storage, and our servers check who&#39;s asking before they hand one over. Files that are meant to be public, like a finished project or a chapter&#39;s logo, are public.</p>
+</aside>
+<p id="s9-1"><strong>9.1 Private by default.</strong> Documents uploaded to the Services are kept in private storage that browsers can&#39;t read or list. That includes answers to file questions on check-in, RSVP, registration, join and sponsor forms, purchase receipts, project submissions, event files and materials sponsors share. When someone opens a document, our servers first check that they&#39;re allowed to see it. Only then do they give that person&#39;s browser a link to the file, and the link stops working after five minutes.</p>
+<p id="s9-2"><strong>9.2 Who can open a document.</strong></p>
+<ul>
+<li><strong>Form answers and purchase receipts:</strong> only the chapter&#39;s officers, and ALL&#39;s network administrators while they&#39;re supporting that chapter. Event sponsors and partner companies never see answers to check-in, RSVP, registration or join forms.</li>
+<li><strong>Project submissions:</strong> the person who uploaded them, their teammates, the team&#39;s leads (including mentors who aren&#39;t on the team) and the chapter&#39;s administrators. The event&#39;s other organizers and its sponsors can open them once the event, including its submission deadlines, is over. A team&#39;s finished project for a published event becomes public then (section 9.3).</li>
+<li><strong>Event files:</strong> the event&#39;s organizers. An event&#39;s sponsors can open the event files the organizers make public and the files the sponsor shared itself.</li>
+<li><strong>Materials sponsors share:</strong> the event&#39;s organizers and sponsors, and people registered for the event.</li>
+</ul>
+<p id="s9-3"><strong>9.3 Files that are public by design.</strong> Some files are meant to be seen by anyone, and anyone with the link can open them. They may also appear on public pages. These are files on a finished project submitted for a published event, once the event is over, files attached to a chapter&#39;s active projects, event files an organizer chooses to make public, and images such as chapter logos, badge icons, certificate images, merch photos and learning-article images. We also keep copies of the pictures shown on member profile pages, such as a member&#39;s LinkedIn profile photo, banner and post images, and organization logos, in public storage at unlisted addresses. Anyone who has the address of one of those copies can open it, including while the member&#39;s profile page is unpublished.</p>
+<p id="s9-4"><strong>9.4 What not to upload.</strong> Please don&#39;t upload documents you&#39;d need to keep strictly private, such as identity documents or financial records. Organizers never need them for an ALL event.</p>
+<h2 id="s10">10. Protecting your account</h2>
+<ul>
+<li><strong>We&#39;ll never ask for your password or sign-in code.</strong> ALL will never ask for your password or a sign-in code by email, text, chat or phone. Codes are only for typing into our own sign-in pages.</li>
+<li><strong>Check the address.</strong> Our sites end in <strong>all-ai-network.org</strong>. If a message asking you to sign in looks off, don&#39;t click it. Forward it to <strong><a href="mailto:security@all-ai-network.org">security@all-ai-network.org</a></strong>.</li>
+<li><strong>Turn on two-step sign-in.</strong> It&#39;s in Settings on the Dashboard and on the Account page on the Sponsor Site, and it&#39;s quick to set up. Keep your backup codes somewhere safe.</li>
+<li><strong>Sign out on shared computers,</strong> especially lab and library machines at events.</li>
+</ul>
+<h2 id="s11">11. If something goes wrong</h2>
+<aside class="legal-inshort" aria-label="In short"><p class="legal-inshort__label" aria-hidden="true">In short</p>
+<p>We contain it, find out what happened, and tell the people affected.</p>
+</aside>
+<p>If we learn of a security incident that affects the Services or the information in them, whether we found it, a researcher reported it or a provider told us, we will:</p>
+<ol>
+<li><strong>Assess</strong> what happened and what information may be affected.</li>
+<li><strong>Contain</strong> it. That can include ending sign-in sessions, replacing keys, turning off an affected feature, or blocking an account or address.</li>
+<li><strong>Investigate</strong> using our own and our providers&#39; logs, and fix the cause.</li>
+<li><strong>Notify</strong> affected people, chapters and partner companies without unreasonable delay. We meet the deadlines that applicable law, including state data-breach notification laws, and our agreements set. Where the law requires it, we also notify government authorities.</li>
+<li><strong>Learn</strong> from it, by reviewing what happened and changing our systems or practices to prevent a repeat.</li>
+</ol>
+<p>Our <a href="./partner-terms.html">Partner Terms</a> commit each partner company to tell us within 72 hours after it confirms an incident involving student information it holds, and commit us to tell a partner company within 72 hours after we confirm an incident that affects its users&#39; information or its confidential information.</p>
+<h2 id="s12">12. Vulnerability disclosure policy</h2>
+<aside class="legal-inshort" aria-label="In short"><p class="legal-inshort__label" aria-hidden="true">In short</p>
+<p>If you find a security problem, tell us privately at <a href="mailto:security@all-ai-network.org">security@all-ai-network.org</a>. Follow the rules below, and we&#39;ll treat your research as authorized and won&#39;t pursue legal action against you. That promise is binding on us.</p>
+</aside>
+<p id="s12-1"><strong>12.1 How to report.</strong> Email <strong><a href="mailto:security@all-ai-network.org">security@all-ai-network.org</a></strong>. Please include:</p>
+<ul>
+<li>a description of the problem and where it is (the web address, page or feature);</li>
+<li>step-by-step instructions to reproduce it, with any test accounts you used;</li>
+<li>what an attacker could do with it; and</li>
+<li>whether you&#39;d like to be credited, and under what name.</li>
+</ul>
+<p>Screenshots or recorded requests help. If your report would need to include sensitive information, such as someone else&#39;s personal data, don&#39;t attach it. Tell us in your email, and we&#39;ll arrange a secure way to share it. Reports in English are preferred, and you can report anonymously. Our <a href="./.well-known/security.txt">security.txt</a> file lists the same contact. A report sent to <a href="mailto:support@all-ai-network.org">support@all-ai-network.org</a>, as the security notes in our public code repositories suggest, reaches the same team and is covered by this policy too.</p>
+<p id="s12-2"><strong>12.2 What you can expect from us.</strong></p>
+<ul>
+<li>We&#39;ll acknowledge your report within <strong>two business days</strong>.</li>
+<li>Within <strong>ten business days</strong>, we&#39;ll tell you whether we&#39;ve confirmed the problem and how serious we think it is.</li>
+<li>We&#39;ll update you at least every <strong>14 days</strong> until the problem is fixed, and tell you when it is.</li>
+<li>We aim to fix confirmed critical and high-severity problems within <strong>30 days</strong>, and others within <strong>90 days</strong>. If a fix will take longer, we&#39;ll explain why.</li>
+<li>With your permission, we&#39;ll credit you once the problem is fixed.</li>
+</ul>
+<p>These are our service targets. We work hard to meet them, but missing one doesn&#39;t affect the safe harbor in section 12.6.</p>
+<p id="s12-3"><strong>12.3 In scope.</strong></p>
+<ul>
+<li>dashboard.all-ai-network.org, including its public and keyed APIs;</li>
+<li>sponsors.all-ai-network.org;</li>
+<li>all-ai-network.org and <a href="http://www.all-ai-network.org">www.all-ai-network.org</a>;</li>
+<li>Chapter Sites and member pages we host at addresses ending in .all-ai-network.org;</li>
+<li>the public repositories in our GitHub organization, <a href="https://github.com/ALL-Applied-AI-Network">ALL-Applied-AI-Network</a>, for problems that affect the Services; and</li>
+<li>the way we&#39;ve configured our providers, including where addresses ending in .all-ai-network.org point, tested only through our own sites.</li>
+</ul>
+<p id="s12-4"><strong>12.4 Out of scope.</strong></p>
+<ul>
+<li><strong>Our providers&#39; own systems.</strong> This includes the sign-in service at clerk.dashboard.all-ai-network.org and clerk.all-ai-network.org (run by Clerk), and the systems of Stripe, Supabase, Vercel, GitHub, Google, Resend and the other providers on our <a href="./subprocessors.html">Subprocessors</a> page. Report problems with those systems to the provider. If the problem is in how we&#39;ve set them up, report it to us.</li>
+<li><strong>Sites we don&#39;t host.</strong> Websites chapters run themselves, at their own addresses or from their own GitHub accounts, and copies (forks) of our open-source templates that others run.</li>
+<li><strong>Attacks on availability.</strong> Denial-of-service attacks, load testing and high-volume automated scanning.</li>
+<li><strong>Attacks on people.</strong> Social engineering of any kind, including phishing, phone calls and impersonation, and physical attacks on our people, chapters, partners, venues or events.</li>
+<li><strong>Messages to real people.</strong> Sending emails, invitations or messages to anyone other than yourself, and filling forms or inboxes with junk.</li>
+<li><strong>Findings with no demonstrated security impact</strong>, such as:<ul>
+<li>missing security headers or cookie flags;</li>
+<li>email authentication (SPF, DKIM, DMARC) settings;</li>
+<li>clickjacking on pages with no sensitive action;</li>
+<li>sign-out cross-site request forgery;</li>
+<li>self-XSS;</li>
+<li>software version disclosure;</li>
+<li>content spoofing without code injection;</li>
+<li>missing rate limits on non-sensitive actions;</li>
+<li>learning whether an account exists through sign-in or sign-up;</li>
+<li>problems that only affect outdated browsers;</li>
+<li>attacks that need physical access, a compromised device or an intercepted network connection; and</li>
+<li>unverified scanner output.</li>
+</ul>
+</li>
+</ul>
+<p id="s12-5"><strong>12.5 Rules for testing.</strong></p>
+<ol>
+<li>Use only accounts you create, or accounts whose owner has given you permission. Include &quot;security test&quot; in the account name if you can.</li>
+<li>Don&#39;t access, copy, change or delete information that isn&#39;t yours, beyond the minimum needed to show the problem, such as confirming you can see a single record. If you come across someone else&#39;s personal information, stop, don&#39;t keep or share it, tell us right away, and delete any copies once you&#39;ve reported it.</li>
+<li>Don&#39;t check in, RSVP, register or submit forms for real events. Don&#39;t apply to start a chapter, send sponsor or partner inquiries, or create anything else a real person would have to review, unless we&#39;ve agreed to it in advance.</li>
+<li>Don&#39;t make real payments, donations or subscriptions. Never try to view, use or spend chapter card funds. Our payment systems are live, and there is no test mode on our production sites.</li>
+<li>Don&#39;t degrade the Services. Keep automated requests under five per second, and stop as soon as you notice any slowdown or error caused by your testing.</li>
+<li>Don&#39;t use malware or destructive techniques. Don&#39;t try to move from our systems into our providers&#39; systems.</li>
+<li>Keep the details confidential until we&#39;ve agreed on disclosure (section 12.7).</li>
+<li>Follow all applicable laws.</li>
+</ol>
+<p>If you&#39;re not sure whether something is allowed, ask us at <a href="mailto:security@all-ai-network.org">security@all-ai-network.org</a> before you go further.</p>
+<p id="s12-6"><strong>12.6 Safe harbor.</strong> If you make a good-faith effort to follow this policy, the Foundation and the LLC each agree that your security research is:</p>
+<ul>
+<li><strong>authorized</strong> under the Computer Fraud and Abuse Act (18 U.S.C. § 1030), Wisconsin&#39;s computer crimes law (Wis. Stat. § 943.70) and similar state laws, and we won&#39;t start or support legal action against you for accidental, good-faith violations of this policy;</li>
+<li><strong>authorized</strong> for purposes of the anti-circumvention provisions of the Digital Millennium Copyright Act (17 U.S.C. § 1201), and we won&#39;t bring a claim against you for circumventing technological measures in research that follows this policy;</li>
+<li><strong>exempt</strong> from any restriction in our Terms of Use, Partner Terms or other terms that would otherwise prohibit that research, only to the extent needed to carry it out under this policy; and</li>
+<li><strong>lawful, helpful and conducted in good faith.</strong></li>
+</ul>
+<p>If a third party takes legal action against you over activity that followed this policy, we&#39;ll make it known that your activity was authorized by us. This safe harbor covers only our own systems and claims within our control. We can&#39;t authorize testing of anyone else&#39;s systems, including our providers&#39; systems and websites run by chapters. It doesn&#39;t cover extortion, demands for payment as a condition of disclosure, or any deliberate harm to people or data. You must still follow all applicable laws.</p>
+<p id="s12-7"><strong>12.7 Coordinated disclosure.</strong> Please give us a reasonable chance to fix a problem before you disclose it publicly. That means <strong>90 days</strong> from your report, or until we confirm a fix, whichever comes first, unless we agree on a different timeline together. We&#39;re happy to coordinate timing and wording with you, and we may publish our own notice once a problem is fixed.</p>
+<p id="s12-8"><strong>12.8 Recognition.</strong> We&#39;re a small nonprofit and don&#39;t offer payment for reports. With your permission, we&#39;ll thank you by name or handle on this page once the problem is fixed.</p>
+<p id="s12-9"><strong>12.9 Changes to this policy.</strong> We may change this policy by posting a new version here with a new version date. A change applies only to research that begins after the new version is posted. Research you began under an earlier version stays covered by that version&#39;s safe harbor.</p>
+<h2 id="s13">13. Contact and legal notes</h2>
+<p id="s13-1"><strong>13.1 Contact.</strong> Email <strong><a href="mailto:security@all-ai-network.org">security@all-ai-network.org</a></strong> for security reports and questions. For privacy questions, email <strong><a href="mailto:privacy@all-ai-network.org">privacy@all-ai-network.org</a></strong>. By mail: ALL Applied AI Network Foundation, 1237 North Van Buren Street, Unit 306, Milwaukee, WI 53202. This is a mailing address only, not a public office.</p>
+<p id="s13-2"><strong>13.2 What&#39;s binding and what isn&#39;t.</strong></p>
+<ul>
+<li><strong>The safe harbor is binding.</strong> The authorization, safe harbor and promise not to pursue legal action in section 12.6, and the change rule in section 12.9, are binding on the Foundation and the LLC. We intend researchers to rely on them, and anyone who follows section 12 in good faith may enforce them.</li>
+<li><strong>The rest of this page is a description, not a warranty.</strong> Sections 1 to 11 and the service targets in section 12.2 describe our current practices in good faith. They don&#39;t create a warranty, and they don&#39;t change our <a href="./terms.html">Terms of Use</a>, our <a href="./partner-terms.html">Partner Terms</a> or any written agreement you have with us. Where one of those agreements makes a security commitment, that agreement governs it.</li>
+<li><strong>No security measure is perfect.</strong> We can&#39;t guarantee that information will never be accessed without authorization. We may update our practices and this page at any time, and we&#39;ll change the version date above when we do.</li>
+</ul>
+<p id="s13-3"><strong>13.3 Governing law.</strong> This page, including the vulnerability disclosure policy, is governed by the laws of the State of Wisconsin, without regard to its conflict-of-laws rules. Any dispute arising from it will be heard only in the state or federal courts located in Milwaukee County, Wisconsin.</p>
+<h2 id="thanks">Thanks</h2>
+<p>We&#39;re grateful to everyone who reports security problems responsibly. With their permission, people who help us will be listed here.</p>
+        <p class="legal-top"><a href="#legal-content">Back to top</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__brand-area">
+          <img src="./public/all-logo-transparent.png" alt="ALL Logo" class="footer__brand-logo" />
+          <span class="footer__brand">ALL Applied AI Network</span>
+        </div>
+        <p class="footer__legal">
+          Content licensed under CC BY-SA 4.0. Code licensed under MIT.<br />
+          Built at MSOE. Maintained by the ALL community.
+        </p>
+      </div>
+      <div class="footer__links">
+        <nav class="footer__group" aria-labelledby="footer-explore-title">
+          <p class="footer__group-title" id="footer-explore-title">Explore</p>
+          <ul class="footer__link-col">
+            <li><a href="./impact.html">The Network</a></li>
+            <li><a href="./start-a-chapter.html">Start a Chapter</a></li>
+            <li><a href="https://sponsors.all-ai-network.org" target="_blank" rel="noopener">Sponsors</a></li>
+            <li><a href="./playbooks.html">Playbooks</a></li>
+            <li><a href="./tree.html">Learning Tree</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="https://dashboard.all-ai-network.org/donate/msoe-ai-club" target="_blank" rel="noopener">Donate</a></li>
+            <li><a href="https://dashboard.all-ai-network.org" target="_blank" rel="noopener">Dashboard</a></li>
+            <li><a href="https://dashboard.all-ai-network.org/docs" target="_blank" rel="noopener">API Docs</a></li>
+            <li><a href="https://github.com/ALL-Applied-AI-Network" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__group" aria-labelledby="footer-legal-title">
+          <p class="footer__group-title" id="footer-legal-title">Legal</p>
+          <ul class="footer__link-col">
+            <li><a href="./terms.html">Terms of Use</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./cookies.html">Cookie Notice</a></li>
+            <li><a href="./partner-terms.html">Partner Terms</a></li>
+            <li><a href="./talent-terms.html">Talent Data Agreement</a></li>
+            <li><a href="./sponsor-terms.html">Sponsor and Donor Terms</a></li>
+            <li><a href="./dpa.html">Data Processing Addendum</a></li>
+            <li><a href="./subprocessors.html">Subprocessors</a></li>
+            <li><a href="./security.html">Security</a></li>
+            <li><a href="./accessibility.html">Accessibility</a></li>
+            <li><a href="./event-code-of-conduct.html">Event Code of Conduct</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('nav-toggle'), links = document.getElementById('nav-links');
+    if (toggle && links) toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('nav__links--open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+  <script type="module" src="./ts/legal-page.ts"></script>
+</body>
+</html>
