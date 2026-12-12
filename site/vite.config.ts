@@ -42,6 +42,12 @@ export default defineConfig({
         // Redirect stub — keeps decks, QR codes and inbound links alive.
         toolkit: resolve(__dirname, "toolkit.html"),
         about: resolve(__dirname, "about.html"),
+        // The four goal rooms behind the home page's "I want to…" band. Each is
+        // its own page so a forwarded link has its own title and preview.
+        students: resolve(__dirname, "students.html"),
+        companies: resolve(__dirname, "companies.html"),
+        foundations: resolve(__dirname, "foundations.html"),
+        regions: resolve(__dirname, "regions.html"),
         overview: resolve(__dirname, "overview.html"),
         playbooks: resolve(__dirname, "playbooks.html"),
         playbook: resolve(__dirname, "playbook.html"),
