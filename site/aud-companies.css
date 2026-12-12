@@ -166,18 +166,82 @@
 /* row 1: the picture. Drawn line art for the two old ways; real Lab footage for the Lab */
 .co-col__art { position: relative; height: clamp(130px, 12vw, 160px); overflow: hidden; border-bottom: 1px solid rgba(255, 255, 255, .06);
   background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .06) 1px, transparent 1.6px) 0 0 / 18px 18px, #101012; }
-.co-art { position: absolute; left: 50%; top: 50%; width: min(78%, 250px); height: auto; translate: -50% -48%; overflow: visible; }
-.co-art rect, .co-art path, .co-art circle { fill: none; stroke: rgba(255, 255, 255, .34); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.co-art--res rect { fill: #17171b; }
-.co-art--res path { stroke: rgba(255, 255, 255, .2); stroke-width: 2.4; }
-.co-art__pile > g { transition: transform .8s var(--co-ease); transform-box: fill-box; transform-origin: 50% 100%; }
-.co-col--res:hover .co-art__pile > g:nth-child(1) { transform: translate(-6px, 2px) rotate(-3deg); }
-.co-col--res:hover .co-art__pile > g:nth-child(4) { transform: translate(6px, 2px) rotate(3deg); }
-.co-art__banner { stroke: rgba(255, 255, 255, .3); fill: rgba(255, 255, 255, .06) !important; }
-.co-art__table { fill: #17171b !important; }
-.co-art__queue circle { fill: #17171b; }
-.co-art__queue g { transition: transform .8s var(--co-ease); }
-.co-col--fair:hover .co-art__queue g { transform: translateX(6px); }
+/* The two old ways are drawn as loops (Ben: clean, continuous, no jitter). Each stage is a 240 x 120 drawing;
+   its pieces are HTML boxes placed in % of it and moved in % of their own size, so it scales with the card,
+   and only transform and opacity animate (the compositor runs them, never the page's main thread).
+   Five pieces share one keyframe cycle (--T), each a fifth of it (--S) later than the one before (--k): while
+   four are in place the fifth is hidden, and it jumps back to the start only while hidden, so no frame of
+   the loop ever jumps. --o picks where in a step the cycle starts; ts adds .is-live while the drawing is on
+   screen (paused off screen, and a still frame under reduced motion). */
+.co-stage {
+  --T: 14s; --S: calc(var(--T) / 5); --o: .8; --ease: cubic-bezier(.65, 0, .35, 1);
+  position: absolute; left: 50%; top: 50%; width: min(78%, 250px); aspect-ratio: 2 / 1; translate: -50% -48%;
+}
+.co-stage svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.co-stage :is(rect, path, circle) { fill: none; stroke: rgba(255, 255, 255, .34); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.co-stage > i {
+  position: absolute; display: block;
+  animation: var(--anim) var(--T) var(--ease) calc(-1 * (var(--k) + var(--o)) * var(--S)) infinite;
+  will-change: transform, opacity;
+}
+html.co-js .co-col__art:not(.is-live) .co-stage > i,
+html.co-js .co-col__art:not(.is-live) .co-sheet::after { animation-play-state: paused; }
+
+/* résumés: the pile. A 3D context so each sheet's depth (translateZ, no perspective, so no size change)
+   decides which sheet sits on top: a sheet only ever moves up the pile, so the order never flips */
+.co-pile { transform-style: preserve-3d; }
+.co-sheet { --anim: co-sheet; left: 29.1667%; top: 18.3333%; width: 32.5%; height: 80%; transform-origin: 64.1% 41.7%; border-radius: 6.4% / 5.2%; overflow: hidden; }
+.co-sheet rect { fill: #17171b; }
+.co-sheet path { stroke: rgba(255, 255, 255, .2); stroke-width: 2.4; }
+/* the top sheet gets a quick read: a soft light runs down it before it is set aside */
+.co-sheet::after {
+  content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, .1) 7%, rgba(255, 255, 255, .16) 9%, transparent 13%);
+  animation: co-skim var(--T) linear calc(-1 * (var(--k) + var(--o)) * var(--S)) infinite;
+}
+/* one step is a fifth of the cycle (20%). In each step the top sheet goes first, then each one under it
+   .8% later, a wave down the pile; every move takes 7% (about a second) and then holds */
+@keyframes co-sheet {
+  0%, 3.2%     { transform: translate3d(-17%, 7%, 0) rotate(-15deg); opacity: 0; }
+  10.2%, 22.4% { transform: translate3d(0, 0, 10px) rotate(-9deg); opacity: 1; }
+  29.4%, 41.6% { transform: translate3d(17.95%, -6.25%, 20px) rotate(-3deg); opacity: 1; }
+  48.6%, 60.8% { transform: translate3d(35.9%, -10.42%, 30px) rotate(4deg); opacity: 1; }
+  67.8%, 80%   { transform: translate3d(53.85%, -8.33%, 40px) rotate(10deg); opacity: 1; }
+  /* set aside: it slides a full sheet's width clear of the pile while solid, and only then fades, so it is
+     never see-through over the sheet that is now on top */
+  85.4%        { opacity: 1; }
+  88.4%        { transform: translate3d(165%, -10%, 50px) rotate(18deg); opacity: 0; }
+  88.5%, 100%  { transform: translate3d(-17%, 7%, 0) rotate(-15deg); opacity: 0; }
+}
+@keyframes co-skim {
+  0%, 69%   { transform: translateY(-14%); opacity: 0; }
+  70%       { transform: translateY(-8%); opacity: 1; }
+  74.5%     { transform: translateY(92%); opacity: 1; }
+  75.5%, 100% { transform: translateY(100%); opacity: 0; }
+}
+
+/* career fairs: the line. The booth, its table and two of your engineers stay put; five people share the
+   queue's cycle. Half a step out of time with the résumés, so the two cards take turns */
+.co-fairst { --o: .3; }
+.co-fairst__set { position: absolute; inset: 0; }
+.co-fairst__banner { fill: rgba(255, 255, 255, .06) !important; stroke: rgba(255, 255, 255, .3) !important; }
+.co-fairst__staff :is(circle, path) { stroke: rgba(255, 255, 255, .26); }
+.co-fairst__staff circle { fill: #141417; }
+.co-fairst__table { fill: #17171b !important; }
+.co-person { --anim: co-queue; left: 2.0833%; top: 45%; width: 12.5%; height: 50%; transform-origin: 50% 96%; }
+.co-person :is(circle, path) { fill: #141417; }
+@keyframes co-queue {
+  0%, 6.4%     { transform: translate3d(-100%, 0, 0) scale(1); opacity: 0; }
+  13.4%, 25.6% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  32.6%, 44.8% { transform: translate3d(100%, 0, 0) scale(1); opacity: 1; }
+  51.8%, 64%   { transform: translate3d(200%, 0, 0) scale(1); opacity: 1; }
+  71%, 80%     { transform: translate3d(300%, 0, 0) scale(1); opacity: 1; }
+  /* their turn: they carry on the way the line moves, up to the booth, and fade as they reach it (same
+     size, feet on the floor); the line steps up behind them, front to back */
+  81%          { opacity: 1; }
+  85%          { transform: translate3d(340%, 0, 0) scale(1); opacity: 0; }
+  85.1%, 100%  { transform: translate3d(-100%, 0, 0) scale(1); opacity: 0; }
+}
 .co-col__art--lab { background: #0b0b0d; border-bottom-color: rgba(var(--co-pink-rgb), .25); }
 .co-col__art--lab video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
 .co-col__art--lab::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26, 18, 25, 0) 45%, rgba(26, 18, 25, .85) 100%); }
@@ -192,6 +256,9 @@
 .co-col__cost { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid var(--co-line); }
 .co-col__big { margin: 0; font: 700 clamp(2.2rem, 3.6vw, 3.1rem)/1 var(--co-display); letter-spacing: -.045em; color: rgba(244, 244, 246, .88); white-space: nowrap; }
 .co-col--lab .co-col__big { font-size: clamp(2.5rem, 4.2vw, 3.6rem); }
+/* the fair's figure is a range, so it is sized to the card's width (cqw of .co-col__cost) and never spills */
+.co-col__cost { container-type: inline-size; }
+.co-col--fair .co-col__big { font-size: min(clamp(2.2rem, 3.6vw, 3.1rem), 13.4cqw); }
 .co-col__per { margin: .45rem 0 0; font: 400 .9rem/1.35 var(--co-body); color: var(--co-ink-2); }
 .co-col__fees { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
 .co-col__fees li { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; font: 400 .86rem/1.35 var(--co-body); color: var(--co-ink-3); }
@@ -223,7 +290,7 @@
 .co-col__more:focus-visible { outline: 2px solid var(--co-pink); outline-offset: -4px; border-radius: 10px; }
 
 /* the sources, in the room the Labs card leaves under the other two */
-.co-cmp__src { grid-column: 1 / span 2; grid-row: 6; align-self: end; padding: 1.3rem 3rem .9rem .2rem; text-wrap: pretty; }
+.co-cmp__src { grid-column: 1 / span 2; grid-row: 6; align-self: end; padding: 1.3rem 1.2rem .9rem .2rem; text-wrap: pretty; }
 .co-cmp__src > span { white-space: normal; }
 .co-cmp__src > span + span::before { content: "·"; margin: 0 .55em 0 .35em; color: rgba(255, 255, 255, .25); }
 .co-cmp__srck { margin-right: .3em; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--co-ink-2); }
@@ -508,6 +575,8 @@ html.js-rv .co-prints:not(.in) .co-print { transform: translate(calc(-50% + var(
   .co-panel__bg { left: 0; border-radius: 0 0 var(--r) var(--r); }
   .co-panel__bg::before, .co-panel__bg::after { display: none; }
   .co-col__pts { padding-bottom: .2rem; }
+  /* the cards run full width here, so the drawings get a little more height to move in */
+  .co-col__art { height: 150px; }
   .co-also__row { grid-template-columns: 1fr; }
   .co-door { aspect-ratio: 16 / 7.5; }
 }
@@ -599,6 +668,7 @@ html.js-rv .co-prints:not(.in) .co-print { transform: translate(calc(-50% + var(
   .co-close .co-acts { flex-direction: column; align-items: center; gap: 1.6rem; }
   .co-panel__in { padding-inline: 1.1rem; }
   .co-col__big { font-size: 2.4rem; }
+  .co-col--fair .co-col__big { font-size: min(2.4rem, 13.4cqw); }
   .co-ds { flex-direction: column; align-items: flex-start; }
   .co-arc { width: 96px; }
   .co-reel { border-radius: 20px; }
@@ -615,6 +685,18 @@ html.js-rv .co-prints:not(.in) .co-print { transform: translate(calc(-50% + var(
   .co-slides.is-play .co-slides__dots button[aria-current="true"] i::after { animation: none; }
   .co-hero__v, .co-go, .co-go::before, .co-film, .co-film__thumb img, .co-play, .co-talk__ic, .co-st__tile, .co-st__tile span, .co-slide,
   .co-arc__v, .co-print, .co-door, .co-door__media, .co-door__go, .co-door__bar, .co-reel__frame video, .co-reel__play, .co-juno__bg,
-  .co-hire__card, .co-hire__logos li, .co-art__pile > g, .co-art__queue g, .co-col__more svg { transition: none; }
+  .co-hire__card, .co-hire__logos li, .co-col__more svg { transition: none; }
   .co-door:hover, .co-door:focus-visible, .co-film:hover { transform: none; }
+  /* the two drawings hold one still frame, every piece in place */
+  .co-stage, .co-fairst { --o: .8; }
+  .co-stage > i, .co-sheet::after { animation-play-state: paused; }
 }
+
+/* Sources sit behind one quiet toggle so the comparison reads as three cards, not a wall of citations.
+   Superscripts link to #co-src; Chrome opens a closed <details> when a fragment lands on it. */
+.co-cmp__src summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; color: var(--co-ink-2); }
+.co-cmp__src summary::-webkit-details-marker { display: none; }
+.co-cmp__src summary::after { content: ""; width: .42rem; height: .42rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s ease; }
+.co-cmp__src[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.co-cmp__src summary:hover { color: var(--co-ink-1, #fff); }
+.co-cmp__srcbody { margin-top: .6rem; }

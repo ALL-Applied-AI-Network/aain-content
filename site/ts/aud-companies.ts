@@ -7,6 +7,8 @@
  *                 screen) fades in over its poster once it is actually playing; the neon line's words each
  *                 paint their own slice of one line-wide gradient, so the words can land one at a time
  *   holdLoops     every silent loop on the page waits while the film dialog is open, then picks up again
+ *   mountArts     the résumé pile and the career-fair line are CSS loops; they run only while on screen
+ *                 (.is-live), so each starts from a still, finished frame when it scrolls in
  *   mountPanel    the "How a Lab runs" panel starts the width of the Labs card above it and widens to the
  *                 page as it scrolls up (--open, 0 to 1; wide screens only)
  *   mountRun      the steps: a line from tile to tile fills as you scroll and lights each tile it reaches;
@@ -107,6 +109,16 @@ function holdLoops(): void {
       else if (seenShare(v) >= 0.25 && !document.hidden) void v.play().catch(() => {});
     });
   });
+}
+
+/** The two drawn loops in the comparison (CSS keyframes, aud-companies.css) run only while on screen. Each
+ *  drawing's pieces pause and resume together, so they stay in step. Under reduced motion CSS holds a still. */
+function mountArts(arts: HTMLElement[]): void {
+  if (REDUCED || !arts.length || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    (e.target as HTMLElement).classList.toggle("is-live", e.isIntersecting);
+  }), { threshold: 0.15 });
+  arts.forEach((a) => io.observe(a));
 }
 
 /* ───────────────────────────── the panel the Labs card opens into ───────────────────────────── */
@@ -233,6 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
   mountLoops();
   mountFilmButtons();
   holdLoops();
+  mountArts(Array.from(document.querySelectorAll<HTMLElement>("[data-co-art]")));
   const panel = document.querySelector<HTMLElement>("[data-co-panel]");
   if (panel) mountPanel(panel);
   const run = document.querySelector<HTMLElement>("[data-co-run]");
@@ -240,3 +253,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const slides = document.querySelector<HTMLElement>("[data-co-slides]");
   if (slides) mountSlides(slides);
 });
+
+/* A source mark opens the Sources toggle it points at, so the citation is one click away. */
+document.querySelectorAll<HTMLAnchorElement>('a[href="#co-src"]').forEach((a) =>
+  a.addEventListener("click", () => {
+    const d = document.getElementById("co-src");
+    if (d instanceof HTMLDetailsElement) d.open = true;
+  }),
+);

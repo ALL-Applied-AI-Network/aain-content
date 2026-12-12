@@ -6,9 +6,9 @@
  *           opens to tell what the students did. A click on a chapter plays that project. While the pointer or the
  *           keyboard focus is on the bar, the footage stays on the open project, so its link never slides away.
  *           The headline's words rise in one at a time; Build the Future with Us launches its rocket and scrolls to #help.
- *   reach   the network today (chapters and students, live from the dashboard's public feed, counted up on arrival)
- *           and the founding chapter's numbers; the hired-at logo band.
- *   help    four photo cards on silent loops, stepping up like stairs; a line draws along their tops
+ *   reach   the network today (chapters and members, live from the dashboard's public feed, counted up on arrival),
+ *           then the shared outcomes card (ts/impact-stats.ts) and the hired-at logo band.
+ *   help    four cards on silent loops, stepping up like stairs; a line draws along their tops
  *           (a snake through a 2×2 grid on tablets, down the left edge on phones)
  *   doors   the other readers' pages, the same doors as the schools page.
  *
@@ -16,8 +16,9 @@
  * still of its project), numbers show their final values, the rocket doesn't fly.
  */
 import "./page";
-import { mountLoops, mountFilmButtons } from "./film-loop";
+import { mountLoops } from "./film-loop";
 import { mountHired } from "./hired";
+import { mountImpactStats } from "./impact-stats";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FEED = "https://dashboard.all-ai-network.org/api/public/network-stats";
@@ -144,7 +145,7 @@ function mountReel(): void {
   v.addEventListener("seeked", paint);
 }
 
-/* ─────────────── the reach: count each number up as its row arrives ─────────────── */
+/* ─────────────── the reach: count the network's numbers up as they arrive ─────────────── */
 type Stats = { chapters_active?: number; members_total?: number };
 
 async function liveStats(): Promise<Stats | null> {
@@ -282,9 +283,9 @@ document.addEventListener("DOMContentLoaded", () => {
   mountGo();
   mountReel();
   mountKpis();
+  mountImpactStats();
   const hired = document.querySelector<HTMLElement>("[data-hired]");
   if (hired) mountHired(hired, REDUCED);
   mountTrack();
   mountLoops();
-  mountFilmButtons();
 });

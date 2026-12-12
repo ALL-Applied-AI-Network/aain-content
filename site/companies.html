@@ -94,15 +94,16 @@
 
       <div class="co-cmp__grid">
         <article class="co-col co-col--res rv" aria-labelledby="co-col-res">
-          <div class="co-col__art" aria-hidden="true">
-            <svg class="co-art co-art--res" viewBox="0 0 240 120" focusable="false">
-              <g class="co-art__pile">
-                <g transform="translate(70 22) rotate(-9 50 40)"><rect width="78" height="96" rx="5"/><path d="M12 16h30M12 26h54M12 34h46M12 42h50M12 54h54M12 62h40M12 70h50"/></g>
-                <g transform="translate(84 16) rotate(-3 50 40)"><rect width="78" height="96" rx="5"/><path d="M12 16h30M12 26h54M12 34h46M12 42h50M12 54h54M12 62h40M12 70h50"/></g>
-                <g transform="translate(98 12) rotate(4 50 40)"><rect width="78" height="96" rx="5"/><path d="M12 16h30M12 26h54M12 34h46M12 42h50M12 54h54M12 62h40M12 70h50"/></g>
-                <g transform="translate(112 14) rotate(10 50 40)"><rect width="78" height="96" rx="5"/><path d="M12 16h30M12 26h54M12 34h46M12 42h50M12 54h54M12 62h40M12 70h50"/></g>
-              </g>
-            </svg>
+          <!-- the pile, on a loop: the top résumé is skimmed and set aside, the pile moves up, a new one lands at
+               the back. Five sheets share one keyframe cycle, each a fifth of it apart (--k), so it never jumps -->
+          <div class="co-col__art" aria-hidden="true" data-co-art>
+            <div class="co-stage co-pile">
+              <i class="co-sheet" style="--k:0"><svg viewBox="0 0 78 96" focusable="false"><rect x=".8" y=".8" width="76.4" height="94.4" rx="5"/><path d="M12 16h30M12 26h54M12 34h46M12 42h50M12 54h54M12 62h40M12 70h50"/></svg></i>
+              <i class="co-sheet" style="--k:1"><svg viewBox="0 0 78 96" focusable="false"><rect x=".8" y=".8" width="76.4" height="94.4" rx="5"/><path d="M12 16h30M12 26h54M12 34h46M12 42h50M12 54h54M12 62h40M12 70h50"/></svg></i>
+              <i class="co-sheet" style="--k:2"><svg viewBox="0 0 78 96" focusable="false"><rect x=".8" y=".8" width="76.4" height="94.4" rx="5"/><path d="M12 16h30M12 26h54M12 34h46M12 42h50M12 54h54M12 62h40M12 70h50"/></svg></i>
+              <i class="co-sheet" style="--k:3"><svg viewBox="0 0 78 96" focusable="false"><rect x=".8" y=".8" width="76.4" height="94.4" rx="5"/><path d="M12 16h30M12 26h54M12 34h46M12 42h50M12 54h54M12 62h40M12 70h50"/></svg></i>
+              <i class="co-sheet" style="--k:4"><svg viewBox="0 0 78 96" focusable="false"><rect x=".8" y=".8" width="76.4" height="94.4" rx="5"/><path d="M12 16h30M12 26h54M12 34h46M12 42h50M12 54h54M12 62h40M12 70h50"/></svg></i>
+            </div>
           </div>
           <div class="co-col__head">
             <h3 class="co-col__t" id="co-col-res">R&eacute;sum&eacute;s</h3>
@@ -120,34 +121,39 @@
           <ul class="co-col__pts co-col__pts--no">
             <li>194 applications for every hire<sup class="co-fn"><a href="#co-src" aria-label="Source 4">4</a></sup></li>
             <li>About 11,000 sent on LinkedIn every minute<sup class="co-fn"><a href="#co-src" aria-label="Source 5">5</a></sup></li>
-            <li>AI tools write many of them<sup class="co-fn"><a href="#co-src" aria-label="Source 7">7</a></sup></li>
+            <li>AI tools write many of them<sup class="co-fn"><a href="#co-src" aria-label="Source 6">6</a></sup></li>
           </ul>
         </article>
 
         <article class="co-col co-col--fair rv" aria-labelledby="co-col-fair">
-          <div class="co-col__art" aria-hidden="true">
-            <svg class="co-art co-art--fair" viewBox="0 0 240 120" focusable="false">
-              <path class="co-art__banner" d="M150 18h66v16h-66z"/>
-              <path class="co-art__booth" d="M146 34h74v46h-74zM146 80h74"/>
-              <path class="co-art__table" d="M136 80h94v8h-94zM142 88v24M224 88v24"/>
-              <g class="co-art__queue">
-                <g transform="translate(110 0)"><circle cx="0" cy="64" r="8"/><path d="M-12 112v-22a12 12 0 0 1 24 0v22"/></g>
-                <g transform="translate(80 0)"><circle cx="0" cy="64" r="8"/><path d="M-12 112v-22a12 12 0 0 1 24 0v22"/></g>
-                <g transform="translate(50 0)"><circle cx="0" cy="64" r="8"/><path d="M-12 112v-22a12 12 0 0 1 24 0v22"/></g>
-                <g transform="translate(20 0)"><circle cx="0" cy="64" r="8"/><path d="M-12 112v-22a12 12 0 0 1 24 0v22"/></g>
-              </g>
-            </svg>
+          <!-- the line, on a loop: two of your engineers behind the table, the student at the front moves on, the line
+               steps up, someone joins the back. Five people share one keyframe cycle, a fifth of it apart (--k) -->
+          <div class="co-col__art" aria-hidden="true" data-co-art>
+            <div class="co-stage co-fairst">
+              <svg class="co-fairst__set" viewBox="0 0 240 120" focusable="false">
+                <path class="co-fairst__banner" d="M150 18h66v16h-66z"/>
+                <path d="M146 34h74v46h-74z"/>
+                <g class="co-fairst__staff"><circle cx="169" cy="54" r="7"/><path d="M157 80v-6a12 12 0 0 1 24 0v6"/><circle cx="197" cy="54" r="7"/><path d="M185 80v-6a12 12 0 0 1 24 0v6"/></g>
+                <path class="co-fairst__table" d="M136 80h94v8h-94zM142 88v24M224 88v24"/>
+              </svg>
+              <i class="co-person" style="--k:0"><svg viewBox="-15 54 30 60" focusable="false"><path d="M-12 112v-22a12 12 0 0 1 24 0v22"/><circle cx="0" cy="64" r="8"/></svg></i>
+              <i class="co-person" style="--k:1"><svg viewBox="-15 54 30 60" focusable="false"><path d="M-12 112v-22a12 12 0 0 1 24 0v22"/><circle cx="0" cy="64" r="8"/></svg></i>
+              <i class="co-person" style="--k:2"><svg viewBox="-15 54 30 60" focusable="false"><path d="M-12 112v-22a12 12 0 0 1 24 0v22"/><circle cx="0" cy="64" r="8"/></svg></i>
+              <i class="co-person" style="--k:3"><svg viewBox="-15 54 30 60" focusable="false"><path d="M-12 112v-22a12 12 0 0 1 24 0v22"/><circle cx="0" cy="64" r="8"/></svg></i>
+              <i class="co-person" style="--k:4"><svg viewBox="-15 54 30 60" focusable="false"><path d="M-12 112v-22a12 12 0 0 1 24 0v22"/><circle cx="0" cy="64" r="8"/></svg></i>
+            </div>
           </div>
           <div class="co-col__head">
             <h3 class="co-col__t" id="co-col-fair">Career fairs</h3>
             <p class="co-col__k">Rent a booth, meet a line</p>
           </div>
           <div class="co-col__cost">
-            <p class="co-col__big">$700&ndash;$1,250<sup class="co-fn"><a href="#co-src" aria-label="Source 6">6</a></sup></p>
-            <p class="co-col__per">a booth at one engineering fair</p>
+            <p class="co-col__big">$2,300&ndash;$3,200<sup class="co-fn"><a href="#co-src" aria-label="Source 7">7</a></sup></p>
+            <p class="co-col__per">for one engineering fair</p>
             <ul class="co-col__fees">
-              <li><span>Travel to campus</span><b>on top</b></li>
-              <li><span>A day of your team&rsquo;s time</span><b>on top</b></li>
+              <li><span>Booth</span><b>$700&ndash;$1,250<sup class="co-fn"><a href="#co-src" aria-label="Source 8">8</a></sup></b></li>
+              <li><span>Two engineers for the day</span><b>$1,474<sup class="co-fn"><a href="#co-src" aria-label="Source 9">9</a></sup></b></li>
+              <li><span>Travel</span><b>$145&ndash;$507<sup class="co-fn"><a href="#co-src" aria-label="Source 10">10</a></sup></b></li>
             </ul>
           </div>
           <p class="co-col__see"><span class="co-col__lbl">You see</span>A few minutes at your table</p>
@@ -158,7 +164,7 @@
           </ul>
         </article>
 
-        <p class="co-src co-cmp__src" id="co-src"><span class="co-cmp__srck">Sources</span> <span>1 SHRM, <a href="https://www.shrm.org/about/press-room/shrm-releases-2025-benchmarking-reports--how-does-your-organizat" target="_blank" rel="noopener">2025 benchmarking</a>, non-executive roles</span> <span>2 <a href="https://joinhandshake.com/employers/pricing/" target="_blank" rel="noopener">Handshake employer pricing</a></span> <span>3 <a href="https://www.workable.com/pricing" target="_blank" rel="noopener">Workable Standard</a>, billed yearly</span> <span>4 Greenhouse, <a href="https://www.greenhouse.com/recruiting-benchmarks" target="_blank" rel="noopener">recruiting benchmarks</a>, 2026</span> <span>5 LinkedIn to The New York Times, 2025, via <a href="https://www.eweek.com/news/ai-job-applications-linkedin/" target="_blank" rel="noopener">eWeek</a></span> <span>6 Employer fees at <a href="https://www.csulb.edu/career-development-center/employers/event/engineering-technology-career-fair-2026" target="_blank" rel="noopener">Cal State Long Beach</a>, <a href="https://engineering.missouri.edu/student-services/career-services/career-fair-employers/" target="_blank" rel="noopener">Missouri</a> and <a href="https://career.engr.psu.edu/ecw/employers/index.aspx" target="_blank" rel="noopener">Penn State</a></span> <span>7 Harvard Business Review, <a href="https://hbr.org/2026/06/ai-has-broken-hiring-heres-how-to-fix-it" target="_blank" rel="noopener">&ldquo;AI Has Broken Hiring&rdquo;</a>, 2026</span></p>
+        <details class="co-src co-cmp__src" id="co-src"><summary class="co-cmp__srck">Sources</summary><div class="co-cmp__srcbody"> <span>1 SHRM, <a href="https://www.shrm.org/about/press-room/shrm-releases-2025-benchmarking-reports--how-does-your-organizat" target="_blank" rel="noopener">2025 benchmarking</a>, non-executive roles</span> <span>2 <a href="https://joinhandshake.com/employers/pricing/" target="_blank" rel="noopener">Handshake employer pricing</a></span> <span>3 <a href="https://www.workable.com/pricing" target="_blank" rel="noopener">Workable Standard</a>, billed yearly</span> <span>4 Greenhouse, <a href="https://www.greenhouse.com/recruiting-benchmarks" target="_blank" rel="noopener">recruiting benchmarks</a>, 2026</span> <span>5 LinkedIn to The New York Times, 2025, via <a href="https://www.eweek.com/news/ai-job-applications-linkedin/" target="_blank" rel="noopener">eWeek</a></span> <span>6 Harvard Business Review, <a href="https://hbr.org/2026/06/ai-has-broken-hiring-heres-how-to-fix-it" target="_blank" rel="noopener">&ldquo;AI Has Broken Hiring&rdquo;</a>, 2026</span> <span>7 Booth + engineers + travel, $700 + $1,474 + $145 = $2,319 to $1,250 + $1,474 + $507 = $3,231, rounded</span> <span>8 Employer fees at <a href="https://www.csulb.edu/career-development-center/employers/event/engineering-technology-career-fair-2026" target="_blank" rel="noopener">Cal State Long Beach</a>, <a href="https://engineering.missouri.edu/student-services/career-services/career-fair-employers/" target="_blank" rel="noopener">Missouri</a> and <a href="https://career.engr.psu.edu/ecw/employers/index.aspx" target="_blank" rel="noopener">Penn State</a></span> <span>9 2 engineers &times; 10 hours (the fair and the drive) &times; $73.69 = $1,474, the BLS <a href="https://www.bls.gov/news.release/archives/ecec_09092026.htm" target="_blank" rel="noopener">employer cost</a> per hour worked for a private-industry professional, June 2026</span> <span>10 200 miles round trip &times; 72.5&cent; (<a href="https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents" target="_blank" rel="noopener">IRS 2026 rate</a>) = $145, and out of town a night for two at <a href="https://www.gsa.gov/policy-regulations/regulations/federal-travel-regulation/ftr-and-related-files/gsa-per-diem-bulletin-ftr-2701" target="_blank" rel="noopener">GSA rates</a>, 2 &times; ($113 room + $68 meals) = $362, so $145 to $507</span></div></details>
 
         <article class="co-col co-col--lab rv" aria-labelledby="co-col-lab">
           <div class="co-col__art co-col__art--lab" aria-hidden="true">
@@ -197,7 +203,7 @@
           <div class="co-head co-head--run rv">
             <p class="co-eyebrow">How a Lab runs</p>
             <h2 class="co-h2" id="co-run-h">Watch students build for weeks <span class="co-neon">before making any offers.</span></h2>
-            <p class="co-lede">The student chapter runs the Lab. Your team&rsquo;s part comes in three steps.</p>
+            <p class="co-lede">A student chapter runs the Lab with our team. Your part comes in three steps.</p>
           </div>
 
           <ol class="co-steps" data-co-run>
@@ -357,7 +363,7 @@
     <div class="co-in co-np__grid">
       <div class="co-np__copy rv">
         <p class="co-eyebrow co-eyebrow--ink">Nonprofits</p>
-        <h2 class="co-h2" id="co-np-h">Nonprofits bring us problems too.</h2>
+        <h2 class="co-h2" id="co-np-h">Nonprofits are welcome to work with students too!</h2>
         <p class="co-lede">At Hacksgiving, the hackathon our founding chapter runs at MSOE, students have built for three local nonprofits.</p>
         <div class="co-acts">
           <a class="co-talk" href="mailto:hello@all-ai-network.org?subject=A%20problem%20for%20a%20chapter%20to%20work%20on"><span class="co-talk__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span class="co-talk__txt"><small>For nonprofits</small><b>Tell us about your problem<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></b></span></a>

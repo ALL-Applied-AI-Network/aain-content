@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="./home.css" />
   <link rel="stylesheet" href="./fx.css" />
   <link rel="stylesheet" href="./vision.css" />
+  <link rel="stylesheet" href="./impact-stats.css" />
   <link rel="stylesheet" href="./aud-support.css" />
 </head>
 <body class="v-page su-page">
@@ -121,9 +122,10 @@
     </div>
   </header>
 
-  <!-- ═══════════ 1 · THE REACH: how far the network goes today, then what the founding chapter has shown ═══════════
+  <!-- ═══════════ 1 · THE REACH: how far the network goes today, then what students who build get ═══════════
        The two network numbers come live from the dashboard's public feed (ts/aud-support.ts), with these values as the
-       fallback. The founding chapter's numbers are sourced on about.html#numbers. -->
+       fallback. Under them, the shared two-number card that every reader page carries (impact-stats.css;
+       ts/impact-stats.ts draws its pictures and counts); its footnote links to about.html#numbers. -->
   <section class="su-sec su-kpi" id="reach" aria-labelledby="su-kpi-h">
     <div class="su-in">
       <h2 class="su-sr" id="su-kpi-h">ALL in numbers</h2>
@@ -143,25 +145,16 @@
           </div>
         </div>
       </div>
-      <div class="su-kpi__tier su-kpi__tier--home rv" data-su-kpis>
-        <div class="su-kpi__bar">
-          <p class="su-eyebrow">At our founding chapter, the MSOE AI Club</p>
-          <a class="su-kpi__src su-kpi__src--link" href="./about.html#numbers">Where these numbers come from<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></a>
+      <div class="ist su-ist rv">
+        <div class="ist__cell ist__cell--hires">
+          <div class="ist__art" data-ist-art="handshake" aria-hidden="true"></div>
+          <div class="ist__n" data-ist-range="5,10">5&ndash;10</div>
+          <p class="ist__l">students a sponsor usually hires after a $5,000 Innovation&nbsp;Lab</p>
         </div>
-        <div class="su-kpi__row">
-          <div class="su-kpi__cell">
-            <p class="su-kpi__n"><span data-to="50">50</span><i>+</i></p>
-            <p class="su-kpi__l">papers from its student research groups</p>
-          </div>
-          <div class="su-kpi__cell">
-            <p class="su-kpi__n"><i>+</i><span data-to="38">38</span><i>%</i><sup class="su-kpi__fn"><a href="./about.html#numbers" aria-label="Where this number comes from">1</a></sup></p>
-            <p class="su-kpi__l">higher average starting salary for active members</p>
-          </div>
-          <div class="su-kpi__cell">
-            <p class="su-kpi__n"><span data-to="5">5</span><i>&ndash;</i><span data-to="10">10</span></p>
-            <p class="su-kpi__l">students a sponsor usually hires after a $5,000 Innovation Lab. Juno hired seven from one Lab.</p>
-            <button type="button" class="su-kpi__film" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor: the fall 2026 Innovation Lab"><span class="su-kpi__play" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M5 3.5v9l7-4.5z" fill="currentColor" /></svg></span><span class="su-kpi__filmt">Watch the fall 2026 Lab <small>2:16</small></span></button>
-          </div>
+        <div class="ist__cell ist__cell--pay">
+          <div class="ist__art" data-ist-art="coins" aria-hidden="true"></div>
+          <div class="ist__n" data-ist-count="38">+38%</div>
+          <p class="ist__l">higher average starting salary for active members<sup><a href="./about.html#numbers" aria-label="Where this number comes from">1</a></sup></p>
         </div>
       </div>
     </div>
@@ -202,12 +195,14 @@
         <li class="su-step">
           <span class="su-step__node" aria-hidden="true"></span>
           <div class="su-way" data-tilt="4">
-            <video class="su-way__media" data-loop muted loop playsinline preload="metadata" poster="./public/clips/lab-build.jpg" style="object-position:50% 45%" aria-hidden="true"><source src="./public/clips/lab-build.mp4" type="video/mp4" /></video>
+            <!-- real footage: a guest at the podium, then a question from the room (MSOE's Rosie Super Challenge film;
+                 cut from the source without its name caption or the corner logo) -->
+            <video class="su-way__media" data-loop muted loop playsinline preload="metadata" poster="./public/clips/speaker-hall.jpg" style="object-position:50% 50%" aria-hidden="true"><source src="./public/clips/speaker-hall.mp4" type="video/mp4" /></video>
             <span class="su-way__shade" aria-hidden="true"></span>
             <div class="su-way__body">
-              <h3 class="su-way__t">Mentor or judge</h3>
-              <p class="su-way__d">Give a team an hour of your expertise, or judge a Lab&rsquo;s final showcase.</p>
-              <a class="su-way__go" href="mailto:hello@all-ai-network.org?subject=Mentoring%20or%20judging%20with%20ALL">Offer an hour<span aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+              <h3 class="su-way__t">Speak at an event</h3>
+              <p class="su-way__d">Give a talk at a chapter&rsquo;s speaker night. It takes about an hour.</p>
+              <a class="su-way__go" href="mailto:hello@all-ai-network.org?subject=Speaking%20at%20an%20ALL%20event">Offer a talk<span aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
             </div>
           </div>
         </li>

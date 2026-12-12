@@ -59,41 +59,48 @@
     </div>
   </nav>
 
-  <!-- ═══════════ HERO: what ALL is for, then one hop to your own page ═══════════ -->
-  <section class="hero v-hero-home">
-    <div class="hero__bg">
-      <picture>
-        <source media="(max-width: 700px)" srcset="./public/web/hero-crowd-sm.webp" type="image/webp" />
-        <source media="(max-width: 700px)" srcset="./public/web/hero-crowd-sm.jpg" type="image/jpeg" />
-        <source srcset="./public/web/hero-crowd.webp" type="image/webp" />
-        <img src="./public/web/hero-crowd.jpg" alt="" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" />
-      </picture>
-    </div>
-    <canvas id="hero-particles"></canvas>
+  <!-- ═══════════ HERO: what ALL is for, over footage of the four readers it is for ═══════════
+       hero-home.mp4 plays the readers in turn: students 0–5.33 s, schools 5.33–11.27 s, companies 11.27–17.83 s,
+       supporters 17.83–25.30 s (data-at). The row along the foot follows it the way the supporters page's hero does:
+       the reader on screen is lit, its line fills through its footage, and the typed phrase in the title is theirs.
+       Pointing at a reader (or a click on its name) plays that part; each line under a name is the link to its page
+       (ts/hero-words.ts). -->
+  <section class="hero v-hero-home" data-hh>
+    <video class="hh-video" data-loop data-hh-video muted loop playsinline preload="auto" poster="./public/clips/hero-home.jpg" aria-hidden="true">
+      <source src="./public/clips/hero-home.mp4" type="video/mp4" />
+    </video>
+    <div class="hh-scrim" aria-hidden="true"></div>
     <div class="hh">
       <div class="hh__top">
         <div class="hero__content">
           <h1 class="hero__title" id="hero-title" aria-label="Real AI experience for students, at schools, with companies, on every campus."><span class="hh__lead">Real AI experience</span> <span class="hero__rotating-word" data-key="student" aria-hidden="true"><span class="hero__rotating-word-text" id="hero-word">for students.</span><span class="hero__rotating-word-cursor"></span></span></h1>
           <p class="hero__subtitle">Every student, at every school, should get to build real things with AI.</p>
+          <!-- the latest Lab's film, one quiet click from the first screen (the film dialog, ts/film-loop.ts) -->
+          <button type="button" class="hh-film" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor" aria-label="Watch the film of the Fall 2026 Innovation Lab with NVIDIA, Rockwell Automation and OpenAI (2 minutes 16 seconds)">
+            <span class="hh-film__play" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg></span>
+            <span class="hh-film__t" aria-hidden="true">Watch the Fall 2026 Lab</span><small aria-hidden="true">2:16</small>
+          </button>
         </div>
         <div id="hero-3d" class="hero-3d--home"></div>
       </div>
-      <nav class="v-hdoors" aria-label="Find your page">
-        <a class="v-hdoor v-p--student" href="./students.html" data-door="student" data-word="for students."><video muted loop playsinline preload="none" poster="./public/clips/door-students-explain.jpg" aria-hidden="true"><source src="./public/clips/door-students-explain.mp4" type="video/mp4" /></video><span class="v-hdoor__shade" aria-hidden="true"></span><span class="v-hdoor__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="v-hdoor__body"><span class="v-hdoor__k">Students</span><span class="v-hdoor__t">Build real AI projects and get hired</span></span><span class="v-hdoor__bar" aria-hidden="true"></span></a>
-        <a class="v-hdoor v-p--school" href="./schools.html" data-door="school" data-word="at schools."><video muted loop playsinline preload="none" poster="./public/clips/door-chapter-stage.jpg" aria-hidden="true"><source src="./public/clips/door-chapter-stage.mp4" type="video/mp4" /></video><span class="v-hdoor__shade" aria-hidden="true"></span><span class="v-hdoor__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="v-hdoor__body"><span class="v-hdoor__k">Schools</span><span class="v-hdoor__t">Bring hands-on AI to your campus</span></span><span class="v-hdoor__bar" aria-hidden="true"></span></a>
-        <a class="v-hdoor v-p--company" href="./companies.html" data-door="company" data-word="with companies."><video muted loop playsinline preload="none" poster="./public/clips/door-lab-team.jpg" aria-hidden="true"><source src="./public/clips/door-lab-team.mp4" type="video/mp4" /></video><span class="v-hdoor__shade" aria-hidden="true"></span><span class="v-hdoor__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="v-hdoor__body"><span class="v-hdoor__k">Companies</span><span class="v-hdoor__t">Meet students who already build with AI</span></span><span class="v-hdoor__bar" aria-hidden="true"></span></a>
-        <a class="v-hdoor v-p--support" href="./supporters.html" data-door="support" data-word="on every campus."><video muted loop playsinline preload="none" poster="./public/clips/door-nilus-walk.jpg" aria-hidden="true"><source src="./public/clips/door-nilus-walk.mp4" type="video/mp4" /></video><span class="v-hdoor__shade" aria-hidden="true"></span><span class="v-hdoor__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="v-hdoor__body"><span class="v-hdoor__k">Supporters</span><span class="v-hdoor__t">Help it reach every campus</span></span><span class="v-hdoor__bar" aria-hidden="true"></span></a>
-      </nav>
-      <!-- the latest story, one click from the first screen: the Fall 2026 Lab's film in the film dialog (ts/film-loop.ts) -->
-      <button type="button" class="hh-feat" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor" aria-label="See the latest: the Fall 2026 Innovation Lab with NVIDIA, Rockwell Automation and OpenAI. Watch the film, 2 minutes 16 seconds.">
-        <span class="hh-feat__thumb" aria-hidden="true"><video data-loop muted loop playsinline preload="none" poster="./public/clips/lab-build.jpg"><source src="./public/clips/lab-build.mp4" type="video/mp4" /></video></span>
-        <span class="hh-feat__txt" aria-hidden="true">
-          <span class="hh-feat__k">See the latest<i>Fall 2026</i></span>
-          <span class="hh-feat__t">Innovation Lab with NVIDIA, Rockwell<span class="hh-feat__long">&nbsp;Automation</span> and&nbsp;OpenAI</span>
-        </span>
-        <span class="hh-feat__fact" aria-hidden="true"><b>$28K</b>prize pool</span>
-        <span class="hh-feat__go" aria-hidden="true"><span class="hh-feat__lbl">Watch <b>2:16</b></span><span class="hh-feat__ring"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><polygon points="8 5 19 12 8 19 8 5" fill="currentColor"/></svg></span></span>
-      </button>
+    </div>
+    <div class="hh-reel" data-hh-reel role="group" aria-label="Who ALL is for">
+      <div class="hh-reel__i v-p--student is-on" data-at="0-5.33" data-key="student">
+        <button type="button" class="hh-reel__tab" aria-current="true"><span class="hh-reel__k">Students</span></button>
+        <a class="hh-reel__go" href="./students.html"><span class="hh-reel__t">Build real AI projects and get hired</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="hh-reel__i v-p--school" data-at="5.33-11.27" data-key="school">
+        <button type="button" class="hh-reel__tab" aria-current="false"><span class="hh-reel__k">Schools</span></button>
+        <a class="hh-reel__go" href="./schools.html"><span class="hh-reel__t">Bring hands-on AI to your campus</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="hh-reel__i v-p--company" data-at="11.27-17.83" data-key="company">
+        <button type="button" class="hh-reel__tab" aria-current="false"><span class="hh-reel__k">Companies</span></button>
+        <a class="hh-reel__go" href="./companies.html"><span class="hh-reel__t">Meet students who already build with AI</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="hh-reel__i v-p--support" data-at="17.83-25.3" data-key="support">
+        <button type="button" class="hh-reel__tab" aria-current="false"><span class="hh-reel__k">Supporters</span></button>
+        <a class="hh-reel__go" href="./supporters.html"><span class="hh-reel__t">Help it reach every campus</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+      </div>
     </div>
   </section>
 
@@ -119,7 +126,6 @@
       <div class="v-head rv">
         <p class="v-eyebrow">The impact so far</p>
         <h2 class="v-h2">Students who build on real problems <span class="v-grad">get hired.</span></h2>
-        <p class="v-lede">Both numbers come from our founding chapter at MSOE, where ALL started.</p>
       </div>
       <!-- the shared two-number card (impact-stats.css, ts/impact-stats.ts draws the pictures and counts) -->
       <div class="ist rv">
@@ -177,28 +183,86 @@
         </figcaption>
       </figure>
 
+      <!-- the three steps, one picture each: the chapter the students run (its site and the check-in at the door,
+           the schools page's pieces), the real work (Lab footage), and the hire (the students page's résumé pile, yours
+           lifting out of it). One line draws through the three numbers as they scroll in (home.ts: initSteps). -->
       <div class="hw-steps" data-hw-steps>
         <span class="hw-steps__line" aria-hidden="true"><span class="hw-steps__fill"></span></span>
         <ol class="hw-steps__list">
           <li class="hw-step" style="--c:var(--v-cyan);--c-rgb:var(--v-cyan-rgb)">
             <span class="hw-step__node" aria-hidden="true">1</span>
-            <div class="hw-step__media"><img src="./public/web/speaker-event.jpg" alt="" loading="lazy" style="object-position:50% 40%" /></div>
-            <h3 class="hw-step__t">Students Build a Culture of Lifelong Learning</h3>
-            <p class="hw-step__d"><span class="v-grad hw-all">ALL AI Network</span> makes a chapter easy to run. Student leaders get a playbook for every kind of event, help finding speakers who build AI for a living, and attendance taken at the door. Members keep learning between meetings on the Learning&nbsp;Tree.</p>
+            <div class="hw-vis hw-vis--run mockwrap" aria-hidden="true">
+              <div class="hw-site">
+                <div class="hw-site__bar"><i></i><i></i><i></i><code class="site-mock__chrome-url">maic.all-ai-network.org</code></div>
+                <div class="hw-site__body">
+                  <span class="hw-site__k">Milwaukee School of Engineering</span>
+                  <b class="hw-site__h">MSOE AI Club</b>
+                  <span class="hw-site__ev"><span><i>Next event</i><b>Speaker Night</b></span><span class="hw-site__rsvp">RSVP</span></span>
+                  <span class="hw-site__stats"><span><b>600+</b>members</span><span><b>50+</b>papers</span></span>
+                </div>
+              </div>
+              <div class="hw-qr">
+                <span class="hw-qr__h">Scan to check in</span>
+                <span class="hw-qr__code qr-mock__qr"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="100" height="100" fill="#fff"/><g fill="#0a0a0c"><rect x="6" y="6" width="22" height="22"/><rect x="11" y="11" width="12" height="12" fill="#fff"/><rect x="14" y="14" width="6" height="6"/><rect x="72" y="6" width="22" height="22"/><rect x="77" y="11" width="12" height="12" fill="#fff"/><rect x="80" y="14" width="6" height="6"/><rect x="6" y="72" width="22" height="22"/><rect x="11" y="77" width="12" height="12" fill="#fff"/><rect x="14" y="80" width="6" height="6"/><rect x="38" y="6" width="4" height="4"/><rect x="46" y="6" width="4" height="4"/><rect x="54" y="6" width="4" height="4"/><rect x="38" y="14" width="4" height="4"/><rect x="54" y="14" width="4" height="4"/><rect x="38" y="22" width="4" height="4"/><rect x="46" y="22" width="4" height="4"/><rect x="6" y="38" width="4" height="4"/><rect x="14" y="38" width="4" height="4"/><rect x="22" y="38" width="4" height="4"/><rect x="6" y="46" width="4" height="4"/><rect x="22" y="46" width="4" height="4"/><rect x="6" y="54" width="4" height="4"/><rect x="14" y="54" width="4" height="4"/><rect x="38" y="38" width="4" height="4"/><rect x="46" y="38" width="4" height="4"/><rect x="54" y="38" width="4" height="4"/><rect x="62" y="38" width="4" height="4"/><rect x="70" y="38" width="4" height="4"/><rect x="38" y="46" width="4" height="4"/><rect x="54" y="46" width="4" height="4"/><rect x="70" y="46" width="4" height="4"/><rect x="46" y="54" width="4" height="4"/><rect x="62" y="54" width="4" height="4"/><rect x="38" y="62" width="4" height="4"/><rect x="46" y="62" width="4" height="4"/><rect x="62" y="62" width="4" height="4"/><rect x="70" y="62" width="4" height="4"/><rect x="78" y="62" width="4" height="4"/><rect x="86" y="62" width="4" height="4"/><rect x="38" y="70" width="4" height="4"/><rect x="54" y="70" width="4" height="4"/><rect x="62" y="70" width="4" height="4"/><rect x="78" y="70" width="4" height="4"/><rect x="38" y="78" width="4" height="4"/><rect x="46" y="78" width="4" height="4"/><rect x="62" y="78" width="4" height="4"/><rect x="70" y="78" width="4" height="4"/><rect x="86" y="78" width="4" height="4"/><rect x="38" y="86" width="4" height="4"/><rect x="54" y="86" width="4" height="4"/><rect x="70" y="86" width="4" height="4"/><rect x="86" y="86" width="4" height="4"/></g></svg></span>
+                <span class="hw-qr__f">Speaker Night</span>
+              </div>
+            </div>
+            <h3 class="hw-step__t">Students Run Their Own Chapter</h3>
+            <p class="hw-step__d">The playbooks and the platform come free from <span class="v-grad hw-all">ALL AI Network</span>.</p>
           </li>
           <li class="hw-step" style="--c:var(--v-violet);--c-rgb:var(--v-violet-rgb)">
             <span class="hw-step__node" aria-hidden="true">2</span>
-            <div class="hw-step__media"><video data-loop muted loop playsinline preload="none" poster="./public/clips/lab-demos.jpg" aria-hidden="true"><source src="./public/clips/lab-demos.mp4" type="video/mp4" /></video></div>
+            <div class="hw-vis hw-vis--work" aria-hidden="true"><video data-loop data-loop-end="4.3" muted loop playsinline preload="none" poster="./public/clips/lab-demos.jpg"><source src="./public/clips/lab-demos.mp4" type="video/mp4" /></video></div>
             <h3 class="hw-step__t">Students Take on Real Work</h3>
-            <p class="hw-step__d"><span class="v-grad hw-all">ALL AI Network</span> brings companies and students together for Innovation Labs, one- to two-month hackathons built on a real problem from the company&rsquo;s industry. Students team up by skill level, the company&rsquo;s engineers mentor them, and the best teams win cash&nbsp;prizes.</p>
+            <p class="hw-step__d">Weeks-long Innovation Labs on a company&rsquo;s real problem.</p>
           </li>
           <li class="hw-step" style="--c:var(--v-pink);--c-rgb:var(--v-pink-rgb)">
             <span class="hw-step__node" aria-hidden="true">3</span>
-            <div class="hw-step__media"><img src="./public/playbooks/innovation-labs/showcase-winners.jpg" alt="" loading="lazy" style="object-position:50% 35%" /></div>
+            <div class="hw-vis hw-vis--hire" data-hw-pile aria-hidden="true"><canvas></canvas></div>
             <h3 class="hw-step__t">Companies Hire the Students Involved</h3>
-            <p class="hw-step__d"><span class="v-grad hw-all">ALL AI Network</span> Innovation Labs are better than any r&eacute;sum&eacute; or career fair, because companies spend weeks watching students work on a problem they actually have, and students go into the interview with work the company has already&nbsp;seen.</p>
+            <p class="hw-step__d">Better than any r&eacute;sum&eacute; or career&nbsp;fair.</p>
           </li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ WHERE IT'S GOING: once the map is on screen it plays by itself, once: one club in 2022, today's
+       chapters, then the goals for 2027, 2028 and 2031 filling the country, the count climbing with it. The support
+       ask stays beside it the whole time (ts/home-going.ts). Then the doors to every other page, then the footer. ═══════════ -->
+  <section class="v-sec hg" id="next" data-rail="Where it&rsquo;s going" data-hg>
+    <div class="hg__in">
+      <div class="hg__copy">
+        <p class="v-eyebrow">Where it&rsquo;s going</p>
+        <h2 class="v-h2">From one campus to every region.</h2>
+        <!-- the page carries the last frame, so no-script readers and reduced motion see where it ends -->
+        <div class="hg__count" aria-hidden="true">
+          <span class="hg__when" data-hg-when>Goal for 2031</span>
+          <span class="hg__n" data-hg-n>600</span>
+          <span class="hg__unit" data-hg-unit>campuses across the country</span>
+        </div>
+        <div class="hg__ask">
+          <p class="hg__ask-h">Support decides how fast ALL gets&nbsp;there.</p>
+          <a class="hg__go" href="./supporters.html"><span>How Support Helps</span><span class="hg__go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+      <div class="hg__vis">
+        <figure class="hg__map" aria-hidden="true">
+          <svg class="hg__svg" data-hg-map></svg>
+        </figure>
+        <div class="hg__time">
+          <ol class="hg__rail" data-hg-rail>
+            <li class="hg__tick" data-n="1" data-when="2022" data-unit="campus, in Milwaukee"><span class="hg__y">2022</span><span class="hg-sr">: one club of 20 students at MSOE in Milwaukee.</span></li>
+            <li class="hg__tick" data-n="" data-when="Today" data-unit="campuses, from UC&nbsp;Berkeley to NC&nbsp;State" data-today><span class="hg__y">Today</span><span class="hg-sr">: chapters from UC Berkeley to NC State.</span></li>
+            <li class="hg__tick hg__tick--goal" data-n="34" data-when="Goal for 2027" data-unit="campuses in 4 states" style="--g:var(--v-cyan-rgb)"><span class="hg__y">2027</span><span class="hg-sr"> goal: 34 campuses in 4 states.</span></li>
+            <li class="hg__tick hg__tick--goal" data-n="100" data-when="Goal for 2028" data-unit="campuses in 15 states" style="--g:var(--v-violet-rgb)"><span class="hg__y">2028</span><span class="hg-sr"> goal: 100 campuses in 15 states.</span></li>
+            <li class="hg__tick hg__tick--goal" data-n="600" data-when="Goal for 2031" data-unit="campuses across the country" style="--g:var(--v-pink-rgb)"><span class="hg__y">2031</span><span class="hg-sr"> goal: 600 campuses across the country.</span></li>
+          </ol>
+        </div>
+        <div class="hg__foot">
+          <p class="hg__key" aria-hidden="true"><span><i class="hg__key-pin"></i>A chapter today</span><span><i class="hg__key-goal"></i>A goal, drawn by state (illustrative)</span></p>
+          <button type="button" class="hg__replay" data-hg-replay hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Replay</button>
+        </div>
       </div>
     </div>
   </section>
@@ -214,44 +278,6 @@
         <li><a class="sc-door" href="./supporters.html" style="--c:#f59e0b;--c-rgb:245,158,11"><video class="sc-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-nilus-walk.jpg" aria-hidden="true"><source src="./public/clips/door-nilus-walk.mp4" type="video/mp4" /></video><span class="sc-door__shade" aria-hidden="true"></span><span class="sc-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="sc-door__body"><span class="sc-door__k">Supporters</span><span class="sc-door__t">Help it reach every campus</span></span><span class="sc-door__bar" aria-hidden="true"></span></a></li>
       </ul>
       <p class="v-close__q rv">Questions? <a href="mailto:hello@all-ai-network.org">hello@all-ai-network.org</a></p>
-    </div>
-  </section>
-
-  <!-- ═══════════ WHERE IT'S GOING: the last section. The map fills as you scroll to the 2031 goal, and the
-       support ask takes the milestones' place in its final frame (ts/home-going.ts); then the footer ═══════════ -->
-  <section class="hg" id="next" data-rail="Where it&rsquo;s going" data-hg>
-    <div class="hg__scroll">
-      <div class="hg__stage">
-        <div class="hg__in">
-          <div class="hg__copy">
-            <p class="v-eyebrow">Where it&rsquo;s going</p>
-            <h2 class="v-h2">From one campus to every region.</h2>
-            <div class="hg__count" aria-hidden="true">
-              <span class="hg__when" data-hg-when>2022</span>
-              <span class="hg__n" data-hg-n>1</span>
-              <span class="hg__unit" data-hg-unit>campus</span>
-            </div>
-            <div class="hg__swap">
-              <ol class="hg__steps">
-                <li class="hg__step" data-n="1" data-unit="campus" data-when="2022"><span class="hg__dot" aria-hidden="true"></span><span class="hg__y">2022</span><span class="hg__t">One club of 20 students at MSOE in Milwaukee</span></li>
-                <li class="hg__step" data-n="" data-unit="campuses" data-when="Today" data-today><span class="hg__dot" aria-hidden="true"></span><span class="hg__y">Today</span><span class="hg__t">Chapters from UC&nbsp;Berkeley to NC&nbsp;State</span></li>
-                <li class="hg__step hg__step--goal" data-n="34" data-unit="campuses" data-when="Goal for 2027" style="--g:var(--v-cyan-rgb)"><span class="hg__dot" aria-hidden="true"></span><span class="hg__y">2027 goal</span><span class="hg__t">34 campuses in 4 states</span></li>
-                <li class="hg__step hg__step--goal" data-n="100" data-unit="campuses" data-when="Goal for 2028" style="--g:var(--v-violet-rgb)"><span class="hg__dot" aria-hidden="true"></span><span class="hg__y">2028 goal</span><span class="hg__t">100 campuses in 15 states</span></li>
-                <li class="hg__step hg__step--goal" data-n="600" data-unit="campuses" data-when="Goal for 2031" style="--g:var(--v-pink-rgb)"><span class="hg__dot" aria-hidden="true"></span><span class="hg__y">2031 goal</span><span class="hg__t">600 campuses across the country</span></li>
-              </ol>
-              <div class="hg__ask">
-                <h3 class="hg__ask-h">Support decides how fast ALL gets&nbsp;there.</h3>
-                <p class="hg__ask-p">Chapters are free to students and schools, and companies pay for the Labs they sponsor.</p>
-                <a class="hg__go" href="./supporters.html"><span>How Support Helps</span><span class="hg__go-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
-              </div>
-            </div>
-          </div>
-          <figure class="hg__map" aria-hidden="true">
-            <svg class="hg__svg" data-hg-map></svg>
-            <figcaption class="hg__key"><span><i class="hg__key-pin"></i>A chapter today</span><span><i class="hg__key-goal"></i>A goal, drawn by state (illustrative)</span></figcaption>
-          </figure>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -306,42 +332,6 @@
         if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
     });
-
-
-    // Parallax hero background
-    (function() {
-      const heroBg = document.querySelector('.hero__bg');
-      if (!heroBg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      let ticking = false;
-      window.addEventListener('scroll', () => {
-        if (!ticking) { requestAnimationFrame(() => { const y = window.scrollY; if (y < window.innerHeight * 1.5) heroBg.style.transform = `translateY(${y * 0.35}px)`; ticking = false; }); ticking = true; }
-      }, { passive: true });
-    })();
-
-    // Hero particle network canvas
-    (function() {
-      const canvas = document.getElementById('hero-particles');
-      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const ctx = canvas.getContext('2d'); if (!ctx) return;
-      let width, height, particles, animId;
-      const PARTICLE_COUNT = 50, CONNECTION_DIST = 140, SPEED = 0.3;
-      const colors = [{ r: 59, g: 130, b: 246 }, { r: 34, g: 211, b: 238 }, { r: 236, g: 72, b: 153 }, { r: 168, g: 85, b: 247 }];
-      function resize() { const hero = canvas.parentElement; width = canvas.width = hero.offsetWidth; height = canvas.height = hero.offsetHeight; }
-      function createParticles() { particles = []; for (let i = 0; i < PARTICLE_COUNT; i++) { const color = colors[Math.floor(Math.random() * colors.length)]; particles.push({ x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * SPEED, vy: (Math.random() - 0.5) * SPEED, r: Math.random() * 2 + 1, color }); } }
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < particles.length; i++) for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y, dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < CONNECTION_DIST) { const c = particles[i].color; ctx.strokeStyle = `rgba(${c.r}, ${c.g}, ${c.b}, ${(1 - dist / CONNECTION_DIST) * 0.3})`; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke(); }
-        }
-        for (const p of particles) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, 0.6)`; ctx.fill(); p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > width) p.vx *= -1; if (p.y < 0 || p.y > height) p.vy *= -1; }
-        animId = requestAnimationFrame(draw);
-      }
-      resize(); createParticles(); draw();
-      window.addEventListener('resize', () => { resize(); createParticles(); });
-      const heroObs = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { if (!animId) draw(); } else { cancelAnimationFrame(animId); animId = null; } }, { threshold: 0 });
-      heroObs.observe(canvas.parentElement);
-    })();
   </script>
   <script type="module" src="./ts/home.ts"></script>
 </body>

@@ -1,41 +1,28 @@
 /* ========================================================================
-   home-going.css: the home page's "Where it's going" (ts/home-going.ts),
-   the last section before the footer. One screen is pinned while the
-   section scrolls by: the milestones and a big counter on the left, a U.S.
-   dot map on the right that fills as the reader moves from 2022 to the 2031
-   goal (the whole lower 48). Solid white is real (a chapter today); a
-   coloured ring is a goal. In the last frame the support ask takes the
-   milestones' place beside the full map, then the pin lets go onto the
-   footer. Everything here is under .hg, which only the home page uses.
+   home-going.css: the home page's "Where it's going" (ts/home-going.ts).
+   The counter and the support ask on the left, a U.S. dot map on the right.
+   No scroll pinning: the first time the map is well on screen it plays by
+   itself, once, from one club in 2022 through today's chapters to the 2031
+   goal (the whole lower 48), the counter climbing with it and a rail under
+   the map lighting each year. Solid white is real (a chapter today); a
+   coloured ring is a goal. The support ask is there the whole time. Then
+   the doors to every other page, then the footer. Everything here is under
+   .hg, which only the home page uses.
    ======================================================================== */
 
-.hg { position: relative; padding-top: clamp(1rem, 3vw, 2rem); }
-.hg__scroll { position: relative; }
-.hg__stage { position: relative; }
-.hg__in { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
-
-/* pinned: the stage is as tall as what it holds (ts measures it into --hg-in, with --hg-pad above and below,
-   never more than the screen under the nav) and pins centred in that screen, while the scroller's extra
-   height is the clock: about two screens for five milestones and the ask, so it moves on every few turns of
-   the wheel. Because the stage carries no empty screen of its own, the doors above end close to the map and
-   the footer follows close under it once the pin lets go. */
-.hg.is-live {
-  --hg-pad: clamp(1.75rem, 5.5vh, 3.75rem);
-  --hg-room: calc(100svh - var(--nav-height));
-  --hg-h: min(var(--hg-in, 100svh), var(--hg-room));
-}
-.hg.is-live .hg__scroll { height: calc(var(--hg-h) + 215vh); }
-.hg.is-live .hg__stage { position: sticky; top: calc(var(--nav-height) + (var(--hg-room) - var(--hg-h)) / 2); height: var(--hg-h); display: flex; align-items: center; overflow: hidden; }
-.hg.is-still .hg__stage { padding: clamp(2rem, 5vw, 4rem) 0 clamp(1rem, 3vw, 2rem); }
-/* no script: the milestones as a list, no counter, no map */
-.hg:not(.is-live):not(.is-still) .hg__count, .hg:not(.is-live):not(.is-still) .hg__map { display: none; }
-.hg:not(.is-live):not(.is-still) .hg__in { grid-template-columns: minmax(0, 1fr); padding: 4rem 0 1rem; }
+.hg { position: relative; }
+/* the doors to every other page follow straight on, so the section ends a little sooner than a v-sec would */
+.hg.v-sec { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.hg__in { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+/* no script: the counter and the rail as the page wrote them (the last frame), no map */
+.hg:not(.is-live):not(.is-still) .hg__map, .hg:not(.is-live):not(.is-still) .hg__key { display: none; }
+.hg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------------------------------------------------------------- the copy */
 .hg__copy .v-eyebrow { margin-bottom: clamp(.7rem, 1.8vh, 1rem); }
-.hg__copy .v-h2 { font-size: clamp(1.9rem, min(3.2vw, 5.6vh), 2.75rem); margin: 0 0 clamp(1rem, 3.4vh, 2rem); }
+.hg__copy .v-h2 { font-size: clamp(1.9rem, min(3.2vw, 5.6vh), 2.75rem); margin: 0 0 clamp(1.2rem, 3.4vh, 2rem); }
 
-.hg__count { display: flex; flex-direction: column; align-items: flex-start; margin: 0 0 clamp(1rem, 3.4vh, 2rem); }
+.hg__count { display: flex; flex-direction: column; align-items: flex-start; }
 .hg__when { font: 600 .76rem/1 var(--v-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--hgc, var(--v-ink-2)); transition: color .5s; }
 .hg__n {
   margin: clamp(.35rem, 1vh, .6rem) 0 clamp(.3rem, .8vh, .5rem); padding-right: .06em;
@@ -43,36 +30,22 @@
   background-image: linear-gradient(120deg, #ffffff, var(--hgn, #b4b4c0));
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
 }
-.hg__unit { font: 500 clamp(1rem, 1.35vw, 1.15rem)/1.2 var(--v-display); color: var(--v-ink); }
+/* two lines held, so the column never changes height as the line under the number changes */
+.hg__unit { min-height: 2.6em; max-width: 19rem; font: 500 clamp(1rem, 1.35vw, 1.12rem)/1.3 var(--v-display); color: var(--v-ink); text-wrap: balance; }
 .hg[data-step="1"] { --hgc: var(--v-cyan); --hgn: #22d3ee; }
 .hg[data-step="2"] { --hgc: var(--v-cyan); --hgn: #22d3ee; }
 .hg[data-step="3"] { --hgc: #c084fc; --hgn: #a855f7; }
 .hg[data-step="4"] { --hgc: #f472b6; --hgn: #ec4899; }
 
-/* the milestones: one line down the dots (measured by home-going.ts, so a row can wrap), filled as far
-   as the reader has come. A solid dot happened; a ring is a goal, and stays a ring when the map reaches it. */
-.hg__steps { position: relative; display: grid; gap: clamp(.35rem, 1.1vh, .7rem); list-style: none; margin: 0; padding: 0; }
-.hg__steps::before, .hg__steps::after { content: ""; position: absolute; left: 6px; top: var(--l0, 8px); width: 2px; border-radius: 2px; }
-.hg__steps::before { height: var(--l1, 0); background: rgba(255, 255, 255, .1); }
-.hg__steps::after { height: var(--lf, 0); background: linear-gradient(180deg, #f4f4f6, var(--v-cyan) 35%, var(--v-violet) 70%, var(--v-pink)); box-shadow: 0 0 10px rgba(var(--v-cyan-rgb), .45); }
-.hg__step { position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 1rem; row-gap: .2rem; align-items: center; }
-.hg__dot { grid-row: 1; position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: #111113; border: 2px solid rgba(255, 255, 255, .28); transition: background .4s, border-color .4s, box-shadow .4s, transform .4s cubic-bezier(.2, .8, .25, 1.6); }
-.hg__y { grid-row: 1; grid-column: 2; font: 600 .68rem/1.2 var(--v-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--v-ink-3); transition: color .4s; }
-.hg__t { grid-row: 2; grid-column: 2; font: 400 clamp(.92rem, 1.1vw, 1rem)/1.35 var(--v-body); color: var(--v-ink-3); text-wrap: balance; transition: color .4s; }
-.hg__step.is-on:not(.hg__step--goal) .hg__dot { background: #f4f4f6; border-color: #f4f4f6; box-shadow: 0 0 10px rgba(var(--v-cyan-rgb), .6); }
-.hg__step--goal .hg__dot { border-color: rgba(var(--g), .4); }
-.hg__step--goal .hg__y { color: rgba(var(--g), .7); }
-.hg__step--goal.is-on .hg__dot { border-color: rgb(var(--g)); background: rgba(var(--g), .18); box-shadow: 0 0 12px rgba(var(--g), .7); }
-.hg__step.is-on .hg__t { color: var(--v-ink-2); }
-.hg__step.is-cur .hg__dot { transform: scale(1.3); }
-.hg__step.is-cur .hg__y { color: var(--v-ink); }
-.hg__step--goal.is-cur .hg__y { color: rgb(var(--g)); }
-.hg__step.is-cur .hg__t { color: var(--v-ink); }
-.hg.is-still .hg__step.is-cur .hg__dot { transform: none; }
+/* the support ask: under the counter the whole time, its button the supporters' amber */
+.hg__ask { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(.85rem, 2vh, 1.1rem); margin-top: clamp(1.5rem, 4vh, 2.4rem); padding-top: clamp(1.25rem, 3.2vh, 1.9rem); border-top: 1px solid var(--v-line); }
+.hg__ask-h { margin: 0; max-width: 17ch; font: 700 clamp(1.3rem, min(2vw, 3.8vh), 1.7rem)/1.15 var(--v-display); letter-spacing: -.024em; color: var(--v-ink); text-wrap: balance; }
 
 /* ---------------------------------------------------------------- the map */
-/* the map runs past the column into the page's right margin (up to 200px), so it can be the picture */
-.hg__map { position: relative; margin: 0 max(-200px, min(0px, calc((1120px - 100vw) / 2 + 1.5rem))) 0 0; min-width: 0; }
+/* the map, its rail and its key run past the column into the page's right margin (up to 200px), so the map can
+   be the picture */
+.hg__vis { min-width: 0; margin-right: max(-200px, min(0px, calc((1120px - 100vw) / 2 + 1.5rem))); }
+.hg__map { position: relative; margin: 0; min-width: 0; }
 .hg__svg { display: block; width: 100%; height: auto; aspect-ratio: 924 / 580; overflow: visible; }
 .hg-land circle { fill: rgba(255, 255, 255, .15); }
 .hg-land circle.g { stroke: transparent; transform-box: fill-box; transform-origin: center; transition: fill .45s ease, stroke .45s ease, transform .6s cubic-bezier(.2, .8, .25, 1.55); }
@@ -104,27 +77,44 @@
 .hg-lbl.is-on { opacity: 1; }
 .hg-lbl__sub { font-family: var(--v-mono); font-weight: 500; font-size: calc(var(--k, 1) * 10px); letter-spacing: .12em; text-transform: uppercase; fill: var(--v-ink-2); }
 
-.hg__key { display: flex; flex-wrap: wrap; gap: .45rem 1.6rem; margin-top: clamp(.6rem, 1.6vh, 1rem); font: 400 .78rem/1.3 var(--v-mono); color: var(--v-ink-3); }
+.hg__key { display: flex; flex-wrap: wrap; gap: .45rem 1.6rem; margin: clamp(.9rem, 2.2vh, 1.3rem) 0 0; font: 400 .78rem/1.3 var(--v-mono); color: var(--v-ink-3); }
 .hg__key span { display: inline-flex; align-items: center; gap: .55rem; }
 .hg__key i { flex: none; display: block; border-radius: 50%; }
 .hg__key-pin { width: 8px; height: 8px; background: #f4f4f6; box-shadow: 0 0 8px rgba(var(--v-cyan-rgb), .95); }
 .hg__key-goal { width: 10px; height: 10px; border: 1.5px solid var(--v-violet); background: rgba(var(--v-violet-rgb), .16); }
 
-/* ------------------------------------------- the last frame: the support ask */
-/* the milestones and the ask share one cell, so the column never changes height when they trade places */
-.hg__swap { display: grid; }
-.hg__swap > * { grid-area: 1 / 1; min-width: 0; }
-.hg__ask { align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(.7rem, 1.8vh, 1rem); }
-.hg__ask-h { margin: 0; max-width: 17ch; font: 700 clamp(1.45rem, min(2.3vw, 4.2vh), 2rem)/1.12 var(--v-display); letter-spacing: -.026em; color: var(--v-ink); text-wrap: balance; }
-.hg__ask-p { margin: 0; max-width: 26rem; font: 400 clamp(.95rem, 1.15vw, 1.05rem)/1.55 var(--v-body); color: var(--v-ink-2); text-wrap: pretty; }
-/* pinned: the list steps up and out and the ask rises in when the reader passes 2031 (ts adds .is-ask).
-   A keyboard reader who tabs to the button sees it either way. */
-.hg.is-live .hg__steps, .hg.is-live .hg__ask { transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
-.hg.is-live:not(.is-ask) .hg__ask:not(:focus-within) { opacity: 0; transform: translateY(18px); pointer-events: none; }
-.hg.is-live.is-ask .hg__steps, .hg.is-live .hg__swap:has(.hg__ask:focus-within) .hg__steps { opacity: 0; transform: translateY(-14px); pointer-events: none; }
-/* reduced motion and no script: no swap, the ask sits under the milestones */
-.hg:not(.is-live) .hg__swap > * { grid-area: auto; }
-.hg:not(.is-live) .hg__ask { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
+/* the rail under the map: the five milestones, lit as the map reaches them; the line fills with it (--hf) */
+.hg__time { margin-top: clamp(.9rem, 2.2vh, 1.4rem); }
+.hg__rail { --hf: 1; position: relative; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.hg__rail::before, .hg__rail::after { content: ""; position: absolute; top: 5px; left: 10%; height: 2px; border-radius: 2px; }
+.hg__rail::before { right: 10%; background: rgba(255, 255, 255, .1); }
+.hg__rail::after { width: calc(var(--hf) * 80%); background: linear-gradient(90deg, #f4f4f6, var(--v-cyan) 30%, var(--v-violet) 65%, var(--v-pink)); box-shadow: 0 0 10px rgba(var(--v-cyan-rgb), .4); }
+.hg__tick { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .6rem; min-width: 0; }
+.hg__tick::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #111113; border: 2px solid rgba(255, 255, 255, .28); box-sizing: border-box; transition: background .4s, border-color .4s, box-shadow .4s, transform .4s cubic-bezier(.2, .8, .25, 1.6); }
+.hg__y { font: 600 .66rem/1.2 var(--v-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--v-ink-3); white-space: nowrap; transition: color .4s; }
+.hg__tick--goal::before { border-color: rgba(var(--g), .45); }
+.hg__tick--goal .hg__y { color: rgba(var(--g), .65); }
+.hg__tick.is-on:not(.hg__tick--goal)::before, .hg:not(.is-live) .hg__tick:not(.hg__tick--goal)::before { background: #f4f4f6; border-color: #f4f4f6; box-shadow: 0 0 10px rgba(var(--v-cyan-rgb), .6); }
+.hg__tick--goal.is-on::before, .hg:not(.is-live) .hg__tick--goal::before { border-color: rgb(var(--g)); background: rgba(var(--g), .22); box-shadow: 0 0 12px rgba(var(--g), .7); }
+.hg__tick.is-on .hg__y { color: var(--v-ink-2); }
+.hg__tick--goal.is-on .hg__y { color: rgba(var(--g), .9); }
+.hg.is-live .hg__tick.is-cur::before { transform: scale(1.3); }
+.hg.is-live .hg__tick.is-cur .hg__y { color: var(--v-ink); }
+.hg.is-live .hg__tick--goal.is-cur .hg__y { color: rgb(var(--g)); }
+/* under the rail: the key, and Replay at the end of its line (quiet, and only once it has played through; it
+   keeps its room, so nothing moves when it arrives) */
+.hg__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.25rem; margin-top: clamp(.9rem, 2.2vh, 1.3rem); }
+.hg__foot .hg__key { margin: 0; }
+.hg__replay {
+  flex: none; display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .85rem .5rem .7rem;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .14); background: transparent; color: var(--v-ink-2);
+  font: 500 .74rem/1 var(--v-mono); letter-spacing: .06em; cursor: pointer; transition: opacity .5s, color .3s, border-color .3s;
+}
+.hg__replay svg { width: 14px; height: 14px; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.hg__replay[hidden] { visibility: hidden; opacity: 0; }
+.hg__replay:hover, .hg__replay:focus-visible { color: var(--v-ink); border-color: rgba(255, 255, 255, .32); }
+.hg__replay:hover svg, .hg__replay:focus-visible svg { transform: rotate(-200deg); }
+.hg__replay:focus-visible { outline: 2px solid var(--v-cyan); outline-offset: 3px; }
 
 /* the button: the schools and supporters pages' pill, in the supporters' amber. A white pill with an amber
    well holding the arrow; on hover the well floods the pill and the arrow runs through. */
@@ -147,34 +137,27 @@
 
 /* ------------------------------------------------------------- responsive */
 @media (max-width: 900px) {
-  .hg__in { grid-template-columns: minmax(0, 1fr); gap: clamp(.9rem, 2.4vh, 1.5rem); }
+  /* one column: the heading and the counter, the map and its rail, then the ask, so the ask is on screen
+     while the map plays */
+  .hg__in { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hg__copy { display: contents; }
+  .hg__vis { order: 1; margin: clamp(.9rem, 2.4vh, 1.4rem) 0 0; }
+  .hg__ask { order: 2; }
   .hg__copy .v-h2 { font-size: clamp(1.6rem, 6.4vw, 2.2rem); margin-bottom: clamp(.7rem, 2vh, 1.2rem); }
-  .hg__count { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: .7rem; margin-bottom: clamp(.6rem, 1.8vh, 1.1rem); }
+  .hg__count { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: .7rem; }
   .hg__when { flex-basis: 100%; }
   .hg__n { font-size: clamp(3.2rem, 15vw, 4.6rem); margin: .3rem 0 0; }
-  .hg__map { margin-right: 0; }
-  .hg__steps { gap: .3rem; }
-  .hg__step { grid-template-columns: 14px 4.6rem minmax(0, 1fr); column-gap: .7rem; }
-  .hg__y { grid-row: 1; font-size: .62rem; }
-  .hg__t { grid-row: 1; grid-column: 3; font-size: .86rem; }
+  .hg__unit { flex: 1 1 10rem; min-height: 2.6em; font-size: 1rem; }
   .hg__key { gap: .35rem 1.1rem; font-size: .72rem; }
-  .hg__ask { gap: .6rem; }
-  .hg__ask-h { font-size: clamp(1.3rem, 5.4vw, 1.6rem); max-width: 20ch; }
-  .hg__ask-p { font-size: .92rem; }
+  .hg__ask { margin-top: 1.4rem; padding-top: 1.25rem; gap: .75rem; }
+  .hg__ask-h { font-size: clamp(1.2rem, 5vw, 1.45rem); max-width: 22ch; }
   .hg__go { height: 54px; font-size: .98rem; }
   .hg__go::before, .hg__go-arr { width: 42px; height: 42px; }
-  /* a shorter runway on phones */
-  .hg.is-live .hg__scroll { height: calc(var(--hg-h) + 190vh); }
 }
-/* phones on their side, and anything too short to hold the stage: no pin, the map as it ends */
-@media (max-height: 540px) {
-  .hg.is-live .hg__scroll { height: auto; }
-  .hg.is-live .hg__stage { position: relative; top: auto; height: auto; padding: 3rem 0 1rem; overflow: visible; }
-  .hg.is-live .hg__swap > * { grid-area: auto; }
-  .hg.is-live .hg__steps, .hg.is-live .hg__ask, .hg.is-live .hg__ask:not(:focus-within) { opacity: 1; transform: none; pointer-events: auto; }
-  .hg.is-live .hg__ask { margin-top: 1.75rem; }
+@media (max-width: 480px) {
+  .hg__y { font-size: .6rem; letter-spacing: .1em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hg__dot, .hg__y, .hg__t, .hg__when, .hg-land circle.g, .hg-pin, .hg-lbl, .hg__go, .hg__go::before { transition: none; }
+  .hg__tick::before, .hg__y, .hg__when, .hg-land circle.g, .hg-pin, .hg-lbl, .hg__go, .hg__go::before, .hg__replay, .hg__replay svg { transition: none; }
   .hg__svg.is-full .hg-land circle.g.on, .hg__go:hover .hg__go-arr svg { animation: none; }
 }

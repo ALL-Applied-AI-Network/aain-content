@@ -13,8 +13,9 @@
  *    the text around the number; data-ist-range="5,10" counts both ends of "5–10". The page carries the
  *    real figures, so no-JS, crawlers and reduced motion read them as written.
  *  - builds the pictures in as the card arrives (the handshake gains its depth, the coins stack up), then
- *    the handshake hovers over its plate and the arrow's dots climb, and both lean a little away from the
- *    pointer. All of it stops while the card is off screen; reduced motion gets the finished pictures, still.
+ *    the handshake drifts a little over its plate and the arrow's dots creep up, and both lean a touch away
+ *    from the pointer. The pictures are faint and small on purpose (impact-stats.css): the numbers carry the
+ *    card. All of it stops while the card is off screen; reduced motion gets the finished pictures, still.
  */
 
 const REDUCED = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;

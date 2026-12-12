@@ -6,7 +6,9 @@
  *            across the top, lifts out of it and lights. Then "real experience" and "real connections" each
  *            draw a wire to the film that shows them (the UN talk on Vimeo, the Physical AI Lab film)
  *   join     the line that leaves "lights up" forks into the two ways in, runs down every step of each as you
- *            scroll (each step lights as it passes), and meets again at the profile both paths fill
+ *            scroll (each step lights as it passes), and meets again at the profile both paths fill. Each step's
+ *            title is its benefit; on the start path the Lab step's run sheet ticks itself off and the $4,000
+ *            card lights as the line reaches them (CSS keys both off the lit node)
  *   hired    the hired-at marquee (hired.ts), then the two-number card (impact-stats.ts, shared with the home page)
  * Every effect is off under prefers-reduced-motion: the end state shows.
  */
@@ -675,6 +677,39 @@ function initFind(): void {
   });
 }
 
+/* ── the $4,000 card: the braided line a cheque prints its amount on, running from the number toward the card's edge.
+      Six fine waves of one length, each a sixth of a turn behind the next, plait into the rope. It is drawn in the
+      card's own pixels (redrawn when the card changes size), so the braid keeps its size at every width and sits
+      on the number's middle. pathLength="1" lets the CSS draw it in (stroke-dashoffset 1 → 0) when the join line
+      lights step 04. ── */
+function initCash(): void {
+  const svg = document.querySelector<SVGSVGElement>("[data-st-cash-lines]");
+  const card = svg?.closest<HTMLElement>(".st-cash");
+  const num = card?.querySelector<HTMLElement>(".st-cash__n");
+  if (!svg || !card || !num) return;
+  const N = 6, AMP = 8, WAVE = 30;
+  const build = () => {
+    const W = card.clientWidth, H = card.clientHeight;
+    if (!W || !H) return;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("preserveAspectRatio", "none");
+    // from just past the number to the card's inner edge, level with the middle of the figures; where the card
+    // leaves too little room beside the number (phones), no braid
+    const x0 = num.offsetLeft + num.offsetWidth + 12, x1 = W - 22, cy = num.offsetTop + num.offsetHeight * 0.45;
+    if (x1 - x0 < 90) { svg.innerHTML = ""; return; }
+    let html = `<defs><linearGradient id="st-cash-g" gradientUnits="userSpaceOnUse" x1="${x0}" y1="0" x2="${x1}" y2="0"><stop offset="0" stop-color="#a855f7" stop-opacity="0"/><stop offset=".2" stop-color="#a855f7" stop-opacity=".6"/><stop offset=".85" stop-color="#ec4899" stop-opacity=".7"/><stop offset="1" stop-color="#ec4899" stop-opacity="0"/></linearGradient></defs>`;
+    for (let k = 0; k < N; k++) {
+      let d = "";
+      for (let x = x0; x <= x1; x += 1.5) d += `${d ? "L" : "M"}${x.toFixed(1)},${(cy + AMP * Math.sin(((x - x0) / WAVE) * 2 * Math.PI + (k * 2 * Math.PI) / N)).toFixed(2)}`;
+      html += `<path class="st-cash__line" d="${d}" pathLength="1" stroke="url(#st-cash-g)" style="--i:${k}"/>`;
+    }
+    svg.innerHTML = html;
+  };
+  build();
+  document.fonts?.ready.then(build);
+  if ("ResizeObserver" in window) new ResizeObserver(build).observe(card);
+}
+
 /* ── the profile: its feed fills in once the stage is on screen ── */
 function initProfile(): void {
   const stage = document.querySelector<HTMLElement>(".st-walk__stage");
@@ -693,6 +728,7 @@ document.addEventListener("DOMContentLoaded", () => {
   mountImpactStats();
   initReveal();
   initAnswer();
+  initCash();
   initJoin();
   initProfile();
   mountLoops();

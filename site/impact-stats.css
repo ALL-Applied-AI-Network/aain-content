@@ -1,8 +1,9 @@
 /* ========================================================================
    impact-stats.css: the two-number impact card, shared. Two bold numbers
-   side by side in one dark card, each over a faded isometric picture of
+   side by side in one dark card, each over a faint isometric picture of
    what it means (a handshake for students hired, two coin stacks under a
-   rising arrow for the higher salary). The pictures are drawn by
+   rising arrow for the higher salary), small and quiet in the corner so the
+   numbers carry the card. The pictures are drawn by
    ts/impact-stats.ts, which also counts the numbers up and builds the
    pictures in when the card comes into view.
 
@@ -60,18 +61,22 @@
 .ist__l sup a:hover, .ist__l sup a:focus-visible { color: var(--ist-ink); }
 
 /* ------------------------------------------------------------ the pictures */
-/* Behind the number, low and to the right, faded toward the words so they always read first. */
+/* Behind the number, small, low in the right corner and faint: there when you look for it, never ahead of the
+   words. It fades toward the words, so they always read first. */
 .ist__art {
-  position: absolute; z-index: 0; right: -5%; bottom: -9%; width: min(62%, 380px); aspect-ratio: 420 / 360;
-  pointer-events: none; opacity: .46;
-  -webkit-mask-image: linear-gradient(105deg, transparent 4%, rgba(0, 0, 0, .55) 30%, #000 58%);
-          mask-image: linear-gradient(105deg, transparent 4%, rgba(0, 0, 0, .55) 30%, #000 58%);
-  transform: translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -9px), 0);
-  transition: transform .9s var(--ist-ease), opacity .6s;
+  position: absolute; z-index: 0; right: -2%; bottom: -7%; width: min(44%, 270px); aspect-ratio: 420 / 360;
+  pointer-events: none; opacity: .2;
+  -webkit-mask-image: linear-gradient(105deg, transparent 6%, rgba(0, 0, 0, .55) 32%, #000 60%);
+          mask-image: linear-gradient(105deg, transparent 6%, rgba(0, 0, 0, .55) 32%, #000 60%);
+  transform: translate3d(calc(var(--px, 0) * -4px), calc(var(--py, 0) * -3px), 0);
+  transition: transform 1.2s var(--ist-ease), opacity .8s;
 }
 /* side by side, the handshake sits a little lower than the coins, so its top clears a wide "5–10" */
-@media (min-width: 701px) { .ist__cell--hires .ist__art { bottom: -14%; } }
-.ist__cell:hover .ist__art { opacity: .6; }
+@media (min-width: 701px) { .ist__cell--hires .ist__art { bottom: -10%; } }
+/* the handshake's bright outline reads stronger than the coins' fine lines at the same opacity, so it sits a
+   little fainter, and the two pictures carry the same weight */
+.ist__cell--hires .ist__art { opacity: .15; }
+.ist__cell:hover .ist__art { opacity: .27; }
 .ist-svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
 /* the build: armed (script on, not yet seen) → in. The handshake's depth slides back out of its face;
@@ -89,14 +94,14 @@
 .ist.is-in .ist-coin { transition: transform .55s cubic-bezier(.3, 1.35, .5, 1), opacity .25s ease; transition-delay: calc(.25s + var(--i) * 48ms); }
 .ist.is-in .ist-trend { transition: opacity .7s ease; transition-delay: calc(.4s + var(--i) * 48ms); }
 
-/* then the handshake hovers over its plate (its shadow breathing with it) and the arrow's dots climb;
-   both rest while the card is off screen */
-.ist.is-in .ist-float { animation: ist-float 6.5s ease-in-out 1.6s infinite; }
-.ist.is-in .ist-shade--float { transform-box: fill-box; transform-origin: center; animation: ist-shade 6.5s ease-in-out 1.6s infinite; }
-.ist.is-in .ist-trend__dots { animation: ist-climb 1.4s linear infinite; }
+/* then the handshake drifts a little over its plate (its shadow breathing with it) and the arrow's dots creep up;
+   slow and small, and both rest while the card is off screen */
+.ist.is-in .ist-float { animation: ist-float 10s ease-in-out 1.6s infinite; }
+.ist.is-in .ist-shade--float { transform-box: fill-box; transform-origin: center; animation: ist-shade 10s ease-in-out 1.6s infinite; }
+.ist.is-in .ist-trend__dots { animation: ist-climb 4s linear infinite; }
 .ist.is-away .ist-float, .ist.is-away .ist-shade--float, .ist.is-away .ist-trend__dots { animation-play-state: paused; }
-@keyframes ist-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-@keyframes ist-shade { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.9); opacity: .75; } }
+@keyframes ist-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes ist-shade { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.96); opacity: .9; } }
 @keyframes ist-climb { to { stroke-dashoffset: -9; } }
 
 /* ------------------------------------------------------------ responsive */
@@ -105,8 +110,8 @@
   .ist::before { left: 10%; right: 10%; top: 50%; bottom: auto; width: auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .2), transparent); }
   .ist__cell { padding: 1.9rem 1.5rem 2rem; }
   .ist__n { font-size: clamp(4rem, 21vw, 5.4rem); }
-  /* phones: smaller, fainter, tucked into the bottom corner so the words keep clear ground */
-  .ist__art { right: -9%; bottom: -6%; width: min(52%, 220px); opacity: .36; }
+  /* phones: smaller still, tucked into the bottom corner so the words keep clear ground */
+  .ist__art { right: -6%; bottom: -5%; width: min(42%, 170px); opacity: .18; }
   .ist__l { max-width: 17ch; }
 }
 @media (prefers-reduced-motion: reduce) {
