@@ -279,16 +279,17 @@ const NAV = `  <nav class="nav" aria-label="Main">
         <img src="./public/all-logo-transparent.png" alt="ALL Logo" class="nav__logo" />
         <span>ALL Applied AI Network</span>
       </a>
-      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false">&#9776;</button>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu">&#9776;</button>
       <ul class="nav__links" id="nav-links">
-        <li><a href="./">Home</a></li>
-        <li><a href="./impact.html">The Network</a></li>
-        <li><a href="./start-a-chapter.html">Start a Chapter</a></li>
-        <li><a href="./tree.html">Learn</a></li>
+        <li><a href="./students.html">Students</a></li>
+        <li><a href="./schools.html">Schools</a></li>
+        <li><a href="./companies.html">Companies</a></li>
+        <li><a href="./supporters.html">Supporters</a></li>
         <li><a href="./about.html">About</a></li>
       </ul>
       <div class="nav__cta">
         <a href="https://dashboard.all-ai-network.org/sign-in" class="nav__cta-link" rel="noopener" title="Already have an account?">Sign in</a>
+        <a href="./students.html#find" class="nav__cta-btn">Find a Chapter &rarr;</a>
       </div>
     </div>
   </nav>`;
@@ -316,26 +317,31 @@ function footer(currentPage) {
           <span class="footer__brand">ALL Applied AI Network</span>
         </div>
         <p class="footer__legal">
-          Content licensed under CC BY-SA 4.0. Code licensed under MIT.<br />
-          Built at MSOE. Maintained by the ALL community.
+          ALL Applied AI Network Foundation, Inc. is a 501(c)(3) nonprofit.<br />
+          Content licensed under CC BY-SA 4.0. Code licensed under MIT.
         </p>
       </div>
       <div class="footer__links">
-        <nav class="footer__group" aria-labelledby="footer-explore-title">
-          <p class="footer__group-title" id="footer-explore-title">Explore</p>
-          <ul class="footer__link-col">
-            <li><a href="./impact.html">The Network</a></li>
-            <li><a href="./start-a-chapter.html">Start a Chapter</a></li>
-            <li><a href="https://sponsors.all-ai-network.org" target="_blank" rel="noopener">Sponsors</a></li>
-            <li><a href="./playbooks.html">Playbooks</a></li>
-            <li><a href="./tree.html">Learning Tree</a></li>
-            <li><a href="./about.html">About</a></li>
-            <li><a href="https://dashboard.all-ai-network.org/donate/msoe-ai-club" target="_blank" rel="noopener">Donate</a></li>
-            <li><a href="https://dashboard.all-ai-network.org" target="_blank" rel="noopener">Dashboard</a></li>
-            <li><a href="https://dashboard.all-ai-network.org/docs" target="_blank" rel="noopener">API Docs</a></li>
-            <li><a href="https://github.com/ALL-Applied-AI-Network" target="_blank" rel="noopener">GitHub</a></li>
-          </ul>
-        </nav>
+        <ul class="footer__link-col">
+          <li><a href="./students.html">For Students</a></li>
+          <li><a href="./schools.html">For Schools</a></li>
+          <li><a href="./companies.html">For Companies</a></li>
+          <li><a href="./supporters.html">For Supporters</a></li>
+        </ul>
+        <ul class="footer__link-col">
+          <li><a href="./students.html#find">Find a Chapter</a></li>
+          <li><a href="./start-a-chapter.html">Start a Chapter</a></li>
+          <li><a href="./playbooks.html">Playbooks</a></li>
+          <li><a href="./tree.html">Learning Tree</a></li>
+          <li><a href="https://sponsors.all-ai-network.org" target="_blank" rel="noopener">Sponsor Site</a></li>
+        </ul>
+        <ul class="footer__link-col">
+          <li><a href="./about.html">About</a></li>
+          <li><a href="https://dashboard.all-ai-network.org/donate/msoe-ai-club" target="_blank" rel="noopener">Donate</a></li>
+          <li><a href="https://dashboard.all-ai-network.org" target="_blank" rel="noopener">Dashboard</a></li>
+          <li><a href="https://dashboard.all-ai-network.org/docs" target="_blank" rel="noopener">API Docs</a></li>
+          <li><a href="https://github.com/ALL-Applied-AI-Network" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
         ${footerLegalGroup(currentPage)}
       </div>
     </div>
