@@ -55,9 +55,9 @@
   <!-- ═══════════ HERO: four student projects on real footage, played through in order ═══════════
        hero-supporters.mp4 plays each project start to finish: water 0–12.27 s, the UN 12.27–23.40 s, cancer research
        23.40–30.33 s, the robot 30.33–35.70 s (data-at). The chapter bar at the foot is the stories section folded into
-       the hero: the project on screen is lit, its line fills through its footage, and it opens to tell what the students
-       did, with the source. A click on a chapter plays that project; while the pointer or focus is on the bar, the
-       footage stays on the open project (ts/aud-support.ts). -->
+       the hero: the project on screen is lit, its line and its hatching fill through its footage (the home hero's
+       readers do the same), and it opens to tell what the students did, with the source. A click on a chapter plays
+       that project; while the pointer or focus is on the bar, the footage stays on the open project (ts/aud-support.ts). -->
   <header class="su-hero" id="top">
     <video class="su-hero__video" data-loop data-su-reel-video muted loop playsinline preload="auto" poster="./public/clips/hero-supporters.jpg" aria-hidden="true">
       <source src="./public/clips/hero-supporters.mp4" type="video/mp4" />
@@ -73,6 +73,7 @@
     <div class="su-in su-reel" data-su-reel role="group" aria-label="The four student projects in this footage">
       <div class="su-reel__i is-on" data-at="0-12.27">
         <button type="button" class="su-reel__tab" aria-current="true">
+          <span class="su-reel__hatch" aria-hidden="true"></span>
           <span class="su-reel__sym" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2.8c3.9 4.4 6.2 7.9 6.2 11a6.2 6.2 0 0 1-12.4 0c0-3.1 2.3-6.6 6.2-11Z" /><path d="M8.6 14.4c1.1.85 2.3.85 3.4 0s2.3-.85 3.4 0" /></svg></span>
           <span class="su-reel__k">Saving water</span>
           <span class="su-reel__t">Growing glaciers that store fresh water</span>
@@ -85,6 +86,7 @@
       </div>
       <div class="su-reel__i" data-at="12.27-23.4">
         <button type="button" class="su-reel__tab" aria-current="false">
+          <span class="su-reel__hatch" aria-hidden="true"></span>
           <span class="su-reel__sym" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21.6V8" /><path d="M12 8.2c-1-1.15-1-2.9 0-4.4 1 1.5 1 3.25 0 4.4Z" /><path d="M8.3 8.4c.5 2.1 1.8 3.3 3.7 3.6 1.9-.3 3.2-1.5 3.7-3.6" /><path d="M8.3 12.3c.5 2.1 1.8 3.3 3.7 3.6 1.9-.3 3.2-1.5 3.7-3.6" /><path d="M8.3 16.2c.5 2.1 1.8 3.3 3.7 3.6 1.9-.3 3.2-1.5 3.7-3.6" /></svg></span>
           <span class="su-reel__k">With the UN</span>
           <span class="su-reel__t">Early warnings of food crises</span>
@@ -97,6 +99,7 @@
       </div>
       <div class="su-reel__i" data-at="23.4-30.33">
         <button type="button" class="su-reel__tab" aria-current="false">
+          <span class="su-reel__hatch" aria-hidden="true"></span>
           <span class="su-reel__sym" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.4" cy="10.4" r="6.6" /><path d="m15.2 15.2 5.3 5.3" /><circle cx="8.6" cy="9.3" r="1.5" /><circle cx="12.3" cy="11.9" r="1.1" /><circle cx="11.6" cy="7.7" r=".55" fill="currentColor" /></svg></span>
           <span class="su-reel__k">Cancer research</span>
           <span class="su-reel__t">Teaching AI to read cancer biopsies</span>
@@ -109,6 +112,7 @@
       </div>
       <div class="su-reel__i" data-at="30.33-35.7">
         <button type="button" class="su-reel__tab" aria-current="false">
+          <span class="su-reel__hatch" aria-hidden="true"></span>
           <span class="su-reel__sym" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 3.6h8v5.3a4 4 0 0 1-8 0Z" /><path d="M8 5.4H5.9a2.2 2.2 0 0 0 0 4.4h2.5M16 5.4h2.1a2.2 2.2 0 0 1 0 4.4h-2.5" /><path d="M12 12.9v3.4" /><path d="M9.3 16.3h5.4l.8 4.3H8.5Z" /></svg></span>
           <span class="su-reel__k">World champions</span>
           <span class="su-reel__t">A robot that sees and acts on its own</span>

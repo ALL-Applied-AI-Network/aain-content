@@ -74,7 +74,9 @@ function mountGo(): void {
 
 /* ─────────────── hero: the chapter bar follows the footage ───────────────
    Each chapter carries its stretch of the clip as "start-end" seconds (data-at). A frame callback finds the chapter
-   under the playhead, opens it and fills its line through its footage. */
+   under the playhead, opens it and fills its line and its hatching through its footage (--p). The chapter it leaves
+   keeps its fill while they fade (as the home hero's readers do, ts/hero-words.ts); a chapter starts from empty
+   each time it opens. */
 function mountReel(): void {
   const reel = document.querySelector<HTMLElement>("[data-su-reel]");
   const video = document.querySelector<HTMLVideoElement>("[data-su-reel-video]");
@@ -94,10 +96,10 @@ function mountReel(): void {
   const open = (i: number) => {
     if (i === on) return;
     on = i;
+    items[i].style.setProperty("--p", REDUCED ? "1" : "0");
     items.forEach((el, j) => {
       el.classList.toggle("is-on", j === i);
       tabs[j]?.setAttribute("aria-current", String(j === i));
-      if (j !== i) el.style.setProperty("--p", "0");
     });
   };
   const paint = () => {

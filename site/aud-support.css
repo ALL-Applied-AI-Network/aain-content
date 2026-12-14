@@ -139,9 +139,13 @@
    tell what the students did; its line fills through its footage. Widths come from the bar's own width (cqw), so the
    title and the story keep fixed measures and never re-wrap while a chapter grows or shrinks: --u is a closed
    chapter's width, an open one is --grow times that. Every story keeps its place in the flow, so the bar's height is
-   the same whichever chapter is open. */
+   the same whichever chapter is open.
+   Each chapter stands on its own ground, the home hero's readers' hatching (vision.css .hh-reel__i): a hairline amber
+   hatch hanging from its line and fading toward the foot, faint on the three waiting; on the one playing a brighter
+   hatch fills in behind its line as its footage plays (--p). The text sits --pad inside the hatch, a little less on
+   narrower laptops so the titles and kickers keep their lines. */
 .su-reel {
-  --gap: 1.6rem; --grow: 2.15;
+  --gap: clamp(.5rem, 1vw, .8rem); --pad: clamp(.5rem, 2.4vw - 1rem, 1rem); --grow: 2.15;
   container-type: inline-size;
   display: flex; align-items: flex-start; gap: var(--gap);
   padding-bottom: clamp(1.5rem, 4.2vh, 2.6rem);
@@ -152,13 +156,26 @@
   --u: calc((100cqw - 3 * var(--gap)) / (3 + var(--grow)));
   /* the story is wider than a closed chapter: clip it at the right edge while a chapter grows or shrinks, and
      leave room on the other sides for the lit symbol's glow and the focus ring */
-  position: relative; flex: 1 1 0; min-width: 0; clip-path: inset(-3rem -10px -3rem -3rem);
+  position: relative; isolation: isolate; flex: 1 1 0; min-width: 0; padding-bottom: 1.15rem; clip-path: inset(-3rem -10px -3rem -3rem);
   transition: flex-grow .85s var(--su-swing);
 }
 .su-reel__i.is-on { flex-grow: var(--grow); }
+.su-reel__i::before, .su-reel__i::after, .su-reel__hatch::before, .su-reel__hatch::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 0 0 12px 12px;
+  background: repeating-linear-gradient(-45deg, rgb(var(--su-amber-rgb)) 0 1.2px, transparent 1.2px 6px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .6) 60%, rgba(0, 0, 0, .18) 100%);
+          mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .6) 60%, rgba(0, 0, 0, .18) 100%);
+}
+.su-reel__i::before { opacity: .17; transition: opacity .5s; }
+.su-reel__i.is-on::before { opacity: .2; }
+/* the fill keeps pace with the line above it; the chapter it leaves keeps its fill as it fades */
+.su-reel__i::after, .su-reel__hatch::after { opacity: 0; clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); transition: opacity .6s; }
+.su-reel__i.is-on::after { opacity: .36; }
+/* the hatch's stand-in on tablets and phones, where each chapter is only its tab (below) */
+.su-reel__hatch { display: none; }
 .su-reel__tab {
   position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .6rem .7rem;
-  width: 100%; margin: 0; padding: 1rem 0 0; border: 0; background: none; cursor: pointer; text-align: left;
+  width: 100%; margin: 0; padding: 1rem var(--pad) 0; border: 0; background: none; cursor: pointer; text-align: left;
   font: inherit; color: var(--su-ink);
   opacity: .62; transition: opacity .45s var(--su-ease);
 }
@@ -181,13 +198,13 @@
 .su-reel__k { font: 600 .68rem/1.25 var(--su-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--su-ink-2); text-shadow: 0 1px 10px rgba(0, 0, 0, .7); transition: color .45s; }
 .su-reel__i.is-on .su-reel__k { color: var(--su-gold); }
 .su-reel__t {
-  grid-column: 1 / -1; width: calc(var(--u) - .5rem); max-width: 100%;
+  grid-column: 1 / -1; width: calc(var(--u) - 2 * var(--pad)); max-width: 100%;
   font: 600 1.02rem/1.32 var(--su-display); letter-spacing: -.008em; color: #fff; text-wrap: balance;
   text-shadow: 0 1px 14px rgba(0, 0, 0, .65);
 }
 /* the story: what the students did and where to read more; on screen only for the open chapter */
 .su-reel__more {
-  width: calc(var(--u) * var(--grow)); max-width: 100cqw; margin-top: .7rem;
+  width: calc(var(--u) * var(--grow) - 2 * var(--pad)); max-width: 100cqw; margin: .7rem var(--pad) 0;
   opacity: 0; visibility: hidden; translate: 0 8px;
   transition: opacity .2s, translate .3s, visibility 0s .2s;
 }
@@ -204,17 +221,26 @@
 .su-reel__go:hover svg, .su-reel__go:focus-visible svg { transform: translate(2px, -2px); }
 .su-reel__go:focus-visible { outline: 2px solid var(--su-gold); outline-offset: 3px; border-radius: 3px; }
 @media (prefers-reduced-motion: reduce) {
-  .su-reel__i, .su-reel__more, .su-reel__i.is-on .su-reel__more { transition: none; }
+  .su-reel__i, .su-reel__more, .su-reel__i.is-on .su-reel__more,
+  .su-reel__i::before, .su-reel__i::after, .su-reel__hatch::before, .su-reel__hatch::after { transition: none; }
 }
 /* narrower laptops: the kickers keep to one line beside their symbol */
-@media (max-width: 1199px) { .su-reel__k { font-size: .64rem; letter-spacing: .12em; } }
+@media (max-width: 1199px) { .su-reel__k { font-size: .64rem; letter-spacing: .12em; } .su-reel__tab { column-gap: .6rem; } }
 
 /* tablets and phones: the four symbols are the tabs, each under its own line, and the open project's story sits
    beneath them. Every story shares one cell, so the bar keeps its height when the project changes. */
 @media (max-width: 999px) {
-  .su-reel { container-type: normal; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.05rem .75rem; }
+  .su-reel { container-type: normal; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.05rem .4rem; }
   .su-reel__i { display: contents; }
-  .su-reel__tab { grid-row: 1; grid-template-columns: auto; padding-top: .85rem; }
+  .su-reel__i::before, .su-reel__i::after { display: none; }
+  /* the hatching moves onto the four tabs: a box behind each symbol, filled the same way. A closed tab is dimmed
+     (.62), so its hatch starts a step brighter to read the same as the home hero's */
+  .su-reel__tab { grid-row: 1; grid-template-columns: auto; isolation: isolate; padding: .8rem .5rem .6rem; }
+  .su-reel__hatch { display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .su-reel__hatch::before, .su-reel__hatch::after { border-radius: 0 0 9px 9px; background: repeating-linear-gradient(-45deg, rgb(var(--su-amber-rgb)) 0 1px, transparent 1px 6px); -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .3)); mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .3)); }
+  .su-reel__hatch::before { opacity: .26; transition: opacity .5s; }
+  .su-reel__i.is-on .su-reel__hatch::before { opacity: .18; }
+  .su-reel__i.is-on .su-reel__hatch::after { opacity: .36; }
   .su-reel__k, .su-reel__t { display: none; }
   .su-reel__sym { width: 2.75rem; height: 2.75rem; border-radius: 13px; }
   .su-reel__sym svg { width: 1.55rem; height: 1.55rem; }
