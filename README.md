@@ -202,6 +202,6 @@ This project is built for AI-native development. Content and code are structured
 ---
 
 <p align="center">
-  <sub>&copy; 2026 ALL Applied AI Network LLC. All rights reserved.</sub><br />
-  <sub>ALL Applied AI Network&trade; and the ALL logo are trademarks of ALL Applied AI Network LLC.</sub>
+  <sub>&copy; 2026 ALL Applied AI Network Foundation. All rights reserved.</sub><br />
+  <sub>ALL Applied AI Network&trade; and the ALL logo are trademarks of ALL Applied AI Network Foundation.</sub>
 </p>

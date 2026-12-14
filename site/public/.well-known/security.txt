@@ -1,5 +1,5 @@
 # Security contact for ALL Applied AI Network
-# (ALL Applied AI Network Foundation and ALL Applied AI Network LLC).
+# (ALL Applied AI Network Foundation).
 # Please report vulnerabilities privately by email. Our vulnerability
 # disclosure policy, including safe harbor for good-faith research, is at
 # the Policy URL below.

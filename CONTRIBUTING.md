@@ -115,4 +115,4 @@ Be respectful, constructive, and inclusive. We're building this for students of 
 
 ---
 
-<sub>&copy; 2026 ALL Applied AI Network LLC. By contributing, you agree that your contributions will be licensed under the repo's existing licenses (CC BY-NC-SA 4.0 for content, MIT for code).</sub>
+<sub>&copy; 2026 ALL Applied AI Network Foundation. By contributing, you agree that your contributions will be licensed under the repo's existing licenses (CC BY-NC-SA 4.0 for content, MIT for code).</sub>

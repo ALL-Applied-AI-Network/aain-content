@@ -157,7 +157,7 @@ test("dates read the way the documents write them", () => {
 });
 
 test("a drafting blank shows on the page, but its private note does not", () => {
-  const { out, count } = markTodos('The LLC is a [[BEN: confirm the state, e.g. "Wisconsin"]] company and [[BEN: other\nnote]].');
+  const { out, count } = markTodos('The Foundation is a [[BEN: confirm the state, e.g. "Wisconsin"]] nonstock corporation and [[BEN: other\nnote]].');
   assert.equal(count, 2);
   assert.ok(!out.includes("BEN") && !out.includes("confirm the state") && !out.includes("other"));
   assert.equal((out.match(/data-legal-todo/g) ?? []).length, 2);

@@ -73,8 +73,8 @@ const RELATED_NOTES = {
   "partner-terms": {
     "talent-data":
       '<p class="legal-related"><span class="legal-related__label">Related</span> ' +
-      'Companies that use talent search also accept the <a href="./talent-terms.html">Talent Data Agreement</a>, ' +
-      "which adds to this section.</p>",
+      'Every Partner also accepts the <a href="./talent-terms.html">Talent Data Agreement</a> with these terms. ' +
+      "It adds to this section.</p>",
   },
 };
 
@@ -532,9 +532,11 @@ function main() {
     writeFileSync(join(dir, "security.txt"), readFileSync(txt, "utf8"));
   }
 
-  // Keep every other page's footer on the same Legal list.
+  // Keep every other page's footer on the same Legal list. The legal pages
+  // were just written with their own group, which marks the current page.
+  const legalPages = new Set(LEGAL_DOCS.map((d) => `${d.page}.html`));
   for (const name of readdirSync(site)) {
-    if (!name.endsWith(".html")) continue;
+    if (!name.endsWith(".html") || legalPages.has(name)) continue;
     const path = join(site, name);
     const html = readFileSync(path, "utf8");
     const synced = syncFooter(html, name);

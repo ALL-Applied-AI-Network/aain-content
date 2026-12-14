@@ -10,7 +10,7 @@ You are free to:
 
 Under the following terms:
 - **Attribution** — You must give appropriate credit to ALL Applied AI Network, provide a link to the license, and indicate if changes were made.
-- **NonCommercial** — You may not use the material for commercial purposes without a partnership agreement with ALL Applied AI Network LLC.
+- **NonCommercial** — You may not use the material for commercial purposes without a partnership agreement with ALL Applied AI Network Foundation.
 - **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license.
 
 ## Code — MIT License
@@ -20,7 +20,7 @@ All build scripts, tooling, and automation code in the `scripts/` directory and 
 ```
 MIT License
 
-Copyright (c) 2026 ALL Applied AI Network LLC
+Copyright (c) 2026 ALL Applied AI Network Foundation
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -43,4 +43,4 @@ SOFTWARE.
 
 ## Trademarks
 
-ALL Applied AI Network, the ALL logo, and related marks are trademarks of ALL Applied AI Network LLC. Use of these trademarks requires written permission.
+ALL Applied AI Network, the ALL logo, and related marks are trademarks of ALL Applied AI Network Foundation. Use of these trademarks requires written permission.
