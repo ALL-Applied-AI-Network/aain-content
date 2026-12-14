@@ -1,21 +1,26 @@
 /**
  * aud-students.ts: the student's page (students.html) as one story.
- *   hero     the headline lands word by word over a silent loop; the school box searches the live chapter list
+ *   hero     the headline lands word by word over a silent loop; Join a Chapter scrolls to Find your chapter
  *   problem  a live count of applications sent on LinkedIn since the page opened (LinkedIn's own rate, about
  *            11,000 a minute), beside a pile of look-alike résumés that never stops growing; yours, with YOU
  *            across the top, lifts out of it and lights. Then "real experience" and "real connections" each
  *            draw a wire to the film that shows them (the UN talk on Vimeo, the Physical AI Lab film)
- *   join     the line that leaves "lights up" forks into the two ways in, runs down every step of each as you
- *            scroll (each step lights as it passes), and meets again at the profile both paths fill. Each step's
- *            title is its benefit; on the start path the Lab step's run sheet ticks itself off and the $4,000
- *            card lights as the line reaches them (CSS keys both off the lit node)
- *   hired    the hired-at marquee (hired.ts), then the two-number card (impact-stats.ts, shared with the home page)
+ *   join     the two films' lines braid together into "combines" in the heading, which takes both colours; one
+ *            line runs on from under it, forks into the two ways in, runs down every step of each as you scroll
+ *            (each step lights as it passes), and meets again at the profile both paths fill. Each step's title
+ *            is its benefit; on the start path the Lab step's run sheet ticks itself off and the $4,000 card
+ *            lights as the line reaches them (CSS keys both off the lit node)
+ *   hired    lines from the profile card to the logos sliding by in the hired-at marquee (hired.ts), then the
+ *            two-number card (impact-stats.ts, shared with the home page)
+ *   find     every chapter on ALL (live from the dashboard) on a turning dotted globe beside a list to search,
+ *            each with a way to join; Start a Chapter and the free account close it
  * Every effect is off under prefers-reduced-motion: the end state shows.
  */
 import { mountFx } from "./fx";
 import { mountHired } from "./hired";
 import { mountLoops, mountFilmButtons } from "./film-loop";
 import { mountImpactStats } from "./impact-stats";
+import type { GeoPermissibleObjects } from "d3";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IO = "IntersectionObserver" in window;
@@ -451,25 +456,40 @@ function openVimeo(id: string, title: string): void {
   vdlg.showModal();
 }
 
-/* ── how can I join: one line from "lights up" to the question, where it forks; each branch runs down its path
-      through every step and, side by side, the two meet again at the profile. On one column (phones) the join
-      branch ends at its button and the start path's line runs on into the profile. The line is drawn as you scroll
-      (its tip a little under the middle of the screen) and every node it passes lights. Reduced motion: drawn. ── */
-type Line = { path: SVGPathElement; tip: SVGGElement | null; len: number; ys: number[]; drawn: number; nodes: { el: HTMLElement; y: number }[] };
+/* ── how can I join: two lines leave the bottoms of the two films above, "real experience" in its blues and "real
+      connections" in its violet and pink. They swing in toward "combines" in the heading and braid together on the
+      way down (they cross four times, over and under in turn), meeting at a point just over the word. When both
+      arrive the word fills with both colours from its middle out, and the line under it lights. From under the
+      heading one line runs to the question, where it forks; each branch runs down its path through every step and,
+      side by side, the two meet again at the profile. On one column (phones) the two lines leave the bottom of the
+      lower film, the join branch ends at its button and the start path's line runs on into the profile. Every line
+      is drawn as you scroll (its tip a little under the middle of the screen) and every node it passes lights.
+      Reduced motion: all drawn, the heading lit. ── */
+type Line = {
+  path: SVGPathElement; tip: SVGGElement | null; len: number; ys: number[]; drawn: number; nodes: { el: HTMLElement; y: number }[];
+  /** the braid: short copies of the strand where it passes over the other, each over a gap cut in the one under */
+  over: { halo: SVGPathElement; path: SVGPathElement; l0: number; len: number }[]; start: SVGCircleElement | null; strand: boolean;
+};
+/** a document-relative box (from the offset chain, so entrance transforms don't move it) */
+function docBox(el: HTMLElement): Box {
+  let x = 0, y = 0, e: HTMLElement | null = el;
+  while (e) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent as HTMLElement | null; }
+  const w = el.offsetWidth, h = el.offsetHeight;
+  return { x, y, w, h, cx: x + w / 2, cy: y + h / 2, b: y + h, r: x + w };
+}
 function initJoin(): void {
   const sec = document.querySelector<HTMLElement>("[data-st-join]");
   const svg = sec?.querySelector<SVGSVGElement>("[data-st-lines]");
   const bridge = sec?.querySelector<HTMLElement>("[data-st-bridge]");
+  const mix = sec?.querySelector<HTMLElement>("[data-st-mix]");
   const q = sec?.querySelector<HTMLElement>("[data-st-q]");
   const meet = sec?.querySelector<HTMLElement>("[data-st-meet]");
   const join = sec?.querySelector<HTMLElement>('[data-st-path="join"]');
   const start = sec?.querySelector<HTMLElement>('[data-st-path="start"]');
-  if (!sec || !svg || !bridge || !q || !meet || !join || !start) return;
+  const films = Array.from(document.querySelectorAll<HTMLElement>("[data-st-card]"));
+  if (!sec || !svg || !bridge || !mix || !q || !meet || !join || !start) return;
   const STEP = 6, R = 22;
-
-  // the bridge's word lights once it is on screen
-  if (IO && !REDUCED) new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); setTimeout(() => bridge.classList.add("is-lit"), 250); } }, { threshold: 0.7 }).observe(bridge);
-  else bridge.classList.add("is-lit");
+  const BG = "#111113";
 
   // an orthogonal route with rounded corners
   const route = (pts: Pt[]) => {
@@ -484,15 +504,55 @@ function initJoin(): void {
     const e = p[p.length - 1];
     return d + ` L${e[0].toFixed(1)},${e[1].toFixed(1)}`;
   };
+  const poly = (pts: Pt[]) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
+
+  /** The two strands, as point lists in the section's own coordinates: a short drop from the film, a swing in toward
+   *  the word, then the braid: each strand waves about the word's centre line, half a turn out of step with the
+   *  other, the wave narrowing to nothing at the meeting point. Every point is lower than the one before, which the
+   *  scroll drawing relies on. Also returns, for each crossing, which strand is on top and the stretch around it. */
+  const braid = (s0: Pt, s1: Pt, T: Pt) => {
+    const top = Math.max(s0[1], s1[1]) + 10;
+    const room = T[1] - top;
+    const BL = Math.max(90, Math.min(170, room * 0.46)), A = Math.min(18, BL * 0.11), n = BL > 130 ? 4 : 3;
+    const yb = T[1] - BL;
+    const strand = (s: Pt, side: number): { pts: Pt[]; at: number[] } => {
+      const pts: Pt[] = [s, [s[0], top]];
+      const q: Pt = [T[0] + side * A, yb], h = (yb - top) / 2;
+      for (let i = 1; i <= 36; i++) {
+        const t = i / 36, u = 1 - t;
+        // a cubic from straight down to straight down: (s.x, top) → (q.x, yb)
+        const x = u * u * u * s[0] + 3 * u * u * t * s[0] + 3 * u * t * t * q[0] + t * t * t * q[0];
+        const y = u * u * u * top + 3 * u * u * t * (top + h) + 3 * u * t * t * (yb - h) + t * t * t * yb;
+        pts.push([x, y]);
+      }
+      const at: number[] = [];   // the index where the braid begins, for the crossings below
+      at.push(pts.length - 1);
+      const K = Math.ceil(BL / 3);
+      for (let k = 1; k <= K; k++) {
+        const v = k / K;
+        pts.push([T[0] + side * A * Math.cos(Math.PI * n * v) * (1 - v * v), yb + v * BL]);
+      }
+      return { pts, at };
+    };
+    const L = strand(s0, -1), Rr = strand(s1, 1);
+    const cross: { over: 0 | 1; from: number; to: number }[] = [];
+    for (let k = 0; k < n; k++) {
+      const v = (k + 0.5) / n, w = 0.3 / n;
+      cross.push({ over: (k % 2) as 0 | 1, from: yb + (v - w) * BL, to: yb + (v + w) * BL });
+    }
+    return { L: L.pts, R: Rr.pts, cross };
+  };
 
   let lines: Line[] = [];
+  let merge: SVGGElement | null = null;
+  let lit = false;
   const meetNode = { el: meet, y: 0 };
   const build = () => {
     const keep = new Map(lines.map((l, i) => [i, l.drawn]));
     svg.innerHTML = "";
     const W = sec.clientWidth, H = sec.clientHeight;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const br = boxIn(bridge, sec), qb = boxIn(q, sec), mt = boxIn(meet, sec);
+    const br = boxIn(bridge, sec), qb = boxIn(q, sec), mt = boxIn(meet, sec), mx = boxIn(mix, sec);
     meetNode.y = mt.cy;
     const jb = boxIn(join, sec), sb = boxIn(start, sec);
     const side = Math.abs(jb.y - sb.y) < 4;
@@ -500,47 +560,114 @@ function initJoin(): void {
     const jn = nodesOf(join), sn = nodesOf(start);
     const forkY = qb.b + (jb.y - qb.b) / 2;
     const mergeY = Math.max(jb.b, sb.b) + (mt.y - Math.max(jb.b, sb.b)) / 2;
-    const specs: { pts: Pt[]; color: string; nodes: { el: HTMLElement; y: number }[] }[] = [];
-    // the trunk: from under the bridge to the question
-    specs.push({ pts: [[br.cx, br.b + 18], [qb.cx, qb.y]], color: "rgba(244,244,246,.55)", nodes: [] });
+    type Spec = { d: string; color: string; grad?: [string, string, Pt, Pt]; nodes: { el: HTMLElement; y: number }[]; tip: boolean; over?: Pt[][]; start?: Pt };
+    const specs: Spec[] = [];
+    const defs = document.createElementNS(SVGNS, "defs");
+    svg.appendChild(defs);
+
+    // the two strands, from the films to "combines" (or, when the word has wrapped below the heading's first line,
+    // to a point just over the heading's middle)
+    const sb0 = docBox(sec);
+    const fb = films.map((f) => { const b = docBox(f); return { cx: b.cx - sb0.x, b: b.b - sb0.y, w: b.w, y: b.y - sb0.y }; });
+    const onFirstLine = Math.abs(mx.y - br.y) < mx.h * 0.6;
+    const T: Pt = onFirstLine ? [mx.cx, mx.y - 4] : [br.cx, br.y - 14];
+    if (fb.length >= 2) {
+      const twoUp = Math.abs(fb[0].y - fb[1].y) < 4;
+      const low = fb.reduce((a, b) => (b.b > a.b ? b : a));
+      const s0: Pt = twoUp ? [fb[0].cx, fb[0].b + 2] : [low.cx - low.w * 0.2, low.b + 2];
+      const s1: Pt = twoUp ? [fb[1].cx, fb[1].b + 2] : [low.cx + low.w * 0.2, low.b + 2];
+      if (T[1] - Math.max(s0[1], s1[1]) > 140) {
+        const bd = braid(s0, s1, T);
+        const overOf = (pts: Pt[], cross: { from: number; to: number }[]) => cross.map((c) => pts.filter((p) => p[1] >= c.from && p[1] <= c.to));
+        specs.push({ d: poly(bd.L), color: "#22d3ee", grad: ["#60a5fa", "#22d3ee", s0, T], nodes: [], tip: true, over: overOf(bd.L, bd.cross.filter((c) => c.over === 0)), start: s0 });
+        specs.push({ d: poly(bd.R), color: "#a855f7", grad: ["#ec4899", "#a855f7", s1, T], nodes: [], tip: true, over: overOf(bd.R, bd.cross.filter((c) => c.over === 1)), start: s1 });
+      }
+    }
+    const strands = specs.length;
+    // the trunk: from under the heading to the question
+    specs.push({ d: route([[br.cx, br.b + 18], [qb.cx, qb.y]]), color: "rgba(244,244,246,.55)", nodes: [], tip: false });
     const jx = jn[0].b.cx, sx = sn[0].b.cx;
     const toMeet: Pt[] = [[mt.cx, mergeY], [mt.cx, mt.y]];
     if (side) {
-      specs.push({ pts: [[qb.cx, qb.b], [qb.cx, forkY], [jx, forkY], [jx, jb.b], [jx, mergeY], ...toMeet], color: "#22d3ee", nodes: jn.map((n) => ({ el: n.el, y: n.b.cy })) });
-      specs.push({ pts: [[qb.cx, qb.b], [qb.cx, forkY], [sx, forkY], [sx, sb.b], [sx, mergeY], ...toMeet], color: "#a855f7", nodes: sn.map((n) => ({ el: n.el, y: n.b.cy })) });
+      specs.push({ d: route([[qb.cx, qb.b], [qb.cx, forkY], [jx, forkY], [jx, jb.b], [jx, mergeY], ...toMeet]), color: "#22d3ee", nodes: jn.map((n) => ({ el: n.el, y: n.b.cy })), tip: true });
+      specs.push({ d: route([[qb.cx, qb.b], [qb.cx, forkY], [sx, forkY], [sx, sb.b], [sx, mergeY], ...toMeet]), color: "#a855f7", nodes: sn.map((n) => ({ el: n.el, y: n.b.cy })), tip: true });
     } else {
       const jEnd = jn[jn.length - 1].b;
-      specs.push({ pts: [[qb.cx, qb.b], [qb.cx, forkY], [jx, forkY], [jx, jEnd.cy]], color: "#22d3ee", nodes: jn.map((n) => ({ el: n.el, y: n.b.cy })) });
-      specs.push({ pts: [[sx, sb.y - 1], [sx, sb.b], [sx, mergeY], ...toMeet], color: "#a855f7", nodes: sn.map((n) => ({ el: n.el, y: n.b.cy })) });
+      specs.push({ d: route([[qb.cx, qb.b], [qb.cx, forkY], [jx, forkY], [jx, jEnd.cy]]), color: "#22d3ee", nodes: jn.map((n) => ({ el: n.el, y: n.b.cy })), tip: true });
+      specs.push({ d: route([[sx, sb.y - 1], [sx, sb.b], [sx, mergeY], ...toMeet]), color: "#a855f7", nodes: sn.map((n) => ({ el: n.el, y: n.b.cy })), tip: true });
     }
     // a faint copy of the whole route underneath, so the way is there before it is drawn
     specs.forEach((s) => {
       const base = document.createElementNS(SVGNS, "path");
-      base.setAttribute("d", route(s.pts)); base.setAttribute("class", "st-line st-line--base");
+      base.setAttribute("d", s.d); base.setAttribute("class", "st-line st-line--base");
       svg.appendChild(base);
     });
+    const strokeOf = (s: Spec, i: number) => {
+      if (!s.grad) return s.color;
+      const [c0, c1, a, b] = s.grad, g = document.createElementNS(SVGNS, "linearGradient");
+      g.id = `st-sg-${i}`; g.setAttribute("gradientUnits", "userSpaceOnUse");
+      g.setAttribute("x1", String(a[0])); g.setAttribute("y1", String(a[1])); g.setAttribute("x2", String(b[0])); g.setAttribute("y2", String(b[1]));
+      g.innerHTML = `<stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/>`;
+      defs.appendChild(g);
+      return `url(#st-sg-${i})`;
+    };
+    const strokes = specs.map(strokeOf);
     lines = specs.map((s, i) => {
       const path = document.createElementNS(SVGNS, "path");
-      path.setAttribute("d", route(s.pts)); path.setAttribute("class", "st-line"); path.setAttribute("stroke", s.color);
+      path.setAttribute("d", s.d); path.setAttribute("class", "st-line"); path.setAttribute("stroke", strokes[i]);
       svg.appendChild(path);
       const len = path.getTotalLength();
       const ys: number[] = [];
       for (let l = 0; l <= len; l += STEP) ys.push(path.getPointAtLength(l).y);
       ys.push(path.getPointAtLength(len).y);
       path.style.strokeDasharray = `${len} ${len + 10}`;
-      let tip: SVGGElement | null = null;
-      if (!REDUCED && i > 0) {
-        tip = document.createElementNS(SVGNS, "g") as SVGGElement;
-        tip.innerHTML = `<circle r="11" fill="${s.color}" opacity=".18"/><circle r="4.5" fill="${s.color}"/>`;
-        tip.style.opacity = "0";
-        svg.appendChild(tip);
+      return { path, tip: null, len, ys, drawn: REDUCED ? len : Math.min(len, keep.get(i) ?? 0), nodes: s.nodes, over: [], start: null, strand: i < strands } as Line;
+    });
+    // the crossings: drawn after both strands, so each passes over the other in turn
+    specs.forEach((s, i) => {
+      const l = lines[i];
+      (s.over ?? []).forEach((pts) => {
+        if (pts.length < 2) return;
+        // where this stretch starts along the strand: the first sample at or below its top
+        let k = 0; while (k < l.ys.length - 1 && l.ys[k] < pts[0][1]) k++;
+        const mk = (cls: string, stroke: string) => {
+          const p = document.createElementNS(SVGNS, "path");
+          p.setAttribute("d", poly(pts)); p.setAttribute("class", cls); p.setAttribute("stroke", stroke);
+          svg.appendChild(p);
+          return p;
+        };
+        const halo = mk("st-line st-line--halo", BG), path = mk("st-line", strokes[i]);
+        const len = path.getTotalLength();
+        halo.style.strokeDasharray = path.style.strokeDasharray = `${len} ${len + 10}`;
+        l.over.push({ halo, path, l0: k * STEP, len });
+      });
+      if (s.start) {
+        const c = document.createElementNS(SVGNS, "circle");
+        c.setAttribute("cx", String(s.start[0])); c.setAttribute("cy", String(s.start[1])); c.setAttribute("r", "4");
+        c.setAttribute("fill", s.grad ? s.grad[0] : s.color); c.setAttribute("class", "st-strand-end");
+        svg.appendChild(c);
+        l.start = c;
       }
-      const drawn = REDUCED ? len : Math.min(len, keep.get(i) ?? 0);
-      return { path, tip, len, ys, drawn, nodes: s.nodes };
+    });
+    // the meeting point over the word
+    if (strands) {
+      merge = document.createElementNS(SVGNS, "g") as SVGGElement;
+      merge.setAttribute("class", "st-merge");
+      merge.setAttribute("transform", `translate(${T[0].toFixed(1)} ${T[1].toFixed(1)})`);
+      merge.innerHTML = `<circle r="12" fill="#a855f7" opacity=".2"/><circle r="4.6" fill="#fff"/>`;
+      svg.appendChild(merge);
+    } else merge = null;
+    lines.forEach((l, i) => {
+      if (REDUCED || !specs[i].tip) return;
+      const tip = document.createElementNS(SVGNS, "g") as SVGGElement;
+      tip.innerHTML = `<circle r="11" fill="${specs[i].color}" opacity=".18"/><circle r="4.5" fill="${specs[i].color}"/>`;
+      tip.style.opacity = "0";
+      svg.appendChild(tip);
+      l.tip = tip;
     });
     paint();
   };
-  // the length of line whose y is still above y (the route only ever runs down or across)
+  // the length of line whose y is still above y (every route only ever runs down or across)
   const lengthAt = (l: Line, y: number) => {
     let lo = 0, hi = l.ys.length - 1;
     if (l.ys[0] > y) return 0;
@@ -552,6 +679,11 @@ function initJoin(): void {
     let meetOn = false;
     lines.forEach((l) => {
       l.path.style.strokeDashoffset = `${(l.len - l.drawn).toFixed(1)}`;
+      l.over.forEach((o) => {
+        const off = `${(o.len - Math.max(0, Math.min(o.len, l.drawn - o.l0))).toFixed(1)}`;
+        o.path.style.strokeDashoffset = off; o.halo.style.strokeDashoffset = off;
+      });
+      if (l.start) l.start.style.opacity = l.drawn > 1 ? "1" : "0";
       const y = yAt(l, l.drawn);
       l.nodes.forEach((n) => n.el.classList.toggle("is-on", l.drawn > 2 && y >= n.y - 6));
       if (l.drawn >= l.len - 2 && l.nodes.length) meetOn = meetOn || Math.abs(yAt(l, l.len) - meetNode.y) < 30;
@@ -562,12 +694,21 @@ function initJoin(): void {
       }
     });
     meetNode.el.classList.toggle("is-on", meetOn || REDUCED);
+    // both strands in: the point over the word lands, the word takes both colours and the line under it lights.
+    // Once lit the heading stays lit until the strands are scrolled back under half drawn, so a scroll that hovers
+    // about the meeting point never flickers the words between grey and neon.
+    const strands = lines.filter((l) => l.strand);
+    const full = strands.length ? strands.every((l) => l.drawn >= l.len - 2) : bridge.getBoundingClientRect().top < innerHeight * 0.62;
+    const half = strands.length ? strands.every((l) => l.drawn >= l.len * 0.5) : full;
+    lit = REDUCED || (lit ? half : full);
+    bridge.classList.toggle("is-lit", lit);
+    merge?.classList.toggle("is-on", REDUCED || full);
   };
 
   build();
   let rq = 0;
   const rebuild = () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(build); };
-  if ("ResizeObserver" in window) new ResizeObserver(rebuild).observe(sec);
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(rebuild); ro.observe(sec); films.forEach((f) => ro.observe(f)); }
   document.fonts?.ready.then(rebuild);
   if (REDUCED || !IO) return;
 
@@ -588,93 +729,657 @@ function initJoin(): void {
     if (moving && active) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  new IntersectionObserver(([e]) => { active = e.isIntersecting; kick(); }, { rootMargin: "120px 0px" }).observe(sec);
+  new IntersectionObserver(([e]) => { active = e.isIntersecting; kick(); }, { rootMargin: "600px 0px" }).observe(sec);
   window.addEventListener("scroll", () => { if (active) kick(); }, { passive: true });
   window.addEventListener("resize", kick, { passive: true });
 }
 
-/* ── the school boxes (the hero's and the join path's): each narrows the live chapter list as you type (the same
-      public feed Find a Chapter reads). A match goes to that chapter's own site; no match goes to Start a Chapter
-      with the school typed in. Enter (or the button) follows the first line the list shows. If the feed can't be
-      reached the box still sends you to Find a Chapter. Arrow keys move through the list. ── */
-type Chapter = { name: string; university: string; city?: string | null; state?: string | null; stateName?: string | null; url?: string | null; members_count: number };
-const FEED = "https://dashboard.all-ai-network.org/api/public/network-stats";
-const FIND_ALL = "./impact.html#chapters";
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
-const placeName = (s: string) => (s.length > 2 && s === s.toUpperCase() ? s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : s);
-const siteOf = (c: Chapter) => (c.url && /^https?:\/\//i.test(c.url) ? c.url : FIND_ALL);
-let chapters: Chapter[] | null = null;
-let loading: Promise<void> | null = null;
-const loadChapters = () => (loading ??= fetch(FEED, { headers: { Accept: "application/json" } })
-  .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-  .then((d: { chapters?: Chapter[] }) => { chapters = d.chapters ?? []; })
-  .catch(() => { chapters = null; }));
+/* ── from you to the companies: once the "Don't believe us?" heading is on screen, lines run from the bottom edge of
+      the profile card down to the logos sliding by in the first row, each landing on a company with a small arrow
+      and lighting its tile. A line keeps its company as it slides, and when the next one comes nearer to the line's
+      place it swings over to it. Now and then a light runs down a line from the card to the company. Only while on
+      screen. Reduced motion: the rows hold still, so do the lines (they follow a row scrolled sideways). ── */
+function initAim(): void {
+  const sec = document.querySelector<HTMLElement>("#hired");
+  const svg = sec?.querySelector<SVGSVGElement>("[data-st-aim]");
+  const card = document.querySelector<HTMLElement>("[data-st-prof]");
+  const head = sec?.querySelector<HTMLElement>(".st-hired__h");
+  const row = sec?.querySelector<HTMLElement>(".hired__row");
+  if (!sec || !svg || !card || !head || !row) return;
+  const chips = Array.from(row.querySelectorAll<HTMLElement>(".hired__chip"));
+  if (!chips.length) return;
+  type Aim = { g: SVGGElement; line: SVGPathElement; tipA: SVGPathElement; port: SVGCircleElement; glint: SVGCircleElement; cur: HTMLElement | null; from: HTMLElement | null; fromX: number; t0: number; ph: number };
+  let aims: Aim[] = [], grad: SVGLinearGradientElement | null = null;
+  let started = REDUCED || !IO, t0 = 0, visible = !IO, raf = 0;
 
-function initFind(): void {
-  document.querySelectorAll<HTMLFormElement>("[data-st-find]").forEach((form, n) => {
-    const input = form.querySelector<HTMLInputElement>("input");
-    const out = form.querySelector<HTMLElement>(".st-find__out");
-    if (!input || !out) return;
-    input.id = `st-q-${n}`;
-    out.id = `st-find-out-${n}`;
-    form.querySelector("label")?.setAttribute("for", input.id);
-    input.setAttribute("aria-controls", out.id);
-    const close = () => { out.hidden = true; form.classList.remove("is-open"); input.setAttribute("aria-expanded", "false"); };
-    const links = () => Array.from(out.querySelectorAll<HTMLAnchorElement>("a"));
-    const render = () => {
-      const raw = input.value.trim();
-      const words = raw.toLowerCase().split(/\s+/).filter(Boolean);
-      if (!words.length || !chapters) { close(); return; }
-      const text = (c: Chapter) => [c.name, c.university, c.city, c.state, c.stateName].filter(Boolean).join(" ").toLowerCase();
-      const all = chapters.filter((c) => words.every((w) => text(c).includes(w))).sort((a, b) => b.members_count - a.members_count);
-      const hits = all.slice(0, 3);
-      const go = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
-      out.innerHTML = hits.length
-        ? hits.map((c) => {
-            const where = [c.city, c.state ? placeName(c.state) : ""].filter(Boolean).join(", ");
-            const live = c.members_count > 0;
-            return `<a class="st-find__hit" href="${esc(siteOf(c))}"><span class="st-find__dot${live ? " is-live" : ""}" aria-hidden="true"></span><span class="st-find__name"><b>${esc(c.name)}</b><span>${esc(c.university)}${where ? ` &middot; ${esc(where)}` : ""}</span></span><span class="st-find__tag">${live ? "On ALL" : "Setting up"}</span>${go}</a>`;
-          }).join("") + (all.length > hits.length ? `<a class="st-find__more" href="${FIND_ALL}">See all ${all.length} on Find a Chapter</a>` : "")
-        : `<a class="st-find__hit st-find__hit--none" href="./start-a-chapter.html?school=${encodeURIComponent(raw)}"><span class="st-find__name"><b>No chapter at &ldquo;${esc(raw)}&rdquo; yet</b><span>Start one in about thirty minutes. It&rsquo;s free.</span></span>${go}</a>`;
-      out.hidden = false; form.classList.add("is-open"); input.setAttribute("aria-expanded", "true");
-      requestAnimationFrame(reveal);
-    };
-    // The list can open below the fold and look like one match. Scroll just enough to show all of it, never so
-    // far that the box itself leaves the screen.
-    const reveal = () => {
-      if (out.hidden) return;
-      const vh = window.visualViewport?.height ?? innerHeight;
-      const over = out.getBoundingClientRect().bottom - (vh - 16);
-      const room = form.getBoundingClientRect().top - 76;
-      const by = Math.min(over + 8, room);
-      if (over > 0 && by > 0) window.scrollBy({ top: by, behavior: REDUCED ? "auto" : "smooth" });
-    };
-    input.setAttribute("aria-expanded", "false");
-    input.addEventListener("focus", () => { void loadChapters(); }, { once: true });
-    input.addEventListener("input", () => { void loadChapters().then(render); });
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { close(); input.blur(); }
-      if (e.key === "ArrowDown" && !out.hidden) { const l = links(); if (l.length) { e.preventDefault(); l[0].focus(); } }
+  const make = () => {
+    const n = innerWidth < 700 ? 2 : innerWidth < 1100 ? 4 : 5;
+    if (aims.length === n) return;
+    aims.forEach((a) => a.cur?.classList.remove("is-aimed"));
+    svg.innerHTML = `<defs><linearGradient id="st-aim-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>`;
+    grad = svg.querySelector("linearGradient");
+    aims = Array.from({ length: n }, (_, i) => {
+      const g = document.createElementNS(SVGNS, "g") as SVGGElement;
+      g.innerHTML = `<path class="st-aim__line" stroke="url(#st-aim-g)" pathLength="1"/><path class="st-aim__head" d="M-5,-7 L0,0 L5,-7"/><circle class="st-aim__port" r="3"/><circle class="st-aim__glint" r="2.4"/>`;
+      svg.appendChild(g);
+      return { g, line: g.querySelector<SVGPathElement>(".st-aim__line")!, tipA: g.querySelector<SVGPathElement>(".st-aim__head")!, port: g.querySelector<SVGCircleElement>(".st-aim__port")!, glint: g.querySelector<SVGCircleElement>(".st-aim__glint")!, cur: null, from: null, fromX: 0, t0: 0, ph: i * 0.23 };
     });
-    out.addEventListener("keydown", (e) => {
-      const l = links(), i = l.indexOf(document.activeElement as HTMLAnchorElement);
-      if (i < 0) return;
-      if (e.key === "ArrowDown") { e.preventDefault(); l[Math.min(i + 1, l.length - 1)].focus(); }
-      if (e.key === "ArrowUp") { e.preventDefault(); if (i === 0) input.focus(); else l[i - 1].focus(); }
-      if (e.key === "Escape") { e.preventDefault(); close(); input.focus(); }
+  };
+  const ease = (x: number) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+
+  const frame = (now: number) => {
+    raf = 0;
+    const s = sec.getBoundingClientRect(), c = card.getBoundingClientRect(), r = row.getBoundingClientRect();
+    const W = s.width, n = aims.length;
+    const py = c.bottom - s.top - 1, ty = r.top - s.top - 3;
+    if (grad) { grad.setAttribute("y1", String(py)); grad.setAttribute("y2", String(ty)); }
+    // the edges of the band fade out (its mask): lines land only inside them
+    const edge = W < 700 ? 46 : 150, lo = edge + (W < 700 ? 24 : 70), hi = W - lo;
+    const centres = chips.map((el) => { const b = el.getBoundingClientRect(); return { el, x: (b.left + b.right) / 2 - s.left }; });
+    const taken = new Set<HTMLElement>();
+    const shown = REDUCED || !IO ? 99 : started ? (now - t0) / 1000 : 0;
+    aims.forEach((a, i) => {
+      const slot = n === 1 ? W / 2 : lo + ((hi - lo) * i) / (n - 1);
+      let best: { el: HTMLElement; x: number } | null = null;
+      for (const ch of centres) if (!taken.has(ch.el) && ch.x > lo - 40 && ch.x < hi + 40 && (!best || Math.abs(ch.x - slot) < Math.abs(best.x - slot))) best = ch;
+      const cur = a.cur ? centres.find((ch) => ch.el === a.cur) : null;
+      const ok = !!cur && !taken.has(cur.el) && cur.x >= edge + 10 && cur.x <= W - edge - 10;
+      if (best && (!ok || Math.abs(best.x - slot) + 14 < Math.abs(cur!.x - slot))) {
+        if (a.cur && cur && ok) { a.from = a.cur; a.fromX = cur.x; a.t0 = now; } else a.from = null;
+        a.cur?.classList.remove("is-aimed");
+        a.cur = best.el;
+      } else if (!ok) { a.cur?.classList.remove("is-aimed"); a.cur = null; a.from = null; }
+      // with no company in reach the line fades until one slides in
+      a.g.style.opacity = a.cur ? "1" : "0";
+      if (!a.cur) return;
+      taken.add(a.cur);
+      const x1 = centres.find((ch) => ch.el === a.cur)!.x;
+      let ex = x1;
+      if (a.from) {
+        const k = REDUCED ? 1 : ease((now - a.t0) / 520);
+        const fx = centres.find((ch) => ch.el === a.from)?.x ?? a.fromX;
+        ex = fx + (x1 - fx) * k;
+        if (k >= 1) a.from = null;
+      }
+      const px = c.left - s.left + c.width * (n === 1 ? 0.5 : 0.18 + (0.64 * i) / (n - 1));
+      const k1 = (ty - py) * 0.55, k2 = (ty - py) * 0.5;
+      a.line.setAttribute("d", `M${px.toFixed(1)},${py.toFixed(1)} C${px.toFixed(1)},${(py + k1).toFixed(1)} ${ex.toFixed(1)},${(ty - k2).toFixed(1)} ${ex.toFixed(1)},${ty.toFixed(1)}`);
+      a.port.setAttribute("cx", px.toFixed(1)); a.port.setAttribute("cy", py.toFixed(1));
+      a.tipA.setAttribute("transform", `translate(${ex.toFixed(1)} ${ty.toFixed(1)})`);
+      // drawn in, one after another, once the heading is reached; the arrow and the lit tile come at the end
+      const p = Math.max(0, Math.min(1, (shown - i * 0.12) / 0.9));
+      a.line.style.strokeDashoffset = String(1 - ease(p));
+      a.port.style.opacity = p > 0 ? "1" : "0";
+      a.tipA.style.opacity = p >= 1 ? "1" : "0";
+      a.cur.classList.toggle("is-aimed", p >= 1);
+      // the light running down the line
+      if (!REDUCED && p >= 1) {
+        const t = ((now / 1000) / 2.8 + a.ph) % 1, L = a.line.getTotalLength(), q = a.line.getPointAtLength(t * L);
+        a.glint.setAttribute("cx", q.x.toFixed(1)); a.glint.setAttribute("cy", q.y.toFixed(1));
+        a.glint.style.opacity = (Math.sin(Math.PI * t) * 0.95).toFixed(2);
+      } else a.glint.style.opacity = "0";
     });
-    document.addEventListener("pointerdown", (e) => { if (!form.contains(e.target as Node)) close(); });
-    form.addEventListener("focusout", (e) => { if (e.relatedTarget && !form.contains(e.relatedTarget as Node)) close(); });
-    // Enter and the button follow what the list shows: one match goes to that chapter, none goes to Start a Chapter
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      void loadChapters().then(() => {
-        render();
-        const first = !out.hidden ? out.querySelector<HTMLAnchorElement>("a") : null;
-        location.href = first ? first.href : FIND_ALL;
+    if (visible && !document.hidden && !REDUCED) raf = requestAnimationFrame(frame);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  make();
+  window.addEventListener("resize", () => { make(); kick(); }, { passive: true });
+  if (REDUCED) {
+    row.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("scroll", kick, { passive: true });
+  }
+  if (IO) {
+    // runs while the stretch from the card to the logos is on screen
+    const seen = new Map<Element, boolean>();
+    const io = new IntersectionObserver((es) => { for (const e of es) seen.set(e.target, e.isIntersecting); visible = [...seen.values()].some(Boolean); if (visible) kick(); }, { rootMargin: "60px 0px" });
+    io.observe(card); io.observe(row);
+    if (!started) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); started = true; t0 = performance.now(); kick(); } }, { threshold: 1, rootMargin: "0px 0px -18% 0px" }).observe(head);
+  }
+  document.addEventListener("visibilitychange", kick);
+  kick();
+}
+
+/* ── Find your chapter: every chapter on ALL (the dashboard's public feed, network-stats) on a dotted globe beside a
+      list you can search. The list shows each chapter's name, school, town and members, with a Join button to its
+      own site (where its sign-up form and invites are); opening a row adds when it was founded, its events in the
+      last 90 days and the free account. Hovering a row (or opening it, or tapping its pin) turns the globe to it.
+      The globe turns slowly on its own, and a drag turns it by hand. Until the live feed answers, and if it never
+      does, the page shows the feed as it was on 2026-12-13. Reduced motion: no turning on its own, no glints; it
+      still turns straight to a chapter you pick. ── */
+type Chapter = { slug: string; name: string; university: string; city?: string | null; state?: string | null; stateName?: string | null; stateId?: string | null; founded?: string | null; url?: string | null; members_count: number; events_90d?: number };
+type Feed = { stats?: { chapters_active?: number; members_total?: number }; chapters?: Chapter[] };
+const FEED = "https://dashboard.all-ai-network.org/api/public/network-stats";
+const SIGN_UP = "https://dashboard.all-ai-network.org/sign-up";
+/** the feed as it was on 2026-12-13 */
+const SNAPSHOT: Feed = {
+  stats: { chapters_active: 13, members_total: 939 },
+  chapters: [
+    { slug: "msoe-ai-club", name: "MSOE AI Club", university: "Milwaukee School of Engineering", city: "Milwaukee", state: "WI", url: "https://msoe-maic.com", members_count: 747, events_90d: 12 },
+    { slug: "mliit", name: "ML@IIT", university: "Illinois Tech", city: "Chicago", state: "IL", url: "https://mliit.all-ai-network.org", members_count: 100, events_90d: 0 },
+    { slug: "roar", name: "ROAR", university: "Rose-Hulman Institute of Technology", url: "https://roar.all-ai-network.org", members_count: 51, events_90d: 3 },
+    { slug: "wsu-ai-club", name: "WSU AI Club", university: "Winona State University", city: "Winona", state: "MINNESOTA", url: "https://wsu-ai-club.all-ai-network.org", members_count: 22, events_90d: 4 },
+    { slug: "uw-platt-ai-club", name: "UW-Platt AI Club", university: "University of Wisconsin Platteville", city: "Platteville", state: "WI", url: "https://bradybartel.github.io/uw-platt-ai-club-hub/#home", members_count: 10, events_90d: 7 },
+    { slug: "iona-airl", name: "Iona AIRL", university: "Iona University", url: "https://iona-airl.all-ai-network.org", members_count: 9, events_90d: 5 },
+    { slug: "agentic-ai-club", name: "Agentic AI Club", university: "UW Madison", url: "https://agentic-ai-club.all-ai-network.org", members_count: 0, events_90d: 0 },
+    { slug: "gator-ai", name: "Gator AI", university: "University of Florida", url: "https://gator-ai.all-ai-network.org", members_count: 0, events_90d: 0 },
+    { slug: "ncsu-ai-club", name: "NCSU AI-Club", university: "NC State University", url: "https://acm-ncsu.github.io/", members_count: 0, events_90d: 1 },
+    { slug: "ntua-ai-club", name: "NTUA AI Club", university: "National Technical University of Athens", url: "https://ntua-ai-club.all-ai-network.org", members_count: 0, events_90d: 0 },
+    { slug: "student-association-of-applied-statistics", name: "Student Association of Applied Statistics", university: "University of California, Berkeley", url: "https://student-association-of-applied-statistics.all-ai-network.org", members_count: 0, events_90d: 0 },
+    { slug: "uacs", name: "UACS", university: "University of Alberta", url: "https://uacs.all-ai-network.org", members_count: 0, events_90d: 0 },
+    { slug: "urjc-ai-club", name: "URJC AI club", university: "Universidad Rey Juan Carlos", url: "https://urjc-ai-club.all-ai-network.org", members_count: 0, events_90d: 0 },
+  ],
+};
+/** where each chapter's school is (its main campus: latitude, longitude, the town as the list prints it). The feed
+ *  has a town for only a few chapters, so the globe reads its pins from here; a chapter missing from this table
+ *  falls back to its state's middle (from the feed's state code) and, without that, has no pin. */
+const PLACES: Record<string, [number, number, string]> = {
+  "msoe-ai-club": [43.0445, -87.909, "Milwaukee, WI"],
+  "wsu-ai-club": [44.0473, -91.6418, "Winona, MN"],
+  "roar": [39.4833, -87.3242, "Terre Haute, IN"],
+  "ntua-ai-club": [37.9786, 23.7829, "Athens, Greece"],
+  "urjc-ai-club": [40.3355, -3.877, "Madrid, Spain"],
+  "uw-platt-ai-club": [42.733, -90.4877, "Platteville, WI"],
+  "ncsu-ai-club": [35.7847, -78.6821, "Raleigh, NC"],
+  "agentic-ai-club": [43.0766, -89.4125, "Madison, WI"],
+  "mliit": [41.8349, -87.627, "Chicago, IL"],
+  "iona-airl": [40.926, -73.7867, "New Rochelle, NY"],
+  "student-association-of-applied-statistics": [37.8719, -122.2585, "Berkeley, CA"],
+  "gator-ai": [29.6436, -82.3549, "Gainesville, FL"],
+  "uacs": [53.5232, -113.5263, "Edmonton, Canada"],
+};
+/** a US state's middle by FIPS code (the feed's stateId), for a chapter not in PLACES yet: [latitude, longitude] */
+const STATE_MID: Record<string, [number, number]> = {
+  "01": [32.8, -86.9], "04": [34, -111.1], "05": [34.8, -91.8], "06": [36.8, -119.4], "08": [39, -105.5], "09": [41.6, -72.8], "10": [39, -75.5],
+  "11": [38.9, -77], "12": [27.6, -81.5], "13": [32.2, -83.5], "16": [44.2, -114.5], "17": [40.6, -89.4], "18": [40.3, -86.1], "19": [42, -93.1],
+  "20": [38.5, -98.5], "21": [37.8, -84.3], "22": [31.2, -91.9], "23": [45.3, -69.4], "24": [39, -76.6], "25": [42.2, -71.5], "26": [44.3, -84.5],
+  "27": [46.7, -94.7], "28": [32.3, -89.3], "29": [38.6, -91.8], "30": [46.8, -110.3], "31": [41.5, -99.7], "32": [38.8, -116.4], "33": [43.7, -71.6],
+  "34": [40.1, -74.4], "35": [34.5, -106.2], "36": [43, -74.9], "37": [35.6, -79], "38": [47.5, -100.5], "39": [40.3, -82.7], "40": [35.5, -97.5],
+  "41": [43.9, -120.5], "42": [40.6, -77.7], "44": [41.7, -71.5], "45": [33.9, -80.9], "46": [44.4, -100.2], "47": [35.7, -86.7], "48": [31.5, -99],
+  "49": [39.3, -111.7], "50": [44.1, -72.7], "51": [37.5, -78.2], "53": [47.4, -120.5], "54": [38.6, -80.6], "55": [44.4, -89.6], "56": [42.8, -107.3],
+};
+/** US state names by postal code, so a search for "Wisconsin" finds a chapter the feed or the table places in "WI" */
+const US_STATES: Record<string, string> = {
+  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware",
+  DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa",
+  KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota",
+  MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey",
+  NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon",
+  PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah",
+  VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
+};
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
+/** "WI" stays WI; a state typed out in capitals ("MINNESOTA") reads as Minnesota */
+const placeName = (s: string) => (s.length > 2 && s === s.toUpperCase() ? s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : s);
+/** obvious typos in the feed's school names, mended for the page (the dashboard's record keeps its spelling) */
+const school = (s: string) => s.replace(/\bInsitute\b/g, "Institute");
+const placeOf = (c: Chapter) => PLACES[c.slug]?.[2] ?? [c.city, c.state ? placeName(c.state) : ""].filter(Boolean).join(", ");
+const coordsOf = (c: Chapter): [number, number] | null => {
+  const p = PLACES[c.slug];
+  if (p) return [p[0], p[1]];
+  return (c.stateId && STATE_MID[c.stateId]) || null;
+};
+/** founding years the page leaves out: the feed gives the founding chapter 2020, but every page of the site tells
+ *  its story from 2022 (20 members), so the row shows no year for it until the record and the story agree */
+const NO_FOUNDED = new Set(["msoe-ai-club"]);
+const siteOf = (c: Chapter) => (c.url && /^https?:\/\//i.test(c.url) ? c.url : null);
+/** the chapter's short mark: an acronym it goes by (MSOE, ROAR, ML), or the initials of its name */
+const markOf = (name: string) => {
+  const parts = name.split(/[\s\-@]+/).filter(Boolean);
+  if (parts[0] && /^[A-Z0-9]{2,5}$/.test(parts[0])) return parts[0];
+  return parts.filter((w) => !/^(of|the|and|&)$/i.test(w)).slice(0, 3).map((w) => w[0]).join("").toUpperCase() || "?";
+};
+let feedReq: Promise<Feed | null> | null = null;
+const loadFeed = () => (feedReq ??= fetch(FEED, { headers: { Accept: "application/json" } })
+  .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+  .then((d: Feed) => (d && Array.isArray(d.chapters) && d.chapters.length ? d : null))
+  .catch(() => null));
+
+type V3 = [number, number, number];
+const RAD = Math.PI / 180;
+const toV = (lat: number, lon: number): V3 => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
+const dot3 = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+type GPin = { slug: string; name: string; place: string; lat: number; lon: number; v: V3; sx: number; sy: number; z: number };
+type Globe = { setPins: (p: { slug: string; name: string; place: string; lat: number; lon: number }[]) => void; show: (slug: string | null) => void; setMatch: (m: Set<string> | null) => void };
+
+/** The globe: an orthographic view of the earth in dots (land only, from public/world-110m.json), the chapters as
+ *  lit pins with the land around them tinted, and thin arcs joining each chapter to its nearest neighbours (a
+ *  spanning tree, so the network reads as one). Drawn on a canvas, only while it is on screen. */
+function makeGlobe(box: HTMLElement, onPick: (slug: string) => void, onHot: (slug: string | null) => void): Globe {
+  const cv = box.querySelector<HTMLCanvasElement>("canvas")!;
+  const ctx = cv.getContext("2d")!;
+  const tag = box.querySelector<HTMLElement>("[data-st-globe-tag]")!;
+  let size = 0, dpr = 1, R = 0, cx = 0, cy = 0;
+  let lon0 = -86, lat0 = 30;                     // the centre of the view
+  const HOME_LAT = 30;
+  let pins: GPin[] = [];
+  let edges: { a: GPin; b: GPin; pts: V3[]; lift: number[]; ph: number }[] = [];
+  let dots: Float32Array | null = null, tint: Uint8Array | null = null, dotsAt = 0;
+  let shown: string | null = null, hot: string | null = null, match: Set<string> | null = null;
+  let fly: { flon: number; flat: number; tlon: number; tlat: number; t0: number; dur: number } | null = null;
+  let dragging = false, moved = 0, lastX = 0, lastY = 0, vel = 0, hold = 0, visible = false, raf = 0, last = 0;
+  const sprites: HTMLCanvasElement[] = [];
+  let spriteFor = 0;
+
+  const resize = () => {
+    const r = box.getBoundingClientRect();
+    size = r.width; dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(size * dpr); cv.height = Math.round(size * dpr);
+    R = size * 0.4; cx = size / 2; cy = size / 2;
+    spriteFor = 0;
+  };
+  // round dot sprites in four tints (plain lilac-grey, then three steps toward cyan near a chapter)
+  const TINTS: [number, number, number][] = [[176, 180, 214], [120, 200, 232], [72, 214, 240], [34, 211, 238]];
+  const dotR = () => Math.max(1.05, R * 0.0056);
+  const makeSprites = () => {
+    const r = dotR() * dpr, n = Math.ceil(r * 2) + 2;
+    sprites.length = 0;
+    for (const [rr, gg, bb] of TINTS) {
+      const c = document.createElement("canvas"); c.width = c.height = n;
+      const x = c.getContext("2d")!;
+      x.fillStyle = `rgb(${rr},${gg},${bb})`; x.beginPath(); x.arc(n / 2, n / 2, r, 0, Math.PI * 2); x.fill();
+      sprites.push(c);
+    }
+    spriteFor = R;
+  };
+
+  // the view's axes: E (east, screen right), N (north, screen up) and C (toward the viewer)
+  const basis = () => {
+    const a = lon0 * RAD, b = lat0 * RAD;
+    const E: V3 = [-Math.sin(a), Math.cos(a), 0];
+    const N: V3 = [-Math.sin(b) * Math.cos(a), -Math.sin(b) * Math.sin(a), Math.cos(b)];
+    const C: V3 = [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)];
+    return { E, N, C };
+  };
+
+  // land: the countries drawn flat onto a hidden canvas, then sampled at points spread evenly over the sphere
+  const loadLand = async () => {
+    try {
+      const [d3, topo, world] = await Promise.all([import("d3"), import("topojson-client"), fetch("./public/world-110m.json").then((r) => r.json())]);
+      const MW = 1440, MH = 720;
+      const off = document.createElement("canvas"); off.width = MW; off.height = MH;
+      const o = off.getContext("2d", { willReadFrequently: true })!;
+      const land = topo.feature(world, world.objects.countries);
+      const path = d3.geoPath(d3.geoEquirectangular().scale(MW / (2 * Math.PI)).translate([MW / 2, MH / 2]), o);
+      o.fillStyle = "#fff"; o.beginPath(); path(land as unknown as GeoPermissibleObjects); o.fill();
+      const px = o.getImageData(0, 0, MW, MH).data;
+      const N = 30000, golden = Math.PI * (3 - Math.sqrt(5)), out: number[] = [];
+      for (let i = 0; i < N; i++) {
+        const z = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - z * z), t = golden * i;
+        const x = r * Math.cos(t), y = r * Math.sin(t);
+        const lat = Math.asin(z) / RAD, lon = Math.atan2(y, x) / RAD;
+        if (lat < -58) continue;
+        const ix = Math.min(MW - 1, Math.floor(((lon + 180) / 360) * MW)), iy = Math.min(MH - 1, Math.floor(((90 - lat) / 180) * MH));
+        if (px[(iy * MW + ix) * 4] > 127) out.push(x, y, z);
+      }
+      dots = new Float32Array(out);
+      retint();
+      dotsAt = performance.now();
+      kick(true);
+    } catch { /* no land: the sphere, the arcs and the pins still draw */ }
+  };
+  // land within a few degrees of a chapter takes its cyan, more the nearer it is
+  const retint = () => {
+    if (!dots) return;
+    const n = dots.length / 3;
+    tint = new Uint8Array(n);
+    const pv = pins.map((p) => p.v);
+    for (let i = 0; i < n; i++) {
+      let best = -1;
+      for (const v of pv) { const d = dots[i * 3] * v[0] + dots[i * 3 + 1] * v[1] + dots[i * 3 + 2] * v[2]; if (d > best) best = d; }
+      const ang = Math.acos(Math.min(1, best)) / RAD;
+      tint[i] = ang < 1.6 ? 3 : ang < 3.2 ? 2 : ang < 5.5 ? 1 : 0;
+    }
+  };
+  // great-circle arcs between chapters: a spanning tree over the pins (each joins the nearest one already in it)
+  const rebuildEdges = () => {
+    edges = [];
+    if (pins.length < 2) return;
+    const inTree = [pins[0]], rest = pins.slice(1);
+    while (rest.length) {
+      let bi = 0, bj = 0, bd = -2;
+      rest.forEach((p, i) => inTree.forEach((q, j) => { const d = dot3(p.v, q.v); if (d > bd) { bd = d; bi = i; bj = j; } }));
+      const a = inTree[bj], b = rest.splice(bi, 1)[0];
+      inTree.push(b);
+      const ang = Math.acos(Math.max(-1, Math.min(1, bd)));
+      if (ang < 0.004) continue;
+      const pts: V3[] = [], lift: number[] = [], K = Math.max(12, Math.round(ang / RAD / 1.5));
+      for (let k = 0; k <= K; k++) {
+        const t = k / K, s1 = Math.sin((1 - t) * ang) / Math.sin(ang), s2 = Math.sin(t * ang) / Math.sin(ang);
+        pts.push([a.v[0] * s1 + b.v[0] * s2, a.v[1] * s1 + b.v[1] * s2, a.v[2] * s1 + b.v[2] * s2]);
+        lift.push(1 + Math.min(0.22, ang * 0.32) * Math.sin(Math.PI * t));
+      }
+      edges.push({ a, b, pts, lift, ph: (edges.length * 0.37) % 1 });
+    }
+  };
+
+  const active = () => hot ?? shown;
+  const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const flyTo = (p: GPin) => {
+    const tlat = Math.max(-45, Math.min(58, p.lat - 4));
+    let dl = p.lon - lon0; dl = ((dl + 540) % 360) - 180;
+    const dist = Math.hypot(dl, tlat - lat0);
+    if (REDUCED || dist < 0.5) { lon0 = lon0 + dl; lat0 = tlat; fly = null; kick(true); return; }
+    fly = { flon: lon0, flat: lat0, tlon: lon0 + dl, tlat, t0: performance.now(), dur: Math.min(1500, 650 + dist * 7) };
+    kick();
+  };
+
+  const draw = (now: number) => {
+    if (!size) return;
+    if (spriteFor !== R) makeSprites();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    // the air around it, then the sphere and its rim
+    const air = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.24);
+    air.addColorStop(0, "rgba(34,211,238,0.13)"); air.addColorStop(0.45, "rgba(168,85,247,0.06)"); air.addColorStop(1, "rgba(168,85,247,0)");
+    ctx.fillStyle = air; ctx.beginPath(); ctx.arc(cx, cy, R * 1.24, 0, Math.PI * 2); ctx.fill();
+    const sea = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.42, R * 0.05, cx, cy, R);
+    sea.addColorStop(0, "#1c1d34"); sea.addColorStop(0.7, "#111120"); sea.addColorStop(1, "#0a0a12");
+    ctx.fillStyle = sea; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(150,160,255,0.2)"; ctx.lineWidth = 1; ctx.stroke();
+
+    const { E, N, C } = basis();
+    // the land
+    if (dots && tint) {
+      const fade = REDUCED ? 1 : Math.min(1, (now - dotsAt) / 700);
+      const r = dotR(), n = dots.length / 3;
+      for (let i = 0; i < n; i++) {
+        const x = dots[i * 3], y = dots[i * 3 + 1], z = dots[i * 3 + 2];
+        const d = x * C[0] + y * C[1] + z * C[2];
+        if (d < 0.04) continue;
+        const sx = cx + R * (x * E[0] + y * E[1] + z * E[2]), sy = cy - R * (x * N[0] + y * N[1] + z * N[2]);
+        const t = tint[i];
+        ctx.globalAlpha = (t ? 0.3 + 0.62 * d : 0.1 + 0.5 * d) * fade;
+        ctx.drawImage(sprites[t], sx - r - 1, sy - r - 1, (r + 1) * 2, (r + 1) * 2);
+      }
+      ctx.globalAlpha = 1;
+    }
+    // where a point (lifted off the surface by h) lands on screen, and whether it is in front of the globe
+    const proj = (v: V3, h: number): [number, number, boolean] => {
+      const d = dot3(v, C);
+      const sx = cx + R * h * dot3(v, E), sy = cy - R * h * dot3(v, N);
+      return [sx, sy, d > 0 || h * Math.sqrt(Math.max(0, 1 - d * d)) > 1.002];
+    };
+    // the arcs, and a light running along each now and then
+    const act = active();
+    ctx.lineWidth = 1.1; ctx.lineCap = "round";
+    for (const e of edges) {
+      const on = act !== null && (e.a.slug === act || e.b.slug === act);
+      const dim = match && !(match.has(e.a.slug) && match.has(e.b.slug));
+      ctx.strokeStyle = on ? "rgba(34,211,238,0.75)" : dim ? "rgba(168,85,247,0.1)" : "rgba(168,85,247,0.34)";
+      ctx.beginPath();
+      let pen = false;
+      e.pts.forEach((v, k) => {
+        const [sx, sy, vis] = proj(v, e.lift[k]);
+        if (!vis) { pen = false; return; }
+        if (pen) ctx.lineTo(sx, sy); else { ctx.moveTo(sx, sy); pen = true; }
       });
-    });
+      ctx.stroke();
+      if (!REDUCED && !dim) {
+        const t = ((now / 1000) / 3.6 + e.ph) % 1, k = Math.min(e.pts.length - 1, Math.floor(t * (e.pts.length - 1)));
+        const [sx, sy, vis] = proj(e.pts[k], e.lift[k]);
+        if (vis) {
+          ctx.globalAlpha = Math.sin(Math.PI * t) * 0.9;
+          ctx.fillStyle = on ? "#a5f3fc" : "#e9d5ff";
+          ctx.beginPath(); ctx.arc(sx, sy, 1.5, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+    // the pins: a soft light on the land, the dot, its ring; the one in view gets a wider ring and its name
+    for (const p of pins) {
+      p.z = dot3(p.v, C);
+      p.sx = cx + R * dot3(p.v, E); p.sy = cy - R * dot3(p.v, N);
+    }
+    const order = pins.filter((p) => p.z > 0).sort((a, b) => (a.slug === act ? 1 : b.slug === act ? -1 : 0));
+    for (const p of order) {
+      const isAct = p.slug === act;
+      const a = Math.min(1, p.z * 3) * (match && !match.has(p.slug) ? 0.25 : 1);
+      const glow = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, isAct ? 26 : 15);
+      glow.addColorStop(0, `rgba(34,211,238,${(0.55 * a).toFixed(3)})`); glow.addColorStop(1, "rgba(34,211,238,0)");
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.sx, p.sy, isAct ? 26 : 15, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = isAct ? 1.8 : 1.2;
+      ctx.beginPath(); ctx.arc(p.sx, p.sy, isAct ? 10 : 6, 0, Math.PI * 2); ctx.stroke();
+      if (isAct) { ctx.globalAlpha = a * 0.3; ctx.beginPath(); ctx.arc(p.sx, p.sy, 17, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = a; }
+      ctx.fillStyle = isAct ? "#ffffff" : "#cffafe";
+      ctx.beginPath(); ctx.arc(p.sx, p.sy, isAct ? 3.8 : 3, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    // the name beside the pin in view
+    const ap = act ? pins.find((p) => p.slug === act) : null;
+    if (ap && ap.z > 0.12) {
+      if (tag.dataset.slug !== ap.slug) { tag.innerHTML = `<b>${esc(ap.name)}</b>${ap.place ? `<span>${esc(ap.place)}</span>` : ""}`; tag.dataset.slug = ap.slug; }
+      tag.hidden = false;
+      // beside the pin, on whichever side keeps it inside the globe's box
+      const tw = tag.offsetWidth, th = tag.offsetHeight;
+      const left = ap.sx + 18 + tw > size - 4 && ap.sx - 18 - tw >= 4 ? true : ap.sx > cx + R * 0.25 && ap.sx - 18 - tw >= 4;
+      const tx = Math.max(4, Math.min(size - tw - 4, left ? ap.sx - 18 - tw : ap.sx + 18));
+      const ty = Math.max(4, Math.min(size - th - 4, ap.sy - th / 2));
+      tag.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+      tag.style.opacity = String(Math.min(1, (ap.z - 0.12) * 5));
+    } else tag.hidden = true;
+  };
+
+  const frame = (now: number) => {
+    raf = 0;
+    const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+    last = now;
+    let moving = false;
+    if (fly) {
+      const t = Math.min(1, (now - fly.t0) / fly.dur), k = ease(t);
+      lon0 = fly.flon + (fly.tlon - fly.flon) * k; lat0 = fly.flat + (fly.tlat - fly.flat) * k;
+      if (t >= 1) fly = null;
+      moving = true;
+    } else if (!dragging && Math.abs(vel) > 0.05) {
+      lon0 -= (vel / R) / RAD; vel *= 0.92; moving = true;
+    } else if (!dragging && !active() && now > hold && !REDUCED) {
+      lon0 -= 3.2 * dt;                                    // the slow turn: the land runs left to right
+      lat0 += (HOME_LAT - lat0) * Math.min(1, dt * 0.6);
+      moving = true;
+    }
+    draw(now);
+    if (visible && !document.hidden && (moving || !REDUCED)) raf = requestAnimationFrame(frame);
+  };
+  const kick = (once = false) => {
+    if (raf) return;
+    if (once && (!visible || REDUCED)) { draw(performance.now()); if (!REDUCED) return; }
+    if (visible) { last = 0; raf = requestAnimationFrame(frame); }
+  };
+
+  // pointer: drag to turn (sideways only on touch, so the page still scrolls), tap or click a pin to open it
+  const pinAt = (x: number, y: number) => {
+    let best: GPin | null = null, bd = 18;
+    for (const p of pins) { if (p.z <= 0.05) continue; const d = Math.hypot(p.sx - x, p.sy - y); if (d < bd) { bd = d; best = p; } }
+    return best;
+  };
+  const local = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
+  cv.addEventListener("pointerdown", (e) => {
+    dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY; vel = 0; fly = null;
+    cv.setPointerCapture?.(e.pointerId); box.classList.add("is-drag");
   });
+  cv.addEventListener("pointermove", (e) => {
+    if (dragging) {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+      lon0 -= (dx / R) / RAD;
+      lat0 = Math.max(-50, Math.min(68, lat0 + (dy / R) / RAD));
+      vel = dx; hold = performance.now() + 2600;
+      if (REDUCED) draw(performance.now()); else kick();
+      return;
+    }
+    if (e.pointerType !== "mouse") return;
+    const [x, y] = local(e), p = pinAt(x, y);
+    cv.style.cursor = p ? "pointer" : "";
+    const s = p ? p.slug : null;
+    if (s !== hot) { hot = s; onHot(s); if (REDUCED) draw(performance.now()); else kick(); }
+  });
+  const end = (e: PointerEvent, click: boolean) => {
+    if (!dragging) return;
+    dragging = false; box.classList.remove("is-drag");
+    hold = performance.now() + 2600;
+    if (click && moved < 6) {
+      const [x, y] = local(e), p = pinAt(x, y);
+      if (p) { vel = 0; onPick(p.slug); }
+    }
+    if (REDUCED) vel = 0;
+    kick();
+  };
+  cv.addEventListener("pointerup", (e) => end(e, true));
+  cv.addEventListener("pointercancel", (e) => end(e, false));
+  cv.addEventListener("pointerleave", () => { if (!dragging && hot) { hot = null; onHot(null); kick(true); } });
+
+  resize();
+  if ("ResizeObserver" in window) new ResizeObserver(() => { resize(); kick(true); }).observe(box);
+  if (IO) new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }, { rootMargin: "80px 0px" }).observe(box);
+  else visible = true;
+  document.addEventListener("visibilitychange", () => kick());
+  // the land loads once the globe is near the screen
+  if (IO) new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); void loadLand(); } }, { rootMargin: "900px 0px" }).observe(box);
+  else void loadLand();
+
+  return {
+    setPins(list) {
+      pins = list.map((p) => ({ ...p, v: toV(p.lat, p.lon), sx: 0, sy: 0, z: 0 }));
+      rebuildEdges(); retint(); kick(true);
+    },
+    show(slug) {
+      if (slug === shown) return;
+      shown = slug;
+      const p = slug ? pins.find((q) => q.slug === slug) : null;
+      if (p) flyTo(p); else { hold = performance.now() + 1400; kick(true); }
+    },
+    setMatch(m) { match = m; kick(true); },
+  };
+}
+
+function initChapters(): void {
+  const root = document.querySelector<HTMLElement>("[data-st-chapters]");
+  const list = root?.querySelector<HTMLElement>("[data-st-fc-list]");
+  const input = root?.querySelector<HTMLInputElement>("[data-st-fc-q]");
+  const count = root?.querySelector<HTMLElement>("[data-st-fc-count]");
+  const live = root?.querySelector<HTMLElement>("[data-st-fc-live]");
+  const startBtn = root?.querySelector<HTMLAnchorElement>("[data-st-fc-start]");
+  const globeBox = root?.querySelector<HTMLElement>("[data-st-globe]");
+  if (!root || !list || !input || !count || !live || !globeBox) return;
+  const fmt = new Intl.NumberFormat("en-US");
+  let sel: string | null = null, prev: string | null = null, total = 0;
+  const rowOf = (slug: string | null) => (slug ? list.querySelector<HTMLElement>(`.st-ch[data-slug="${CSS.escape(slug)}"]`) : null);
+
+  const globe = makeGlobe(globeBox, (slug) => {
+    if (sel !== slug) select(slug);
+    const row = rowOf(slug);
+    if (row) {
+      const r = row.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > innerHeight - 20) row.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+    }
+  }, (slug) => {
+    list.querySelectorAll(".st-ch.is-hot").forEach((el) => el.classList.remove("is-hot"));
+    rowOf(slug)?.classList.add("is-hot");
+  });
+  const sync = () => globe.show(prev ?? sel);
+  const select = (slug: string | null) => {
+    sel = slug;
+    list.querySelectorAll<HTMLElement>(".st-ch").forEach((row) => {
+      const on = row.dataset.slug === slug;
+      row.classList.toggle("is-sel", on);
+      row.querySelector(".st-ch__pick")?.setAttribute("aria-expanded", String(on));
+    });
+    sync();
+  };
+  const preview = (slug: string | null) => { if (prev === slug) return; prev = slug; sync(); };
+
+  const render = (feed: Feed) => {
+    const chs = (feed.chapters ?? []).slice().sort((a, b) => (b.members_count - a.members_count) || a.name.localeCompare(b.name));
+    total = chs.length;
+    const members = feed.stats?.members_total ?? chs.reduce((n, c) => n + c.members_count, 0);
+    const nCh = feed.stats?.chapters_active ?? chs.length;
+    live.innerHTML = `<b>${fmt.format(members)}</b> members in <b>${fmt.format(nCh)}</b> chapters, live from the&nbsp;dashboard.`;
+    const arrow = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`;
+    list.innerHTML = chs.map((c, i) => {
+      const uni = school(c.university || ""), place = placeOf(c), url = siteOf(c);
+      const code = (place.match(/, ([A-Z]{2})$/) ?? [])[1] ?? (c.state && c.state.length === 2 ? c.state : "");
+      const q = [c.name, uni, c.city, c.state, c.state ? placeName(c.state) : "", c.stateName, US_STATES[code.toUpperCase()], place].filter(Boolean).join(" ").toLowerCase();
+      const facts = [
+        `<div><dt>Members</dt><dd>${c.members_count > 0 ? fmt.format(c.members_count) : "Setting up"}</dd></div>`,
+        c.founded && !NO_FOUNDED.has(c.slug) ? `<div><dt>Founded</dt><dd>${esc(c.founded)}</dd></div>` : "",
+        (c.events_90d ?? 0) > 0 ? `<div><dt>Events, last 90 days</dt><dd>${c.events_90d}</dd></div>` : "",
+      ].join("");
+      return `<li class="st-ch" data-slug="${esc(c.slug)}" data-q="${esc(q)}">
+        <button type="button" class="st-ch__pick" aria-expanded="false" aria-controls="st-ch-more-${i}">
+          <span class="st-ch__mk" aria-hidden="true">${esc(markOf(c.name))}</span>
+          <span class="st-ch__txt"><b class="st-ch__name">${esc(c.name)}</b><span class="st-ch__sub">${esc(uni)}${place ? ` &middot; ${esc(place)}` : ""}</span></span>
+          <span class="st-ch__n">${c.members_count > 0 ? `<b>${fmt.format(c.members_count)}</b>members` : "Setting up"}</span>
+        </button>
+        ${url ? `<a class="st-ch__join" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Join ${esc(c.name)} on its site (opens in a new tab)">Join${arrow}</a>` : `<span class="st-ch__join st-ch__join--off">Soon</span>`}
+        <div class="st-ch__more" id="st-ch-more-${i}"><div class="st-ch__more-in">
+          <dl class="st-ch__facts">${facts}</dl>
+          <a class="st-ch__acct" href="${SIGN_UP}" rel="noopener">Create your free account<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div></div>
+      </li>`;
+    }).join("") + `<li class="st-ch st-ch--none" data-st-none hidden></li>`;
+    globe.setPins(chs.flatMap((c) => { const k = coordsOf(c); return k ? [{ slug: c.slug, name: c.name, place: placeOf(c), lat: k[0], lon: k[1] }] : []; }));
+    if (sel && !rowOf(sel)) sel = null;
+    select(sel);
+    filter();
+  };
+
+  // the search: every word typed must appear in the chapter's name, school, town or state
+  const filter = () => {
+    const raw = input.value.trim(), words = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    const rows = Array.from(list.querySelectorAll<HTMLElement>(".st-ch[data-slug]"));
+    const hits = new Set<string>();
+    rows.forEach((row) => {
+      const on = !words.length || words.every((w) => (row.dataset.q ?? "").includes(w));
+      row.hidden = !on;
+      if (on) hits.add(row.dataset.slug!);
+    });
+    count.textContent = words.length ? `${hits.size} of ${total}` : `${total} chapters`;
+    input.parentElement?.classList.toggle("is-typing", !!words.length);
+    const none = list.querySelector<HTMLElement>("[data-st-none]");
+    const startHref = `./start-a-chapter.html${raw && !hits.size ? `?school=${encodeURIComponent(raw)}` : ""}`;
+    if (startBtn) startBtn.href = startHref;
+    if (none) {
+      none.hidden = !!hits.size || !words.length;
+      if (!none.hidden) none.innerHTML = `<p class="st-ch__none-t">No chapter at &ldquo;${esc(raw)}&rdquo; yet.</p><a class="st-ch__none-go" href="${esc(startHref)}">Start one there in about 30&nbsp;minutes<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>`;
+    }
+    globe.setMatch(words.length ? hits : null);
+    if (words.length && hits.size === 1) preview([...hits][0]);
+    else if (prev && (!words.length || !hits.has(prev))) preview(null);
+  };
+  input.addEventListener("input", filter);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const first = list.querySelector<HTMLElement>(".st-ch[data-slug]:not([hidden])");
+      if (first && first.dataset.slug) { select(first.dataset.slug); first.querySelector<HTMLElement>(".st-ch__pick")?.focus(); }
+    }
+    if (e.key === "Escape") { input.value = ""; filter(); }
+  });
+
+  // a row: hovering (or focusing) it turns the globe to it; pressing it opens its details and keeps it there
+  list.addEventListener("pointerover", (e) => {
+    if ((e as PointerEvent).pointerType !== "mouse") return;
+    const row = (e.target as HTMLElement).closest<HTMLElement>(".st-ch[data-slug]");
+    if (row) preview(row.dataset.slug!);
+  });
+  list.addEventListener("pointerleave", () => preview(null));
+  list.addEventListener("focusin", (e) => {
+    const row = (e.target as HTMLElement).closest<HTMLElement>(".st-ch[data-slug]");
+    if (row && (e.target as HTMLElement).matches(".st-ch__pick")) preview(row.dataset.slug!);
+  });
+  list.addEventListener("focusout", (e) => { if (!list.contains(e.relatedTarget as Node)) preview(null); });
+  list.addEventListener("click", (e) => {
+    const pick = (e.target as HTMLElement).closest<HTMLElement>(".st-ch__pick");
+    const row = pick?.closest<HTMLElement>(".st-ch[data-slug]");
+    if (!row) return;
+    select(sel === row.dataset.slug ? null : row.dataset.slug!);
+  });
+
+  render(SNAPSHOT);
+  // the live feed: fetched once the section is near, so a visit that never scrolls this far never asks
+  const go = () => { void loadFeed().then((d) => { if (d) render(d); }); };
+  if (IO) new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "1200px 0px" }).observe(root);
+  else go();
 }
 
 /* ── the $4,000 card: the braided line a cheque prints its amount on, running from the number toward the card's edge.
@@ -720,7 +1425,6 @@ function initProfile(): void {
 
 document.addEventListener("DOMContentLoaded", () => {
   initWords();
-  initFind();
   initApps();
   initPile();
   const hired = document.querySelector<HTMLElement>("[data-hired]");
@@ -731,6 +1435,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initCash();
   initJoin();
   initProfile();
+  initAim();
+  initChapters();
   mountLoops();
   mountFilmButtons();
   mountFx();

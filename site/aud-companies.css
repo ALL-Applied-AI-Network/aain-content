@@ -32,6 +32,9 @@
 }
 
 .co-in { width: min(1180px, calc(100% - 3rem)); margin: 0 auto; }
+/* the page's shared drawings (<symbol>s). Kept in the layout at no size, never display:none, or the
+   Rockwell mark's gradient would not paint where it is used */
+.co-sprite { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 .co-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .co-sec { position: relative; padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
 .co-head { max-width: 48rem; margin-bottom: clamp(2.2rem, 4.5vw, 3.4rem); }
@@ -145,10 +148,16 @@
    what goes wrong (or right). The Labs card runs one row lower than the others and has no bottom edge: the
    panel under it is the same colour and carries on from it. */
 .co-cmp { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
-.co-cmp__grid { --g: 1.15rem; --r: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: var(--g); }
+/* Ben's line, in two: the claim, then the neon on a line of its own (fit to its words, so the whole
+   gradient shows across them) */
+.co-head--cmp { max-width: none; }
+.co-cmp__l1, .co-cmp__l2 { display: block; }
+.co-cmp__l2 { width: fit-content; }
+@media (min-width: 900px) { .co-cmp__l1 { white-space: nowrap; } }
+.co-cmp__grid { --g: 1.15rem; --r: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); column-gap: var(--g); }
 .co-col {
   --pad: clamp(1.15rem, 2vw, 1.6rem);
-  position: relative; grid-row: 1 / span 5; display: grid; grid-template-rows: subgrid;
+  position: relative; grid-row: 1 / span 7; display: grid; grid-template-rows: subgrid;
   border-radius: var(--r); background: #141417; border: 1px solid rgba(255, 255, 255, .08); overflow: hidden;
   padding-bottom: 1.4rem;
 }
@@ -156,7 +165,7 @@
 .co-col--res { grid-column: 1; }
 .co-col--fair { grid-column: 2; }
 .co-col--lab {
-  grid-column: 3; grid-row: 1 / span 6; padding-bottom: 0;
+  grid-column: 3; grid-row: 1 / span 8; padding-bottom: 0;
   background: var(--co-lab-bg); border-color: var(--co-lab-line); border-bottom: 0; border-radius: var(--r) var(--r) 0 0;
   box-shadow: 0 -30px 80px -50px rgba(var(--co-pink-rgb), .8);
 }
@@ -252,28 +261,61 @@ html.co-js .co-col__art:not(.is-live) .co-sheet::after { animation-play-state: p
 .co-col__k { margin: .5rem 0 0; font: 500 .7rem/1.3 var(--co-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--co-ink-3); }
 .co-col--lab .co-col__k { color: #f9a8d4; }
 
-/* row 3: what it costs */
-.co-col__cost { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid var(--co-line); }
+/* row 3: what it costs. The two old ways are ranges, so they are sized to the card's width (cqw of
+   .co-col__cost) and never spill; the Lab's one figure runs larger, in the neon, with "on average" beside it */
+.co-col__cost { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid var(--co-line); container-type: inline-size; }
 .co-col__big { margin: 0; font: 700 clamp(2.2rem, 3.6vw, 3.1rem)/1 var(--co-display); letter-spacing: -.045em; color: rgba(244, 244, 246, .88); white-space: nowrap; }
-.co-col--lab .co-col__big { font-size: clamp(2.5rem, 4.2vw, 3.6rem); }
-/* the fair's figure is a range, so it is sized to the card's width (cqw of .co-col__cost) and never spills */
-.co-col__cost { container-type: inline-size; }
-.co-col--fair .co-col__big { font-size: min(clamp(2.2rem, 3.6vw, 3.1rem), 13.4cqw); }
-.co-col__per { margin: .45rem 0 0; font: 400 .9rem/1.35 var(--co-body); color: var(--co-ink-2); }
-.co-col__fees { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.co-col--res .co-col__big, .co-col--fair .co-col__big { font-size: min(clamp(2.2rem, 3.6vw, 3.1rem), 16cqw); }
+.co-col--lab .co-col__big { display: flex; align-items: baseline; gap: .7rem; font-size: clamp(2.5rem, 4.2vw, 3.6rem); }
+.co-col__avg { font: 500 .95rem/1 var(--co-body); letter-spacing: 0; color: var(--co-ink-2); }
+
+/* row 4: what that money buys, in the same words on every card: one hire, one fair, or 5 to 10 hires.
+   Drawn as people (the résumé card's one, the Lab's ten) or the résumés a fair hands you */
+.co-for { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin: .85rem 0 0; font: 400 .94rem/1.3 var(--co-body); color: var(--co-ink-2); }
+.co-for b { font-weight: 600; color: var(--co-ink); }
+.co-for__ic { display: inline-flex; align-items: flex-end; gap: 3px; flex: none; }
+.co-fig { display: block; width: 13px; height: 16px; fill: rgba(255, 255, 255, .55); }
+.co-fig--sheet { width: 13px; height: 16px; fill: #141417; stroke: rgba(255, 255, 255, .5); stroke-width: 1.4; stroke-linecap: round; }
+.co-fig--sheet + .co-fig--sheet { margin-left: -8px; translate: 0 -2px; }
+.co-fig--sheet + .co-fig--sheet + .co-fig--sheet { translate: 0 -4px; }
+/* the Lab's ten: five in the neon, then five more drawn as outlines (up to ten); each takes its own step
+   of the cyan-violet-pink run */
+.co-for--lab .co-for__ic { gap: 2px; }
+/* the Lab's line is the one the comparison turns on (Ben: call out the 5 to 10 hires), so it runs a size up */
+.co-for--lab .co-fig { width: 14px; height: 17.5px; }
+.co-for--lab .co-for__t { font: 500 1.04rem/1.2 var(--co-display); letter-spacing: -.01em; color: var(--co-ink-2); white-space: nowrap; }
+.co-for--lab .co-fig { --c: color-mix(in oklch, #22d3ee, #ec4899 calc(var(--n) * 11%)); fill: var(--c); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 45%, transparent)); }
+.co-for--lab .co-fig--maybe { fill: none; stroke: var(--c); stroke-width: 1.3; filter: none; opacity: .85; }
+.co-for--lab b { font-weight: 700; color: #fff; }
+html.co-js .co-for--lab .co-fig { transition: opacity .45s ease calc(var(--n) * 70ms + .1s), transform .6s cubic-bezier(.2, .9, .25, 1.3) calc(var(--n) * 70ms + .1s); }
+html.co-js .co-for--lab:not(.is-in) .co-fig { opacity: 0; transform: translateY(5px) scale(.6); }
+
+/* row 5: what it is made of */
+.co-col__fees { margin: 1.15rem 0 0; padding-block: 0; list-style: none; display: grid; align-content: start; gap: .45rem; }
+.co-col__fees ul { margin: .95rem 0 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
 .co-col__fees li { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; font: 400 .86rem/1.35 var(--co-body); color: var(--co-ink-3); }
 .co-col__fees li b { flex: none; font: 600 .86rem/1.35 var(--co-display); color: var(--co-ink-2); text-align: right; }
 .co-col__fees li span { min-width: 0; }
 .co-col--lab .co-col__fees li { color: var(--co-ink-2); }
 .co-col--lab .co-col__fees li b { color: var(--co-ink); }
+/* the Lab's cost per hire, the figure the comparison turns on: our own arithmetic, and labelled so */
+.co-per {
+  margin: 0; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: .55rem; row-gap: .45rem;
+  padding: .85rem 1rem .8rem; border-radius: 14px;
+  background: linear-gradient(120deg, rgba(var(--co-cyan-rgb), .08), rgba(var(--co-violet-rgb), .09) 50%, rgba(var(--co-pink-rgb), .1));
+  box-shadow: inset 0 0 0 1px rgba(var(--co-pink-rgb), .34);
+}
+.co-per__v { font: 700 clamp(1.3rem, 1.9vw, 1.6rem)/1 var(--co-display); letter-spacing: -.035em; white-space: nowrap; background: var(--co-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.co-per__u { font: 600 .95rem/1 var(--co-display); color: var(--co-ink); }
+.co-per__k { grid-column: 1 / -1; font: 500 .64rem/1.3 var(--co-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(249, 168, 212, .78); }
 
-/* row 4: what you see of a student */
+/* row 6: what you see of a student */
 .co-col__see { margin: 1.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--co-line); font: 600 1.02rem/1.35 var(--co-display); letter-spacing: -.01em; color: var(--co-ink-2); }
 .co-col--lab .co-col__see { color: var(--co-ink); }
 .co-col__lbl { display: block; margin-bottom: .45rem; font: 600 .66rem/1 var(--co-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--co-ink-3); }
 .co-col--lab .co-col__lbl { color: var(--co-pink); }
 
-/* row 5: what goes wrong, or right */
+/* row 7: what goes wrong, or right */
 .co-col__pts { margin: 1.1rem 0 0; padding-top: 1rem; padding-bottom: 0; border-top: 1px solid var(--co-line); list-style: none; display: grid; align-content: start; gap: .65rem; }
 .co-col__pts li { position: relative; padding-left: 1.7rem; font: 400 .93rem/1.45 var(--co-body); color: var(--co-ink-2); text-wrap: pretty; }
 .co-col__pts li::before { content: ""; position: absolute; left: 0; top: .12em; width: 1.1rem; height: 1.1rem; border-radius: 50%; }
@@ -282,17 +324,21 @@ html.co-js .co-col__art:not(.is-live) .co-sheet::after { animation-play-state: p
 .co-col__pts--yes li::before { background: linear-gradient(135deg, #a855f7, #ec4899); box-shadow: 0 0 14px -2px rgba(var(--co-pink-rgb), .7); }
 .co-col__pts--yes li::after { content: ""; position: absolute; left: 0; top: .12em; width: 1.1rem; height: 1.1rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / 80% no-repeat; }
 
-/* row 6 (the Labs card only): the way down into the panel */
-.co-col__more { display: flex; align-items: center; justify-content: center; gap: .55rem; margin-top: 1.4rem; padding-block: 1.15rem 1.25rem; border-top: 1px solid rgba(var(--co-pink-rgb), .22); font: 600 .74rem/1 var(--co-mono); letter-spacing: .16em; text-transform: uppercase; color: #fbcfe8; text-decoration: none; transition: color .3s; }
+/* row 8 (the Labs card only): the way down into the panel. The link sits at the top of the row; when the
+   Sources toggle beside it opens and the row grows, a thin line runs on from its arrow down towards the
+   panel, so the card's tail reads as the way down instead of an empty box */
+.co-col__more { align-self: stretch; display: grid; grid-template-columns: auto auto; grid-template-rows: auto minmax(0, 1fr); justify-content: center; align-items: center; column-gap: .55rem; margin-top: 1.4rem; padding-block: 1.15rem 1.25rem; border-top: 1px solid rgba(var(--co-pink-rgb), .22); font: 600 .74rem/1 var(--co-mono); letter-spacing: .16em; text-transform: uppercase; color: #fbcfe8; text-decoration: none; transition: color .3s; }
+.co-col__more::after { content: ""; grid-column: 2; justify-self: center; align-self: stretch; width: 1.5px; margin-top: .5rem; border-radius: 2px; background: linear-gradient(180deg, rgba(var(--co-pink-rgb), .7), rgba(var(--co-violet-rgb), .35) 60%, transparent); }
 .co-col__more svg { color: var(--co-pink); transition: transform .4s var(--co-ease); }
 .co-col__more:hover, .co-col__more:focus-visible { color: #fff; }
 .co-col__more:hover svg, .co-col__more:focus-visible svg { transform: translateY(4px); }
 .co-col__more:focus-visible { outline: 2px solid var(--co-pink); outline-offset: -4px; border-radius: 10px; }
 
 /* the sources, in the room the Labs card leaves under the other two */
-.co-cmp__src { grid-column: 1 / span 2; grid-row: 6; align-self: end; padding: 1.3rem 1.2rem .9rem .2rem; text-wrap: pretty; }
-.co-cmp__src > span { white-space: normal; }
-.co-cmp__src > span + span::before { content: "·"; margin: 0 .55em 0 .35em; color: rgba(255, 255, 255, .25); }
+.co-cmp__src { grid-column: 1 / span 2; grid-row: 8; align-self: end; padding: 1.3rem 1.2rem .9rem .2rem; text-wrap: pretty; }
+/* one source to a line, so each figure's working reads on its own */
+.co-cmp__srcbody > span { display: block; padding: .28rem 0; border-top: 1px solid rgba(255, 255, 255, .05); }
+.co-cmp__srcbody > span:first-child { border-top: 0; }
 .co-cmp__srck { margin-right: .3em; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--co-ink-2); }
 .co-cmp__srck + span::before { content: none !important; }
 
@@ -358,7 +404,7 @@ html.co-js .co-col__art:not(.is-live) .co-sheet::after { animation-play-state: p
 /* the pictures: wide frames that open up as they arrive */
 .co-st__media { position: relative; margin: 1.6rem 0 0; aspect-ratio: 2 / 1; border-radius: 20px; overflow: hidden; background: #0b0b0d; box-shadow: inset 0 0 0 1px var(--co-line), 0 40px 90px -45px rgba(0, 0, 0, .9); }
 .co-st__media > video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
-.co-st__media figcaption, .co-slide figcaption {
+.co-st__media figcaption, .co-st__cap, .co-slide figcaption {
   position: absolute; z-index: 2; left: .85rem; bottom: .85rem; width: fit-content; max-width: calc(100% - 1.7rem);
   padding: .45rem .7rem; border-radius: 9px; background: rgba(11, 11, 13, .74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   font: 400 .72rem/1.35 var(--co-mono); color: var(--co-ink-2);
@@ -367,6 +413,91 @@ html.co-js .co-st__media, html.co-js .co-hire { clip-path: inset(6% 4% round 28p
 html.co-js .co-st__media > video, html.co-js .co-slide img { scale: 1.08; transition: scale 1.6s var(--co-ease); }
 html.co-js .co-st__media.is-in, html.co-js .co-hire.is-in { clip-path: inset(0 round 20px); opacity: 1; }
 html.co-js .co-st__media.is-in > video, html.co-js .co-st__media.is-in .co-slide img { scale: 1; }
+
+/* step 1, under the kickoff: three real problem statements from past events. Each card has a small drawing
+   of its problem in the comparison's line style (dotted ground, quiet strokes, one colour picks out what the
+   students had to find), then who brought it, the title and the challenge. They deal in one after another
+   the first time the row shows (.is-in); the drawings move only while on screen (.is-live). */
+.co-probs { margin-top: clamp(1.6rem, 3vw, 2.2rem); }
+.co-probs__h { display: flex; align-items: center; gap: .65rem; margin: 0 0 1rem; font: 600 .7rem/1 var(--co-mono); letter-spacing: .2em; text-transform: uppercase; color: #c084fc; }
+.co-probs__h::before { content: ""; width: 1.4rem; height: 2px; border-radius: 2px; background: currentColor; }
+.co-probs__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.co-prob {
+  position: relative; display: flex; flex-direction: column; padding: 0 1.15rem 1.25rem; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .028), rgba(255, 255, 255, .012)); box-shadow: inset 0 0 0 1px var(--co-line);
+  transition: box-shadow .4s, transform .5s var(--co-ease), opacity .6s ease var(--d);
+}
+html.co-js .co-prob { transition: box-shadow .4s, transform .8s var(--co-ease) var(--d), opacity .6s ease var(--d); }
+html.co-js .co-probs:not(.is-in) .co-prob { opacity: 0; transform: translateY(26px); }
+.co-prob:hover { box-shadow: inset 0 0 0 1px rgba(var(--co-pink-rgb), .38), 0 24px 50px -28px rgba(var(--co-pink-rgb), .5); transform: translateY(-3px); transition-delay: 0s; }
+.co-prob__art { margin: 0 -1.15rem 1.05rem; height: 104px; border-bottom: 1px solid rgba(255, 255, 255, .06);
+  background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .06) 1px, transparent 1.6px) 0 0 / 16px 16px, #101012; }
+.co-prob__art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.co-prob__art :is(path, circle) { fill: none; stroke: rgba(255, 255, 255, .36); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* Brady: the camera's frame, the liquid, and the volume nobody has measured */
+.co-prob__frame { stroke: rgba(255, 255, 255, .55) !important; }
+.co-prob__art .co-prob__liq { fill: rgba(var(--co-cyan-rgb), .2); stroke: none; }
+.co-prob__lvl { stroke: var(--co-cyan) !important; stroke-dasharray: 3 3; }
+.co-prob__tag { fill: var(--co-cyan); font: 600 10px var(--co-mono); letter-spacing: .02em; }
+.co-prob__scan { stroke: rgba(var(--co-pink-rgb), .75) !important; filter: drop-shadow(0 0 4px rgba(var(--co-pink-rgb), .8)); }
+/* the factory: the crooked cap and the box the model draws round it */
+.co-prob__bad { stroke: var(--co-pink) !important; }
+.co-prob__box { stroke: var(--co-pink) !important; stroke-dasharray: 5 4; }
+.co-prob__arm { transform-origin: 175px 66px; }
+/* the city: lines from each group into one shared picture */
+.co-prob__links path { stroke: rgba(var(--co-violet-rgb), .6); stroke-dasharray: 80; stroke-dashoffset: 0; }
+.co-prob__hub { stroke: var(--co-pink) !important; fill: rgba(var(--co-pink-rgb), .12) !important; }
+.co-prob__hubm { stroke: #fff !important; stroke-width: 1.8 !important; }
+html.co-js .co-prob__links path { transition: stroke-dashoffset 1.1s var(--co-ease) calc(var(--i) * 110ms + .55s); }
+html.co-js .co-probs:not(.is-in) .co-prob__links path { stroke-dashoffset: 80; }
+/* while on screen: the scan line reads down the photo, the box's edge runs, the arm reaches */
+.co-probs.is-live .co-prob__scan { animation: co-scan 3.4s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+.co-probs.is-live .co-prob__box { animation: co-ants 1.4s linear infinite; }
+.co-probs.is-live .co-prob__arm { animation: co-reach 4.2s ease-in-out infinite alternate; }
+@keyframes co-scan { from { transform: translateY(0); } to { transform: translateY(60px); } }
+@keyframes co-ants { to { stroke-dashoffset: -18; } }
+@keyframes co-reach { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+/* who brought it, then where: two short mono lines */
+.co-prob__k { display: flex; flex-direction: column; gap: .3rem; margin: 0 0 .7rem; font: 600 .64rem/1.3 var(--co-mono); letter-spacing: .12em; text-transform: uppercase; }
+.co-prob__k b { font-weight: 600; color: #f9a8d4; }
+.co-prob__k span { color: var(--co-ink-3); letter-spacing: .1em; }
+.co-prob__t { margin: 0 0 .55rem; font: 700 clamp(1.08rem, 1.3vw, 1.18rem)/1.22 var(--co-display); letter-spacing: -.02em; color: var(--co-ink); text-wrap: balance; }
+.co-prob__d { margin: 0; font: 400 .9rem/1.5 var(--co-body); color: var(--co-ink-2); text-wrap: pretty; }
+.co-prob__list { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.co-prob__list li { position: relative; padding-left: 1.05rem; font: 400 .9rem/1.45 var(--co-body); color: var(--co-ink-2); text-wrap: pretty; }
+.co-prob__list li::before { content: ""; position: absolute; left: 0; top: .68em; width: .5rem; height: 2px; border-radius: 2px; background: var(--co-pink); }
+
+/* step 2: the loop is cut from the Lab's film, so the frame is the film's button, with the play key in the
+   middle (the proof reel's key, and home's label under it) */
+.co-st__film { display: block; width: 100%; padding: 0; border: 0; cursor: pointer; color: #fff; font: inherit; text-align: left; }
+.co-st__frame { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: inherit; }
+.co-st__frame > video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; transition: transform 1.4s var(--co-ease); }
+.co-st__shade { position: absolute; inset: 0; background: radial-gradient(42% 56% at 50% 50%, rgba(0, 0, 0, .34), transparent 72%), linear-gradient(0deg, rgba(10, 10, 12, .55), rgba(10, 10, 12, 0) 38%); transition: opacity .4s; }
+.co-st__play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: .85rem; }
+.co-st__ring { display: grid; place-items: center; width: clamp(66px, 7vw, 92px); aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .78), 0 20px 60px -10px rgba(0, 0, 0, .6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform .45s var(--co-ease), background .45s, box-shadow .45s; }
+.co-st__ring svg { width: 38%; height: 38%; margin-left: 6%; }
+.co-st__pl { white-space: nowrap; padding: .45rem .7rem .45rem .82rem; border-radius: 9px; background: rgba(11, 11, 13, .66); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font: 600 .7rem/1 var(--co-mono); letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+.co-st__pl b { margin-left: .35em; font-weight: 600; color: #f9a8d4; }
+.co-st__film:hover .co-st__frame > video, .co-st__film:focus-visible .co-st__frame > video { transform: scale(1.04); }
+.co-st__film:hover .co-st__ring, .co-st__film:focus-visible .co-st__ring { transform: scale(1.1); background: linear-gradient(115deg, #9333ea, #a855f7 45%, #ec4899); box-shadow: 0 0 0 8px rgba(var(--co-pink-rgb), .18), 0 24px 60px -10px rgba(var(--co-pink-rgb), .7); }
+.co-st__film:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+html.co-js .co-st__frame > video { scale: 1.08; transition: scale 1.6s var(--co-ease), transform 1.4s var(--co-ease); }
+html.co-js .co-st__media.is-in .co-st__frame > video { scale: 1; }
+
+/* step 2, under the film: the three companies behind the most recent Lab, each in its own colours as home's
+   Lab bar shows them (Rockwell's mark with its name in white, NVIDIA's green, OpenAI in white) */
+.co-lablogos {
+  margin: .9rem 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.1rem 2rem;
+  padding: 1.35rem clamp(1.2rem, 2.8vw, 2rem); border-radius: 20px;
+  background: radial-gradient(50% 120% at 80% 50%, rgba(var(--co-violet-rgb), .08), transparent 70%), #0c0d11; box-shadow: inset 0 0 0 1px var(--co-line);
+}
+.co-lablogos__k { margin: 0; font: 600 .7rem/1.35 var(--co-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--co-ink-3); }
+.co-lablogos__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem clamp(1.6rem, 3.4vw, 2.8rem); }
+.co-lablogos__row > span { display: block; transition: opacity .6s ease var(--d), transform .8s var(--co-ease) var(--d); }
+.co-lablogos__rok { display: block; height: 34px; width: auto; aspect-ratio: 1714.9 / 396; }
+.co-lablogos__row img { display: block; width: auto; height: 28px; }
+.co-lablogos__row img.co-lablogos__mono { height: 35px; filter: brightness(0) invert(1); opacity: .95; }
+html.co-js .co-lablogos:not(.is-in) .co-lablogos__row > span { opacity: 0; transform: translateY(14px); }
 
 /* step 3: a slideshow from Lab finals. Each photo sets its framing (--op) and where its slow zoom settles (--oo) */
 .co-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1s ease; }
@@ -452,7 +583,7 @@ html.co-js .co-hire:not(.is-seen) .co-hire__logos li { opacity: 0; transform: tr
 .co-reel__logos { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; }
 .co-reel__by { font: 600 .66rem/1 var(--co-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--co-ink-3); }
 .co-reel__logos img { display: block; width: auto; height: 22px; }
-.co-reel__logos img:first-of-type { height: 28px; }
+.co-reel__rok { display: block; width: auto; height: 28px; aspect-ratio: 1714.9 / 396; }
 /* OpenAI's lockup is black artwork: shown solid white, as the hired-at marquee shows it */
 .co-reel__logos img.co-reel__mono { height: 24px; filter: brightness(0) invert(1); }
 .co-reel__nums { display: flex; gap: clamp(1.4rem, 3.4vw, 2.8rem); margin: 0; }
@@ -580,6 +711,22 @@ html.js-rv .co-prints:not(.in) .co-print { transform: translate(calc(-50% + var(
   .co-also__row { grid-template-columns: 1fr; }
   .co-door { aspect-ratio: 16 / 7.5; }
 }
+@media (max-width: 900px) {
+  /* the problem cards stack: the drawing beside the words */
+  .co-probs__row { grid-template-columns: 1fr; }
+  .co-prob { display: grid; grid-template-columns: minmax(150px, 34%) minmax(0, 1fr); column-gap: 1.2rem; align-content: start; padding: 0 1.15rem 0 0; }
+  .co-prob__art { grid-row: 1 / span 4; margin: 0; height: auto; min-height: 120px; border-bottom: 0; border-right: 1px solid rgba(255, 255, 255, .06); }
+  .co-prob > :not(.co-prob__art) { grid-column: 2; }
+  .co-prob__k { margin-top: 1.1rem; }
+  .co-prob > :last-child { margin-bottom: 1.2rem; }
+}
+@media (max-width: 560px) {
+  /* phones: the drawing goes back on top, a little shorter */
+  .co-prob { display: flex; padding: 0 1.05rem 1.15rem; }
+  .co-prob__art { margin: 0 -1.05rem .95rem; height: 92px; min-height: 0; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+  .co-prob__k { margin-top: 0; }
+  .co-prob > :last-child { margin-bottom: 0; }
+}
 @media (max-width: 860px) {
   .co-np__grid { grid-template-columns: 1fr; }
   /* phones: the three prints cascade down the column instead of fanning across it */
@@ -613,6 +760,20 @@ html.js-rv .co-prints:not(.in) .co-print { transform: translate(calc(-50% + var(
   .co-st__media:not(.co-slides) figcaption { position: static; width: auto; max-width: none; padding: .6rem 0 0; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--co-ink-3); }
   html.co-js .co-st__media:not(.co-slides) { clip-path: none; opacity: 1; }
   html.co-js .co-st__media:not(.co-slides) > video { clip-path: inset(6% 4% round 22px); opacity: .4; transition: clip-path 1.1s cubic-bezier(.7, 0, .2, 1), opacity .9s ease, scale 1.6s var(--co-ease); }
+  /* step 2's film: the frame (loop, shade, play key) is the picture, its caption under it like the others */
+  .co-st__film .co-st__frame { position: relative; inset: auto; aspect-ratio: 16 / 10; border-radius: 16px; background: #0b0b0d; }
+  .co-st__film .co-st__cap { position: static; display: block; width: auto; max-width: none; padding: .6rem 0 0; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--co-ink-3); }
+  html.co-js .co-st__film .co-st__frame { clip-path: inset(6% 4% round 22px); opacity: .4; transition: clip-path 1.1s cubic-bezier(.7, 0, .2, 1), opacity .9s ease; }
+  html.co-js .co-st__film.is-in .co-st__frame { clip-path: inset(0 round 16px); opacity: 1; }
+  .co-st__ring { width: 58px; }
+  .co-st__play { gap: .6rem; }
+  .co-st__pl { font-size: .64rem; }
+  .co-lablogos { flex-direction: column; align-items: flex-start; padding: 1.15rem 1.2rem 1.25rem; border-radius: 16px; }
+  /* the three hold one row across a phone */
+  .co-lablogos__row { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: .7rem; }
+  .co-lablogos__rok { height: 20px; }
+  .co-lablogos__row img { height: 16px; }
+  .co-lablogos__row img.co-lablogos__mono { height: 21px; }
   html.co-js .co-st__media.is-in:not(.co-slides) > video { clip-path: inset(0 round 16px); opacity: 1; }
   /* the slideshow too: each photo on top, its caption under it (every slide shares one grid cell, so the
      frame is as tall as the longest caption), the photo bars over the photo's foot */
@@ -668,13 +829,13 @@ html.js-rv .co-prints:not(.in) .co-print { transform: translate(calc(-50% + var(
   .co-close .co-acts { flex-direction: column; align-items: center; gap: 1.6rem; }
   .co-panel__in { padding-inline: 1.1rem; }
   .co-col__big { font-size: 2.4rem; }
-  .co-col--fair .co-col__big { font-size: min(2.4rem, 13.4cqw); }
+  .co-col--res .co-col__big, .co-col--fair .co-col__big { font-size: min(2.4rem, 15cqw); }
   .co-ds { flex-direction: column; align-items: flex-start; }
   .co-arc { width: 96px; }
   .co-reel { border-radius: 20px; }
   .co-reel__logos { gap: .7rem 1.1rem; }
   .co-reel__logos img { height: 17px; }
-  .co-reel__logos img:first-of-type { height: 23px; }
+  .co-reel__rok { height: 23px; }
   .co-reel__logos img.co-reel__mono { height: 19px; }
   .co-reel__by { width: 100%; }
 }
@@ -685,7 +846,10 @@ html.js-rv .co-prints:not(.in) .co-print { transform: translate(calc(-50% + var(
   .co-slides.is-play .co-slides__dots button[aria-current="true"] i::after { animation: none; }
   .co-hero__v, .co-go, .co-go::before, .co-film, .co-film__thumb img, .co-play, .co-talk__ic, .co-st__tile, .co-st__tile span, .co-slide,
   .co-arc__v, .co-print, .co-door, .co-door__media, .co-door__go, .co-door__bar, .co-reel__frame video, .co-reel__play, .co-juno__bg,
-  .co-hire__card, .co-hire__logos li, .co-col__more svg { transition: none; }
+  .co-hire__card, .co-hire__logos li, .co-col__more svg, .co-prob, .co-prob__links path, .co-for--lab .co-fig,
+  .co-lablogos__row > span, .co-st__ring, .co-st__frame > video { transition: none; }
+  .co-probs .co-prob__scan, .co-probs .co-prob__box, .co-probs .co-prob__arm { animation: none; }
+  .co-prob:hover, .co-st__film:hover .co-st__frame > video { transform: none; }
   .co-door:hover, .co-door:focus-visible, .co-film:hover { transform: none; }
   /* the two drawings hold one still frame, every piece in place */
   .co-stage, .co-fairst { --o: .8; }

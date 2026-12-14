@@ -13,6 +13,9 @@
  *                 page as it scrolls up (--open, 0 to 1; wide screens only)
  *   mountRun      the steps: a line from tile to tile fills as you scroll and lights each tile it reaches;
  *                 each picture opens up as it arrives, and its loop plays only while it is on screen
+ *   mountFor      the Labs card's ten figures (its 5 to 10 hires) come on one by one the first time it shows
+ *   (mountRun also deals in step 1's example problems and step 2's sponsor logos, and runs the problem
+ *   drawings only while they are on screen)
  *   mountSlides   step 3's slideshow from Lab finals: one photo at a time, a slow zoom, a bar per photo that
  *                 fills while it shows; the bars are buttons, and it waits while off screen or behind the film
  *                 (the hire band under it gets .is-seen the first time it shows: its logos land round the
@@ -143,7 +146,7 @@ function mountRun(root: HTMLElement): void {
   if (!steps.length) return;
   const tiles = steps.map((s) => s.querySelector<HTMLElement>(".co-st__tile")!);
   const lines = steps.map((s) => s.querySelector<HTMLElement>(".co-st__line"));
-  const media = Array.from(root.querySelectorAll<HTMLElement>(".co-st__media, .co-hire"));
+  const media = Array.from(root.querySelectorAll<HTMLElement>(".co-st__media, .co-hire, .co-probs, .co-lablogos"));
   const vids = Array.from(root.querySelectorAll<HTMLVideoElement>("video[data-co-vid]"));
   vids.forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; });
 
@@ -172,6 +175,12 @@ function mountRun(root: HTMLElement): void {
   }), { threshold: 0.3, rootMargin: "0px 0px -6% 0px" });
   media.forEach((m) => reveal.observe(m));
 
+  // the problem drawings move only while they are on screen
+  const probs = root.querySelector<HTMLElement>("[data-co-probs]");
+  if (probs && !REDUCED) {
+    new IntersectionObserver((es) => es.forEach((e) => probs.classList.toggle("is-live", e.isIntersecting))).observe(probs);
+  }
+
   // the loops run only while they are on screen (never under reduced motion, or behind the film)
   const seen = new Set<HTMLVideoElement>();
   const sync = () => vids.forEach((v) => {
@@ -183,6 +192,17 @@ function mountRun(root: HTMLElement): void {
   vids.forEach((v) => io.observe(v));
   document.addEventListener("visibilitychange", sync);
   onDialog(sync);
+}
+
+/** The Labs card's ten figures (its 5 to 10 hires) come on one by one the first time the card's cost shows. */
+function mountFor(rows: HTMLElement[]): void {
+  if (REDUCED || !rows.length || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("is-in");
+    io.unobserve(e.target);
+  }), { threshold: 1, rootMargin: "0px 0px -8% 0px" });
+  rows.forEach((r) => io.observe(r));
 }
 
 /* ───────────────────────────── step 3's slideshow ───────────────────────────── */
@@ -246,6 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
   mountFilmButtons();
   holdLoops();
   mountArts(Array.from(document.querySelectorAll<HTMLElement>("[data-co-art]")));
+  mountFor(Array.from(document.querySelectorAll<HTMLElement>("[data-co-for]")));
   const panel = document.querySelector<HTMLElement>("[data-co-panel]");
   if (panel) mountPanel(panel);
   const run = document.querySelector<HTMLElement>("[data-co-run]");

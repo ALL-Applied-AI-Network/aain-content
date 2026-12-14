@@ -1,5 +1,3 @@
-import { storiesByDate, fmtDate } from "./stories";
-import { mountSequencer } from "./sequence";
 import { mountLoops } from "./film-loop";
 /**
  * impact-page.ts — US map + live stats from the network-api.
@@ -492,23 +490,6 @@ function hideTooltip(el: HTMLElement): void {
 // Chapter cards (below the map)
 // ---------------------------------------------------------------------------
 
-/** The Rosie check photo has two students' names handwritten on it; this page shows the copy with that line blurred. */
-const storyImage = (src: string): string => src.replace("maic-rosie-awards-check.jpg", "maic-rosie-awards-check-nonames.jpg");
-
-function renderStories(): void {
-  const el = document.getElementById("stories-grid"); if (!el) return;
-  const all = storiesByDate();
-  el.innerHTML = all.map((s, i) => `<a class="press" href="${s.url}" target="_blank" rel="noopener" data-tilt="4"${i >= 6 ? " hidden" : ""}>
-    <div class="press__media"><img src="${storyImage(s.image)}" alt="" loading="lazy"${s.pos ? ` style="object-position:${s.pos}"` : ""} />${s.kind === "video" ? '<span class="chip chip--violet">Video</span>' : ""}</div>
-    <div class="press__body"><div class="press__k">${s.outlet} &middot; ${fmtDate(s.date)}</div><h3 class="press__t">${s.title}</h3><p class="press__d">${s.blurb}</p><span class="press__more">${s.kind === "video" ? "Watch" : "Read"} &rarr;</span></div></a>`).join("");
-  const more = document.getElementById("fc-more");
-  if (more && all.length > 6) {
-    more.hidden = false;
-    more.innerHTML = `Show All ${all.length} Stories<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>`;
-    more.addEventListener("click", () => { el.querySelectorAll<HTMLElement>(".press[hidden]").forEach((a) => { a.hidden = false; }); more.remove(); });
-  }
-}
-
 /** "WI" stays WI; a state typed out in capitals ("MINNESOTA") reads as Minnesota. */
 const placeName = (s: string): string => (s.length > 2 && s === s.toUpperCase() ? s.toLowerCase().replace(/\b\w/g, (ch) => ch.toUpperCase()) : s);
 
@@ -605,7 +586,7 @@ function mountSearch(): void {
     if (shown) {
       out.innerHTML = `${shown} chapter${shown === 1 ? "" : "s"} for &ldquo;${safe}&rdquo;. <a href="#chapters">See ${shown === 1 ? "it" : "them"} &darr;</a>`;
     } else if (soonHits.length) {
-      out.innerHTML = `A chapter at &ldquo;${safe}&rdquo; is setting up now. <a href="mailto:hello@all-ai-network.org?subject=${encodeURIComponent(`Joining the chapter at ${raw}`)}">Ask us to connect you &rarr;</a>`;
+      out.innerHTML = `A chapter at &ldquo;${safe}&rdquo; is setting up now. <a href="./talk.html?topic=general">Ask us to connect you &rarr;</a>`;
     } else {
       out.innerHTML = `No chapter at &ldquo;${safe}&rdquo; yet. <a href="${escapeAttr(startHref)}">Start one in about thirty minutes &rarr;</a>`;
     }
@@ -755,10 +736,9 @@ init().catch((err) => {
   console.error("[impact] init failed:", err);
 });
 
-// the stories grid does not depend on the live network data
+// Stories moved to About (about.html#stories), the one home for the list. Old links to impact.html#stories go there.
+if (location.hash === "#stories") location.replace("./about.html#stories");
+
 document.addEventListener("DOMContentLoaded", () => {
   mountLoops();
-  renderStories();
-  const grid = document.getElementById("stories-grid"); const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>(".press")) : [];
-  if (grid && cards.length > 1) mountSequencer({ root: grid, tabs: cards, interval: 2600, minWidth: 900 });
 });

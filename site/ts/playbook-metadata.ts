@@ -248,7 +248,7 @@ export const PLAYBOOKS: PlaybookMeta[] = [
       "Four to eight weeks from the week 5 kick-off, teams of six to nine across years, and a sponsor engineer every week.",
       "Close the loop: code to the sponsor within two weeks, a letter for every finisher, and an email 30 days later about the next one.",
     ],
-    minutes: 4,
+    minutes: 6,
     actions: [
       { label: "Pitch a Sponsor", sub: "Three meetings", anchor: "#pitch-a-sponsor" },
       { label: "Run the Lab", sub: "Four to eight weeks", anchor: "#run-the-lab" },

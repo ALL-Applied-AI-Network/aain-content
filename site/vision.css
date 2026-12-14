@@ -286,6 +286,15 @@
 .hero__rotating-word[data-key="school"] .hero__rotating-word-text { background: linear-gradient(135deg, #c084fc, #a855f7); -webkit-background-clip: text; background-clip: text; }
 .hero__rotating-word[data-key="company"] .hero__rotating-word-text { background: linear-gradient(135deg, #f472b6, #ec4899); -webkit-background-clip: text; background-clip: text; }
 .hero__rotating-word[data-key="support"] .hero__rotating-word-text { background: linear-gradient(135deg, #fcd34d, #f59e0b); -webkit-background-clip: text; background-clip: text; }
+/* the caret is the reader's colour too, so it turns with the phrase on the empty line, and it holds still while
+   letters come and go (ts/hero-words.ts: .is-typing), blinking only at rest */
+.hero.v-hero-home .hero__rotating-word { --hw-rgb: 196, 181, 253; }
+.hero.v-hero-home .hero__rotating-word[data-key="student"] { --hw-rgb: 103, 232, 249; }
+.hero.v-hero-home .hero__rotating-word[data-key="school"] { --hw-rgb: 192, 132, 252; }
+.hero.v-hero-home .hero__rotating-word[data-key="company"] { --hw-rgb: 244, 114, 182; }
+.hero.v-hero-home .hero__rotating-word[data-key="support"] { --hw-rgb: 252, 211, 77; }
+.hero.v-hero-home .hero__rotating-word-cursor { background: rgba(var(--hw-rgb), .85); }
+.hero.v-hero-home .hero__rotating-word.is-typing .hero__rotating-word-cursor { animation: none; opacity: 1; }
 
 /* The mark draws itself at 80% of its box's height and 86% of its width (ts/hero-mark.ts), so the box runs past
    the row's top and bottom, and into the right margin where there is one (--mr): what you see lines up with the
@@ -323,10 +332,24 @@
 .hh-film:focus-visible { outline: 2px solid var(--v-cyan); outline-offset: 3px; }
 
 /* ---- the four readers along the foot: a line over each, filled in the reader's colour through its part of
-   the footage (--hp); the name is a button that plays that part, the line under it the link to its page ---- */
-.hh-reel { position: relative; z-index: 2; width: min(1072px, calc(100% - 3rem)); margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1rem, 2.4vw, 2rem); padding-bottom: clamp(1.5rem, 4.4vh, 2.75rem); }
-.hh-reel__i { position: relative; min-width: 0; }
-.hh-reel__tab { position: relative; display: block; width: 100%; margin: 0; padding: .95rem 0 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+   the footage (--hp); the name is a button that plays that part, the line under it the link to its page.
+   Each reader stands on its own ground: a hairline hatch in its colour hanging from its line and fading toward
+   the foot, so the four read apart at a glance. Faint on the three waiting; on the lit reader a brighter hatch
+   fills in behind its line as its footage plays. ---- */
+.hh-reel { position: relative; z-index: 2; width: min(1072px, calc(100% - 3rem)); margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(.5rem, 1vw, .8rem); padding-bottom: clamp(1.5rem, 4.4vh, 2.75rem); }
+.hh-reel__i { --hh-pad: clamp(.75rem, 1.2vw, 1rem); position: relative; isolation: isolate; min-width: 0; padding-bottom: 1.15rem; }
+.hh-reel__i::before, .hh-reel__i::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 0 0 12px 12px;
+  background: repeating-linear-gradient(-45deg, rgb(var(--p-rgb)) 0 1.2px, transparent 1.2px 6px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .6) 60%, rgba(0, 0, 0, .18) 100%);
+          mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .6) 60%, rgba(0, 0, 0, .18) 100%);
+}
+.hh-reel__i::before { opacity: .17; transition: opacity .5s; }
+.hh-reel__i.is-on::before { opacity: .2; }
+/* the fill keeps pace with the line above it; the reader it leaves keeps its fill as it fades */
+.hh-reel__i::after { opacity: 0; clip-path: inset(0 calc(100% - var(--hp, 0) * 100%) 0 0); transition: opacity .6s; }
+.hh-reel__i.is-on::after { opacity: .36; }
+.hh-reel__tab { position: relative; display: block; width: 100%; margin: 0; padding: .95rem var(--hh-pad) 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .hh-reel__tab::before, .hh-reel__tab::after { content: ""; position: absolute; top: 0; left: 0; height: 2px; border-radius: 2px; }
 .hh-reel__tab::before { right: 0; background: rgba(255, 255, 255, .22); }
 .hh-reel__tab::after { width: calc(var(--hp, 0) * 100%); background: var(--p); box-shadow: 0 0 10px rgba(var(--p-rgb), .7); opacity: 0; transition: opacity .3s; }
@@ -334,8 +357,10 @@
 .hh-reel__tab:focus-visible { outline: 2px solid var(--p); outline-offset: 5px; border-radius: 4px; }
 .hh-reel__k { display: block; font: 600 .7rem/1.2 var(--v-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--v-ink-2); text-shadow: 0 1px 10px rgba(0, 0, 0, .7); transition: color .45s; }
 .hh-reel__i.is-on .hh-reel__k, .hh-reel__tab:hover .hh-reel__k { color: var(--p); }
-.hh-reel__go { display: block; margin-top: .5rem; max-width: 17rem; color: #fff; text-decoration: none; font: 600 clamp(.98rem, 1.15vw, 1.08rem)/1.32 var(--v-display); letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 1px 14px rgba(0, 0, 0, .65); opacity: .6; transition: opacity .45s; }
+.hh-reel__go { display: block; margin: .5rem var(--hh-pad) 0; max-width: 17rem; color: #fff; text-decoration: none; font: 600 clamp(.98rem, 1.15vw, 1.08rem)/1.32 var(--v-display); letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 1px 14px rgba(0, 0, 0, .65); opacity: .6; transition: opacity .45s; }
 .hh-reel__i.is-on .hh-reel__go, .hh-reel__go:hover, .hh-reel__go:focus-visible { opacity: 1; }
+/* white on hover too (the site's a:hover would turn it light blue) */
+.hh-reel__go:hover, .hh-reel__go:focus-visible { color: #fff; }
 .hh-reel__t { background: linear-gradient(var(--p), var(--p)) 0 100% / 0 1.5px no-repeat; padding-bottom: 2px; transition: background-size .45s cubic-bezier(.2, .7, .2, 1); }
 .hh-reel__go:hover .hh-reel__t, .hh-reel__go:focus-visible .hh-reel__t { background-size: 100% 1.5px; }
 .hh-reel__arr { display: inline-block; margin-left: .35rem; color: var(--p); vertical-align: -.1em; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
@@ -343,7 +368,7 @@
 .hh-reel__go:hover .hh-reel__arr, .hh-reel__go:focus-visible .hh-reel__arr { transform: translateX(3px); }
 .hh-reel__go:focus-visible { outline: 2px solid var(--p); outline-offset: 4px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) {
-  .hh-film, .hh-film__play::before, .hh-reel__tab::after, .hh-reel__k, .hh-reel__go, .hh-reel__t, .hh-reel__arr { transition: none; }
+  .hh-film, .hh-film__play::before, .hh-reel__tab::after, .hh-reel__k, .hh-reel__go, .hh-reel__t, .hh-reel__arr, .hh-reel__i::before, .hh-reel__i::after { transition: none; }
   .hh-film:hover, .hh-film:focus-visible { transform: none; }
 }
 
@@ -368,10 +393,21 @@
 /* phones: the four names are the tabs, each under its own line, and the lit reader's link sits beneath them;
    every link shares one cell, so the row keeps its height when the reader changes */
 @media (max-width: 700px) {
-  .hh-reel { gap: .85rem .55rem; padding-bottom: 1.6rem; }
+  .hh-reel { gap: .85rem .4rem; padding-bottom: 1.6rem; }
   .hh-reel__i { display: contents; }
-  .hh-reel__tab { grid-row: 1; padding-top: .7rem; }
+  .hh-reel__i::before, .hh-reel__i::after { display: none; }
+  /* the hatching moves onto the four tabs (the label's own ::before/::after, placed against the tab) */
+  .hh-reel__tab { grid-row: 1; isolation: isolate; padding: .7rem .4rem .6rem; }
   .hh-reel__k { font-size: .6rem; letter-spacing: .08em; }
+  .hh-reel__k::before, .hh-reel__k::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 0 0 8px 8px;
+    background: repeating-linear-gradient(-45deg, rgb(var(--p-rgb)) 0 1px, transparent 1px 6px);
+    -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .3));
+            mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .3));
+  }
+  .hh-reel__k::before { opacity: .16; }
+  .hh-reel__k::after { opacity: 0; clip-path: inset(0 calc(100% - var(--hp, 0) * 100%) 0 0); transition: opacity .6s; }
+  .hh-reel__i.is-on .hh-reel__k::after { opacity: .34; }
   .hh-reel__go { grid-area: 2 / 1 / 3 / -1; margin: 0; max-width: none; font-size: 1.06rem; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
   .hh-reel__i.is-on .hh-reel__go { opacity: 1; visibility: visible; transition: opacity .45s .1s, visibility 0s; }
 }
@@ -379,6 +415,11 @@
   /* phones held sideways: the mark steps aside so the title and the readers share the screen */
   .hero.v-hero-home #hero-3d.hero-3d--home { display: none; }
 }
+@media (prefers-reduced-motion: reduce) { .hh-reel__k::after { transition: none; } }
+
+/* Home: the Recent stories label and its link sit on the same edges as the sections under them (.v-in), so
+   "Recent stories" and "The impact so far" start on one line */
+body.story .stories-head .lp__inner { width: min(1120px, calc(100% - 3rem)); }
 
 /* =======================================================================
    Home: the impact card (the shared impact-stats.css, nothing extra here),
@@ -387,6 +428,10 @@
    ======================================================================= */
 /* ---- the Lab film: one frame, its caption on the picture, its sponsors and numbers in the bar under it ---- */
 #how .v-head { margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
+/* the heading's last words in the site's neon, held together where there is room; on a phone they may wrap,
+   and each line then carries the whole gradient */
+#how .hw-h2 .v-grad { padding-right: .04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (min-width: 601px) { #how .hw-h2 .v-grad { white-space: nowrap; } }
 #how .hw-film { margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--v-line); background: #141417; }
 #how .hw-film__frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 74vh; padding: 0; border: 0; overflow: hidden; background: #000; color: #fff; text-align: left; cursor: pointer; }
 #how .hw-film__frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.001); transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
@@ -580,8 +625,22 @@ body.story #start .sc-door:focus-visible { outline: 2px solid var(--c); outline-
   body.story #start .hm-doors { grid-template-columns: minmax(0, 1fr); }
   body.story #start .sc-door { aspect-ratio: 16 / 7.5; }
 }
+/* under the doors, the site's talk link, rule for rule the Find a Chapter page's (.al-talk, impact.css) */
+body.story #start .hm-talk-row { display: flex; justify-content: center; margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+body.story #start .hm-talk { display: inline-flex; align-items: center; gap: .9rem; color: var(--v-ink); text-decoration: none; }
+body.story #start .hm-talk__ic { width: 50px; height: 50px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(17, 17, 19, .4); transition: border-color .3s, background-color .3s, transform .3s cubic-bezier(.2, .7, .2, 1); }
+body.story #start .hm-talk__ic svg { width: 20px; height: 20px; }
+body.story #start .hm-talk__txt { display: flex; flex-direction: column; gap: .38rem; text-align: left; }
+body.story #start .hm-talk__txt small { font: 500 .7rem/1 var(--v-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(244, 244, 246, .72); }
+body.story #start .hm-talk__txt b { display: inline-flex; align-items: center; gap: .35rem; width: fit-content; padding-bottom: 4px; font: 600 1.08rem/1 var(--v-display); letter-spacing: -.01em; color: var(--v-ink); background: linear-gradient(#c084fc, #c084fc) 0 100% / 30% 1.5px no-repeat; transition: background-size .45s cubic-bezier(.2, .7, .2, 1); }
+body.story #start .hm-talk__txt b svg { width: 16px; height: 16px; color: #c084fc; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+body.story #start .hm-talk:hover, body.story #start .hm-talk:focus-visible { color: var(--v-ink); }
+body.story #start .hm-talk:hover .hm-talk__ic, body.story #start .hm-talk:focus-visible .hm-talk__ic { border-color: #c084fc; background: rgba(168, 85, 247, .28); transform: rotate(-8deg); }
+body.story #start .hm-talk:hover b, body.story #start .hm-talk:focus-visible b { background-size: 100% 1.5px; }
+body.story #start .hm-talk:hover b svg, body.story #start .hm-talk:focus-visible b svg { transform: translate(2px, -2px); }
+body.story #start .hm-talk:focus-visible { outline: 2px solid #c084fc; outline-offset: 6px; border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) {
-  body.story #start .sc-door, body.story #start .sc-door__media, body.story #start .sc-door__go, body.story #start .sc-door__bar { transition: none; }
+  body.story #start .sc-door, body.story #start .sc-door__media, body.story #start .sc-door__go, body.story #start .sc-door__bar, body.story #start .hm-talk__ic, body.story #start .hm-talk__txt b, body.story #start .hm-talk__txt b svg { transition: none; }
   body.story #start .sc-door:hover, body.story #start .sc-door:focus-visible { transform: none; }
 }
 

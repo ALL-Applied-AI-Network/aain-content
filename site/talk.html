@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talk with us · ALL Applied AI Network</title>
+  <meta name="description" content="Send ALL's team a note or pick a time to talk about sponsoring an Innovation Lab, hiring students, starting a chapter, speaking at an event or supporting the network." />
+  <link rel="canonical" href="https://all-ai-network.org/talk.html" />
+  <meta property="og:title" content="Talk with us · ALL Applied AI Network" />
+  <meta property="og:description" content="Send ALL's team a note or pick a time to talk about sponsoring an Innovation Lab, hiring students, starting a chapter, speaking at an event or supporting the network." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://all-ai-network.org/talk.html" />
+  <meta property="og:site_name" content="ALL Applied AI Network" />
+  <meta property="og:image" content="https://all-ai-network.org/public/social/og-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Talk with us · ALL Applied AI Network" />
+  <meta name="twitter:description" content="Send ALL's team a note or pick a time to talk about sponsoring an Innovation Lab, hiring students, starting a chapter, speaking at an event or supporting the network." />
+  <meta name="twitter:image" content="https://all-ai-network.org/public/social/og-share.png" />
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./landing.css" />
+  <link rel="stylesheet" href="./fx.css" />
+  <link rel="stylesheet" href="./talk.css" />
+</head>
+<!-- data-topic is set from ?topic= by ts/talk.ts before anything is shown; general is the page with no topic -->
+<body class="tk-page" data-topic="general">
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="./" class="nav__brand">
+        <img src="./public/all-logo-transparent.png" alt="ALL Logo" class="nav__logo" />
+        <span>ALL Applied AI Network</span>
+      </a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="./students.html">Students</a></li>
+        <li><a href="./schools.html">Schools</a></li>
+        <li><a href="./companies.html">Companies</a></li>
+        <li><a href="./supporters.html">Supporters</a></li>
+        <li><a href="./about.html">About</a></li>
+      </ul>
+      <div class="nav__cta">
+        <a href="https://dashboard.all-ai-network.org/sign-in" class="nav__cta-link" rel="noopener" title="Already have an account?">Sign in</a>
+        <a href="./students.html#find" class="nav__cta-btn">Find a Chapter &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ═══════════ HEAD: the topic's headline, and where a note goes ═══════════
+         The headline and the line under it change with the topic (ts/talk.ts holds every topic's words); the block
+         keeps the height of its tallest topic, so choosing a topic never moves the list under the pointer. The route
+         on the right is the whole process in one picture: your note, to ALL's team, to a time to talk. -->
+    <header class="tk-head">
+      <div class="tk-in tk-head__in">
+        <div class="tk-head__copy" data-tk-copy>
+          <p class="tk-eyebrow">Talk with us</p>
+          <h1 class="tk-h1" data-tk-h1>How can we <em>help?</em></h1>
+          <p class="tk-lede" data-tk-lede>Send our team a note, or pick a time to talk.</p>
+        </div>
+        <figure class="tk-route" aria-hidden="true">
+          <svg class="tk-route__wire" viewBox="0 0 400 64" preserveAspectRatio="none" focusable="false">
+            <path class="tk-route__line" d="M64 32 H336" pathLength="1" />
+            <path class="tk-route__run" d="M64 32 H336" pathLength="1" />
+          </svg>
+          <div class="tk-route__node tk-route__node--you">
+            <span class="tk-route__disc" data-tk-route-icon></span>
+            <span class="tk-route__k">Your note</span>
+          </div>
+          <div class="tk-route__node tk-route__node--all">
+            <span class="tk-route__disc"><img src="./public/all-logo-transparent.png" alt="" /></span>
+            <span class="tk-route__k">ALL&rsquo;s team</span>
+          </div>
+          <div class="tk-route__node tk-route__node--time">
+            <span class="tk-route__disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6" /><path d="M3.5 9.8h17M8.2 3v4M15.8 3v4" /><path d="m9.2 14.6 2 2 3.8-3.9" /></svg></span>
+            <span class="tk-route__k">A time to talk</span>
+          </div>
+        </figure>
+      </div>
+    </header>
+
+    <div class="tk-in tk-body">
+      <!-- ═══════════ TOPICS: one card per reason to get in touch, each in its reader's colour ═══════════
+           Real radio buttons, so arrow keys move through them. Order follows the nav: campuses (violet), companies
+           and nonprofits (pink), supporters (amber), then anything else (cyan). Phones scroll them sideways. -->
+      <div class="tk-side">
+      <fieldset class="tk-topics" data-tk-topics>
+        <legend class="tk-topics__h">What&rsquo;s it about?</legend>
+        <div class="tk-topics__list" data-tk-list>
+          <label class="tk-topic" style="--c:#a855f7">
+            <input type="radio" name="topic" value="chapter" />
+            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 9.4 12 4l9 5.4" /><path d="M5.2 10.4v7.6M9.7 10.4v7.6M14.3 10.4v7.6M18.8 10.4v7.6" /><path d="M3 20.5h18" /></svg></span>
+            <span class="tk-topic__txt"><span class="tk-topic__t">Start or run a chapter</span><span class="tk-topic__d">For students, faculty and universities</span></span>
+          </label>
+          <label class="tk-topic" style="--c:#ec4899">
+            <input type="radio" name="topic" value="lab" />
+            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8.6 3h6.8" /><path d="M10 3v6.2L4.7 18.3A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.6-2.7L14 9.2V3" /><path d="M7.3 14.6h9.4" /></svg></span>
+            <span class="tk-topic__txt"><span class="tk-topic__t">Sponsor a Lab</span><span class="tk-topic__d">Bring a real problem to student teams</span></span>
+          </label>
+          <label class="tk-topic" style="--c:#ec4899">
+            <input type="radio" name="topic" value="hire" />
+            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="7.4" width="18" height="12.6" rx="2.2" /><path d="M8.6 7.4V5.6A1.6 1.6 0 0 1 10.2 4h3.6a1.6 1.6 0 0 1 1.6 1.6v1.8" /><path d="M3 12.6h18" /><path d="M10.4 12.6v1.7h3.2v-1.7" /></svg></span>
+            <span class="tk-topic__txt"><span class="tk-topic__t">Hire students</span><span class="tk-topic__d">Meet students who already build with AI</span></span>
+          </label>
+          <label class="tk-topic" style="--c:#ec4899">
+            <input type="radio" name="topic" value="nonprofit" />
+            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21v-8.4" /><path d="M12 12.6c0-4.1 2.7-6.8 7.2-6.8 0 4.5-2.7 6.8-7.2 6.8Z" /><path d="M12 15.6c0-3.4-2.2-5.6-6-5.6 0 3.7 2.2 5.6 6 5.6Z" /></svg></span>
+            <span class="tk-topic__txt"><span class="tk-topic__t">Nonprofit projects</span><span class="tk-topic__d">Bring a problem for students to solve</span></span>
+          </label>
+          <label class="tk-topic" style="--c:#f59e0b">
+            <input type="radio" name="topic" value="intro" />
+            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="5.8" r="2.5" /><circle cx="4.9" cy="17.6" r="2.5" /><circle cx="19.1" cy="17.6" r="2.5" /><path d="M10.7 8 6.2 15.4M13.3 8l4.5 7.4" /><path d="M7.6 17.6h8.8" /></svg></span>
+            <span class="tk-topic__txt"><span class="tk-topic__t">Introduce someone</span><span class="tk-topic__d">A foundation, university or employer</span></span>
+          </label>
+          <label class="tk-topic" style="--c:#f59e0b">
+            <input type="radio" name="topic" value="speak" />
+            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0" /><path d="M12 17.6V21M8.6 21h6.8" /></svg></span>
+            <span class="tk-topic__txt"><span class="tk-topic__t">Speak at an event</span><span class="tk-topic__d">Give a talk at a chapter speaker night</span></span>
+          </label>
+          <label class="tk-topic" style="--c:#f59e0b">
+            <input type="radio" name="topic" value="support" />
+            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20.2s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.6 10c0 5.6-7.6 10.2-7.6 10.2Z" /></svg></span>
+            <span class="tk-topic__txt"><span class="tk-topic__t">Support ALL</span><span class="tk-topic__d">Help the network reach more campuses</span></span>
+          </label>
+          <label class="tk-topic" style="--c:#f59e0b">
+            <input type="radio" name="topic" value="region" />
+            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20.6s-6.2-5.2-6.2-10.3a6.2 6.2 0 0 1 12.4 0c0 5.1-6.2 10.3-6.2 10.3Z" /><circle cx="12" cy="10.2" r="2.3" /></svg></span>
+            <span class="tk-topic__txt"><span class="tk-topic__t">Bring ALL to a new region</span><span class="tk-topic__d">Back the first chapters and Labs there</span></span>
+          </label>
+          <label class="tk-topic" style="--c:#22d3ee">
+            <input type="radio" name="topic" value="general" />
+            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 12a7.6 7.6 0 0 1-11.1 6.8L4 20.2l1.4-4.6A7.6 7.6 0 1 1 20 12Z" /><path d="M8.7 12h.01M12 12h.01M15.3 12h.01" stroke-width="2.4" /></svg></span>
+            <span class="tk-topic__txt"><span class="tk-topic__t">Something else</span><span class="tk-topic__d">Anything that doesn&rsquo;t fit above</span></span>
+          </label>
+        </div>
+      </fieldset>
+      </div>
+
+      <!-- ═══════════ THE TWO STEPS: a note to ALL's inbox, then a time to talk ═══════════
+           The note posts to the dashboard's network inbox (it saves the note, emails ALL and confirms to the sender).
+           The second step embeds a scheduler for the topic when ts/talk.ts has a booking link for it, across the full
+           width so the booker has room for its calendar and times side by side; until then it sits under the note and
+           says we'll reply with times. The rail between the two numbers fills once the note is sent. -->
+      <div class="tk-steps" data-tk-steps>
+
+        <section class="tk-card tk-card--note" id="note" aria-labelledby="tk-note-h" data-tk-note>
+          <div class="tk-card__head">
+            <span class="tk-num" aria-hidden="true"><span class="tk-num__n">1</span><svg class="tk-num__ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 12.5 4 4 8-8.5" pathLength="1" /></svg></span>
+            <h2 class="tk-card__t" id="tk-note-h">Send a note</h2>
+            <p class="tk-card__about"><span class="tk-sr">About </span><span data-tk-about>Something else</span></p>
+          </div>
+
+          <form class="tk-form" data-tk-form novalidate>
+            <div class="tk-form__row">
+              <div class="tk-field" data-tk-field="name">
+                <label class="tk-field__l" for="tk-name">Name</label>
+                <input class="tk-field__in" id="tk-name" name="name" type="text" autocomplete="name" maxlength="200" required aria-describedby="tk-name-err" />
+                <p class="tk-field__err" id="tk-name-err" aria-live="polite"></p>
+              </div>
+              <div class="tk-field" data-tk-field="email">
+                <label class="tk-field__l" for="tk-email">Email</label>
+                <input class="tk-field__in" id="tk-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="320" required aria-describedby="tk-email-err" />
+                <p class="tk-field__err" id="tk-email-err" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="tk-field" data-tk-field="company">
+              <label class="tk-field__l" for="tk-company"><span data-tk-org-label>Organization</span> <span class="tk-field__opt">optional</span></label>
+              <input class="tk-field__in" id="tk-company" name="company" type="text" autocomplete="organization" maxlength="200" />
+            </div>
+            <div class="tk-field" data-tk-field="message">
+              <label class="tk-field__l" for="tk-message">Message</label>
+              <textarea class="tk-field__in tk-field__in--area" id="tk-message" name="message" rows="5" maxlength="5000" required aria-describedby="tk-message-err"></textarea>
+              <p class="tk-field__err" id="tk-message-err" aria-live="polite"></p>
+            </div>
+            <!-- for bots only: people never see or reach it, and anything typed here is dropped by the inbox -->
+            <div class="tk-hp" aria-hidden="true">
+              <label for="tk-website">Website</label>
+              <input id="tk-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p class="tk-form__alert" role="alert" data-tk-alert hidden></p>
+            <div class="tk-form__foot">
+              <button class="tk-send" type="submit" data-tk-send>
+                <span class="tk-send__t" data-tk-send-t>Send note</span>
+                <span class="tk-send__ic" aria-hidden="true"><svg class="tk-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 3 10.4 13.6" /><path d="M21 3 14.4 21l-4-7.4L3 9.6 21 3Z" /></svg></span>
+              </button>
+              <p class="tk-form__alt">Prefer email? Write to <span class="tk-mail">hello@all-ai-network.org</span></p>
+            </div>
+            <noscript><p class="tk-form__alert">This form needs JavaScript. Email hello@all-ai-network.org instead.</p></noscript>
+          </form>
+
+          <!-- shown once the inbox has the note -->
+          <div class="tk-done" data-tk-done hidden tabindex="-1">
+            <svg class="tk-done__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false"><circle class="tk-done__ring" cx="32" cy="32" r="28" pathLength="1" /><path class="tk-done__tick" d="m20 33 8 8 16-17" pathLength="1" /></svg>
+            <h3 class="tk-done__t" data-tk-done-t>Thanks. Your note is in.</h3>
+            <p class="tk-done__d" data-tk-done-d>We&rsquo;ll reply by email.</p>
+            <button class="tk-done__again" type="button" data-tk-again>Send another note</button>
+          </div>
+        </section>
+
+        <section class="tk-card tk-card--time" id="time" aria-labelledby="tk-time-h" data-tk-time>
+          <div class="tk-card__head">
+            <span class="tk-num" aria-hidden="true"><span class="tk-num__n">2</span></span>
+            <h2 class="tk-card__t" id="tk-time-h">Pick a time</h2>
+          </div>
+          <!-- no scheduler for this topic yet: we send times by email -->
+          <div class="tk-later" data-tk-later>
+            <p class="tk-later__d" data-tk-later-d>Send your note and we&rsquo;ll email you a few times to talk within two business days.</p>
+            <div class="tk-week" aria-hidden="true" data-tk-week>
+              <div class="tk-week__col"><span class="tk-week__k">Mon</span><i></i><i></i><i></i></div>
+              <div class="tk-week__col"><span class="tk-week__k">Tue</span><i></i><i class="is-pick"></i><i></i></div>
+              <div class="tk-week__col"><span class="tk-week__k">Wed</span><i></i><i></i><i></i></div>
+              <div class="tk-week__col"><span class="tk-week__k">Thu</span><i></i><i></i><i></i></div>
+              <div class="tk-week__col"><span class="tk-week__k">Fri</span><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <!-- a scheduler for this topic: Cal.com's inline embed, loaded only when this panel comes near the screen -->
+          <div class="tk-cal" data-tk-cal hidden>
+            <p class="tk-cal__d">See the open times and book a call. You&rsquo;ll get an invite by email.</p>
+            <div class="tk-cal__frame" data-tk-cal-frame></div>
+            <p class="tk-cal__fail" data-tk-cal-fail hidden>The calendar didn&rsquo;t load. Send a note above and we&rsquo;ll email you a few times instead.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════ THE READERS' PAGES: the same doors the reader pages close on ═══════════ -->
+  <nav class="tk-also" aria-label="Pages for every reader">
+    <div class="tk-in">
+      <p class="tk-also__h">Pages for every reader</p>
+      <ul class="tk-also__row rv-group">
+        <li><a class="tk-door" href="./students.html" style="--c:#22d3ee;--c-rgb:34,211,238"><video class="tk-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/food.jpg" aria-hidden="true"><source src="./public/clips/food.mp4" type="video/mp4" /></video><span class="tk-door__shade" aria-hidden="true"></span><span class="tk-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="tk-door__body"><span class="tk-door__k">Students</span><span class="tk-door__t">Join a chapter and build</span></span><span class="tk-door__bar" aria-hidden="true"></span></a></li>
+        <li><a class="tk-door" href="./schools.html" style="--c:#a855f7;--c-rgb:168,85,247"><video class="tk-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-chapter-stage.jpg" aria-hidden="true"><source src="./public/clips/door-chapter-stage.mp4" type="video/mp4" /></video><span class="tk-door__shade" aria-hidden="true"></span><span class="tk-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="tk-door__body"><span class="tk-door__k">Student Leaders &amp; Educators</span><span class="tk-door__t">Bring hands-on AI to your campus</span></span><span class="tk-door__bar" aria-hidden="true"></span></a></li>
+        <li><a class="tk-door" href="./companies.html" style="--c:#ec4899;--c-rgb:236,72,153"><video class="tk-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/lab-demos.jpg" aria-hidden="true"><source src="./public/clips/lab-demos.mp4" type="video/mp4" /></video><span class="tk-door__shade" aria-hidden="true"></span><span class="tk-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="tk-door__body"><span class="tk-door__k">Companies</span><span class="tk-door__t">Bring a real problem to a Lab</span></span><span class="tk-door__bar" aria-hidden="true"></span></a></li>
+        <li><a class="tk-door" href="./supporters.html" style="--c:#f59e0b;--c-rgb:245,158,11"><video class="tk-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-nilus-walk.jpg" aria-hidden="true"><source src="./public/clips/door-nilus-walk.mp4" type="video/mp4" /></video><span class="tk-door__shade" aria-hidden="true"></span><span class="tk-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="tk-door__body"><span class="tk-door__k">Supporters</span><span class="tk-door__t">Help more campuses start one</span></span><span class="tk-door__bar" aria-hidden="true"></span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__brand-area">
+          <img src="./public/all-logo-transparent.png" alt="ALL Logo" class="footer__brand-logo" />
+          <span class="footer__brand">ALL Applied AI Network</span>
+        </div>
+        <p class="footer__legal">
+          ALL Applied AI Network Foundation, Inc. is a 501(c)(3) nonprofit.<br />
+          Content licensed under CC BY-SA 4.0. Code licensed under MIT.<br />
+          <a href="./privacy.html">Privacy Policy</a>
+        </p>
+      </div>
+      <div class="footer__links">
+        <ul class="footer__link-col">
+          <li><a href="./students.html">For Students</a></li>
+          <li><a href="./schools.html">For Schools</a></li>
+          <li><a href="./companies.html">For Companies</a></li>
+          <li><a href="./supporters.html">For Supporters</a></li>
+        </ul>
+        <ul class="footer__link-col">
+          <li><a href="./students.html#find">Find a Chapter</a></li>
+          <li><a href="./start-a-chapter.html">Start a Chapter</a></li>
+          <li><a href="./playbooks.html">Playbooks</a></li>
+          <li><a href="./tree.html">Learning Tree</a></li>
+          <li><a href="https://sponsors.all-ai-network.org" target="_blank" rel="noopener">Sponsor Site</a></li>
+        </ul>
+        <ul class="footer__link-col">
+          <li><a href="./about.html">About</a></li>
+          <li><a href="https://dashboard.all-ai-network.org/donate/msoe-ai-club" target="_blank" rel="noopener">Donate</a></li>
+          <li><a href="https://dashboard.all-ai-network.org" target="_blank" rel="noopener">Dashboard</a></li>
+          <li><a href="https://dashboard.all-ai-network.org/docs" target="_blank" rel="noopener">API Docs</a></li>
+          <li><a href="https://github.com/ALL-Applied-AI-Network" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('nav-toggle'), links = document.getElementById('nav-links');
+    if (toggle && links) toggle.addEventListener('click', () => links.classList.toggle('nav__links--open'));
+  </script>
+  <script type="module" src="./ts/talk.ts"></script>
+</body>
+</html>

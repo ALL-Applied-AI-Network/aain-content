@@ -1,8 +1,9 @@
 /* aud-students.css: the student's page (students.html). Every class here starts with st-.
    It builds on landing.css (.lp, .lp-h2, .lp-eyebrow), story.css (.deck, .deckgrid) and home.css (the hired-at
-   marquee); this file adds the hero, the buttons, the school box, the live count and the pile, the two films wired
-   to "real experience" and "real connections", the two ways to join with the line that runs through them, the
-   profile both paths fill, the press cards and the closing doors (the schools page's, rule for rule). */
+   marquee); this file adds the hero, the buttons, the live count and the pile, the two films wired to "real
+   experience" and "real connections", the braid that combines them, the two ways to join with the line that runs
+   through them, the profile both paths fill and the lines from it to the logos, the press cards, Find your chapter
+   (the globe and the list) and the closing doors (the schools page's, rule for rule). */
 
 .st-page { --st-cyan: #22d3ee; --st-violet: #a855f7; --st-pink: #ec4899; --st-amber: #f59e0b; --st-ink: #f4f4f6; --st-ink-2: #a9a9b6; --st-bg: #111113;
   --st-neon: linear-gradient(90deg, #22d3ee, #a855f7 58%, #ec4899); --st-ease: cubic-bezier(.2, .7, .2, 1); }
@@ -28,12 +29,16 @@
 .st-btn:hover::before, .st-btn:focus-visible::before { width: calc(100% - 14px); }
 .st-btn:hover .st-btn__key svg, .st-btn:focus-visible .st-btn__key svg { transform: translateX(3px); }
 .st-btn:hover .st-btn__key--plus svg, .st-btn:focus-visible .st-btn__key--plus svg { transform: rotate(90deg); }
+.st-btn:hover .st-btn__key--down svg, .st-btn:focus-visible .st-btn__key--down svg { transform: translateY(3px); }
+/* the second button beside a first: the same pill in dark glass, with a violet well that floods it on hover */
+.st-btn--ghost { --k-fill: linear-gradient(115deg, #9333ea, #a855f7 45%, #ec4899); --k-rgb: 168, 85, 247; --k-ink: #fff; --k-hov: #fff; --k-ring: #c084fc;
+  background: rgba(14, 14, 17, .5); color: var(--st-ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24), 0 22px 50px -26px rgba(168, 85, 247, .8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.st-btn--ghost:hover, .st-btn--ghost:focus-visible { box-shadow: inset 0 0 0 1px rgba(192, 132, 252, .5), 0 26px 60px -20px rgba(168, 85, 247, .9); }
 .st-btn:focus-visible { outline: 2px solid var(--k-ring); outline-offset: 4px; }
 .st-btn:active { transform: scale(.975); }
 
 /* ───────────────────────────── hero ───────────────────────────── */
-/* no overflow clip here: the school list hangs below the hero, over the next section (.st-hero__media clips the loop).
-   The hero fills the screen under the fixed nav and its words sit in the middle of it. */
+/* the hero fills the screen under the fixed nav and its words sit in the middle of it (.st-hero__media clips the loop) */
 .st-hero { position: relative; z-index: 2; isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - var(--nav-height, 56px)); min-height: calc(100svh - var(--nav-height, 56px)); padding: clamp(2rem, 6vh, 4.5rem) 0; background: #0c0c0e; }
 .st-hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .st-hero__video { width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; display: block; transform: scale(1.02); animation: st-drift 22s ease-in-out infinite alternate; }
@@ -58,53 +63,11 @@
 .st-w { display: inline-block; padding-bottom: .08em; margin-bottom: -.08em; }
 .st-hero__h .st-w { opacity: 0; transform: translateY(.42em) rotate(3deg); filter: blur(10px); transition: opacity .75s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.85,.2,1), filter .75s ease; transition-delay: calc(120ms + var(--i) * 85ms); }
 .st-hero__h.is-in .st-w { opacity: 1; transform: none; filter: none; }
-.st-hero .st-find, .st-hero__alt { animation: st-rise .8s cubic-bezier(.2,.8,.2,1) both; }
-.st-hero .st-find { animation-delay: .95s; } .st-hero__alt { animation-delay: 1.1s; }
 @keyframes st-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
-/* the school box: one bar, glass over the loop; results drop under it */
-.st-find { position: relative; z-index: 3; display: flex; align-items: center; gap: .4rem; width: min(100%, 640px); margin: 1.9rem 0 0; padding: 6px; border-radius: 999px; background: rgba(16,16,19,.66); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 24px 60px rgba(0,0,0,.4); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); transition: box-shadow .25s ease; }
-.st-find:focus-within { box-shadow: inset 0 0 0 1px rgba(34,211,238,.75), 0 0 0 5px rgba(34,211,238,.13), 0 24px 60px rgba(0,0,0,.4); }
-.st-find__box { flex: 1; min-width: 0; display: flex; align-items: center; gap: .7rem; height: 58px; padding: 0 .6rem 0 1.25rem; color: rgba(244,244,246,.55); cursor: text; }
-.st-find__box svg { flex: none; }
-.st-find__box input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent; font: 500 1.06rem/1 "Work Sans", system-ui, sans-serif; color: var(--st-ink); }
-.st-find__box input::placeholder { color: rgba(244,244,246,.5); }
-.st-find__box input::-webkit-search-cancel-button { display: none; }
-.st-find__out { position: absolute; left: 0; right: 0; top: calc(100% + 8px); padding: 6px; border-radius: 18px; background: #17171b; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 30px 60px rgba(0,0,0,.55); text-align: left; animation: st-drop .22s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes st-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-.st-find__hit { display: flex; align-items: center; gap: .85rem; padding: .7rem .8rem; border-radius: 10px; color: rgba(244,244,246,.6); text-decoration: none; transition: background-color .2s, color .2s; }
-.st-find__hit:hover, .st-find__hit:focus-visible { background: rgba(34,211,238,.09); color: var(--st-cyan); outline: none; }
-.st-find__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #6c6c78; }
-.st-find__dot.is-live { background: var(--st-cyan); }
-.st-find__name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .18rem; }
-.st-find__name b { font: 600 1rem/1.2 "Space Grotesk", system-ui, sans-serif; color: var(--st-ink); }
-.st-find__name span { font-size: .84rem; color: var(--st-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.st-find__tag { flex: none; font: 600 .62rem/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,244,246,.5); }
-.st-find__hit--none .st-find__name b { color: var(--st-cyan); }
-.st-find__more { display: block; margin-top: 4px; padding: .7rem .8rem .55rem; border-top: 1px solid rgba(255,255,255,.07); font: 500 .76rem/1 "JetBrains Mono", monospace; letter-spacing: .03em; color: rgba(244,244,246,.55); text-decoration: none; transition: color .2s; }
-.st-find__more:hover, .st-find__more:focus-visible { color: var(--st-cyan); outline: none; }
-.st-hero__alt { display: inline-block; margin-top: 1.1rem; font: 500 .95rem/1.4 "Work Sans", system-ui, sans-serif; color: rgba(244,244,246,.7); text-decoration: none; }
-.st-hero__alt b { white-space: nowrap; font-weight: 600; color: var(--st-ink); border-bottom: 1px solid rgba(34,211,238,.6); padding-bottom: 1px; transition: color .2s, border-color .2s; }
-.st-hero__alt:hover b { color: var(--st-cyan); border-color: var(--st-cyan); }
-.st-hero__alt b::after { content: "\2192"; display: inline-block; margin-left: .3em; transition: transform .25s; }
-.st-hero__alt:hover b::after { transform: translateX(3px); }
-
-/* inside the bar the pill is a touch shorter, so the bar stays slim */
-.st-find .st-btn { height: 58px; padding-left: 1.6rem; }
-.st-find .st-btn::before { top: 6px; right: 6px; width: 46px; height: 46px; }
-.st-find .st-btn:hover::before, .st-find .st-btn:focus-visible::before { width: calc(100% - 12px); }
-.st-find .st-btn .st-btn__key { width: 46px; height: 46px; }
-/* the smaller box inside the join path: the bar and a square go-key in the path's colour */
-.st-find--sm { width: 100%; margin: .75rem 0 0; padding: 5px; border-radius: 999px; background: rgba(12,12,15,.7); box-shadow: inset 0 0 0 1px rgba(34,211,238,.28); }
-.st-find--sm .st-find__box { height: 2.9rem; padding-left: 1rem; gap: .6rem; }
-.st-find--sm .st-find__box input { font-size: 1rem; }
-.st-find__go { position: relative; isolation: isolate; overflow: hidden; flex: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 0; border-radius: 50%; background: var(--st-cyan); color: #04161b; cursor: pointer; }
-.st-find__go::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; z-index: -1; width: 240%; background: linear-gradient(90deg, rgba(255,255,255,.42) 42%, transparent 72%); transform: translateX(-100%); transition: transform .55s cubic-bezier(.22,.8,.24,1); }
-.st-find__go svg { transition: transform .45s cubic-bezier(.22,.8,.24,1); }
-.st-find__go:hover::before, .st-find__go:focus-visible::before { transform: translateX(0); }
-.st-find__go:hover svg, .st-find__go:focus-visible svg { transform: translateX(3px); }
-.st-find__go:focus-visible { outline: 2px solid var(--st-cyan); outline-offset: 3px; }
-.st-find__go:active { transform: scale(.96); }
+/* the two ways in, side by side; they rise in after the headline */
+.st-hero__acts { display: flex; flex-wrap: wrap; gap: .85rem 1rem; margin-top: 2.1rem; }
+.st-hero__acts .st-btn { animation: st-rise .8s cubic-bezier(.2,.8,.2,1) both; }
+.st-hero__acts .st-btn:nth-child(1) { animation-delay: .95s; } .st-hero__acts .st-btn:nth-child(2) { animation-delay: 1.08s; }
 
 /* ───────────────────────────── the problem: the live count and the pile ───────────────────────────── */
 .st-problem { padding-top: clamp(4rem, 8vw, 6.5rem); }
@@ -177,16 +140,30 @@
 .st-vdlg__f { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
 
 /* ───────────────────────────── how can I join: the line, the fork, the two paths ───────────────────────────── */
-.st-join { isolation: isolate; padding-top: clamp(4.5rem, 9vw, 7rem); }
+/* the top leaves room for the two lines from the films to braid on their way down into "combines" */
+.st-join { isolation: isolate; padding-top: clamp(8.5rem, 16.5vw, 15.5rem); }
 /* the line that runs through the section (aud-students.ts initJoin computes it from the layout and draws it as
    you scroll); everything readable sits above it, and the path cards are glass so it shows through them */
 .st-lines { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
 .st-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .st-line--base { stroke: rgba(255,255,255,.07); }
+/* where one strand of the braid passes over the other: a gap the page's colour cuts in the strand underneath */
+.st-line--halo { stroke-width: 8; stroke-linecap: butt; }
+.st-strand-end { transition: opacity .3s ease; }
+/* the point over "combines" where the two strands meet: it lands once both are in */
+.st-merge { opacity: 0; transition: opacity .35s ease; }
+.st-merge.is-on { opacity: 1; }
+.st-merge circle:first-child { transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.st-merge.is-on circle:first-child { transform: none; }
 .st-join > .lp__inner { position: relative; z-index: 1; }
-.st-bridge { max-width: 15em; margin: 0 auto; text-align: center; font: 700 clamp(2.2rem, 4.6vw, 3.9rem)/1.04 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.04em; color: var(--st-ink); text-wrap: balance; }
-/* "application" lights up as you reach it: the neon wipes across it from the left, and it glows */
-.st-bridge__neon { display: inline-block; padding-bottom: .06em; background: linear-gradient(90deg, #22d3ee 0%, #a855f7 29%, #ec4899 50%, #55555f 50.01%, #55555f 100%); background-size: 200% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 0 rgba(168,85,247,0)); transition: background-position 1.3s cubic-bezier(.6,0,.2,1), filter 1.2s ease .5s; }
+.st-bridge { max-width: 24em; margin: 0 auto; text-align: center; font: 700 clamp(2rem, 3.6vw, 3.3rem)/1.08 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.038em; color: var(--st-ink); text-wrap: balance; }
+.st-bridge__l1 { display: block; }
+/* "combines": the two strands meet over it; once both are in, both colours fill it from its middle out (the top
+   layer of the clip grows from 0 to the word's width over the plain ink beneath) */
+.st-bridge__mix { display: inline-block; padding-bottom: .06em; background-image: linear-gradient(90deg, #22d3ee, #60a5fa 30%, #a855f7 66%, #ec4899), linear-gradient(var(--st-ink), var(--st-ink)); background-repeat: no-repeat; background-position: 50% 0, 0 0; background-size: 0% 100%, 100% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 0 rgba(168,85,247,0)); transition: background-size .85s cubic-bezier(.6,0,.2,1), filter 1s ease .3s; }
+.st-bridge.is-lit .st-bridge__mix, html:not(.js-rv) .st-bridge__mix { background-size: 100% 100%, 100% 100%; filter: drop-shadow(0 0 18px rgba(168,85,247,.4)); }
+/* the second line lights next: the neon wipes across it from the left, and it glows */
+.st-bridge__neon { display: inline-block; padding-bottom: .06em; background: linear-gradient(90deg, #22d3ee 0%, #a855f7 29%, #ec4899 50%, #5c5c68 50.01%, #5c5c68 100%); background-size: 200% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 0 rgba(168,85,247,0)); transition: background-position 1.3s cubic-bezier(.6,0,.2,1) .35s, filter 1.2s ease .9s; }
 .st-bridge.is-lit .st-bridge__neon, html:not(.js-rv) .st-bridge__neon { background-position: 0 0; filter: drop-shadow(0 0 22px rgba(168,85,247,.45)); }
 /* the question sits where the line forks */
 /* the question the two paths answer: a heading the line forks out of (not a boxed label); the page colour behind it lets the line start cleanly under the words */
@@ -203,7 +180,6 @@
 .st-node--end { width: 14px; height: 14px; justify-self: center; }
 .st-steps { list-style: none; margin: 1.7rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.55rem; flex: 1 1 auto; }
 .st-step { display: grid; grid-template-columns: 44px minmax(0, 1fr) clamp(104px, 10vw, 136px); gap: 1rem; align-items: start; }
-.st-step--find { grid-template-columns: 44px minmax(0, 1fr); }
 /* each step's title is its benefit, a little larger than a label; the words that carry it take the path's colour */
 .st-step__t { margin: .55rem 0 .36rem; font: 600 1.24rem/1.22 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.018em; color: var(--st-ink); text-wrap: balance; }
 .st-step__t b { font-weight: 700; color: var(--p-text, var(--p)); }
@@ -330,9 +306,21 @@ html .st-walk__stage.is-run .st-prof__skills span { opacity: 1; transform: none;
 .st-tree:hover .st-tree__arr { transform: translateX(3px); }
 
 /* ───────────────────────────── don't believe us: the hired-at band, then the stats card ───────────────────────────── */
-.st-hired-sec { padding-top: clamp(3rem, 6vw, 4.5rem); }
-.st-hired-sec .hired { margin-top: 0; }
-.st-hired__h { font-size: clamp(1.45rem, 2.6vw, 1.95rem); }
+.st-hired-sec { padding-top: clamp(3.5rem, 6.5vw, 5rem); }
+.st-hired-sec .hired { position: relative; z-index: 1; margin-top: 0; }
+/* the heading sits on the page's colour, so the lines from the profile pass behind it */
+.st-hired__h { width: fit-content; max-width: calc(100% - 2rem); padding: .3rem 1.2rem .4rem; border-radius: 14px; background: var(--st-bg); font-size: clamp(1.45rem, 2.6vw, 1.95rem); }
+/* the lines from the profile card to the logos (aud-students.ts initAim): drawn across the gap above this section */
+.st-aim { position: absolute; left: 0; top: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.st-aim g { transition: opacity .35s ease; }
+.st-aim__line { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: .75; }
+.st-aim__head { fill: none; stroke: #ec4899; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s ease; }
+.st-aim__port { fill: #22d3ee; opacity: 0; transition: opacity .3s ease; filter: drop-shadow(0 0 4px rgba(34,211,238,.9)); }
+.st-aim__glint { fill: #fff; opacity: 0; filter: drop-shadow(0 0 5px rgba(236,72,153,.95)); }
+/* a company a line has reached: its tile lights in the line's end colour */
+.st-hired .hired__chip { transition: box-shadow .5s ease, background-color .5s ease; }
+.st-hired .hired__chip.is-aimed { background: rgba(236,72,153,.06); box-shadow: inset 0 0 0 1px rgba(236,72,153,.55), 0 0 28px -8px rgba(236,72,153,.6); }
+.st-hired .hired__chip.is-aimed img { opacity: 1; }
 .st-hired__but { background: var(--st-neon); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 /* the tiles fade out before they reach the section rail on the left (and the edge on the right) */
 .st-hired .hired__rows { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 110px, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 110px, #000 calc(100% - 110px), transparent); }
@@ -373,6 +361,89 @@ html .st-walk__stage.is-run .st-prof__skills span { opacity: 1; transform: none;
 .st-press__all { margin: 1.3rem 0 0; text-align: right; }
 .st-press__all a { display: inline-flex; align-items: center; gap: .45rem; font: 500 .8rem/1 "JetBrains Mono", monospace; letter-spacing: .04em; color: rgba(244,244,246,.7); text-decoration: none; border-bottom: 1px solid rgba(34,211,238,.4); padding-bottom: 4px; transition: color .2s; }
 .st-press__all a:hover { color: var(--st-cyan); }
+
+/* ───────────────────────────── find your chapter: the globe and the list ─────────────────────────────
+   Every "Find Your Chapter" and "Join a Chapter" button on the page lands here. Side by side, the globe stays in
+   view while the list scrolls past it; on one column it sits above the list. aud-students.ts initChapters fills
+   the list and draws the globe. */
+/* a button that lands here brings the heading to just under the nav (past the section's top padding), so the
+   globe and the first chapters come into view with it */
+.st-fc { --fc-pad: clamp(4.5rem, 8vw, 6.5rem); scroll-margin-top: calc(var(--nav-height, 56px) - var(--fc-pad) + 2rem); padding-top: var(--fc-pad); }
+.st-fc__head { max-width: 46rem; margin: 0 auto; text-align: center; }
+.st-fc__head .lp-eyebrow { justify-content: center; }
+.st-fc__h { margin: 0 auto; }
+.st-fc__h em { font-style: normal; background: var(--st-neon); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.st-fc__live { margin: 1.1rem 0 0; font: 500 .78rem/1.5 "JetBrains Mono", monospace; letter-spacing: .03em; color: rgba(244,244,246,.52); }
+.st-fc__live b { font-weight: 600; color: var(--st-ink); }
+.st-fc__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 4.5vw, 4rem); align-items: start; margin-top: clamp(2.6rem, 5vw, 3.8rem); }
+.st-fc__globe-col { position: sticky; top: calc(var(--nav-height, 56px) + 1.25rem); }
+.st-globe { position: relative; width: 100%; max-width: min(620px, calc(100vh - 160px)); aspect-ratio: 1; margin: 0 auto; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.st-globe.is-drag { cursor: grabbing; }
+.st-globe__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the name beside the pin in view (placed by the script; it flips to the pin's left on the globe's right side) */
+.st-globe__tag { position: absolute; left: 0; top: 0; z-index: 1; max-width: min(15rem, 62%); pointer-events: none; padding: .5rem .8rem .55rem; border-radius: 10px; background: rgba(13,13,17,.86); box-shadow: inset 0 0 0 1px rgba(34,211,238,.42), 0 16px 34px rgba(0,0,0,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); will-change: transform; }
+.st-globe__tag b { display: block; font: 600 .95rem/1.2 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.01em; color: #fff; }
+.st-globe__tag span { display: block; margin-top: .2rem; font: 500 .68rem/1.2 "JetBrains Mono", monospace; letter-spacing: .03em; color: rgba(244,244,246,.62); }
+.st-globe__hint { margin: .4rem 0 0; text-align: center; font: 500 .66rem/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,244,246,.34); }
+.st-fc__panel { min-width: 0; }
+/* the search: one bar, the count at its end */
+.st-fc__q { display: flex; align-items: center; gap: .75rem; height: 58px; padding: 0 1.15rem 0 1.25rem; border-radius: 999px; background: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); color: rgba(244,244,246,.55); cursor: text; transition: box-shadow .25s ease, background-color .25s ease; }
+.st-fc__q svg { flex: none; }
+.st-fc__q:focus-within { background: rgba(34,211,238,.04); box-shadow: inset 0 0 0 1px rgba(34,211,238,.75), 0 0 0 5px rgba(34,211,238,.12); }
+.st-fc__q input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent; font: 500 1.02rem/1 "Work Sans", system-ui, sans-serif; color: var(--st-ink); }
+.st-fc__q input::placeholder { color: rgba(244,244,246,.45); }
+.st-fc__q input::-webkit-search-cancel-button { display: none; }
+.st-fc__count { flex: none; font: 500 .7rem/1 "JetBrains Mono", monospace; letter-spacing: .05em; color: rgba(244,244,246,.48); }
+/* the list: one row per chapter */
+.st-fc__list { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.st-ch { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: 16px; background: rgba(255,255,255,.022); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transition: background-color .3s ease, box-shadow .3s ease; }
+.st-ch[hidden] { display: none; }
+.st-ch:hover, .st-ch.is-hot { background: rgba(34,211,238,.045); box-shadow: inset 0 0 0 1px rgba(34,211,238,.32); }
+.st-ch.is-sel { background: linear-gradient(180deg, rgba(34,211,238,.085), rgba(34,211,238,.02)); box-shadow: inset 0 0 0 1px rgba(34,211,238,.6), 0 18px 40px -26px rgba(34,211,238,.55); }
+.st-ch__pick { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: .95rem; align-items: center; width: 100%; min-width: 0; padding: .75rem .6rem .75rem .75rem; border: 0; border-radius: 16px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.st-ch__pick:focus-visible { outline: 2px solid var(--st-cyan); outline-offset: 2px; }
+.st-ch__mk { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #16161b; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); font: 600 .64rem/1 "JetBrains Mono", monospace; letter-spacing: .02em; color: rgba(244,244,246,.8); transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
+.st-ch.is-hot .st-ch__mk, .st-ch.is-sel .st-ch__mk, .st-ch:hover .st-ch__mk { background: var(--st-cyan); color: #04161b; box-shadow: 0 0 18px rgba(34,211,238,.45); }
+.st-ch__txt { min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+.st-ch__name { font: 600 1.06rem/1.2 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.012em; color: var(--st-ink); }
+.st-ch__sub { font: 400 .86rem/1.4 "Work Sans", system-ui, sans-serif; color: var(--st-ink-2); text-wrap: pretty; }
+.st-ch__n { flex: none; text-align: right; font: 500 .62rem/1.2 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(244,244,246,.45); }
+.st-ch__n b { display: block; margin-bottom: .18rem; font: 600 1.08rem/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.01em; text-transform: none; font-variant-numeric: tabular-nums; color: var(--st-ink); }
+.st-ch__join { display: inline-flex; align-items: center; gap: .35rem; height: 38px; margin-right: .75rem; padding: 0 .9rem 0 1rem; border-radius: 999px; background: rgba(34,211,238,.1); box-shadow: inset 0 0 0 1px rgba(34,211,238,.45); color: var(--st-cyan); font: 600 .9rem/1 "Space Grotesk", system-ui, sans-serif; text-decoration: none; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.st-ch__join svg { transition: transform .3s var(--st-ease); }
+.st-ch__join:hover, .st-ch__join:focus-visible { background: var(--st-cyan); color: #04161b; box-shadow: 0 10px 26px -10px rgba(34,211,238,.8); outline: none; }
+.st-ch__join:hover svg, .st-ch__join:focus-visible svg { transform: translate(2px, -2px); }
+.st-ch__join--off { background: none; box-shadow: none; color: rgba(244,244,246,.4); }
+/* a row opened: what the chapter has done, and the free account (the row's height grows to fit) */
+.st-ch__more { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--st-ease); }
+.st-ch.is-sel .st-ch__more { grid-template-rows: 1fr; }
+.st-ch__more-in { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .9rem 1.5rem; min-height: 0; overflow: hidden; padding: 0 .9rem 0 calc(.75rem + 44px + .95rem); }
+.st-ch.is-sel .st-ch__more-in { padding-bottom: 1rem; }
+.st-ch__facts { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 0; border-top: 1px solid rgba(255,255,255,.07); padding-top: .85rem; flex: 1 1 auto; }
+.st-ch__facts div { display: flex; flex-direction: column; gap: .3rem; }
+.st-ch__facts dt { font: 500 .6rem/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,244,246,.45); }
+.st-ch__facts dd { margin: 0; font: 600 .98rem/1.15 "Space Grotesk", system-ui, sans-serif; color: var(--st-ink); }
+.st-ch__acct { display: inline-flex; align-items: center; gap: .35rem; font: 600 .88rem/1 "Space Grotesk", system-ui, sans-serif; color: var(--st-cyan); text-decoration: none; border-bottom: 1px solid rgba(34,211,238,.4); padding-bottom: 3px; white-space: nowrap; }
+.st-ch__acct svg { transition: transform .3s var(--st-ease); }
+.st-ch__acct:hover, .st-ch__acct:focus-visible { color: #67e8f9; outline: none; border-color: currentColor; }
+.st-ch__acct:hover svg { transform: translateX(3px); }
+/* no chapter matches what was typed */
+.st-ch--none { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding: 1rem 1.15rem; background: rgba(168,85,247,.06); box-shadow: inset 0 0 0 1px rgba(168,85,247,.3); }
+.st-ch__none-t { margin: 0; font: 600 1rem/1.3 "Space Grotesk", system-ui, sans-serif; color: var(--st-ink); }
+.st-ch__none-go { display: inline-flex; align-items: center; gap: .35rem; font: 600 .9rem/1 "Space Grotesk", system-ui, sans-serif; color: #c084fc; text-decoration: none; }
+.st-ch__none-go:hover { color: #d8b4fe; }
+/* the close of the list: start one, and the account */
+.st-fc__start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.1rem 1.4rem; margin-top: 1.4rem; padding: 1.35rem 1.35rem 1.35rem 1.5rem; border-radius: 20px; background: radial-gradient(120% 160% at 0% 0%, rgba(168,85,247,.17), transparent 60%), radial-gradient(90% 120% at 100% 100%, rgba(236,72,153,.08), transparent 60%), #15121b; box-shadow: inset 0 0 0 1px rgba(168,85,247,.38), 0 30px 60px -36px rgba(168,85,247,.5); }
+.st-fc__start-copy { flex: 1 1 15rem; min-width: 0; }
+.st-fc__start-h { margin: 0; font: 700 1.3rem/1.2 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.02em; color: var(--st-ink); }
+.st-fc__start-p { margin: .4rem 0 0; font: 400 .94rem/1.5 "Work Sans", system-ui, sans-serif; color: var(--st-ink-2); text-wrap: pretty; }
+.st-fc__acct { display: flex; align-items: center; gap: .9rem; margin-top: .7rem; padding: .9rem 1.15rem .9rem .9rem; border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); color: var(--st-ink-2); font: 400 .9rem/1.45 "Work Sans", system-ui, sans-serif; text-decoration: none; transition: background-color .25s ease, box-shadow .25s ease; }
+.st-fc__acct-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(34,211,238,.12); color: var(--st-cyan); }
+.st-fc__acct-t { flex: 1; min-width: 0; }
+.st-fc__acct-t b { display: block; font: 600 1rem/1.3 "Space Grotesk", system-ui, sans-serif; color: var(--st-ink); }
+.st-fc__acct-arr { flex: none; color: var(--st-cyan); transition: transform .3s var(--st-ease); }
+.st-fc__acct:hover, .st-fc__acct:focus-visible { color: var(--st-ink-2); background: rgba(34,211,238,.05); box-shadow: inset 0 0 0 1px rgba(34,211,238,.45); outline: none; }
+.st-fc__acct:hover .st-fc__acct-arr { transform: translateX(3px); }
 
 /* ───────────────────────────── the other pages: the schools page's closing doors, rule for rule ───────────────────────────── */
 .st-also { padding: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(3.5rem, 7vw, 5rem); }
@@ -423,6 +494,9 @@ html .st-walk__stage.is-run .st-prof__skills span { opacity: 1; transform: none;
   .st-press__card:not(.st-press__card--big)::before { background: linear-gradient(180deg, rgba(20,20,24,0) 40%, rgba(20,20,24,.9) 56%, #141418 62%); }
 }
 @media (max-width: 960px) {
+  .st-fc__grid { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin-left: auto; margin-right: auto; }
+  .st-fc__globe-col { position: relative; top: auto; }
+  .st-globe { max-width: 480px; }
   .st-press { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
   .st-press__card--big { grid-column: 1 / -1; grid-row: auto; min-height: 440px; }
   .st-ex-row { grid-template-columns: 1fr; max-width: 640px; margin-left: auto; margin-right: auto; }
@@ -440,9 +514,8 @@ html .st-walk__stage.is-run .st-prof__skills span { opacity: 1; transform: none;
   .st-hero__scrim { background: linear-gradient(180deg, rgba(17,17,19,.5) 0%, rgba(17,17,19,.6) 30%, rgba(17,17,19,.82) 62%, #111113 100%), radial-gradient(80% 50% at 20% 60%, rgba(34,211,238,.12), transparent 70%); }
   .st-hero__in { width: calc(100% - 2.5rem); }
   .st-hero__h { font-size: clamp(2.35rem, 10.4vw, 3.2rem); line-height: 1; margin-top: 1rem; }
-  .st-hero .st-find { flex-direction: column; align-items: stretch; gap: 6px; border-radius: 35px; }
-  .st-hero .st-find__box { height: 3.1rem; }
-  .st-find .st-btn { justify-content: space-between; }
+  .st-hero__acts { flex-direction: column; align-items: stretch; gap: .7rem; margin-top: 1.7rem; }
+  .st-hero__acts .st-btn { justify-content: space-between; }
   .st-count__n { font-size: clamp(3.2rem, 15vw, 4.4rem); }
   .st-count__n.is-long { font-size: clamp(2.7rem, 12.5vw, 3.8rem); }
   .st-count__l { font-size: clamp(1.4rem, 6.4vw, 1.75rem); }
@@ -461,7 +534,8 @@ html .st-walk__stage.is-run .st-prof__skills span { opacity: 1; transform: none;
   .st-ex__logos li.is-tall img { height: 18px; }
   .st-ex__logos li.is-mono img { height: 14px; }
   .st-ex__d { font-size: .92rem; }
-  .st-bridge { font-size: clamp(2rem, 9.6vw, 2.6rem); }
+  .st-bridge { font-size: clamp(1.75rem, 8vw, 2.2rem); }
+  .st-join { padding-top: 10rem; }
   .st-q { font-size: 1.55rem; }
   .st-paths { margin-top: 2.8rem; gap: 1.6rem; }
   .st-path { padding: 1.25rem 1rem 1.35rem; border-radius: 20px; }
@@ -490,21 +564,39 @@ html .st-walk__stage.is-run .st-prof__skills span { opacity: 1; transform: none;
   .st-press__all { text-align: left; }
   .st-also__row { grid-template-columns: 1fr; }
   .st-door { aspect-ratio: 16 / 7.5; }
+  .st-fc__grid { gap: 1.1rem; margin-top: 1.6rem; }
+  /* small enough that the search shows under it when a button lands here */
+  .st-globe { max-width: 300px; }
+  .st-fc__q { height: 54px; padding: 0 1rem; }
+  .st-fc__q:not(.is-typing) .st-fc__count { display: none; }
+  .st-ch__pick { grid-template-columns: 38px minmax(0, 1fr); align-items: start; gap: .75rem; padding: .75rem .4rem .75rem .7rem; }
+  .st-ch__mk { width: 38px; height: 38px; border-radius: 10px; font-size: .58rem; }
+  .st-ch__n { grid-column: 2; text-align: left; }
+  .st-ch__n b { display: inline; margin: 0 .3rem 0 0; font-size: .92rem; }
+  .st-ch__join { align-self: start; margin: .8rem .7rem 0 0; height: 36px; padding: 0 .8rem 0 .9rem; }
+  .st-ch__more-in { padding-left: calc(.7rem + 38px + .75rem); }
+  .st-fc__start { padding: 1.2rem; }
+  .st-fc__start .st-btn { width: 100%; justify-content: space-between; }
 }
 
 /* ───────────────────────────── reduced motion: the end state, still ───────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  /* the buttons that land on Find your chapter jump there (styles.css scrolls every page smoothly) */
+  html:has(> body.st-page) { scroll-behavior: auto; }
   .st-hero__video { animation: none; transform: none; }
-  .st-eye, .st-hero .st-find, .st-hero__alt, .st-find__out { animation: none; }
+  .st-eye, .st-hero__acts .st-btn { animation: none; }
   .st-hero__h .st-w { opacity: 1; transform: none; filter: none; transition: none; }
-  .st-btn, .st-btn::before, .st-btn__key svg, .st-find__go::before, .st-find__go svg, .st-pile, .st-press__card > video, .st-press__card > img, .st-prof::before { transition: none; }
+  .st-btn, .st-btn::before, .st-btn__key svg, .st-pile, .st-press__card > video, .st-press__card > img, .st-prof::before { transition: none; }
   .st-btn:active { transform: none; }
-  .st-btn:hover .st-btn__key svg, .st-btn:focus-visible .st-btn__key svg, .st-find__go:hover svg { transform: none; }
+  .st-btn:hover .st-btn__key svg, .st-btn:focus-visible .st-btn__key svg { transform: none; }
   .st-mark::after { transform: none; transition: none; }
   .st-bridge__neon { background-position: 0 0; filter: drop-shadow(0 0 22px rgba(168,85,247,.45)); transition: none; }
+  .st-bridge__mix { background-size: 100% 100%, 100% 100%; transition: none; }
+  .st-merge, .st-merge circle:first-child, .st-strand-end { transition: none; }
   .st-node, .st-cash, .st-cash__n, .st-cash__line, .st-run li, .st-run li::before { transition: none; }
   .st-ex, .st-ex__v, .st-ex__pi, .st-book, .st-door, .st-door__media, .st-door__go, .st-door__bar { transition: none; }
   .st-ex:hover .st-ex__v, .st-ex.is-hot .st-ex__v, .st-door:hover .st-door__media, .st-door:focus-visible .st-door__media { transform: none; }
   .st-door:hover, .st-door:focus-visible { transform: none; }
   .st-press__card > img.st-press__still { animation: none; }
+  .st-ch, .st-ch__mk, .st-ch__more, .st-ch__join, .st-ch__join svg, .st-ch__acct svg, .st-fc__acct, .st-fc__acct-arr, .st-hired .hired__chip, .st-aim__head, .st-aim__port { transition: none; }
 }

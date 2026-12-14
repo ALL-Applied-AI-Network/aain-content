@@ -31,6 +31,13 @@
   <link rel="stylesheet" href="./aud-companies.css" />
 </head>
 <body class="v-page">
+  <!-- drawings used more than once: a person and a résumé sheet (the comparison's "what it buys" row), and
+       Rockwell Automation's logo with its name in white for a dark page (home's Lab bar draws it the same way) -->
+  <svg class="co-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="co-fig" viewBox="0 0 16 20"><circle cx="8" cy="5" r="3.7"/><path d="M1.2 19.6v-2.4a6.8 6.8 0 0 1 13.6 0v2.4z"/></symbol>
+    <symbol id="co-sheet" viewBox="0 0 16 20"><rect x="1.5" y="1" width="13" height="18" rx="2"/><path d="M4.5 5.5h4M4.5 9h7M4.5 12h7M4.5 15h5"/></symbol>
+    <symbol id="co-rok" viewBox="0 0 1714.9 396"><defs><linearGradient id="co-rok-g" gradientUnits="userSpaceOnUse" x1="67.4071" y1="32.8513" x2="275.36" y2="393.0351" gradientTransform="matrix(1 0 0 -1 0 396)"> <stop offset="0.28" stop-color="#cd163f"/> <stop offset="0.9" stop-color="#f58025"/> </linearGradient></defs><path fill="#fff" d="M918.5,249.6c-38.5,0-61.5,20.2-61.5,54.1c0,33.7,23,53.9,61.5,53.9c38.6,0,61.7-20.1,61.7-53.9 C980.2,269.8,957.1,249.6,918.5,249.6L918.5,249.6z M918.5,327.6c-11.3,0-18.9-9.7-18.9-24.2c0-14.6,7.6-24.3,18.9-24.3 c11.5,0,18.9,9.6,18.9,24.3C937.4,318.4,930.2,327.6,918.5,327.6L918.5,327.6z M1404.4,340.1c0,8.3,6.6,15,14.8,15h28.8V252.2 h-43.6V340.1L1404.4,340.1z M1404.4,218.4h43.6v21.3h-43.6V218.4z M1526.9,249.6c-38.5,0-61.5,20.2-61.5,54.1 c0,33.7,23,53.9,61.5,53.9c38.6,0,61.7-20.1,61.7-53.9C1588.6,269.8,1565.5,249.6,1526.9,249.6L1526.9,249.6z M1526.9,327.6 c-11.3,0-18.9-9.7-18.9-24.2c0-14.6,7.6-24.3,18.9-24.3c11.5,0,18.9,9.6,18.9,24.3C1545.9,318.4,1538.6,327.6,1526.9,327.6 L1526.9,327.6z M711.3,86.3c-38.5,0-61.5,20.2-61.5,54.1c0,33.7,23,53.9,61.5,53.9c38.6,0,61.7-20.1,61.7-53.9 C773,106.5,750,86.3,711.3,86.3L711.3,86.3z M711.3,164.4c-11.3,0-18.9-9.7-18.9-24.2c0-14.6,7.6-24.3,18.9-24.3 c11.5,0,18.9,9.6,18.9,24.3C730.3,155.1,723,164.4,711.3,164.4z M1320.7,165.5c-4.7,0.1-24.2,1.1-41.4,1.1 c-17.7,0-23.9-1.8-27.4-13.2h69.8c1.8,0,3.3-1.5,3.3-3.3v-8c0-35.4-18.8-55.3-54.8-55.8c-40.2-0.5-59,20.6-59,52.4 c0,34.9,18.4,55.8,62.3,55.8c31.4,0,45.6-12.8,48.4-27.5C1321.9,166.4,1321.3,165.5,1320.7,165.5L1320.7,165.5z M1270.4,110.2 c11.6,0,16.8,9.5,16.8,21.3h-35.8C1251.4,119.6,1255.4,110.2,1270.4,110.2L1270.4,110.2z M1383.6,55.2h-28.4 c-8.2,0-14.8,6.7-14.8,15v121.6h43.2V55.2L1383.6,55.2z M834.9,193.5c17,1.6,36.1-1.9,43.4-3.4c1.8-0.4,3-1.9,3-3.8v-25.1 c0,0-8,0.9-27,0.9c-16.4,0-26.7-8.5-26.7-22.2c0-13.8,9.6-22.3,25.1-22.3c17.9,0,28.5,2.2,28.5,2.2V94.4c0-1.8-1.2-3.4-3-3.8 c-7.2-1.6-26.1-5.2-41-4.3c-32,1.9-51.9,20.6-51.9,53.8C785.3,171.6,804.1,190.7,834.9,193.5L834.9,193.5z M1264.8,251.8v13.3 c-6.2-9.5-15.7-15.8-29.9-15.8c-32.6,0-51,20.2-51,53.9v0.4c0,33.7,18.4,53.9,51,53.9c14.3,0,23.7-6.3,29.9-15.8v2.3 c0,6.1,4.9,11.1,10.9,11.1h30.2V251.8H1264.8L1264.8,251.8z M1245.8,327.6c-11.3,0-18.9-9.7-18.9-24.2c0-14.4,7.6-24.2,18.9-24.2 c11.7,0,18.9,9.3,18.9,24.2C1264.8,318.3,1257.5,327.6,1245.8,327.6z M1164.6,88.9l-12.2,67.3l-13.6-67.3h-49.1l-13.6,67.3 l-12.2-67.3h-40.9l0,0l-42.6-0.3c-6.4,0-12.6,3.9-16,10.1l-24.2,35.2V54.8h-26.4c-8.2,0-14.8,6.7-14.8,15v121.6h41.2v-51.2 l28.2,41.1c3.4,6.2,9.6,10.1,16,10.1l42.7,0.3l-41.7-55l37.6-47.8l24.6,102.8h46c5.1,0,9.4-3.7,10.3-8.9l8.8-61h3.4l8.8,61 c0.9,5.1,5.2,8.9,10.3,8.9h46l24.6-102.9L1164.6,88.9L1164.6,88.9z M721.6,296.7c0,17.6-5.6,26.6-16.8,26.6c-6.9,0-14-2.3-14-19.3 v-51.8h-41.2v58.7c0,29.6,14.8,45.8,41.6,45.8c13.5,0,25.1-4.8,33.6-13.6v0.8c0,6.1,4.9,11.1,10.9,11.1h27.1V252.2h-41.2 L721.6,296.7L721.6,296.7z M1132.1,249.8c-14.3,0-26.7,6.1-35.3,17.4c-7.1-11.2-18.8-17.4-33.7-17.4c-12.5,0-23.7,4.8-32,13.5 v-11.1h-37.6v102.9h40.8v-49.6c0-13.3,6-21.9,15.4-21.9c6.7,0,12.8,2.3,12.8,18.7v52.8h41v-49.6c0-13.5,5.8-21.9,15.2-21.9 c6.7,0,12.8,2.3,12.8,18.7v52.8h40.8v-59.7C1172.3,266,1158,249.8,1132.1,249.8z M1673.5,249.6c-13.5,0-25.1,4.8-33.6,13.7v-11.1 h-38v102.9h41.2v-49.6c0-13.6,6.6-22.5,16.8-22.5c6.9,0,14,2.3,14,19.3v52.8h41v-59.7C1714.9,265.8,1700.2,249.6,1673.5,249.6 L1673.5,249.6z M1364.5,218.4h-41.2v121.6c0,8.3,6.6,15,14.8,15h26.4v-72.6h24.9v-30.3h-24.9V218.4L1364.5,218.4z M1447.5,55.2 h-28.4c-8.2,0-14.8,6.7-14.8,15v121.6h43.2V55.2L1447.5,55.2z M550.8,218.4c-4.4,0-8.4,2.7-10,6.8l-51.9,129.9H532l9.6-25.8h49.6 l5.3,14.9v0c2.9,6.5,9.3,10.8,16.2,10.8h33.8l-54.6-136.7L550.8,218.4L550.8,218.4z M552.7,298.8l14.2-38.6l13.6,38.6H552.7z M825,218.5h-43.7v121.6c0,8.3,6.6,15,14.8,15H825v-72.6h24.9v-30.3H825V218.5L825,218.5z M629.9,139.2 c-4.4-5.6-10.3-9.7-19.2-11.3v-0.4c19.1-2.3,30.5-15.3,30.5-36.3c0-26.3-18.8-36.5-49.3-36.5h-73.8v136.9h43.6v-49.8h12 c6,0,12.1,1,13.8,7.1l12.3,35.8c0.7,4,4.1,6.9,8,6.9h40.3l-15.1-45.7C632.5,143.4,631.4,141.2,629.9,139.2L629.9,139.2z M579.6,113.2h-17.2V84.2h17.9c8.9,0,17.4,1.8,17.4,14.1C597.6,112,588.7,113.2,579.6,113.2L579.6,113.2z"/><path fill="url(#co-rok-g)" d="M112.7,122.7L271.2,5.3c2.3-1.7,1.1-5.3-1.7-5.3H139.5C124.5,0,110,6,99.4,16.6L16.6,99.3 C6,110,0,124.4,0,139.5v117c0,15.1,6,29.5,16.6,40.2l82.7,82.7C110,390,124.5,396,139.5,396H252c3.1,0,4.1-4.2,1.2-5.6L29.7,285 c-9.3-4.4-15.3-13.8-15.3-24.1v-56.1c0-5.9,2.8-11.4,7.5-14.9l32.2-23.9v-43.4H112.7z"/><path fill="#cd163f" d="M266.8,167.9l-15.3,41.6h29.9L266.8,167.9z M138.2,169.6c0-13.3-9.1-15.2-18.7-15.2h-19.3v31.4h18.6 C128.6,185.7,138.2,184.4,138.2,169.6L138.2,169.6z"/><path fill="#cd163f" d="M381.6,101.6l-77-77c-4.3-4.3-11.1-4.9-16.2-1.4l-148.2,99.8c28.1,1.8,45.1,13.1,45.1,39.1 c0,22.6-12.2,36.7-32.9,39.2v0.4c9.6,1.8,16,6.2,20.7,12.2c1.7,2.1,2.8,4.6,3.4,7.1l11.7,35.5l50.4-126.2c1.8-4.4,6.1-7.3,10.8-7.3 h44.3l58.9,147.4h-36.4c-7.4,0-14.3-4.7-17.4-11.7v0l-5.7-16.1h-53.5l-10.4,27.8h-79.9c-4.3,0-7.9-3.1-8.6-7.5l-13.3-38.6 c-1.8-6.6-8.4-7.7-14.9-7.7H99.6v53.7H54.1v-89.4l-27.2,18.3c-2.5,1.7-3.9,4.5-3.9,7.5v56.9c0,3.7,2.2,7,5.5,8.4L285,379.4 c4.8,2.1,10.3,1,14-2.6l82.6-82.3c9.3-9.2,14.5-21.8,14.5-34.9V136.4C396.1,123.3,390.9,110.8,381.6,101.6L381.6,101.6z"/></symbol>
+  </svg>
   <nav class="nav">
     <div class="nav__inner">
       <a href="./" class="nav__brand">
@@ -47,7 +54,7 @@
       </ul>
       <div class="nav__cta">
         <a href="https://dashboard.all-ai-network.org/sign-in" class="nav__cta-link" rel="noopener" title="Already have an account?">Sign in</a>
-        <a href="./impact.html" class="nav__cta-btn">Find a Chapter &rarr;</a>
+        <a href="./students.html#find" class="nav__cta-btn">Find a Chapter &rarr;</a>
       </div>
     </div>
   </nav>
@@ -70,7 +77,7 @@
         <span class="co-hero__l2" data-co-neon><span class="co-w" style="--i:7">before</span> <span class="co-w" style="--i:8">you</span> <span class="co-w" style="--i:9">hire</span> <span class="co-w" style="--i:10">them.</span></span>
       </h1>
       <div class="co-acts">
-        <a class="co-go" href="https://sponsors.all-ai-network.org/labs" rel="noopener"><span class="co-go__t">Sponsor a Lab</span><span class="co-go__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="co-go" href="https://sponsors.all-ai-network.org/" rel="noopener"><span class="co-go__t">Sponsor a Lab</span><span class="co-go__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
         <button type="button" class="co-film" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor" aria-label="What's a Lab? Watch the film of the fall 2026 Physical AI Lab, 2 minutes 16 seconds">
           <span class="co-film__thumb" aria-hidden="true"><img src="./public/film/physical-ai-lab.jpg" alt="" width="1280" height="720" /><span class="co-play"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg></span></span>
           <span class="co-film__txt" aria-hidden="true"><b>What&rsquo;s a Lab?</b><i>Film &middot; 2:16</i></span>
@@ -80,16 +87,18 @@
   </header>
 
   <!-- ═══════════ THREE WAYS TO MEET A HIRE: résumés, career fairs, Innovation Labs, side by side with what each
-       costs (sources in the quiet line under the first two). The rows line up across the cards (subgrid). The
-       Labs card runs a row lower than the other two and opens straight into the "How a Lab runs" panel below:
-       on wide screens the panel starts the width of the card and widens to the page as it scrolls up
-       (ts/aud-companies.ts mountPanel). ═══════════ -->
+       really costs (Ben, Dec 13: the old figures were far too low; every figure is sourced behind the Sources
+       toggle). Each card says what the money buys in the same row: one hire, one fair, or 5 to 10 hires (a row
+       of figures), and the Lab's cost per hire is our own arithmetic, labelled so. The rows line up across the
+       cards (subgrid). The Labs card runs a row lower than the other two and opens straight into the "How a Lab
+       runs" panel below: on wide screens the panel starts the width of the card and widens to the page as it
+       scrolls up (ts/aud-companies.ts mountPanel). ═══════════ -->
   <section class="co-sec co-cmp" id="compare" aria-labelledby="co-cmp-h">
     <div class="co-in">
-      <div class="co-head rv">
+      <div class="co-head co-head--cmp rv">
         <p class="co-eyebrow">Hiring right now</p>
-        <h2 class="co-h2" id="co-cmp-h">Three ways to meet your next hire.</h2>
-        <p class="co-lede">What each one costs you, and what it shows you about a student.</p>
+        <h2 class="co-h2" id="co-cmp-h"><span class="co-cmp__l1">ALL AI Network is how you hire</span> <span class="co-cmp__l2 co-neon">the best new AI talent.</span></h2>
+        <p class="co-lede">Three ways to meet your next hire, what each one really costs, and what it shows you about a student.</p>
       </div>
 
       <div class="co-cmp__grid">
@@ -110,18 +119,20 @@
             <p class="co-col__k">Post a job, sort the pile</p>
           </div>
           <div class="co-col__cost">
-            <p class="co-col__big">$5,475<sup class="co-fn"><a href="#co-src" aria-label="Source 1">1</a></sup></p>
-            <p class="co-col__per">average cost per hire</p>
-            <ul class="co-col__fees">
-              <li><span>Handshake Pro</span><b>$4,500 a year<sup class="co-fn"><a href="#co-src" aria-label="Source 2">2</a></sup></b></li>
-              <li><span>Applicant tracking</span><b>$3,588 a year<sup class="co-fn"><a href="#co-src" aria-label="Source 3">3</a></sup></b></li>
-            </ul>
+            <p class="co-col__big">$5.5K&ndash;$22K<sup class="co-fn"><a href="#co-src" aria-label="Source 1">1</a></sup></p>
           </div>
+          <p class="co-for"><span class="co-for__ic" aria-hidden="true"><svg class="co-fig" viewBox="0 0 16 20" focusable="false"><use href="#co-fig"/></svg></span><span class="co-for__t">for <b>one hire</b></span></p>
+          <ul class="co-col__fees">
+            <li><span>A recruiter&rsquo;s fee</span><b>$16K&ndash;$20K<sup class="co-fn"><a href="#co-src" aria-label="Source 2">2</a></sup></b></li>
+            <li><span>Your engineers&rsquo; interviews</span><b>$1,717<sup class="co-fn"><a href="#co-src" aria-label="Source 3">3</a></sup></b></li>
+            <li><span>Handshake Pro</span><b>$4,500 a year<sup class="co-fn"><a href="#co-src" aria-label="Source 4">4</a></sup></b></li>
+            <li><span>Applicant tracking</span><b>$3,588 a year<sup class="co-fn"><a href="#co-src" aria-label="Source 4">4</a></sup></b></li>
+          </ul>
           <p class="co-col__see"><span class="co-col__lbl">You see</span>A page they wrote about themselves</p>
           <ul class="co-col__pts co-col__pts--no">
-            <li>194 applications for every hire<sup class="co-fn"><a href="#co-src" aria-label="Source 4">4</a></sup></li>
-            <li>About 11,000 sent on LinkedIn every minute<sup class="co-fn"><a href="#co-src" aria-label="Source 5">5</a></sup></li>
+            <li>194 applications for every hire<sup class="co-fn"><a href="#co-src" aria-label="Source 5">5</a></sup></li>
             <li>AI tools write many of them<sup class="co-fn"><a href="#co-src" aria-label="Source 6">6</a></sup></li>
+            <li>A median 75 days to fill a technical job<sup class="co-fn"><a href="#co-src" aria-label="Source 7">7</a></sup></li>
           </ul>
         </article>
 
@@ -148,14 +159,15 @@
             <p class="co-col__k">Rent a booth, meet a line</p>
           </div>
           <div class="co-col__cost">
-            <p class="co-col__big">$2,300&ndash;$3,200<sup class="co-fn"><a href="#co-src" aria-label="Source 7">7</a></sup></p>
-            <p class="co-col__per">for one engineering fair</p>
-            <ul class="co-col__fees">
-              <li><span>Booth</span><b>$700&ndash;$1,250<sup class="co-fn"><a href="#co-src" aria-label="Source 8">8</a></sup></b></li>
-              <li><span>Two engineers for the day</span><b>$1,474<sup class="co-fn"><a href="#co-src" aria-label="Source 9">9</a></sup></b></li>
-              <li><span>Travel</span><b>$145&ndash;$507<sup class="co-fn"><a href="#co-src" aria-label="Source 10">10</a></sup></b></li>
-            </ul>
+            <p class="co-col__big">$3.6K&ndash;$17K<sup class="co-fn"><a href="#co-src" aria-label="Source 8">8</a></sup></p>
           </div>
+          <p class="co-for"><span class="co-for__ic" aria-hidden="true"><svg class="co-fig co-fig--sheet" viewBox="0 0 16 20" focusable="false"><use href="#co-sheet"/></svg><svg class="co-fig co-fig--sheet" viewBox="0 0 16 20" focusable="false"><use href="#co-sheet"/></svg><svg class="co-fig co-fig--sheet" viewBox="0 0 16 20" focusable="false"><use href="#co-sheet"/></svg></span><span class="co-for__t">for <b>one fair</b>, before any hire</span></p>
+          <ul class="co-col__fees">
+            <li><span>Booth</span><b>$2,000&ndash;$10,000<sup class="co-fn"><a href="#co-src" aria-label="Source 9">9</a></sup></b></li>
+            <li><span>Your engineers&rsquo; time</span><b>$1,474&ndash;$4,421<sup class="co-fn"><a href="#co-src" aria-label="Source 10">10</a></sup></b></li>
+            <li><span>Travel</span><b>$145&ndash;$2,421<sup class="co-fn"><a href="#co-src" aria-label="Source 11">11</a></sup></b></li>
+            <li><span>Interviews, per hire</span><b>$1,717<sup class="co-fn"><a href="#co-src" aria-label="Source 3">3</a></sup></b></li>
+          </ul>
           <p class="co-col__see"><span class="co-col__lbl">You see</span>A few minutes at your table</p>
           <ul class="co-col__pts co-col__pts--no">
             <li>Every company in the room meets the same students</li>
@@ -164,7 +176,20 @@
           </ul>
         </article>
 
-        <details class="co-src co-cmp__src" id="co-src"><summary class="co-cmp__srck">Sources</summary><div class="co-cmp__srcbody"> <span>1 SHRM, <a href="https://www.shrm.org/about/press-room/shrm-releases-2025-benchmarking-reports--how-does-your-organizat" target="_blank" rel="noopener">2025 benchmarking</a>, non-executive roles</span> <span>2 <a href="https://joinhandshake.com/employers/pricing/" target="_blank" rel="noopener">Handshake employer pricing</a></span> <span>3 <a href="https://www.workable.com/pricing" target="_blank" rel="noopener">Workable Standard</a>, billed yearly</span> <span>4 Greenhouse, <a href="https://www.greenhouse.com/recruiting-benchmarks" target="_blank" rel="noopener">recruiting benchmarks</a>, 2026</span> <span>5 LinkedIn to The New York Times, 2025, via <a href="https://www.eweek.com/news/ai-job-applications-linkedin/" target="_blank" rel="noopener">eWeek</a></span> <span>6 Harvard Business Review, <a href="https://hbr.org/2026/06/ai-has-broken-hiring-heres-how-to-fix-it" target="_blank" rel="noopener">&ldquo;AI Has Broken Hiring&rdquo;</a>, 2026</span> <span>7 Booth + engineers + travel, $700 + $1,474 + $145 = $2,319 to $1,250 + $1,474 + $507 = $3,231, rounded</span> <span>8 Employer fees at <a href="https://www.csulb.edu/career-development-center/employers/event/engineering-technology-career-fair-2026" target="_blank" rel="noopener">Cal State Long Beach</a>, <a href="https://engineering.missouri.edu/student-services/career-services/career-fair-employers/" target="_blank" rel="noopener">Missouri</a> and <a href="https://career.engr.psu.edu/ecw/employers/index.aspx" target="_blank" rel="noopener">Penn State</a></span> <span>9 2 engineers &times; 10 hours (the fair and the drive) &times; $73.69 = $1,474, the BLS <a href="https://www.bls.gov/news.release/archives/ecec_09092026.htm" target="_blank" rel="noopener">employer cost</a> per hour worked for a private-industry professional, June 2026</span> <span>10 200 miles round trip &times; 72.5&cent; (<a href="https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents" target="_blank" rel="noopener">IRS 2026 rate</a>) = $145, and out of town a night for two at <a href="https://www.gsa.gov/policy-regulations/regulations/federal-travel-regulation/ftr-and-related-files/gsa-per-diem-bulletin-ftr-2701" target="_blank" rel="noopener">GSA rates</a>, 2 &times; ($113 room + $68 meals) = $362, so $145 to $507</span></div></details>
+        <details class="co-src co-cmp__src" id="co-src"><summary class="co-cmp__srck">Sources</summary><div class="co-cmp__srcbody">
+          <span>1 Low end: $5,475, the average cost per hire for non-executive roles, SHRM <a href="https://www.shrm.org/about/press-room/shrm-releases-2025-benchmarking-reports--how-does-your-organizat" target="_blank" rel="noopener">2025 benchmarking</a>. High end: a recruiter&rsquo;s fee (2) and your engineers&rsquo; interviews (3), $20,384 + $1,717 = $22,101</span>
+          <span>2 20% is the most common direct-hire fee and direct-hire firms charge 20 to 25% (<a href="https://www.staffingindustry.com/editorial/cws-30-contingent-workforce-strategies/benchmarks-how-much-do-staffing-firms-typically" target="_blank" rel="noopener">Staffing Industry Analysts</a>), of $81,535, the average projected starting salary for computer science graduates (<a href="https://naceweb.org/job-market/compensation/class-of-2026-salary-projections-are-promising" target="_blank" rel="noopener">NACE</a>, 2026) = $16,307 to $20,384</span>
+          <span>3 23.3 hours of interviews per technical hire (Ashby data, Q1 2026, via <a href="https://www.itbrew.com/stories/tech-roles-are-notorious-for-lengthy-hire-times-can-we-change-that" target="_blank" rel="noopener">IT Brew</a>) &times; $73.69 (10) = $1,717</span>
+          <span>4 <a href="https://joinhandshake.com/employers/pricing/" target="_blank" rel="noopener">Handshake Pro</a>, billed yearly; applicant tracking, <a href="https://www.workable.com/pricing" target="_blank" rel="noopener">Workable Standard</a>, billed yearly</span>
+          <span>5 Greenhouse, <a href="https://www.greenhouse.com/recruiting-benchmarks" target="_blank" rel="noopener">recruiting benchmarks</a>, 2026</span>
+          <span>6 Harvard Business Review, <a href="https://hbr.org/2026/06/ai-has-broken-hiring-heres-how-to-fix-it" target="_blank" rel="noopener">&ldquo;AI Has Broken Hiring&rdquo;</a>, 2026</span>
+          <span>7 Ashby, <a href="https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends" target="_blank" rel="noopener">recruiting operations benchmarks</a>, 2026, job opened to first hire</span>
+          <span>8 A campus fair you drive to, $2,000 + $1,474 + $145 = $3,619; a national fair you fly to, $10,000 + $4,421 + $2,421 = $16,842; before printing or giveaways</span>
+          <span>9 $2,000 a booth at <a href="https://cockrell.utexas.edu/student-life/career-services/career-fairs/engineering-expo-information-for-employers/" target="_blank" rel="noopener">UT Austin&rsquo;s Engineering Expo</a> and at <a href="https://capd.mit.edu/fcf-inperson-sponsorship/" target="_blank" rel="noopener">MIT&rsquo;s Fall Career Fair</a> (its smallest company booth; $6,000 and $10,000 for bigger ones); $10,000 for the smallest company booth at the <a href="https://shpe.org/wp-content/uploads/2026/01/NC26-First-Look-Pricing-and-CF-1.pdf" target="_blank" rel="noopener">SHPE National Convention</a>, 2026</span>
+          <span>10 Campus: 2 engineers &times; 10 hours (the fair and the drive). National: 3 engineers &times; 2 days of 10 hours. Each hour $73.69, the BLS <a href="https://www.bls.gov/news.release/archives/ecec_09092026.htm" target="_blank" rel="noopener">employer cost</a> per hour worked for a private-industry professional, June 2026</span>
+          <span>11 Campus: 200 miles &times; 72.5&cent; (<a href="https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents" target="_blank" rel="noopener">IRS 2026 rate</a>) = $145. National: 3 &times; ($445 average domestic fare, <a href="https://www.bts.gov/airfares" target="_blank" rel="noopener">BTS</a>, Q2 2026, + 2 nights at <a href="https://www.gsa.gov/policy-regulations/regulations/federal-travel-regulation/ftr-and-related-files/gsa-per-diem-bulletin-ftr-2701" target="_blank" rel="noopener">GSA rates</a>, 2 &times; ($113 room + $68 meals)) = $2,421</span>
+          <span>12 Innovation Labs cost a company about $10,000 on average: the prize pool, food and space, and our team running the Lab with the chapter. Per hire is our arithmetic, $10,000 &divide; 5 to 10 hires</span>
+        </div></details>
 
         <article class="co-col co-col--lab rv" aria-labelledby="co-col-lab">
           <div class="co-col__art co-col__art--lab" aria-hidden="true">
@@ -174,18 +199,24 @@
             <h3 class="co-col__t" id="co-col-lab">Innovation Labs</h3>
             <p class="co-col__k">Bring a problem, watch the work</p>
           </div>
+          <!-- the 5 to 10 hires as ten figures: five lit in the neon, five more outlined (up to ten); they come
+               on one by one the first time the card shows (ts mountFor) -->
           <div class="co-col__cost">
-            <p class="co-col__big"><span class="co-neon">$5,000</span></p>
-            <p class="co-col__per">for one Lab</p>
-            <ul class="co-col__fees">
-              <li><span>Where it goes</span><b>Prizes and food</b></li>
+            <p class="co-col__big"><span class="co-neon">$10K</span><span class="co-col__avg">on average<sup class="co-fn"><a href="#co-src" aria-label="Source 12">12</a></sup></span></p>
+          </div>
+          <p class="co-for co-for--lab" data-co-for><span class="co-for__ic" aria-hidden="true"><svg class="co-fig" viewBox="0 0 16 20" focusable="false" style="--n:0"><use href="#co-fig"/></svg><svg class="co-fig" viewBox="0 0 16 20" focusable="false" style="--n:1"><use href="#co-fig"/></svg><svg class="co-fig" viewBox="0 0 16 20" focusable="false" style="--n:2"><use href="#co-fig"/></svg><svg class="co-fig" viewBox="0 0 16 20" focusable="false" style="--n:3"><use href="#co-fig"/></svg><svg class="co-fig" viewBox="0 0 16 20" focusable="false" style="--n:4"><use href="#co-fig"/></svg><svg class="co-fig co-fig--maybe" viewBox="0 0 16 20" focusable="false" style="--n:5"><use href="#co-fig"/></svg><svg class="co-fig co-fig--maybe" viewBox="0 0 16 20" focusable="false" style="--n:6"><use href="#co-fig"/></svg><svg class="co-fig co-fig--maybe" viewBox="0 0 16 20" focusable="false" style="--n:7"><use href="#co-fig"/></svg><svg class="co-fig co-fig--maybe" viewBox="0 0 16 20" focusable="false" style="--n:8"><use href="#co-fig"/></svg><svg class="co-fig co-fig--maybe" viewBox="0 0 16 20" focusable="false" style="--n:9"><use href="#co-fig"/></svg></span><span class="co-for__t">for <b>5 to 10 hires</b></span></p>
+          <div class="co-col__fees">
+            <p class="co-per"><span class="co-per__v">&asymp; $1,000&ndash;$2,000</span><span class="co-per__u">per hire</span><span class="co-per__k">Our arithmetic: $10K &divide; 5 to 10 hires</span></p>
+            <ul>
+              <li><span>It covers</span><b>Prizes, food, space</b></li>
+              <li><span>Who runs it</span><b>Our team + the chapter</b></li>
               <li><span>Your team&rsquo;s time</span><b>Kickoff, email, judging</b></li>
             </ul>
           </div>
           <p class="co-col__see"><span class="co-col__lbl">You see</span>Weeks of their work on your problem</p>
           <ul class="co-col__pts co-col__pts--yes">
-            <li>Sponsors usually hire 5 to 10 students</li>
             <li>400+ students signed up for the fall 2026 Lab</li>
+            <li>42 teams submitted final projects</li>
             <li>Students build on a problem from your industry</li>
           </ul>
           <a class="co-col__more" href="#how"><span>See how a Lab runs</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
@@ -221,6 +252,73 @@
                   <video data-co-vid muted loop playsinline preload="none" poster="./public/clips/sponsor-talk.jpg" aria-hidden="true"><source src="./public/clips/sponsor-talk.mp4" type="video/mp4" /></video>
                   <figcaption>Brady walks the room through its problem at kickoff</figcaption>
                 </figure>
+                <!-- three real problem statements from past events (Ben: show some examples), each with a small
+                     drawing of the problem in the comparison's line style; they deal in one after another the first
+                     time the row shows (ts mountRun, .is-in) -->
+                <div class="co-probs" data-co-probs>
+                  <p class="co-probs__h">Example problem statements</p>
+                  <ul class="co-probs__row">
+                    <li class="co-prob" style="--d:0ms">
+                      <div class="co-prob__art" aria-hidden="true">
+                        <!-- one photo of one container: the camera's frame, the liquid, and the volume it has to find -->
+                        <svg viewBox="0 0 200 92" focusable="false">
+                          <path class="co-prob__frame" d="M62 14h-8v8M138 14h8v8M62 84h-8v-8M138 84h8v-8"/>
+                          <path d="M86 18h28v8H86z"/>
+                          <path d="M82 26h36v48a6 6 0 0 1-6 6H88a6 6 0 0 1-6-6z"/>
+                          <path class="co-prob__liq" d="M83.2 50h33.6v24a4.8 4.8 0 0 1-4.8 4.8H88a4.8 4.8 0 0 1-4.8-4.8z"/>
+                          <path class="co-prob__lvl" d="M122 50h22"/>
+                          <text class="co-prob__tag" x="148" y="53.5">? mL</text>
+                          <path class="co-prob__scan" d="M58 20h84"/>
+                        </svg>
+                      </div>
+                      <p class="co-prob__k"><b>Brady Corporation</b><span>Innovation Lab &middot; 2024</span></p>
+                      <h4 class="co-prob__t">Getting Creative with Liquids</h4>
+                      <p class="co-prob__d">From a single photo, predict how much liquid is in a container, plus its color and the container&rsquo;s size, so lab customers can turn images into data.</p>
+                    </li>
+                    <li class="co-prob" style="--d:120ms">
+                      <div class="co-prob__art" aria-hidden="true">
+                        <!-- the factory testbed: vials on a line, one crooked cap caught in a box, a robot arm at the end -->
+                        <svg viewBox="0 0 200 92" focusable="false">
+                          <path d="M18 72h126"/>
+                          <circle cx="28" cy="77" r="4"/><circle cx="58" cy="77" r="4"/><circle cx="88" cy="77" r="4"/><circle cx="118" cy="77" r="4"/>
+                          <g class="co-prob__belt">
+                            <path d="M32 44h14v28H32z"/><path d="M31 38h16v6H31z"/>
+                            <path d="M66 44h14v28H66z"/><path class="co-prob__bad" d="M64.6 39.6l15.8-3.2 1.2 6-15.8 3.2z"/>
+                            <path d="M100 44h14v28h-14z"/><path d="M99 38h16v6H99z"/>
+                          </g>
+                          <path class="co-prob__box" d="M58 30h30v46H58z"/>
+                          <path d="M164 84h22M175 84V66"/>
+                          <g class="co-prob__arm"><path d="M175 66l-18-22"/><path d="M157 44l-16 12"/><path d="M141 56l-4 6M141 56l5 5"/><circle cx="175" cy="66" r="3.4"/><circle cx="157" cy="44" r="3"/></g>
+                        </svg>
+                      </div>
+                      <p class="co-prob__k"><b>Rockwell Automation + NVIDIA</b><span>Physical AI Lab &middot; Fall 2026</span></p>
+                      <h4 class="co-prob__t">Three challenges on a real factory testbed</h4>
+                      <ul class="co-prob__list">
+                        <li>Find missing or crooked caps and damaged vials at final inspection</li>
+                        <li>Catch fill and color problems from fluid carryover at a mixing station</li>
+                        <li>Make a robot arm grasp and sort more reliably, using a digital twin</li>
+                      </ul>
+                    </li>
+                    <li class="co-prob" style="--d:240ms">
+                      <div class="co-prob__art" aria-hidden="true">
+                        <!-- many groups, one shared picture: lines draw from each one into the middle -->
+                        <svg viewBox="0 0 200 92" focusable="false">
+                          <g class="co-prob__links">
+                            <path style="--i:0" d="M100 46L46 20"/><path style="--i:1" d="M100 46L38 62"/><path style="--i:2" d="M100 46L78 82"/>
+                            <path style="--i:3" d="M100 46L150 16"/><path style="--i:4" d="M100 46L164 54"/><path style="--i:5" d="M100 46L128 84"/>
+                          </g>
+                          <circle cx="46" cy="20" r="6"/><circle cx="38" cy="62" r="6"/><circle cx="78" cy="82" r="5"/>
+                          <circle cx="150" cy="16" r="5"/><circle cx="164" cy="54" r="6"/><circle cx="128" cy="84" r="5"/>
+                          <circle class="co-prob__hub" cx="100" cy="46" r="11"/>
+                          <path class="co-prob__hubm" d="M95 46.5l3.5 3.5 7-7.5"/>
+                        </svg>
+                      </div>
+                      <p class="co-prob__k"><b>ComForce MKE</b><span>Hacksgiving 2026 &middot; nonprofit hackathon</span></p>
+                      <h4 class="co-prob__t">Coordinating violence prevention in Milwaukee</h4>
+                      <p class="co-prob__d">Help the city&rsquo;s violence prevention and crisis-response groups share information, coordinate referrals and measure their impact, using only de&#8209;identified or synthetic data.</p>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </li>
             <li class="co-st">
@@ -233,10 +331,25 @@
               <div class="co-st__body">
                 <p class="co-st__d">Watch as students progress, seeing their commits, answering questions when they have them, and getting to know these innovators.</p>
                 <p class="co-give"><span class="co-give__k">You give</span><span class="co-give__v">Answer Questions Over Email</span></p>
-                <figure class="co-st__media">
-                  <video data-co-vid muted loop playsinline preload="none" poster="./public/clips/lab-build.jpg" aria-hidden="true"><source src="./public/clips/lab-build.mp4" type="video/mp4" /></video>
-                  <figcaption>Teams at work in the fall 2026 Physical AI Lab</figcaption>
-                </figure>
+                <!-- the loop is cut from the Lab's film, so the frame is the film's button: the play key in the middle
+                     opens it with sound (film-loop.ts). Under it, the Lab's three sponsors in their own colours, the
+                     way home's Lab bar shows them -->
+                <button type="button" class="co-st__media co-st__film" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor" aria-label="Play the film of the fall 2026 Physical AI Lab, 2 minutes 16 seconds, with sound">
+                  <span class="co-st__frame">
+                    <video data-co-vid muted loop playsinline preload="none" poster="./public/clips/lab-build.jpg" aria-hidden="true"><source src="./public/clips/lab-build.mp4" type="video/mp4" /></video>
+                    <span class="co-st__shade" aria-hidden="true"></span>
+                    <span class="co-st__play" aria-hidden="true"><span class="co-st__ring"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="co-st__pl">Watch the Lab <b>2:16</b></span></span>
+                  </span>
+                  <span class="co-st__cap" aria-hidden="true">Teams at work in the fall 2026 Physical AI Lab</span>
+                </button>
+                <div class="co-lablogos" data-co-lablogos>
+                  <p class="co-lablogos__k">Sponsors of our most recent Lab</p>
+                  <div class="co-lablogos__row">
+                    <span style="--d:0ms"><svg class="co-lablogos__rok" viewBox="0 0 1714.9 396" role="img" aria-label="Rockwell Automation" focusable="false"><use href="#co-rok"/></svg></span>
+                    <span style="--d:110ms"><img src="./public/logos/hired/nvidia.svg" alt="NVIDIA" width="139" height="26" loading="lazy" /></span>
+                    <span style="--d:220ms"><img class="co-lablogos__mono" src="./public/logos/hired/openai-lockup.svg" alt="OpenAI" width="1180" height="320" loading="lazy" /></span>
+                  </div>
+                </div>
               </div>
             </li>
             <li class="co-st">
@@ -303,10 +416,10 @@
           <span class="co-reel__cap" aria-hidden="true"><small>Fall 2026 Innovation Lab &middot; 2:16</small><b>Physical AI for the Factory Floor</b></span>
         </button>
         <div class="co-reel__bar">
-          <div class="co-reel__logos"><span class="co-reel__by">Sponsored by</span><img src="./public/logos/hired/rockwell-automation.svg" alt="Rockwell Automation" width="113" height="26" loading="lazy" /><img src="./public/logos/hired/nvidia.svg" alt="NVIDIA" width="139" height="26" loading="lazy" /><img class="co-reel__mono" src="./public/logos/hired/openai-lockup.svg" alt="OpenAI" width="1180" height="320" loading="lazy" /></div>
+          <div class="co-reel__logos"><span class="co-reel__by">Sponsored by</span><svg class="co-reel__rok" viewBox="0 0 1714.9 396" role="img" aria-label="Rockwell Automation" focusable="false"><use href="#co-rok"/></svg><img src="./public/logos/hired/nvidia.svg" alt="NVIDIA" width="139" height="26" loading="lazy" /><img class="co-reel__mono" src="./public/logos/hired/openai-lockup.svg" alt="OpenAI" width="1180" height="320" loading="lazy" /></div>
           <dl class="co-reel__nums">
             <div><dt>Signed up</dt><dd data-count="400">400+</dd></div>
-            <div><dt>Teams finished</dt><dd data-count="42">42</dd></div>
+            <div><dt>Final projects</dt><dd data-count="42">42</dd></div>
             <div><dt>Prize pool</dt><dd>$28K</dd></div>
           </dl>
         </div>
@@ -329,7 +442,7 @@
           <div class="co-juno__body">
             <img class="co-juno__logo" src="./public/logos/hired/juno.svg" alt="Juno" width="95" height="24" loading="lazy" />
             <p class="co-juno__hero"><b data-count="7">7</b><span>students hired from one Lab</span></p>
-            <p class="co-juno__sub">$5,000 Innovation Lab &middot; sponsored while pre&#8209;revenue</p>
+            <p class="co-juno__sub">Spring 2025 Innovation Lab &middot; sponsored while pre&#8209;revenue</p>
           </div>
         </article>
       </div>
@@ -351,8 +464,8 @@
     <div class="co-close__in rv">
       <h2 class="co-close__h" id="co-close-h">Your next hires are <span class="co-neon">in rooms like this.</span></h2>
       <div class="co-acts co-acts--center">
-        <a class="co-go" href="https://sponsors.all-ai-network.org/labs" rel="noopener"><span class="co-go__t">Sponsor a Lab</span><span class="co-go__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
-        <a class="co-talk" href="mailto:hello@all-ai-network.org?subject=An%20Innovation%20Lab"><span class="co-talk__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span class="co-talk__txt"><small>Questions first?</small><b>Talk with us<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></b></span></a>
+        <a class="co-go" href="https://sponsors.all-ai-network.org/" rel="noopener"><span class="co-go__t">Sponsor a Lab</span><span class="co-go__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="co-talk" href="./talk.html?topic=lab"><span class="co-talk__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span class="co-talk__txt"><small>Questions first?</small><b>Talk with us<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></b></span></a>
       </div>
     </div>
   </section>
@@ -366,7 +479,7 @@
         <h2 class="co-h2" id="co-np-h">Nonprofits are welcome to work with students too!</h2>
         <p class="co-lede">At Hacksgiving, the hackathon our founding chapter runs at MSOE, students have built for three local nonprofits.</p>
         <div class="co-acts">
-          <a class="co-talk" href="mailto:hello@all-ai-network.org?subject=A%20problem%20for%20a%20chapter%20to%20work%20on"><span class="co-talk__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span class="co-talk__txt"><small>For nonprofits</small><b>Tell us about your problem<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></b></span></a>
+          <a class="co-talk" href="./talk.html?topic=nonprofit"><span class="co-talk__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span class="co-talk__txt"><small>For nonprofits</small><b>Tell us about your problem<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></b></span></a>
         </div>
       </div>
       <div class="co-prints rv" data-co-prints>
@@ -420,7 +533,7 @@
           <li><a href="./supporters.html">For Supporters</a></li>
         </ul>
         <ul class="footer__link-col">
-          <li><a href="./impact.html">Find a Chapter</a></li>
+          <li><a href="./students.html#find">Find a Chapter</a></li>
           <li><a href="./start-a-chapter.html">Start a Chapter</a></li>
           <li><a href="./playbooks.html">Playbooks</a></li>
           <li><a href="./tree.html">Learning Tree</a></li>

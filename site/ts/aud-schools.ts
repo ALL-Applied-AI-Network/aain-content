@@ -5,13 +5,15 @@
  * from impact-stats.ts. This file adds what is particular to the page:
  *
  *   • the hero headline, arriving a word at a time (the neon line's words each carry their slice of the gradient)
- *   • why an ALL chapter: our network's mark, a wire from it down into each of its two cards (organize events,
- *     connect students), whose rows come in as the wire lands; the $4,000 counts up
- *   • guidance: the onboarding list ticks, then the Lab track fills stop by stop, our team's bracket appears
- *     under the four steps it runs, and the $4,000 lands
- *   • connections: an arrow from Direct Supply's logo to what its Applied AI Director said, and the 70%
- *   • tracking: the dashboard scene, assembling itself when it scrolls in, scaled as one piece on narrower
- *     screens; the attendance count goes up by one each time the QR's scan line passes
+ *   • the overview, why an ALL chapter: our network's mark, a wire from it down into each of its two cards
+ *     (01 organize events, 02 connect students), whose rows come in as the wire lands; the $4,000 counts up
+ *   • 01 organize: the onboarding list ticks, then the Lab track fills stop by stop, our team's bracket appears
+ *     under the four steps it runs, and the $4,000 lands; then the platform, a dashboard scene assembling
+ *     itself when it scrolls in, scaled as one piece on narrower screens, whose attendance count goes up by one
+ *     each time the QR's scan line passes
+ *   • 02 connect: an arrow from Direct Supply's logo to what its Applied AI Director said, in the part's
+ *     colour, and the 70%
+ *   (each part opens on a bar that repeats the two cards; its reveal and its draw-in are CSS on page.ts's .in)
  *   • the map: live chapters from the dashboard's public endpoint, each wired back to the founding chapter
  *   • the close: the hero's Lab footage again, held to its audience shots (one file, looped by hand)
  *
@@ -172,7 +174,7 @@ function mountNetwork(): void {
   io.observe(net);
 }
 
-/* ───────────────────────────── guidance: onboarding, then a Lab from the request to the day ───────────────────────────── */
+/* ───────────────────────────── 01 organize: onboarding, then a Lab from the request to the day ───────────────────────────── */
 /** The onboarding ticks land (CSS, on .is-on), then the track's line travels stop to stop, easing into each one
  *  and lighting it; our team's bracket shows as the line reaches the first step the team runs (.is-team), and
  *  the $4,000 lands and counts once the line reaches the Lab day (.is-paid). */
@@ -228,13 +230,16 @@ function mountTeam(): void {
   document.addEventListener("visibilitychange", () => { if (document.hidden && team.classList.contains("is-on") && !done) all(); });
 }
 
-/* ───────────────────────────── connections: Direct Supply, and what its director said ───────────────────────────── */
+/* ───────────────────────────── 02 connect: Direct Supply, and what its director said ───────────────────────────── */
+/** An arrow from Direct Supply's tile to the quote card: Direct Supply's blue at the tile, the part's own colour
+ *  (its section's --c) at the head. */
 function mountCompanies(): void {
   const co = document.querySelector<HTMLElement>("[data-sc-co]");
   const svg = co?.querySelector<SVGSVGElement>(".sc-co__arrow");
   const ds = co?.querySelector<HTMLElement>("[data-sc-ds]");
   const q = co?.querySelector<HTMLElement>("[data-sc-q]");
   if (!co || !svg || !ds || !q) return;
+  const END = getComputedStyle(co).getPropertyValue("--c").trim() || "#a855f7";
   let on = false;
   const build = () => {
     const C = co.getBoundingClientRect(), D = ds.getBoundingClientRect(), Q = q.getBoundingClientRect();
@@ -255,8 +260,8 @@ function mountCompanies(): void {
       d = `M ${f1(a[0])} ${f1(a[1])} C ${f1(a[0])} ${f1(a[1] + dy)}, ${f1(b[0])} ${f1(b[1] - dy)}, ${f1(b[0])} ${f1(b[1])}`;
       head = `M ${f1(b[0] - 7)} ${f1(b[1] - 9)} L ${f1(b[0])} ${f1(b[1])} L ${f1(b[0] + 7)} ${f1(b[1] - 9)}`;
     }
-    svg.innerHTML = `<defs><linearGradient id="sc-co-g" gradientUnits="userSpaceOnUse" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"><stop offset="0" stop-color="#3898ec"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>`
-      + `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="4" fill="#3898ec"/><path class="sc-co__line" d="${d}" stroke="url(#sc-co-g)"/><path class="sc-co__head" d="${head}" stroke="#a855f7"/>`;
+    svg.innerHTML = `<defs><linearGradient id="sc-co-g" gradientUnits="userSpaceOnUse" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"><stop offset="0" stop-color="#3898ec"/><stop offset="1" stop-color="${END}"/></linearGradient></defs>`
+      + `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="4" fill="#3898ec"/><path class="sc-co__line" d="${d}" stroke="url(#sc-co-g)"/><path class="sc-co__head" d="${head}" stroke="${END}"/>`;
     const line = svg.querySelector<SVGPathElement>(".sc-co__line")!;
     const L = line.getTotalLength();
     line.style.strokeDasharray = `${L} ${L + 1}`;
@@ -283,7 +288,7 @@ function mountCompanies(): void {
   io.observe(co);
 }
 
-/* ───────────────────────────── tracking: the dashboard scene assembles itself ───────────────────────────── */
+/* ───────────────────────────── 01 organize · the platform: the dashboard scene assembles itself ───────────────────────────── */
 function mountDesk(): void {
   const desk = document.querySelector<HTMLElement>("[data-sc-desk]");
   if (!desk) return;

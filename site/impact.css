@@ -1514,8 +1514,8 @@ body.fc .fc-hero__inner { width: min(var(--lp-max), calc(100% - 3rem)); }
 .al-more:focus-visible { outline: 2px solid #22d3ee; outline-offset: 4px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) { .al-more, .al-more svg { transition: none; } }
 /* "Show all stories": the quiet text control, centred under the grid; its arrow points down, the way the list opens */
-.fc-more.al-more { display: flex; width: fit-content; margin: 1.75rem auto 0; }
-.fc-more.al-more:hover svg, .fc-more.al-more:focus-visible svg { transform: translateY(3px); }
+/* the stories now live on About: one quiet line under the chapters points there */
+.fc-stories { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.1rem; margin: 2rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--lp-line); font: 400 1rem/1.5 "Work Sans", system-ui, sans-serif; color: var(--lp-ink-2); scroll-margin-top: calc(var(--nav-height, 56px) + 24px); }
 /* the doors match schools.html exactly: 64px to the footer, its title size, its label colour */
 .al-also { padding-bottom: 0; }
 .al-door__k { color: var(--c); text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }

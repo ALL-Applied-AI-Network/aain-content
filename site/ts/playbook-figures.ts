@@ -260,7 +260,55 @@ function drawSplit(block: HTMLElement): HTMLElement {
     bar.appendChild(seg);
   });
   fig.appendChild(bar);
+  fitSplit(bar);
   return fig;
+}
+
+/**
+ * One bar holds its labels only while every part is wide enough for its longest
+ * word. On a phone a 15% part is about 50px, and "Innovation and creativity" ran
+ * into its neighbor, so a bar that can't fit its words reads as rows instead:
+ * one bar per part, each as long as its share of the largest, its words free to
+ * run the full width under it. Checked again whenever the bar's width changes.
+ */
+function fitSplit(bar: HTMLElement): void {
+  const segs = Array.from(bar.children) as HTMLElement[];
+  const shares = segs.map((s) => parseFloat(s.style.flexGrow) || 1);
+  const max = Math.max(...shares);
+  const rows = (on: boolean) => {
+    bar.style.flexDirection = on ? "column" : "";
+    bar.style.gap = on ? "0.8rem" : "";
+    segs.forEach((s, i) => {
+      s.style.flexBasis = on ? "auto" : "";
+      s.style.width = on ? `${(shares[i] / max) * 100}%` : "";
+      // The words may run past a short bar, up to the figure's own width.
+      s.querySelectorAll<HTMLElement>(".pbf-split__l").forEach((l) => {
+        l.style.width = on ? "max-content" : "";
+        l.style.maxWidth = on ? `${(max / shares[i]) * 100}%` : "";
+      });
+    });
+  };
+  let width = -1;
+  const check = (force = false) => {
+    const w = bar.clientWidth;
+    if (!w || (w === width && !force)) return;
+    width = w;
+    rows(false);
+    const tight = segs.some((s) => Array.from(s.children).some((c) => c.scrollWidth > c.clientWidth + 1));
+    if (tight) rows(true);
+  };
+  // The first check runs once the figure is on the page, before it's painted.
+  queueMicrotask(() => check());
+  // Switching layout inside the observer's own callback changes the bar's height in
+  // the same frame and trips the browser's "ResizeObserver loop" error, so later
+  // checks run on the next frame.
+  let frame = 0;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => check());
+  }).observe(bar);
+  // The web font can land after the first check and change every width.
+  void document.fonts?.ready.then(() => check(true));
 }
 
 /* ── A table on a time axis -> a timeline ──────────────────────────────── */

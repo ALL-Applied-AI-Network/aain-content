@@ -128,7 +128,8 @@
 .hg__go::before { content: ""; position: absolute; z-index: -1; top: 6px; right: 6px; width: 46px; height: 46px; border-radius: 999px; background: linear-gradient(115deg, #f59e0b, #fbbf24 60%, #fcd34d); transition: width .6s cubic-bezier(.75, 0, .2, 1); }
 .hg__go-arr { position: relative; flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; color: #111113; }
 .hg__go-arr svg { width: 19px; height: 19px; }
-.hg__go:hover, .hg__go:focus-visible { box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -16px rgba(var(--v-amber-rgb), 1); }
+/* the label stays ink on the amber (the site's a:hover would turn it light blue) */
+.hg__go:hover, .hg__go:focus-visible { color: #111113; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -16px rgba(var(--v-amber-rgb), 1); }
 .hg__go:hover::before, .hg__go:focus-visible::before { width: calc(100% - 12px); }
 .hg__go:hover .hg__go-arr svg, .hg__go:focus-visible .hg__go-arr svg { animation: hg-arrow .55s cubic-bezier(.2, .7, .2, 1); }
 .hg__go:active { transform: scale(.975); }

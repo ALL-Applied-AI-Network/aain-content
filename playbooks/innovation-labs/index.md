@@ -37,6 +37,49 @@ The founding chapter has also run Labs with Xorbix (Fall 2025) and with Persiste
 
 [Show me, 0:11](https://all-ai-network.org/public/film/how/labs-pitch.mp4)
 
+### Example problem statements
+
+Teams get the brief at the kick-off. Write it with the sponsor in the third meeting. A good one has six parts.
+
+1. **A real problem.** From the sponsor's industry, in plain English.
+2. **A concrete deliverable.** What teams hand in, and when.
+3. **Data or a baseline.** Something that runs on day one, so week one builds on it.
+4. **A rubric.** Criteria and weights, shown at the kick-off.
+5. **Room for creativity.** A fixed core, with room to surprise the sponsor.
+6. **De-identified data for sensitive work.** Or synthetic, used with permission, so no one can be singled out.
+
+Three real briefs the founding chapter has used, from two Labs and a [hackathon](https://all-ai-network.org/playbook.html?path=playbooks/hackathons/index.md).
+
+:::cards[Brady Corporation, Fall 2024: Getting Creative with Liquids]
+- **The problem.** Predict the volume of liquid in a container from a single photo, plus at least one more attribute, like color or the container's size. Then apply it creatively to manufacturing efficiency, sustainability or safety.
+- **The baseline.** The founding chapter's YOLOv8 segmentation model, handed out at the kick-off after Brady presented the problem.
+- **What teams handed in.** A one-page checkpoint at the midpoint, then a 7-minute presentation and the judges' questions at finals.
+- **Who owned the code.** Students could sign a limited confidentiality agreement and co-own their code with Brady.
+:::
+
+:::split[How Brady scored it]
+- **40%** Technical implementation
+- **25%** Project management
+- **20%** Accuracy and precision
+- **15%** Innovation and creativity
+:::
+
+:::cards[Rockwell Automation and NVIDIA, Fall 2026: Physical AI for the Factory Floor]
+- **The problem.** Three challenges on a real high-mix, low-volume line at UW-Milwaukee's Connected Systems Institute: find missing or crooked caps, damaged vials and empty positions at final inspection; catch fill and color problems from carryover in fluid mixing; grasp and sort with a standalone robot arm.
+- **The data.** A dataset per challenge. Teams made training data in digital twins and were scored on real line data.
+- **What teams handed in.** A team plan and resource request in week one. At the end, a five-minute video, a one-page executive summary and links.
+- **How it was judged.** A grounded manufacturing problem, effectiveness and validation, physical operation and reliability, engineering practicality, value and generalizability, and broader impacts.
+:::
+
+Prizes were $8,000 in cash plus NVIDIA hardware, across overall winner, runner-up, finalist and poster awards.
+
+:::cards[ComForce MKE, Hacksgiving 2026]
+- **The problem.** Help Milwaukee's community violence prevention and crisis-response organizations turn fragmented information into coordinated action and measurable impact. Five areas: information sharing, referrals, impact measurement, community awareness and decision support, and training.
+- **The data.** Authorized, de-identified or synthetic only. Nothing may identify or predict individuals.
+- **What teams handed in.** A 4-minute presentation at the end of the weekend.
+- **How it was judged.** Community impact, practical implementation, accessibility and responsible technology.
+:::
+
 ## Run the lab
 
 **One clear problem, a baseline, four to eight weeks, and the sponsor's engineer every week.**
@@ -55,7 +98,7 @@ Eight weeks is the default, and New Event also offers six or four. A shorter Lab
 
 :::cards[What makes it work]
 - **Team composition (6–9 members).** One or two experienced ML students per team, the rest learning. Mix years, and schools if you can.
-- **The brief.** The problem in plain English, why the sponsor cares, the data, the baseline, the metric, the constraints.
+- **The brief.** The problem in plain English, why the sponsor cares, the data, the baseline, the metric, the constraints. [Three real ones](#example-problem-statements).
 - **The mentor.** Holds weekly office hours, answers async, and never writes the code.
 - **A quiet team gets a nudge.** No commits in a week, and an officer messages the team lead.
 :::

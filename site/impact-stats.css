@@ -15,7 +15,7 @@
        <div class="ist__cell ist__cell--hires">
          <div class="ist__art" data-ist-art="handshake" aria-hidden="true"></div>
          <div class="ist__n" data-ist-range="5,10">5&ndash;10</div>
-         <p class="ist__l">students a sponsor usually hires after a $5,000 Innovation&nbsp;Lab</p>
+         <p class="ist__l">students a sponsor usually hires after one Innovation&nbsp;Lab</p>
        </div>
        <div class="ist__cell ist__cell--pay">
          <div class="ist__art" data-ist-art="coins" aria-hidden="true"></div>
@@ -55,10 +55,13 @@
 }
 .ist__cell--hires .ist__n { background-image: linear-gradient(120deg, #a5f3fc 0%, #22d3ee 55%, #3b9bf6 100%); }
 .ist__cell--pay .ist__n { background-image: linear-gradient(120deg, #e9d5ff 0%, #a855f7 50%, #ec4899 100%); }
-.ist__l { position: relative; z-index: 1; margin: clamp(.9rem, 1.6vw, 1.25rem) 0 0; max-width: 21ch; font: 500 clamp(1.08rem, 1.55vw, 1.32rem)/1.38 var(--ist-display); letter-spacing: -.012em; color: var(--ist-ink); text-wrap: pretty; text-shadow: 0 1px 18px rgba(20, 20, 23, .9); }
+.ist__l { position: relative; z-index: 1; margin: clamp(.9rem, 1.6vw, 1.25rem) 0 0; max-width: 24ch; font: 500 clamp(1.08rem, 1.55vw, 1.32rem)/1.38 var(--ist-display); letter-spacing: -.012em; color: var(--ist-ink); text-wrap: pretty; text-shadow: 0 1px 18px rgba(20, 20, 23, .9); }
 .ist__l sup { margin-left: .12em; font: 500 .6em/1 var(--ist-mono); vertical-align: super; }
 .ist__l sup a { display: inline-block; padding: .1em .2em; color: var(--ist-ink-3); text-decoration: none; border-bottom: 1px dotted currentColor; transition: color .2s; }
 .ist__l sup a:hover, .ist__l sup a:focus-visible { color: var(--ist-ink); }
+
+/* side by side, both labels take two lines (24ch holds "students a sponsor usually hires after one Innovation Lab"
+   in two at every width), so the card's foot is even */
 
 /* ------------------------------------------------------------ the pictures */
 /* Behind the number, small, low in the right corner and faint: there when you look for it, never ahead of the

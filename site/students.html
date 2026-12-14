@@ -50,13 +50,14 @@
       </ul>
       <div class="nav__cta">
         <a href="https://dashboard.all-ai-network.org/sign-in" class="nav__cta-link" rel="noopener" title="Already have an account?">Sign in</a>
-        <a href="./impact.html" class="nav__cta-btn">Find a Chapter &rarr;</a>
+        <a href="#find" class="nav__cta-btn">Find a Chapter &rarr;</a>
       </div>
     </div>
   </nav>
 
 
-  <!-- ═══════════ HERO: real Lab footage on loop; the headline lands word by word; find your chapter in place ═══════════ -->
+  <!-- ═══════════ HERO: real Lab footage on loop; the headline lands word by word; the two ways in (Join scrolls to
+       Find your chapter at the foot of the page) ═══════════ -->
   <header class="st-hero">
     <div class="st-hero__media" aria-hidden="true">
       <video class="st-hero__video" data-loop muted loop playsinline preload="auto" poster="./public/clips/hero-students.jpg"><source src="./public/clips/hero-students.mp4" type="video/mp4" /></video>
@@ -65,16 +66,10 @@
     <div class="st-hero__in">
       <p class="st-eye">For students</p>
       <h1 class="st-hero__h" data-st-words><span class="st-hero__l1">Build real AI projects</span> <span class="st-hero__l2">with the people hiring.</span></h1>
-      <form class="st-find" role="search" action="./impact.html#chapters" data-st-find>
-        <label class="st-find__box">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-          <span class="st-sr">Your school</span>
-          <input name="q" type="search" placeholder="Type your school" autocomplete="off" spellcheck="false" aria-autocomplete="list" />
-        </label>
-        <button class="st-btn st-btn--p" type="submit"><span class="st-btn__t">Find Your Chapter</span><span class="st-btn__key" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
-        <div class="st-find__out" aria-live="polite" hidden></div>
-      </form>
-      <a class="st-hero__alt" href="./start-a-chapter.html">No chapter at your school? <b>Start one for free</b></a>
+      <div class="st-hero__acts">
+        <a class="st-btn st-btn--p" href="#find"><span class="st-btn__t">Join a Chapter</span><span class="st-btn__key st-btn__key--down" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></span></a>
+        <a class="st-btn st-btn--ghost" href="./start-a-chapter.html"><span class="st-btn__t">Start a Chapter</span><span class="st-btn__key st-btn__key--plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></a>
+      </div>
     </div>
   </header>
 
@@ -129,12 +124,14 @@
     </div>
   </section>
 
-  <!-- ═══════════ HOW CAN I JOIN: the line that leaves "lights up" forks into the two ways in, runs down every step
-       of each (drawn as you scroll), and meets again at the profile both paths fill ═══════════ -->
+  <!-- ═══════════ HOW CAN I JOIN: the two coloured lines leave the bottoms of the "real experience" and "real
+       connections" films, braid together and land on "combines"; the word takes both colours and the line under it
+       lights. One line runs on from there to the question, forks into the two ways in, runs down every step of each
+       (drawn as you scroll), and meets again at the profile both paths fill ═══════════ -->
   <section class="lp st-join" id="join" data-rail="How to join" data-st-join>
     <svg class="st-lines" data-st-lines aria-hidden="true" focusable="false"></svg>
     <div class="lp__inner">
-      <h2 class="st-bridge rv" data-st-bridge>Make yours the <span class="st-bridge__neon">application</span> that lights&nbsp;up.</h2>
+      <h2 class="st-bridge" data-st-bridge><span class="st-bridge__l1">The ALL AI Network <span class="st-bridge__mix" data-st-mix>combines</span> both&nbsp;so</span> <span class="st-bridge__neon">you are the application that lights&nbsp;up.</span></h2>
       <h3 class="st-q" data-st-q id="st-q-h">How Can I Join?</h3>
 
       <div class="st-paths" role="group" aria-labelledby="st-q-h">
@@ -149,20 +146,13 @@
           </header>
           <!-- each step's title is the benefit; the words in <b> take the path's colour -->
           <ol class="st-steps">
-            <li class="st-step st-step--find">
+            <li class="st-step">
               <span class="st-node" data-st-node aria-hidden="true">01</span>
               <div class="st-step__txt">
                 <h4 class="st-step__t"><b>Free</b> to join, no AI experience needed</h4>
-                <form class="st-find st-find--sm" role="search" action="./impact.html#chapters" data-st-find>
-                  <label class="st-find__box">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-                    <span class="st-sr">Your school</span>
-                    <input name="q" type="search" placeholder="Type your school" autocomplete="off" spellcheck="false" aria-autocomplete="list" />
-                  </label>
-                  <button class="st-find__go" type="submit" aria-label="Find your chapter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                  <div class="st-find__out" aria-live="polite" hidden></div>
-                </form>
+                <p class="st-step__d">Events are open to every major, and nobody needs a <span class="st-nowrap">sign-up</span> to&nbsp;attend.</p>
               </div>
+              <img class="st-step__img" src="./public/web/first-event.jpg" alt="A chapter&rsquo;s first event of the year, tables full of students" width="1400" height="1050" loading="lazy" style="object-position:50% 70%" />
             </li>
             <li class="st-step">
               <span class="st-node" data-st-node aria-hidden="true">02</span>
@@ -191,7 +181,7 @@
           </ol>
           <div class="st-path__foot">
             <span class="st-node st-node--end" data-st-node aria-hidden="true"></span>
-            <a class="st-btn st-btn--p" href="./impact.html#chapters"><span class="st-btn__t">Find Your Chapter</span><span class="st-btn__key" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+            <a class="st-btn st-btn--p" href="#find"><span class="st-btn__t">Find Your Chapter</span><span class="st-btn__key st-btn__key--down" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></span></a>
           </div>
         </article>
 
@@ -246,7 +236,7 @@
               <span class="st-node" data-st-node aria-hidden="true">04</span>
               <div class="st-cash">
                 <svg class="st-cash__lines" data-st-cash-lines preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
-                <h4 class="st-cash__h"><span class="st-cash__n">$4,000</span> <span class="st-cash__l">to your chapter for running an Innovation Lab, on top of the $5,000 prize pool your members&rsquo; teams compete&nbsp;for</span></h4>
+                <h4 class="st-cash__h"><span class="st-cash__n">$4,000</span> <span class="st-cash__l">to your chapter for running an Innovation Lab with a $5,000 prize pool for your members&rsquo;&nbsp;teams</span></h4>
               </div>
             </li>
           </ol>
@@ -263,14 +253,15 @@
         <div class="st-walk__copy rv">
           <h3 class="st-walk__h">Work you can show, <em>and people who vouch for&nbsp;it.</em></h3>
           <p class="st-walk__p">Either way, every event you check into and every project you ship goes on your profile.</p>
+          <a class="st-tree" href="./tree.html"><span class="st-tree__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="5" r="2.2"/><circle cx="5.5" cy="18" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6.6 16M12 11.5l5.4 4.5"/></svg></span><span class="st-tree__t">Start learning today with the <b>Learning Tree</b></span><svg class="st-tree__arr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
         <div class="st-walk__stage rv" role="figure" aria-label="An example member profile filling in over a semester">
           <img class="st-walk__bg" src="./public/playbooks/innovation-labs/showcase-winners.jpg" alt="" loading="lazy" />
           <span class="st-walk__cap" aria-hidden="true">Winners at an Innovation Lab showcase</span>
-          <div class="st-prof" data-tilt="4">
+          <div class="st-prof" data-tilt="4" data-st-prof>
             <div class="st-prof__head">
               <span class="st-prof__av" aria-hidden="true">Y</span>
-              <div class="st-prof__who"><b>You</b><span>Your chapter &middot; Class of 2028</span></div>
+              <div class="st-prof__who"><b>You</b><span>Your chapter &middot; Class&nbsp;of&nbsp;2028</span></div>
               <span class="st-prof__term">Fall</span>
             </div>
             <ol class="st-prof__feed">
@@ -283,14 +274,15 @@
             <div class="st-prof__skills"><span>computer vision</span><span>pytorch</span><span>robotics</span></div>
           </div>
         </div>
-        <a class="st-tree rv" href="./tree.html"><span class="st-tree__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="5" r="2.2"/><circle cx="5.5" cy="18" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6.6 16M12 11.5l5.4 4.5"/></svg></span><span class="st-tree__t">Start learning today with the <b>Learning Tree</b></span><svg class="st-tree__arr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════ DON'T BELIEVE US: where members have been hired (ts/hired.ts; logo files in public/logos/hired),
-       then the salary and hiring card ═══════════ -->
+  <!-- ═══════════ DON'T BELIEVE US: where members have been hired (ts/hired.ts; logo files in public/logos/hired).
+       Lines run from the bottom of the profile above to the logos as they pass (aud-students.ts initAim), each
+       catching the next company as the last slides on. Then the salary and hiring card ═══════════ -->
   <section class="lp st-hired-sec" id="hired" data-rail="Hired at">
+    <svg class="st-aim" data-st-aim aria-hidden="true" focusable="false"></svg>
     <div class="hired st-hired" role="region" aria-labelledby="hired-h">
       <h2 class="hired__h st-hired__h rv" id="hired-h"><span class="st-hired__but">Don&rsquo;t believe us?</span> Our members have been hired&nbsp;at</h2>
       <div class="hired__rows" data-hired></div>
@@ -302,7 +294,7 @@
         <div class="ist__cell ist__cell--hires">
           <div class="ist__art" data-ist-art="handshake" aria-hidden="true"></div>
           <div class="ist__n" data-ist-range="5,10">5&ndash;10</div>
-          <p class="ist__l">students a sponsor usually hires after a $5,000 Innovation&nbsp;Lab</p>
+          <p class="ist__l">students a sponsor usually hires after one Innovation&nbsp;Lab</p>
         </div>
         <div class="ist__cell ist__cell--pay">
           <div class="ist__art" data-ist-art="coins" aria-hidden="true"></div>
@@ -313,11 +305,11 @@
     </div>
   </section>
 
-  <!-- ═══════════ PROJECTS: what students like you built, and where it was written up ═══════════ -->
+  <!-- ═══════════ PROJECTS: what students like you led, and where it was written up ═══════════ -->
   <section class="lp st-proof" id="proof" data-rail="Projects">
     <div class="lp__inner">
       <div class="lp__head rv">
-        <h2 class="lp-h2 st-proof__h">Some of Our Projects <span class="st-proof__l2">Built by Students <em>Like&nbsp;You</em></span></h2>
+        <h2 class="lp-h2 st-proof__h">Some of Our Projects <span class="st-proof__l2">Led by Students <em>Like&nbsp;You</em></span></h2>
       </div>
       <div class="st-press rv-group">
         <a class="st-press__card st-press__card--big" href="https://www.msoe.edu/about-msoe/news/details/msoe-students-use-ai-to-create-man-made-glaciers/" target="_blank" rel="noopener" data-tilt="3">
@@ -348,7 +340,46 @@
           </span>
         </a>
       </div>
-      <p class="st-press__all rv"><a href="./impact.html#stories">Every story from the network<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+      <p class="st-press__all rv"><a href="./about.html#stories">Every story from the network<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- ═══════════ FIND YOUR CHAPTER: every chapter on ALL from the live feed (network-stats), on a turning dotted
+       globe beside a list you can search. Hovering or opening a chapter turns the globe to it; each row joins on the
+       chapter's own site. Start a Chapter and the account sign-up close the list. Every "Find Your Chapter" and
+       "Join a Chapter" button on this page lands here (aud-students.ts initChapters) ═══════════ -->
+  <section class="lp st-fc" id="find" data-rail="Find your chapter" data-st-chapters>
+    <div class="lp__inner">
+      <div class="st-fc__head rv">
+        <p class="lp-eyebrow">Find your chapter</p>
+        <h2 class="lp-h2 st-fc__h">Join the chapter at your school, <em>or start&nbsp;one.</em></h2>
+        <p class="st-fc__live" data-st-fc-live>Every chapter on ALL, live from the&nbsp;dashboard.</p>
+      </div>
+      <div class="st-fc__grid">
+        <div class="st-fc__globe-col">
+          <div class="st-globe" data-st-globe>
+            <canvas class="st-globe__cv" aria-hidden="true"></canvas>
+            <div class="st-globe__tag" data-st-globe-tag aria-hidden="true" hidden></div>
+          </div>
+          <p class="st-globe__hint" aria-hidden="true">Drag to turn the globe</p>
+        </div>
+        <div class="st-fc__panel">
+          <label class="st-fc__q">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <input type="search" placeholder="Search your school or city" autocomplete="off" spellcheck="false" data-st-fc-q aria-controls="st-fc-list" aria-label="Search chapters by school, city or state" />
+            <span class="st-fc__count" data-st-fc-count aria-live="polite"></span>
+          </label>
+          <ul class="st-fc__list" id="st-fc-list" data-st-fc-list aria-label="Chapters on ALL"></ul>
+          <div class="st-fc__start">
+            <div class="st-fc__start-copy">
+              <h3 class="st-fc__start-h">No chapter at your school?</h3>
+              <p class="st-fc__start-p">Start one free in about 30 minutes. Our team runs sponsored Labs with&nbsp;you.</p>
+            </div>
+            <a class="st-btn st-btn--p st-btn--v" href="./start-a-chapter.html" data-st-fc-start><span class="st-btn__t">Start a Chapter</span><span class="st-btn__key st-btn__key--plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></a>
+          </div>
+          <a class="st-fc__acct" href="https://dashboard.all-ai-network.org/sign-up" rel="noopener"><span class="st-fc__acct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg></span><span class="st-fc__acct-t"><b>Create your free account</b> Use your school email and your past check-ins link to&nbsp;it.</span><svg class="st-fc__acct-arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -357,7 +388,7 @@
     <div class="lp__inner">
       <p class="st-also__h">Pages for everyone else</p>
       <ul class="st-also__row rv-group">
-        <li><a class="st-door" href="./schools.html" style="--c:#a855f7;--c-rgb:168,85,247"><video class="st-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-chapter-stage.jpg" aria-hidden="true"><source src="./public/clips/door-chapter-stage.mp4" type="video/mp4" /></video><span class="st-door__shade" aria-hidden="true"></span><span class="st-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="st-door__body"><span class="st-door__k">Student Leaders &amp; Educators</span><span class="st-door__t">Bring a chapter to your campus</span></span><span class="st-door__bar" aria-hidden="true"></span></a></li>
+        <li><a class="st-door" href="./schools.html" style="--c:#a855f7;--c-rgb:168,85,247"><video class="st-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-chapter-stage.jpg" aria-hidden="true"><source src="./public/clips/door-chapter-stage.mp4" type="video/mp4" /></video><span class="st-door__shade" aria-hidden="true"></span><span class="st-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="st-door__body"><span class="st-door__k">Student Leaders &amp; Educators</span><span class="st-door__t">Bring hands-on AI to your campus</span></span><span class="st-door__bar" aria-hidden="true"></span></a></li>
         <li><a class="st-door" href="./companies.html" style="--c:#ec4899;--c-rgb:236,72,153"><video class="st-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-sponsor-talk.jpg" aria-hidden="true"><source src="./public/clips/door-sponsor-talk.mp4" type="video/mp4" /></video><span class="st-door__shade" aria-hidden="true"></span><span class="st-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="st-door__body"><span class="st-door__k">Companies</span><span class="st-door__t">Bring a real problem to a Lab</span></span><span class="st-door__bar" aria-hidden="true"></span></a></li>
         <li><a class="st-door" href="./supporters.html" style="--c:#f59e0b;--c-rgb:245,158,11"><video class="st-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-nilus-walk.jpg" aria-hidden="true"><source src="./public/clips/door-nilus-walk.mp4" type="video/mp4" /></video><span class="st-door__shade" aria-hidden="true"></span><span class="st-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="st-door__body"><span class="st-door__k">Supporters</span><span class="st-door__t">Help more campuses start one</span></span><span class="st-door__bar" aria-hidden="true"></span></a></li>
       </ul>
@@ -385,7 +416,7 @@
           <li><a href="./supporters.html">For Supporters</a></li>
         </ul>
         <ul class="footer__link-col">
-          <li><a href="./impact.html">Find a Chapter</a></li>
+          <li><a href="#find">Find a Chapter</a></li>
           <li><a href="./start-a-chapter.html">Start a Chapter</a></li>
           <li><a href="./playbooks.html">Playbooks</a></li>
           <li><a href="./tree.html">Learning Tree</a></li>
