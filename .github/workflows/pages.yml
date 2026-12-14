@@ -48,8 +48,17 @@ jobs:
         # docs always reflect the current state of aain-hub-template.
         run: npm run fetch:hub-template
 
+      # The dashboard and sponsor site link /terms, /privacy and
+      # /partner-terms from their sign-up boxes. A legal page that still
+      # carries a drafting blank ("to be completed") must never go live.
+      - name: Check legal pages are final
+        run: node scripts/check-legal-pages.mjs --strict
+
       - name: Build site
         run: npm run site:build
+
+      - name: Check the built legal pages
+        run: node scripts/check-legal-pages.mjs --strict --dist
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

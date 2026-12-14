@@ -3,13 +3,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate": "tsx scripts/validate-tree.ts && tsx scripts/validate-content.ts && tsx scripts/validate-playbooks.ts && tsx scripts/validate-curriculum.ts && node scripts/test-beginner-examples.mjs",
+    "validate": "tsx scripts/validate-tree.ts && tsx scripts/validate-content.ts && tsx scripts/validate-playbooks.ts && tsx scripts/validate-curriculum.ts && node scripts/test-beginner-examples.mjs && node scripts/check-legal-pages.mjs",
     "build": "npm run validate && tsx scripts/generate-tree.ts && tsx scripts/generate-manifest.ts && tsx scripts/fetch-hub-template-readme.ts",
     "generate:tree": "tsx scripts/generate-tree.ts",
     "generate:manifest": "tsx scripts/generate-manifest.ts",
     "fetch:hub-template": "tsx scripts/fetch-hub-template-readme.ts",
     "validate:tree": "tsx scripts/validate-tree.ts",
     "validate:content": "tsx scripts/validate-content.ts",
+    "legal:build": "node scripts/build-legal-pages.mjs --src",
+    "legal:check": "node scripts/check-legal-pages.mjs",
+    "test:legal": "node --test scripts/test-legal-pages.mjs",
     "site:dev": "vite --config site/vite.config.ts",
     "site:build": "vite build --config site/vite.config.ts",
     "site:preview": "vite preview --config site/vite.config.ts"
