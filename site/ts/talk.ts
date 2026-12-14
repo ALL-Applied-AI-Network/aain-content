@@ -1,7 +1,7 @@
 /**
  * talk.ts — talk.html, "Talk with us". Every contact button on the site lands here as ./talk.html?topic=<topic>.
  *
- *   topics  nine cards (real radio buttons) in their readers' colours. Choosing one sets the page's colour, the
+ *   topics  ten cards (real radio buttons) in their readers' colours. Choosing one sets the page's colour, the
  *           headline and the line under it, the document title, the URL, the form's organisation label and the
  *           message's starter (only while the visitor hasn't written their own words).
  *   step 1  the note: name, email, organisation (optional), message. It posts JSON to the dashboard's network
@@ -17,7 +17,7 @@
 import "./page";
 import { mountLoops } from "./film-loop";
 
-const TOPICS = ["chapter", "lab", "hire", "nonprofit", "intro", "speak", "support", "region", "general"] as const;
+const TOPICS = ["chapter", "lab", "project", "hire", "nonprofit", "intro", "speak", "support", "region", "general"] as const;
 type Topic = (typeof TOPICS)[number];
 
 /* ═══════════════════════════════ BOOKING: one scheduler per topic ═══════════════════════════════
@@ -27,6 +27,8 @@ type Topic = (typeof TOPICS)[number];
 const BOOKING: Record<Topic, string | null> = {
   chapter: "all-ai-network/start-or-grow-a-chapter",
   lab: "all-ai-network/plan-an-innovation-lab",
+  // a client project or a research group: no meeting type of its own yet, so it starts with an Introduction
+  project: "all-ai-network/introduction",
   nonprofit: "all-ai-network/plan-an-innovation-lab",
   support: "all-ai-network/support-all",
   region: "all-ai-network/support-all",
@@ -70,6 +72,13 @@ const WORDS: Record<Topic, Words> = {
     lede: "Student teams build on it for four to eight weeks. A Lab costs about $10K on average, and sponsors usually hire 5 to 10 students after one.",
     org: "Company",
     starter: "We’d like students to work on ",
+  },
+  project: {
+    intent: "problem",
+    h1: ["Bring a problem", "for a whole semester."],
+    lede: "One student team can take it on as a client project for a semester, or a research group can spend about six months on one question.",
+    org: "Company or organization",
+    starter: "We’d like a student team to take on ",
   },
   hire: {
     intent: "hire",

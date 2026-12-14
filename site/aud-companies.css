@@ -1,10 +1,11 @@
 /* ==========================================================================
    aud-companies.css: companies.html, for hiring managers and engineering
-   leaders (plus one band for nonprofits). Every class starts with co-.
+   leaders (plus one band, after the close, for a problem of any length). Every class starts with co-.
    Story: have students work in your industry before you hire them (hero) ->
    three ways to meet a hire, side by side, and the Labs card opens into how a
    Lab runs -> the proof (the film, Direct Supply, Juno, where members were
-   hired) -> sponsor a Lab; nonprofits after the close; the other readers'
+   hired) -> sponsor a Lab; after the close, pick how long students spend on your problem (Lab, client
+   project, research group; Hacksgiving for nonprofits); the other readers'
    doors last. Behaviour: ts/aud-companies.ts.
    Shared with the schools page on purpose: the pill button (.co-go = .sc-go),
    the talk link (.co-talk = .sc-talk) and the closing doors (.co-door =
@@ -362,6 +363,9 @@ html.co-js .co-for--lab:not(.is-in) .co-fig { opacity: 0; transform: translateY(
 .co-panel__in { clip-path: inset(-80px -80px -80px calc((1 - var(--open)) * (100cqw + var(--g)) * 2 / 3)); opacity: calc((var(--open) - .84) * 6.25); }
 .co-head--run { max-width: 56rem; }
 .co-head--run .co-lede { max-width: 48rem; }
+/* the way out of the Lab, for a problem that needs longer: down to the band after the close (#community) */
+.co-lede__go { color: #f9a8d4; text-decoration: underline; text-decoration-color: rgba(var(--co-pink-rgb), .45); text-underline-offset: .2em; transition: color .2s, text-decoration-color .2s; }
+.co-lede__go:hover, .co-lede__go:focus-visible { color: #fff; text-decoration-color: currentColor; }
 
 /* the steps: a numbered tile (the strategy PDF's), the name, then the body under it */
 .co-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(3.6rem, 7vw, 5.6rem); }
@@ -621,12 +625,34 @@ html.js-rv .co-cards:not(.in) .co-arc__v { stroke-dashoffset: 314.16; }
 .co-close__h .co-neon { text-shadow: none; }
 .co-close .co-acts { margin-top: 2.6rem; }
 
-/* ───────────────────────────── 6 · nonprofits (after the close) ───────────────────────────── */
+/* ───────────────────────────── 6 · bring a problem (after the close) ─────────────────────────────
+   Was the nonprofits band; the class names stay. The copy column carries the ruler, the prints carry the proof. */
 .co-np { overflow-x: clip; background: radial-gradient(55% 60% at 85% 50%, rgba(255, 255, 255, .035), transparent 70%); }
 .co-np__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .co-np { padding-top: clamp(3.5rem, 7vw, 5rem); padding-bottom: clamp(3rem, 5vw, 4rem); }
 .co-np .co-h2 { font-size: clamp(2rem, 3.3vw, 2.75rem); }
 .co-np .co-acts { margin-top: 2rem; }
+.co-np__note { margin: 1.7rem 0 0; max-width: 34rem; font: 400 1rem/1.6 var(--co-body); color: var(--co-ink-2); text-wrap: pretty; }
+/* the ruler: every format on the same six-month track, its bar drawn to scale (--b, a share of six months).
+   A Lab runs four to eight weeks, so its bar is solid to four (--s) and hatched to eight. Thin ticks mark the
+   months. The bars fill left to right once the band is on screen (.in, from ts/page.ts), one after another (--d). */
+.co-len { list-style: none; margin: 1.9rem 0 0; padding: 0; display: grid; gap: 1.2rem; max-width: 34rem; }
+.co-len__row { --s: var(--b); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 1rem; row-gap: .6rem; }
+.co-len__n { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .65rem; row-gap: .2rem; }
+.co-len__n b { font: 600 1.08rem/1.2 var(--co-display); letter-spacing: -.01em; color: var(--co-ink); }
+.co-len__n span { font: 400 .94rem/1.35 var(--co-body); color: var(--co-ink-2); }
+.co-len__t { margin: 0; font: 600 .7rem/1 var(--co-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--co-pink); white-space: nowrap; }
+.co-len__bar {
+  grid-column: 1 / -1; position: relative; display: block; height: 8px; border-radius: 99px; overflow: hidden;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 6 - 1px), rgba(255, 255, 255, .16) calc(100% / 6 - 1px) calc(100% / 6)), rgba(255, 255, 255, .05);
+}
+.co-len__bar i {
+  position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--b) * 100%); border-radius: inherit;
+  background: var(--co-grad); background-size: calc(100% / var(--b)) 100%;
+  transform-origin: left center; transition: transform 1.1s var(--co-ease) var(--d, 0s);
+}
+.co-len__bar i::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--s) / var(--b) * 100%); background: repeating-linear-gradient(-45deg, rgba(17, 17, 19, .62) 0 3px, rgba(17, 17, 19, .2) 3px 6px); }
+html.js-rv .co-np__copy:not(.in) .co-len__bar i { transform: scaleX(0); }
 /* three prints, stacked at first, fanned out once the band is on screen */
 .co-prints { position: relative; height: clamp(380px, 33vw, 470px); }
 .co-print {
@@ -642,8 +668,9 @@ html.js-rv .co-prints:not(.in) .co-print { transform: translate(calc(-50% + var(
 .co-print:nth-child(2) { z-index: 3; }
 .co-print__img { display: block; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; }
 .co-print__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.co-print__cap { display: flex; align-items: baseline; gap: .6rem; padding: .7rem .35rem .3rem; }
-.co-print__yr { flex: none; font: 600 .72rem/1 var(--co-mono); letter-spacing: .08em; color: var(--co-pink); }
+.co-print__cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .6rem; padding: .7rem .35rem .3rem; }
+/* the format and year on a line of their own, over the partner */
+.co-print__yr { flex: 1 0 100%; font: 600 .72rem/1 var(--co-mono); letter-spacing: .08em; color: var(--co-pink); }
 .co-print__who { flex: 1; min-width: 0; font: 600 .92rem/1.2 var(--co-display); color: var(--co-ink); }
 .co-print__src { flex: none; font: 500 .64rem/1 var(--co-mono); letter-spacing: .06em; color: var(--co-ink-3); opacity: 0; transition: opacity .3s; }
 .co-print:hover, .co-print:focus-visible { --r: 0deg; --s: 1.05; z-index: 5; transition-delay: 0s; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), 0 40px 80px -20px rgba(0, 0, 0, .9); }
@@ -836,7 +863,7 @@ html.js-rv .co-prints:not(.in) .co-print { transform: translate(calc(-50% + var(
   .co-hero__v, .co-go, .co-go::before, .co-film, .co-film__thumb img, .co-play, .co-talk__ic, .co-st__tile, .co-st__tile span, .co-slide,
   .co-arc__v, .co-print, .co-door, .co-door__media, .co-door__go, .co-door__bar, .co-reel__frame video, .co-reel__play, .co-juno__bg,
   .co-hire__card, .co-hire__logos li, .co-col__more svg, .co-prob, .co-prob__links path, .co-for--lab .co-fig,
-  .co-lablogos__row > span, .co-st__ring, .co-st__frame > video { transition: none; }
+  .co-lablogos__row > span, .co-st__ring, .co-st__frame > video, .co-len__bar i { transition: none; }
   .co-probs .co-prob__scan, .co-probs .co-prob__box, .co-probs .co-prob__arm { animation: none; }
   .co-prob:hover, .co-st__film:hover .co-st__frame > video { transform: none; }
   .co-door:hover, .co-door:focus-visible, .co-film:hover { transform: none; }
