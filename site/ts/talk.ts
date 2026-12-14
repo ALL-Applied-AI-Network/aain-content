@@ -25,15 +25,16 @@ type Topic = (typeof TOPICS)[number];
    (or "team/<team-slug>/<event-slug>" for a team event). null = no scheduler for that topic yet: the Pick a time
    panel says we'll email times instead. Example: lab: "all-ai-network/innovation-lab". */
 const BOOKING: Record<Topic, string | null> = {
-  chapter: null,
-  lab: null,
-  hire: null,
-  nonprofit: null,
-  intro: null,
-  speak: null,
-  support: null,
-  region: null,
-  general: null,
+  chapter: "all-ai-network/start-or-grow-a-chapter",
+  lab: "all-ai-network/plan-an-innovation-lab",
+  nonprofit: "all-ai-network/plan-an-innovation-lab",
+  support: "all-ai-network/support-all",
+  region: "all-ai-network/support-all",
+  // Ben kept four meeting types (Dec 14): hiring, speaking and anything else start with an Introduction.
+  hire: "all-ai-network/introduction",
+  intro: "all-ai-network/introduction",
+  speak: "all-ai-network/introduction",
+  general: "all-ai-network/introduction",
 };
 /** Cal.com's hosted app: where its embed script lives and the origin the booker runs on. */
 const CAL_ORIGIN = "https://app.cal.com";
