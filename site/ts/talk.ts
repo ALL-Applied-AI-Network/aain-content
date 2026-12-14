@@ -161,7 +161,7 @@ const calFrame = $("[data-tk-cal-frame]");
 const calFail = $("[data-tk-cal-fail]");
 
 let topic: Topic = "general";
-let sent: { name: string; email: string; message: string } | null = null;
+let sent: { name: string; email: string } | null = null;
 
 const cardOf = (t: Topic) => radios.find((r) => r.value === t)?.closest<HTMLElement>(".tk-topic") ?? null;
 const titleOf = (t: Topic) => cardOf(t)?.querySelector(".tk-topic__t")?.textContent?.trim() ?? "Talk with us";
@@ -384,7 +384,7 @@ async function submit(e: SubmitEvent): Promise<void> {
 
 /** The inbox has the note: the form gives way to a thank-you, step 1 ticks and the rail lights to step 2. */
 function finish(v: { name: string; email: string; message: string }): void {
-  sent = { name: v.name, email: v.email, message: v.message };
+  sent = { name: v.name, email: v.email };
   const first = v.name.split(/\s+/)[0] ?? "";
   const t = $("[data-tk-done-t]"), d = $("[data-tk-done-d]");
   if (t) t.textContent = first ? `Thanks, ${first}. Your note is in.` : "Thanks. Your note is in.";
@@ -393,7 +393,7 @@ function finish(v: { name: string; email: string; message: string }): void {
   if (done) { done.hidden = false; done.focus({ preventScroll: true }); }
   steps?.classList.add("is-sent");
   showTime(topic);
-  // a scheduler that opened before the note was written opens again with the visitor's name, email and note
+  // a scheduler that opened before the note was written opens again with the visitor's name and email
   if (BOOKING[topic] && cal.get(topic) && !cal.get(topic)!.prefilled) { cal.get(topic)!.el.remove(); cal.delete(topic); showTime(topic); }
 }
 
@@ -435,11 +435,11 @@ function mountCal(t: Topic, link: string): void {
   calFrame.append(el);
   calFrame.classList.remove("is-ready");
   if (calFail) calFail.hidden = true;
-  const who = sent ?? { name: field.name?.value.trim() ?? "", email: field.email?.value.trim() ?? "", message: "" };
+  // the scheduler gets the visitor's name and email only, never the note they typed
+  const who = sent ?? { name: field.name?.value.trim() ?? "", email: field.email?.value.trim() ?? "" };
   const prefill: Record<string, string> = {};
   if (who.name) prefill.name = who.name;
   if (who.email && EMAIL_RE.test(who.email)) prefill.email = who.email;
-  if (sent?.message) prefill.notes = sent.message;
   cal.set(t, { el, prefilled: Boolean(prefill.email) });
 
   const Cal = calApi();

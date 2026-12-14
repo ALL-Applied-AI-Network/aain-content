@@ -124,7 +124,7 @@ test("the footer gains a Legal group once, and later runs only refresh it", () =
     <div class="footer__inner">
       <div>
         <p class="footer__legal">
-          Content licensed under CC BY-SA 4.0. Code licensed under MIT.<br />
+          Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Code licensed under MIT.<br />
           Built at MSOE. Maintained by the ALL community.<br />
           <a href="./privacy.html">Privacy Policy</a>
         </p>

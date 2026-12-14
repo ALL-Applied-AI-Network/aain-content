@@ -372,6 +372,11 @@ html.js-rv .tk-week.is-in .is-pick { transition-delay: .13s, .13s, .9s, .9s; }
 @keyframes tk-shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 .tk-cal__embed { position: relative; width: 100%; min-height: 34rem; overflow: auto; }
 .tk-cal__embed[hidden] { display: none; }
+/* who runs the scheduler, one muted mono line under it, to Cal.com's privacy policy */
+.tk-cal__by { margin: .8rem 0 0; font: 600 .62rem/1.4 var(--tk-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--tk-ink-3); }
+.tk-cal__by a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .2); text-underline-offset: 3px; transition: color .25s, text-decoration-color .25s; }
+.tk-cal__by a:hover, .tk-cal__by a:focus-visible { color: var(--tk-ink-2); text-decoration-color: currentColor; }
+.tk-cal__by a:focus-visible { outline: 2px solid var(--tk-c); outline-offset: 3px; border-radius: 3px; }
 .tk-cal__fail { margin: 1rem 0 0; font: 400 .95rem/1.5 var(--tk-body); color: #fecaca; }
 .tk-cal__fail[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .tk-cal__frame::before { animation: none; } }
