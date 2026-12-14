@@ -32,52 +32,52 @@
   </url>
   <url>
     <loc>https://all-ai-network.org/terms</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://all-ai-network.org/privacy</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://all-ai-network.org/cookies</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://all-ai-network.org/partner-terms</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://all-ai-network.org/talent-terms</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://all-ai-network.org/sponsor-terms</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://all-ai-network.org/dpa</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://all-ai-network.org/subprocessors</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://all-ai-network.org/security</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://all-ai-network.org/accessibility</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -109,8 +109,10 @@
     <loc>https://all-ai-network.org/talk.html</loc>
     <lastmod>2026-12-13</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://all-ai-network.org/event-code-of-conduct</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.3</priority>
   </url>
 </urlset>
