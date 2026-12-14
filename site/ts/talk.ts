@@ -30,7 +30,7 @@ const BOOKING: Record<Topic, string | null> = {
   nonprofit: "all-ai-network/plan-an-innovation-lab",
   support: "all-ai-network/support-all",
   region: "all-ai-network/support-all",
-  // Ben kept four meeting types (Dec 14): hiring, speaking and anything else start with an Introduction.
+  // Four meeting types: hiring, speaking and anything else start with an Introduction.
   hire: "all-ai-network/introduction",
   intro: "all-ai-network/introduction",
   speak: "all-ai-network/introduction",
