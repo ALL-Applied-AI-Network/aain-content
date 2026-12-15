@@ -28,6 +28,8 @@
 .v-p--school  { --p: var(--v-violet); --p-rgb: var(--v-violet-rgb); }
 .v-p--company { --p: var(--v-pink);   --p-rgb: var(--v-pink-rgb); }
 .v-p--support { --p: var(--v-amber);  --p-rgb: var(--v-amber-rgb); }
+/* state leaders: green, for doors opening across a state (the home row's fifth door, states.html) */
+.v-p--state   { --p: #10b981;          --p-rgb: 16, 185, 129; }
 
 .v-in { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; }
 .v-sec { position: relative; padding: clamp(4rem, 8vw, 6.5rem) 0; }
@@ -286,6 +288,7 @@
 .hero__rotating-word[data-key="school"] .hero__rotating-word-text { background: linear-gradient(135deg, #c084fc, #a855f7); -webkit-background-clip: text; background-clip: text; }
 .hero__rotating-word[data-key="company"] .hero__rotating-word-text { background: linear-gradient(135deg, #f472b6, #ec4899); -webkit-background-clip: text; background-clip: text; }
 .hero__rotating-word[data-key="support"] .hero__rotating-word-text { background: linear-gradient(135deg, #fcd34d, #f59e0b); -webkit-background-clip: text; background-clip: text; }
+.hero__rotating-word[data-key="state"] .hero__rotating-word-text { background: linear-gradient(135deg, #6ee7b7, #10b981); -webkit-background-clip: text; background-clip: text; }
 /* the caret is the reader's colour too, so it turns with the phrase on the empty line, and it holds still while
    letters come and go (ts/hero-words.ts: .is-typing), blinking only at rest */
 .hero.v-hero-home .hero__rotating-word { --hw-rgb: 196, 181, 253; }
@@ -293,6 +296,7 @@
 .hero.v-hero-home .hero__rotating-word[data-key="school"] { --hw-rgb: 192, 132, 252; }
 .hero.v-hero-home .hero__rotating-word[data-key="company"] { --hw-rgb: 244, 114, 182; }
 .hero.v-hero-home .hero__rotating-word[data-key="support"] { --hw-rgb: 252, 211, 77; }
+.hero.v-hero-home .hero__rotating-word[data-key="state"] { --hw-rgb: 110, 231, 183; }
 .hero.v-hero-home .hero__rotating-word-cursor { background: rgba(var(--hw-rgb), .85); }
 .hero.v-hero-home .hero__rotating-word.is-typing .hero__rotating-word-cursor { animation: none; opacity: 1; }
 
@@ -336,7 +340,7 @@
    Each reader stands on its own ground: a hairline hatch in its colour hanging from its line and fading toward
    the foot, so the four read apart at a glance. Faint on the three waiting; on the lit reader a brighter hatch
    fills in behind its line as its footage plays. ---- */
-.hh-reel { position: relative; z-index: 2; width: min(1072px, calc(100% - 3rem)); margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(.5rem, 1vw, .8rem); padding-bottom: clamp(1.5rem, 4.4vh, 2.75rem); }
+.hh-reel { position: relative; z-index: 2; width: min(1072px, calc(100% - 3rem)); margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(.5rem, 1vw, .8rem); padding-bottom: clamp(1.5rem, 4.4vh, 2.75rem); }
 .hh-reel__i { --hh-pad: clamp(.75rem, 1.2vw, 1rem); position: relative; isolation: isolate; min-width: 0; padding-bottom: 1.15rem; }
 .hh-reel__i::before, .hh-reel__i::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 0 0 12px 12px;
@@ -417,43 +421,31 @@
 }
 @media (prefers-reduced-motion: reduce) { .hh-reel__k::after { transition: none; } }
 
-/* Home hero: the question over the row ("What would you like to do?"), and under it the two quieter ways in, the
-   state leaders' page and Share ALL (ts/share-all.ts). They share the row's edges, so the three read as one block. */
-.hh-ask, .hh-more { position: relative; z-index: 2; width: min(1072px, calc(100% - 3rem)); margin: 0 auto; }
-.hh-ask {
-  padding: 0 clamp(.75rem, 1.2vw, 1rem) .8rem; font: 600 .74rem/1 var(--v-mono); letter-spacing: .2em; text-transform: uppercase;
-  color: #e9e9ee; text-shadow: 0 1px 10px rgba(0, 0, 0, .7);
-}
-.hh-ask::before { content: ""; display: inline-block; width: 22px; height: 2px; margin-right: .7rem; vertical-align: .22em; border-radius: 2px; background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899); }
-.hero.v-hero-home .hh-reel { padding-bottom: .4rem; }
-.hh-more {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem;
-  padding: .85rem clamp(.75rem, 1.2vw, 1rem) clamp(1.25rem, 3.6vh, 2.25rem);
-}
-.hh-more__state { display: inline-flex; align-items: center; gap: .45rem; color: #fff; text-decoration: none; font: 500 .95rem/1.3 var(--v-body, "Work Sans", sans-serif); text-shadow: 0 1px 12px rgba(0, 0, 0, .7); }
-.hh-more__k { color: var(--v-ink-2, #b4b4c0); }
-.hh-more__t { font-family: var(--v-display); font-weight: 600; color: #67e8f9; background: linear-gradient(#22d3ee, #22d3ee) 0 100% / 0 1.5px no-repeat; padding-bottom: 2px; transition: background-size .45s cubic-bezier(.2, .7, .2, 1); }
-.hh-more__state svg { width: 1em; height: 1em; color: #22d3ee; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
-.hh-more__state:hover .hh-more__t, .hh-more__state:focus-visible .hh-more__t { background-size: 100% 1.5px; }
-.hh-more__state:hover svg, .hh-more__state:focus-visible svg { transform: translateX(3px); }
-.hh-more__state:focus-visible { outline: 2px solid #22d3ee; outline-offset: 4px; border-radius: 4px; }
+/* Home hero: the question over the row ("What would you like to do?") with Share ALL on its right (ts/share-all.ts).
+   It shares the row's edges, so the two read as one block. */
+.hh-ask { position: relative; z-index: 2; width: min(1072px, calc(100% - 3rem)); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 0 clamp(.75rem, 1.2vw, 1rem) .75rem; }
+.hh-ask__q { margin: 0; font: 600 .74rem/1 var(--v-mono); letter-spacing: .2em; text-transform: uppercase; color: #e9e9ee; text-shadow: 0 1px 10px rgba(0, 0, 0, .7); }
+.hh-ask__q::before { content: ""; display: inline-block; width: 22px; height: 2px; margin-right: .7rem; vertical-align: .22em; border-radius: 2px; background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899); }
 .hh-share {
-  display: inline-flex; align-items: center; gap: .5rem; height: 40px; padding: 0 1rem; border-radius: 999px; cursor: pointer;
+  flex: none; display: inline-flex; align-items: center; gap: .5rem; height: 36px; padding: 0 .95rem; border-radius: 999px; cursor: pointer;
   border: 1px solid rgba(255, 255, 255, .2); background: rgba(12, 12, 14, .45); color: #f1f1f4;
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  font: 600 .9rem/1 var(--v-display); transition: border-color .25s, background .25s, color .25s, box-shadow .3s;
+  font: 600 .86rem/1 var(--v-display); transition: border-color .25s, background .25s, color .25s, box-shadow .3s;
 }
-.hh-share svg { width: 16px; height: 16px; flex: none; }
+.hh-share svg { width: 15px; height: 15px; flex: none; }
 .hh-share:hover, .hh-share:focus-visible { border-color: rgba(168, 85, 247, .7); background: rgba(168, 85, 247, .14); box-shadow: 0 10px 30px -12px rgba(168, 85, 247, .8); }
 .hh-share:focus-visible { outline: 2px solid #a855f7; outline-offset: 3px; }
 .hh-share.is-done { border-color: rgba(52, 211, 153, .7); background: rgba(52, 211, 153, .12); color: #a7f3d0; box-shadow: none; }
 @media (max-width: 700px) {
-  .hh-ask { padding: 0 .4rem .55rem; font-size: .66rem; letter-spacing: .16em; }
-  .hh-more { padding: .8rem .4rem 1.4rem; }
-  .hh-more__state { flex-wrap: wrap; column-gap: .4rem; row-gap: .15rem; font-size: .95rem; }
-  .hh-more__k { flex-basis: 100%; font-size: .82rem; }
+  .hh-ask { padding: 0 .4rem .55rem; }
+  .hh-ask__q { font-size: .6rem; letter-spacing: .06em; white-space: nowrap; }
+  .hh-ask__q::before { width: 14px; margin-right: .45rem; }
+  .hh-share { height: 32px; padding: 0 .75rem; font-size: .8rem; }
+  /* five tabs share a phone's width: tighter letters */
+  .hh-reel__k { font-size: .55rem; letter-spacing: .02em; }
+  .hh-reel__tab { padding-left: .15rem; padding-right: .15rem; }
 }
-@media (prefers-reduced-motion: reduce) { .hh-more__t, .hh-more__state svg, .hh-share { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hh-share { transition: none; } }
 
 /* Home: the Recent stories label and its link sit on the same edges as the sections under them (.v-in), so
    "Recent stories" and "The impact so far" start on one line */

@@ -1,18 +1,18 @@
 /* ========================================================================
    states.css: states.html, for governors, state leaders and university
    systems. Built on the supporters page's parts (aud-support.css: su-hero,
-   su-eyebrow, su-h2, su-lede, su-go) in this page's colour, cyan, with its
+   su-eyebrow, su-h2, su-lede, su-go) in this page's colour, green (the state leaders' colour on the home row), with its
    own pieces prefixed st-. Behaviour in ts/states.ts; reveals from page.ts.
    The page, top to bottom: the hero on real Lab footage, three numbers,
    how it works in three steps, one story, and the ask.
    ======================================================================== */
 
 .st-page {
-  --su-amber: #22d3ee; --su-amber-rgb: 34, 211, 238; --su-gold: #67e8f9;
+  --su-amber: #10b981; --su-amber-rgb: 16, 185, 129; --su-gold: #6ee7b7;
 }
-.st-page .su-go::before { background: linear-gradient(115deg, #22d3ee, #3b82f6 70%, #6366f1); }
-.st-page .su-go { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 22px 50px -20px rgba(34, 211, 238, .95); }
-.st-page .su-go:hover, .st-page .su-go:focus-visible { box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -16px rgba(34, 211, 238, 1); }
+.st-page .su-go::before { background: linear-gradient(115deg, #34d399, #10b981 60%, #0d9488); }
+.st-page .su-go { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 22px 50px -20px rgba(16, 185, 129, .95); }
+.st-page .su-go:hover, .st-page .su-go:focus-visible { box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -16px rgba(16, 185, 129, 1); }
 .st-page .su-go__ic svg { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
 .st-page .su-go:hover .su-go__ic svg, .st-page .su-go:focus-visible .su-go__ic svg { transform: translateX(3px); color: #fff; }
 
@@ -33,8 +33,8 @@
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   font: 600 .98rem/1 var(--su-display); transition: border-color .25s, background .25s, color .25s;
 }
-.st-ghost:hover, .st-ghost:focus-visible { border-color: rgba(34, 211, 238, .7); background: rgba(34, 211, 238, .1); color: #fff; }
-.st-ghost:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+.st-ghost:hover, .st-ghost:focus-visible { border-color: rgba(16, 185, 129, .7); background: rgba(16, 185, 129, .1); color: #fff; }
+.st-ghost:focus-visible { outline: 2px solid #10b981; outline-offset: 3px; }
 .st-ghost.is-done { border-color: rgba(52, 211, 153, .7); color: #a7f3d0; }
 @media (prefers-reduced-motion: reduce) { .st-hero__lede { opacity: 1; translate: none; animation: none; } }
 
@@ -54,7 +54,7 @@
 .st-num__l { position: relative; z-index: 1; margin: .8rem 0 0; font: 400 1rem/1.5 var(--su-body); color: #c4c4cf; text-wrap: pretty; }
 .st-src { margin: 1.1rem 0 0; font: 400 .82rem/1.5 var(--su-body); color: var(--su-ink-3); }
 .st-src a { color: var(--su-ink-2); text-underline-offset: 3px; }
-.st-src a:hover { color: #67e8f9; }
+.st-src a:hover { color: #6ee7b7; }
 
 /* ================================================================ 2 · HOW IT WORKS */
 .st-head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
@@ -63,7 +63,7 @@
 /* the line the steps hang from; it fills as the steps scroll by */
 .st-steps::before, .st-steps::after { content: ""; position: absolute; left: clamp(1.25rem, 2.4vw, 1.9rem); top: 1.6rem; bottom: 1.6rem; width: 2px; border-radius: 2px; }
 .st-steps::before { background: rgba(255, 255, 255, .08); }
-.st-steps::after { bottom: auto; height: calc((100% - 3.2rem) * var(--st-fill, 0)); background: linear-gradient(180deg, #22d3ee, #a855f7, #ec4899); box-shadow: 0 0 14px rgba(168, 85, 247, .5); }
+.st-steps::after { bottom: auto; height: calc((100% - 3.2rem) * var(--st-fill, 0)); background: linear-gradient(180deg, #10b981, #a855f7, #ec4899); box-shadow: 0 0 14px rgba(168, 85, 247, .5); }
 .st-step {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 1.5rem 1.6rem; border-radius: 20px;
   background: #18181c; border: 1px solid rgba(255, 255, 255, .08); transition: border-color .35s, box-shadow .35s;
