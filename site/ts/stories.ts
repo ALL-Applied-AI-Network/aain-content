@@ -31,7 +31,7 @@ export const STORIES: Story[] = [
     tags: ["events"] },
   { title: "MSOE students use AI to create man-made glaciers", outlet: "MSOE News", date: "2025-10-01",
     url: "https://www.msoe.edu/about-msoe/news/details/msoe-students-use-ai-to-create-man-made-glaciers/",
-    image: "./public/art/nilus.webp", pos: "50% 20%", blurb: "The club's research group built the models behind Nilus's ice stupas in Chile, then went to see them.", kind: "article",
+    image: "./public/art/nilus.webp", pos: "50% 20%", blurb: "On a client project, club students built the models behind Nilus's ice stupas in Chile, then went to see them.", kind: "article",
     tags: ["research"], featured: true },
   { title: "Students create AI solutions for Brady Corp through Innovation Labs hackathon", outlet: "MSOE News", date: "2024-12-16",
     url: "https://www.msoe.edu/about-msoe/news/details/students-create-ai-solutions-for-brady-corp-through-innovation-labs-hackathon/",
