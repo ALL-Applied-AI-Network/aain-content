@@ -4,7 +4,8 @@
    ts/talk.ts; reveals from page.ts (.rv-group).
    The page takes the colour of the chosen topic (--tk-c, set by talk.ts
    from the topic card's --c): violet for campuses, pink for companies and
-   nonprofits, amber for supporters, cyan for anything else. --tk-c is a
+   nonprofits, amber for supporters, green for a new region (the state
+   leaders' colour, as on states.html), cyan for anything else. --tk-c is a
    registered colour, so it eases from one topic to the next.
    Top to bottom: the headline with the route a note takes, the topic cards
    beside the two steps (a note, then a time to talk), the readers' doors.
