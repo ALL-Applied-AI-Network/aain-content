@@ -289,6 +289,8 @@ html.js-rv .st-page .rv, html.js-rv .st-page .rv-group > * { transition-duration
 .st-how .st-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
 .st-steps { position: relative; display: grid; gap: 1rem; margin: 0; padding: 0 0 0 clamp(3.4rem, 6vw, 5rem); list-style: none; }
 .st-steps::before, .st-steps::after { content: ""; position: absolute; left: clamp(1.25rem, 2.4vw, 1.9rem); top: 1.6rem; bottom: 1.6rem; width: 2px; border-radius: 2px; }
+/* the line runs behind the numbered circles, never through them */
+.st-steps::before, .st-steps::after { z-index: 0; }
 .st-steps::before { background: rgba(255, 255, 255, .08); }
 .st-steps::after { bottom: auto; height: calc((100% - 3.2rem) * var(--st-fill, 0)); background: linear-gradient(180deg, #10b981, #a855f7, #ec4899); box-shadow: 0 0 14px rgba(168, 85, 247, .5); }
 .st-step { position: relative; padding: 1.5rem 1.6rem; border-radius: 20px; background: #16171a; border: 1px solid var(--st-line); transition: border-color .35s, box-shadow .35s; }
@@ -298,6 +300,7 @@ html.js-rv .st-page .rv, html.js-rv .st-page .rv-group > * { transition-duration
   display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%;
   background: #0e0f11; border: 2px solid var(--c); color: var(--c); font: 600 .8rem/1 var(--st-mono);
   box-shadow: 0 0 0 5px #0e0f11, 0 0 22px rgba(var(--c-rgb), .5);
+  z-index: 1;
 }
 .st-step__t { margin: 0 0 1rem; font: 700 clamp(1.3rem, 2vw, 1.6rem)/1.15 var(--st-display); letter-spacing: -.02em; color: #fff; }
 .st-step__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
