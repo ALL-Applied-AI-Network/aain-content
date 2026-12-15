@@ -4,7 +4,8 @@
  *   map     the U.S. drawn from the home map's dot grid (home-going.ts), one group of dots per state. Hovering
  *           a state names it and its chapter count; a click picks it. States with an ALL chapter are tinted, and
  *           each chapter is a pulsing pin where its school is (or at its state's centre).
- *   list    the <select> beside it picks the same way, and is the way in for keyboards and screen readers.
+ *   search  the box beside it picks the same way: type to narrow the list, arrows and Enter to pick, Escape to
+ *           close (an ARIA combobox). States with an ALL chapter show their count in the list.
  *   panel   speaks to the chosen state: its ALL chapters today (the dashboard's live list, with a fallback),
  *           one line on where it stands, "Talk about <state>" and "Copy a link for this state".
  *   link    ?state=OH opens the page on Ohio, and picking a state updates the address, so a link can be sent
@@ -39,9 +40,10 @@ const FALLBACK: Chapter[] = [
 type Chapter = { school: string; st: string; at?: string };
 
 /* the state names, from the list on the page (so there is one source for them) */
-const select = $<HTMLSelectElement>("[data-st-select]");
+const statesTpl = $<HTMLTemplateElement>("[data-st-states]");
 const NAMES: Record<string, string> = {};
-select?.querySelectorAll("option").forEach((o) => { NAMES[o.value] = o.textContent ?? o.value; });
+statesTpl?.content.querySelectorAll("option").forEach((o) => { NAMES[o.value] = o.textContent ?? o.value; });
+const input = $<HTMLInputElement>("[data-st-input]");
 const CODE_OF: Record<string, string> = {};
 Object.entries(NAMES).forEach(([code, name]) => { CODE_OF[name.toUpperCase()] = code; });
 
@@ -86,6 +88,9 @@ const mapBox = $("[data-st-map]");
 const mapHost = $("[data-st-map-svg]");
 const tip = $("[data-st-tip]");
 let groups: Record<string, SVGGElement> = {};
+/** every dot's centre and state, so the cursor can pick the nearest dot (the gaps between dots count too) */
+let dotsAt: { x: number; y: number; st: string }[] = [];
+let reach = 14;
 
 function drawMap(list: Chapter[]): void {
   if (!mapHost) return;
@@ -93,6 +98,8 @@ function drawMap(list: Chapter[]): void {
   const dy = (g.step * Math.sqrt(3)) / 2;
   const r = (g.step * 0.3).toFixed(1);
   const byState: Record<string, string[]> = {};
+  dotsAt = [];
+  reach = g.step * 0.9;
   g.rows.forEach((row, ri) => {
     for (let c = 0; c < row.length; c++) {
       const ch = row[c];
@@ -101,6 +108,7 @@ function drawMap(list: Chapter[]): void {
       const x = (g.step / 2 + c * g.step + (ri % 2 ? g.step / 2 : 0)).toFixed(1);
       const y = (g.step / 2 + ri * dy).toFixed(1);
       (byState[st] ??= []).push(`<circle cx="${x}" cy="${y}" r="${r}"/>`);
+      dotsAt.push({ x: Number(x), y: Number(y), st });
     }
   });
   const pins = list.map((c) => {
@@ -134,12 +142,14 @@ function pick(st: string, how: "load" | "user" = "user"): void {
   const name = NAMES[st];
   const here = countIn(st);
   const n = here.length;
-  if (select && select.value !== st) select.value = st;
   Object.entries(groups).forEach(([code, el]) => el.classList.toggle("is-on", code === st));
+  document.querySelectorAll<HTMLElement>("[data-st-quick]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.stQuick === st)));
 
   setText("[data-st-name], [data-st-name-2], [data-st-name-3]", name);
   setText("[data-st-count]", String(n));
   setText("[data-st-print-url]", `all-ai-network.org/states.html?state=${st}`);
+  // the talk links carry the state, so the note starts "I’d like to bring ALL to Ohio."
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="./talk.html?topic=region"]').forEach((a) => { a.href = `./talk.html?topic=region&place=${encodeURIComponent(name)}`; });
   setText("[data-st-count-l]", n === 1 ? "ALL chapter today" : "ALL chapters today");
   const chapterWord = n === 1 ? "chapter" : "chapters";
   if (st === HOME_STATE) {
@@ -164,32 +174,56 @@ function pick(st: string, how: "load" | "user" = "user"): void {
   }
 }
 
+/** the state under a pointer: the nearest dot within reach, or none over the sea */
+function stateAt(clientX: number, clientY: number): string | undefined {
+  const svg = mapHost?.querySelector("svg");
+  const m = svg?.getScreenCTM();
+  if (!svg || !m) return undefined;
+  const p = new DOMPoint(clientX, clientY).matrixTransform(m.inverse());
+  let best: string | undefined, bestD = reach * reach;
+  for (const d of dotsAt) {
+    const dd = (d.x - p.x) ** 2 + (d.y - p.y) ** 2;
+    if (dd < bestD) { bestD = dd; best = d.st; }
+  }
+  return best;
+}
+
 function mountMap(): void {
   if (!mapHost || !mapBox) return;
-  mapHost.addEventListener("click", (e) => {
-    const g = (e.target as Element).closest<SVGGElement>("g[data-st]");
-    if (g?.dataset.st) pick(g.dataset.st);
-  });
-  // the hover label: the state's name and its chapters
-  mapHost.addEventListener("pointermove", (e) => {
-    if (!tip || e.pointerType !== "mouse") return;
-    const g = (e.target as Element).closest<SVGGElement>("g[data-st]");
-    if (!g?.dataset.st) { tip.hidden = true; return; }
-    const n = countIn(g.dataset.st).length;
+  let hovered: string | undefined;
+  const setHover = (st?: string) => {
+    if (st === hovered) return;
+    if (hovered) groups[hovered]?.classList.remove("is-hover");
+    hovered = st;
+    if (st) groups[st]?.classList.add("is-hover");
+    mapHost.style.cursor = st ? "pointer" : "";
+  };
+  // the hover label: the state's name and its chapters, following the cursor
+  const follow = (e: PointerEvent | MouseEvent) => {
+    const st = stateAt(e.clientX, e.clientY);
+    setHover(st);
+    if (!tip) return;
+    if (!st) { tip.hidden = true; return; }
+    const n = countIn(st).length;
     tip.innerHTML = `<b></b> · <span></span>`;
-    tip.querySelector("b")!.textContent = NAMES[g.dataset.st] ?? g.dataset.st;
+    tip.querySelector("b")!.textContent = NAMES[st] ?? st;
     tip.querySelector("span")!.textContent = n ? `${n} ALL ${n === 1 ? "chapter" : "chapters"}` : "no chapter yet";
     const box = mapBox.getBoundingClientRect();
     tip.style.left = `${e.clientX - box.left}px`;
     tip.style.top = `${e.clientY - box.top}px`;
     tip.hidden = false;
+  };
+  mapHost.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") follow(e); });
+  mapHost.addEventListener("click", (e) => {
+    const st = stateAt(e.clientX, e.clientY);
+    if (st) pick(st);
+    if (matchMedia("(hover: hover)").matches) follow(e);
   });
-  mapHost.addEventListener("pointerleave", () => { if (tip) tip.hidden = true; });
+  mapHost.addEventListener("pointerleave", () => { setHover(undefined); if (tip) tip.hidden = true; });
 }
 
 /* ─────────────── the buttons ─────────────── */
 function mountButtons(): void {
-  select?.addEventListener("change", () => pick(select.value));
   const copy = $<HTMLButtonElement>("[data-st-copy]");
   const label = $("[data-st-copy-t]");
   const was = label?.textContent ?? "";
@@ -203,6 +237,97 @@ function mountButtons(): void {
     timer = window.setTimeout(() => { copy.classList.remove("is-done"); if (label) label.textContent = was; }, 2600);
   });
   $("[data-st-print]")?.addEventListener("click", () => window.print());
+  // the states the map leaves out (too far, or too small to draw)
+  document.querySelectorAll<HTMLButtonElement>("[data-st-quick]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.stQuick!)));
+}
+
+/* ─────────────── the search box ─────────────── */
+function mountSearch(): void {
+  const box = $("[data-st-combo]");
+  const list = $<HTMLUListElement>("[data-st-options]");
+  if (!input || !box || !list) return;
+  const all = Object.entries(NAMES);
+  let shown: string[] = [];
+  let active = -1;
+  const isOpen = () => box.classList.contains("is-open");
+
+  const render = (q: string) => {
+    const t = q.trim().toLowerCase();
+    const match = all.filter(([code, name]) => !t || name.toLowerCase().includes(t) || code.toLowerCase() === t);
+    // names that start with what was typed come first
+    match.sort((a, b) => Number(!a[1].toLowerCase().startsWith(t)) - Number(!b[1].toLowerCase().startsWith(t)));
+    shown = match.map(([code]) => code);
+    list.innerHTML = "";
+    if (!shown.length) {
+      const li = document.createElement("li");
+      li.className = "st-combo__none";
+      li.textContent = "No state by that name";
+      list.append(li);
+    }
+    shown.forEach((code, i) => {
+      const li = document.createElement("li");
+      li.id = `st-opt-${code}`;
+      li.setAttribute("role", "option");
+      li.dataset.code = code;
+      li.style.setProperty("--i", String(Math.min(i, 12)));
+      const n = countIn(code).length;
+      li.innerHTML = `<span></span>${n ? `<b>${n} ${n === 1 ? "chapter" : "chapters"}</b>` : ""}`;
+      li.querySelector("span")!.textContent = NAMES[code];
+      if (code === current) li.setAttribute("aria-selected", "true");
+      list.append(li);
+    });
+    setActive(t ? 0 : -1);
+  };
+  const setActive = (i: number) => {
+    active = Math.max(-1, Math.min(i, shown.length - 1));
+    list.querySelectorAll("li").forEach((li, k) => li.classList.toggle("is-active", k === active));
+    const el = active >= 0 ? list.children[active] as HTMLElement : null;
+    if (el) { input.setAttribute("aria-activedescendant", el.id); el.scrollIntoView({ block: "nearest" }); }
+    else input.removeAttribute("aria-activedescendant");
+  };
+  const open = () => {
+    if (isOpen()) return;
+    render("");
+    box.classList.add("is-open");
+    input.setAttribute("aria-expanded", "true");
+  };
+  const close = (restore = true) => {
+    box.classList.remove("is-open");
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    if (restore) input.value = "";
+  };
+  const choose = (code?: string) => {
+    if (!code) return;
+    close(false);
+    input.value = "";
+    input.blur();
+    pick(code);
+  };
+
+  input.addEventListener("focus", open);
+  input.addEventListener("click", open);
+  input.addEventListener("input", () => { if (!isOpen()) { box.classList.add("is-open"); input.setAttribute("aria-expanded", "true"); } render(input.value); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); if (!isOpen()) open(); else setActive(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === "Enter") { e.preventDefault(); if (isOpen()) choose(shown[active]); else open(); }
+    else if (e.key === "Escape") { if (isOpen()) { e.preventDefault(); close(); } }
+    else if (e.key === "Tab" && isOpen()) { close(); }
+  });
+  // mousedown, not click, so the pick lands before the box loses focus
+  list.addEventListener("mousedown", (e) => {
+    const li = (e.target as Element).closest<HTMLElement>("li[data-code]");
+    if (!li) return;
+    e.preventDefault();
+    choose(li.dataset.code);
+  });
+  list.addEventListener("mousemove", (e) => {
+    const li = (e.target as Element).closest<HTMLElement>("li[data-code]");
+    if (li) setActive(shown.indexOf(li.dataset.code!));
+  });
+  input.addEventListener("blur", () => close());
+  box.querySelector(".st-combo__chev")?.addEventListener("mousedown", (e) => { e.preventDefault(); if (isOpen()) close(); else input.focus(); });
 }
 
 /* ─────────────── the line beside the steps ─────────────── */
@@ -233,17 +358,18 @@ function mountNumbers(): void {
     people.innerHTML = Array.from({ length: 10 }, () => PERSON).join("");
     people.querySelectorAll<SVGElement>("svg").forEach((svg, i) => { svg.style.setProperty("--i", String(i)); if (i >= 5) svg.classList.add("is-maybe"); });
   }
-  const dots = $("[data-st-dots]");
-  if (dots) {
+  // dot grids: one dot per student (or per 100 grads); the first `lit` dots are green
+  document.querySelectorAll<HTMLElement>("[data-st-dots]").forEach((dots) => {
+    const total = Number(dots.dataset.stDots), lit = Number(dots.dataset.stLit);
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < 400; i++) {
+    for (let i = 0; i < total; i++) {
       const d = document.createElement("span");
-      d.style.setProperty("--i", String(i));
-      if (i < 200) d.className = "is-g";
+      d.style.setProperty("--i", String(total > 150 ? i : i * 4));
+      if (i < lit) d.className = "is-g";
       frag.append(d);
     }
     dots.append(frag);
-  }
+  });
   document.querySelectorAll<HTMLElement>(".st-rank li").forEach((li, i) => li.style.setProperty("--i", String(i)));
 
   const nums = document.querySelectorAll<HTMLElement>("[data-st-num]");
@@ -277,6 +403,7 @@ function mountNumbers(): void {
 const asked = codeOf(new URLSearchParams(location.search).get("state")) ?? HOME_STATE;
 drawMap(all);
 mountMap();
+mountSearch();
 mountButtons();
 pick(asked, "load");
 chapters().then((list) => { all = list; drawMap(all); pick(current, "load"); });
