@@ -85,23 +85,31 @@
         <div id="hero-3d" class="hero-3d--home"></div>
       </div>
     </div>
-    <div class="hh-reel" data-hh-reel role="group" aria-label="Who ALL is for">
+    <!-- the question the row answers: people pick what they want to do, and the reader names stay as the tabs -->
+    <p class="hh-ask" id="hh-ask">What would you like to do?</p>
+    <div class="hh-reel" data-hh-reel role="group" aria-labelledby="hh-ask">
       <div class="hh-reel__i v-p--student is-on" data-at="0-4.13" data-key="student">
         <button type="button" class="hh-reel__tab" aria-current="true"><span class="hh-reel__k">Students</span></button>
-        <a class="hh-reel__go" href="./students.html"><span class="hh-reel__t">Build real AI projects and get hired</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="hh-reel__go" href="./students.html"><span class="hh-reel__t">Build real AI and get hired</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
       <div class="hh-reel__i v-p--school" data-at="4.13-8.33" data-key="school">
         <button type="button" class="hh-reel__tab" aria-current="false"><span class="hh-reel__k">Schools</span></button>
-        <a class="hh-reel__go" href="./schools.html"><span class="hh-reel__t">Bring hands-on AI to your campus</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="hh-reel__go" href="./schools.html"><span class="hh-reel__t">Bring ALL to my campus</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
       <div class="hh-reel__i v-p--company" data-at="8.33-12.6" data-key="company">
         <button type="button" class="hh-reel__tab" aria-current="false"><span class="hh-reel__k">Companies</span></button>
-        <a class="hh-reel__go" href="./companies.html"><span class="hh-reel__t">Meet students who already build with AI</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="hh-reel__go" href="./companies.html"><span class="hh-reel__t">Hire and work with our students</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
       <div class="hh-reel__i v-p--support" data-at="12.6-16.9" data-key="support">
         <button type="button" class="hh-reel__tab" aria-current="false"><span class="hh-reel__k">Supporters</span></button>
-        <a class="hh-reel__go" href="./supporters.html"><span class="hh-reel__t">Help it reach every campus</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="hh-reel__go" href="./supporters.html"><span class="hh-reel__t">Back the network</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
+    </div>
+    <!-- the two quieter ways in: state leaders get their own page (no footage of their own, so not a fifth reader
+         in the row above), and anyone passing ALL on can share the site with a note already written (ts/share-all.ts) -->
+    <div class="hh-more">
+      <a class="hh-more__state" href="./states.html"><span class="hh-more__k">Leading a state?</span> <span class="hh-more__t">Open doors in your state</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      <button type="button" class="hh-share" data-share-all><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span data-share-all-t aria-live="polite">Share ALL</span></button>
     </div>
   </section>
 

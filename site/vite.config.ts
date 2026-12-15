@@ -58,9 +58,6 @@ export default defineConfig({
         supporters: resolve(__dirname, "supporters.html"),
         // For governors and state leaders: the state leaders kit as a page (Dec 2026).
         states: resolve(__dirname, "states.html"),
-        // Share ALL: a quiet page (noindex, in no menu) for people who spread the word. Each card hands over a
-        // written note and the right page's link (ts/share.ts).
-        share: resolve(__dirname, "share.html"),
         // "Talk with us": every contact button on the site lands here with ?topic=, a note to ALL's inbox and a
         // time to talk (ts/talk.ts).
         talk: resolve(__dirname, "talk.html"),
