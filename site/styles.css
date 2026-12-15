@@ -1767,14 +1767,19 @@ body:has(.tree-page) {
   color: var(--text-primary);
 }
 
+/* Phones: the four link columns don't fit side by side (the Legal titles
+   are long), and a footer wider than the screen made every page lay out
+   wider than the phone, so the whole page was shrunk to fit. Two by two. */
 @media (max-width: 480px) {
   .footer__links {
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1.25rem 1.5rem;
   }
 
+  .footer__link-col,
   .footer__group {
     min-width: 0;
-    flex: 1 1 0;
+    flex: 1 1 40%;
   }
 }
 
