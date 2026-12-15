@@ -14,6 +14,7 @@ import { mountLoops, mountFilmButtons } from "./film-loop";
 import { mountHeroWords } from "./hero-words";
 import { mountGoing } from "./home-going";
 import { mountImpactStats } from "./impact-stats";
+import { mountShareAll } from "./share-all";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -455,6 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
   mountTour();
   mountLoops();
   mountHeroWords();
+  mountShareAll();
   mountFilmButtons();
   mountFx();
 });

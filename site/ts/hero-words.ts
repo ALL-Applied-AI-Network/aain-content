@@ -1,12 +1,12 @@
 /**
- * hero-words.ts: the home hero. The footage behind it (hero-home.mp4) plays the four readers ALL is for in
+ * hero-words.ts: the home hero. The footage behind it (hero-home.mp4) plays the five readers ALL is for in
  * turn, and everything in the hero follows the footage:
  *
  *  - the row along the foot (index.html .hh-reel): each reader carries its stretch of the clip as "start-end"
  *    seconds (data-at, on the clip's cuts). The reader on screen is lit, and its line and its hatching fill
  *    through its footage (--hp), the way the supporters page's hero bar does (ts/aud-support.ts).
  *  - the title: "Real AI experience ___" types the lit reader's phrase on its own line ("for students." /
- *    "at schools." / "with companies." / "on every campus."), in that reader's colour. The colour only ever
+ *    "at schools." / "with companies." / "on every campus." / "in every state."), in that reader's colour. The colour only ever
  *    changes on an empty line: just before each cut the phrase deletes in its own colour, its last letter going
  *    as the footage cuts, and on the cut the next reader's phrase types in the next colour.
  *
@@ -20,12 +20,13 @@
  * Reduced motion: no footage (its poster is the students' part), no typing; a click on a reader shows a still
  * from that reader's part and swaps the phrase at once.
  */
-type Key = "student" | "school" | "company" | "support";
+type Key = "student" | "school" | "company" | "support" | "state";
 const WORDS: Record<Key, string> = {
   student: "for students.",
   school: "at schools.",
   company: "with companies.",
   support: "on every campus.",
+  state: "in every state.",
 };
 /** ms a letter: typing; deleting when someone picks another reader; the rest before typing after that;
  *  deleting ahead of a cut (at most, so the longest phrase starts clearing about half a second before it) */

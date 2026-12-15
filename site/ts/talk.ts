@@ -470,6 +470,9 @@ function showTime(t: Topic): void {
 function start(): void {
   const asked = new URL(location.href).searchParams.get("topic");
   choose(isTopic(asked) ? asked : "general", { animate: false, fromUser: false });
+  // a page that knows the place (states.html sends ?place=Ohio) finishes the region starter for the visitor
+  const place = new URL(location.href).searchParams.get("place")?.trim().slice(0, 60);
+  if (asked === "region" && place && field.message && untouched()) field.message.value = `${WORDS.region.starter}${place}. `;
   // colours ease between topics only after the first paint, so the page never fades in from amber
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("tk-ready")));
 

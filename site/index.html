@@ -50,6 +50,7 @@
         <li><a href="./schools.html">Schools</a></li>
         <li><a href="./companies.html">Companies</a></li>
         <li><a href="./supporters.html">Supporters</a></li>
+        <li><a href="./states.html">States</a></li>
         <li><a href="./about.html">About</a></li>
       </ul>
       <div class="nav__cta">
@@ -61,7 +62,7 @@
 
   <!-- ═══════════ HERO: what ALL is for, over footage of the four readers it is for ═══════════
        hero-home.mp4 plays the readers in turn: students 0–4.13 s, schools 4.13–8.33 s, companies 8.33–12.60 s,
-       supporters 12.60–16.90 s (data-at, on the clip's cuts). The row along the foot follows it the way the supporters
+       supporters 12.60–16.90 s, state leaders 16.90–21.20 s (the Rosie Supercomputer Super Challenge: its packed hall from rosie-problem.mp4, then its RTX 4090 prizes from gpu-orbit.mp4) (data-at, on the clip's cuts). The row along the foot follows it the way the supporters
        page's hero does: the reader on screen is lit, its line and its hatching fill through its footage, and the typed
        phrase in the title is theirs (cleared in the old colour just before each cut, typed in the new one on it).
        Pointing at a reader (or a click on its name) plays that part; each line under a name is the link to its page
@@ -74,7 +75,7 @@
     <div class="hh">
       <div class="hh__top">
         <div class="hero__content">
-          <h1 class="hero__title" id="hero-title" aria-label="Real AI experience for students, at schools, with companies, on every campus."><span class="hh__lead">Real AI experience</span> <span class="hero__rotating-word" data-key="student" aria-hidden="true"><span class="hero__rotating-word-text" id="hero-word">for students.</span><span class="hero__rotating-word-cursor"></span></span></h1>
+          <h1 class="hero__title" id="hero-title" aria-label="Real AI experience for students, at schools, with companies, on every campus, in every state."><span class="hh__lead">Real AI experience</span> <span class="hero__rotating-word" data-key="student" aria-hidden="true"><span class="hero__rotating-word-text" id="hero-word">for students.</span><span class="hero__rotating-word-cursor"></span></span></h1>
           <p class="hero__subtitle">Every student, at every school, should get to build real things with AI.</p>
           <!-- the latest Lab's film, one quiet click from the first screen (the film dialog, ts/film-loop.ts) -->
           <button type="button" class="hh-film" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor" aria-label="Watch the film of the Fall 2026 Innovation Lab with NVIDIA, Rockwell Automation and OpenAI (2 minutes 16 seconds)">
@@ -85,22 +86,32 @@
         <div id="hero-3d" class="hero-3d--home"></div>
       </div>
     </div>
-    <div class="hh-reel" data-hh-reel role="group" aria-label="Who ALL is for">
+    <!-- the question the row answers: people pick what they want to do, and the reader names stay as the tabs.
+         Share ALL sits on its right for anyone passing the site on (ts/share-all.ts). -->
+    <div class="hh-ask">
+      <p class="hh-ask__q" id="hh-ask">What would you like to do?</p>
+      <button type="button" class="hh-share" data-share-all><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span data-share-all-t aria-live="polite">Share ALL</span></button>
+    </div>
+    <div class="hh-reel" data-hh-reel role="group" aria-labelledby="hh-ask">
       <div class="hh-reel__i v-p--student is-on" data-at="0-4.13" data-key="student">
         <button type="button" class="hh-reel__tab" aria-current="true"><span class="hh-reel__k">Students</span></button>
-        <a class="hh-reel__go" href="./students.html"><span class="hh-reel__t">Build real AI projects and get hired</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="hh-reel__go" href="./students.html"><span class="hh-reel__t">Build real AI and get hired</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
       <div class="hh-reel__i v-p--school" data-at="4.13-8.33" data-key="school">
         <button type="button" class="hh-reel__tab" aria-current="false"><span class="hh-reel__k">Schools</span></button>
-        <a class="hh-reel__go" href="./schools.html"><span class="hh-reel__t">Bring hands-on AI to your campus</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="hh-reel__go" href="./schools.html"><span class="hh-reel__t">Bring ALL to my campus</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
       <div class="hh-reel__i v-p--company" data-at="8.33-12.6" data-key="company">
         <button type="button" class="hh-reel__tab" aria-current="false"><span class="hh-reel__k">Companies</span></button>
-        <a class="hh-reel__go" href="./companies.html"><span class="hh-reel__t">Meet students who already build with AI</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="hh-reel__go" href="./companies.html"><span class="hh-reel__t">Hire and work with our students</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
       <div class="hh-reel__i v-p--support" data-at="12.6-16.9" data-key="support">
         <button type="button" class="hh-reel__tab" aria-current="false"><span class="hh-reel__k">Supporters</span></button>
-        <a class="hh-reel__go" href="./supporters.html"><span class="hh-reel__t">Help it reach every campus</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <a class="hh-reel__go" href="./supporters.html"><span class="hh-reel__t">Back the network</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="hh-reel__i v-p--state" data-at="16.9-21.2" data-key="state">
+        <button type="button" class="hh-reel__tab" aria-current="false"><span class="hh-reel__k">States</span></button>
+        <a class="hh-reel__go" href="./states.html"><span class="hh-reel__t">Open doors in my state</span><span class="hh-reel__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -277,6 +288,7 @@
         <li><a class="sc-door" href="./schools.html" style="--c:#a855f7;--c-rgb:168,85,247"><video class="sc-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-chapter-stage.jpg" aria-hidden="true"><source src="./public/clips/door-chapter-stage.mp4" type="video/mp4" /></video><span class="sc-door__shade" aria-hidden="true"></span><span class="sc-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="sc-door__body"><span class="sc-door__k">Schools</span><span class="sc-door__t">Bring hands-on AI to your campus</span></span><span class="sc-door__bar" aria-hidden="true"></span></a></li>
         <li><a class="sc-door" href="./companies.html" style="--c:#ec4899;--c-rgb:236,72,153"><video class="sc-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-lab-team.jpg" aria-hidden="true"><source src="./public/clips/door-lab-team.mp4" type="video/mp4" /></video><span class="sc-door__shade" aria-hidden="true"></span><span class="sc-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="sc-door__body"><span class="sc-door__k">Companies</span><span class="sc-door__t">Meet students who already build with AI</span></span><span class="sc-door__bar" aria-hidden="true"></span></a></li>
         <li><a class="sc-door" href="./supporters.html" style="--c:#f59e0b;--c-rgb:245,158,11"><video class="sc-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-nilus-walk.jpg" aria-hidden="true"><source src="./public/clips/door-nilus-walk.mp4" type="video/mp4" /></video><span class="sc-door__shade" aria-hidden="true"></span><span class="sc-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="sc-door__body"><span class="sc-door__k">Supporters</span><span class="sc-door__t">Help it reach every campus</span></span><span class="sc-door__bar" aria-hidden="true"></span></a></li>
+        <li><a class="sc-door" href="./states.html" style="--c:#10b981;--c-rgb:16,185,129"><video class="sc-door__media" data-loop muted loop playsinline preload="none" poster="./public/clips/door-rosie-hall.jpg" aria-hidden="true"><source src="./public/clips/door-rosie-hall.mp4" type="video/mp4" /></video><span class="sc-door__shade" aria-hidden="true"></span><span class="sc-door__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="sc-door__body"><span class="sc-door__k">States</span><span class="sc-door__t">Open doors in your state</span></span><span class="sc-door__bar" aria-hidden="true"></span></a></li>
       </ul>
       <!-- the site's talk link (the Find a Chapter page's .al-talk, the schools page's .sc-talk): a ringed icon
            beside a line that underlines, to the Talk with us page -->
@@ -304,6 +316,7 @@
           <li><a href="./schools.html">For Schools</a></li>
           <li><a href="./companies.html">For Companies</a></li>
           <li><a href="./supporters.html">For Supporters</a></li>
+          <li><a href="./states.html">For States</a></li>
         </ul>
         <ul class="footer__link-col">
           <li><a href="./students.html#find">Find a Chapter</a></li>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For State Leaders · ALL Applied AI Network</title>
+  <meta name="description" content="ALL brings employer-paid Innovation Labs to your public campuses: students build AI on your employers' real problems, and employers hire the students they watched." />
+  <link rel="canonical" href="https://all-ai-network.org/states.html" />
+  <meta property="og:title" content="For State Leaders · ALL Applied AI Network" />
+  <meta property="og:description" content="ALL brings employer-paid Innovation Labs to your public campuses: students build AI on your employers' real problems, and employers hire the students they watched." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://all-ai-network.org/states.html" />
+  <meta property="og:site_name" content="ALL Applied AI Network" />
+  <meta property="og:image" content="https://all-ai-network.org/public/social/og-states.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="For state leaders: your employers and your students, building AI together. ALL Applied AI Network." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="For State Leaders · ALL Applied AI Network" />
+  <meta name="twitter:description" content="ALL brings employer-paid Innovation Labs to your public campuses: students build AI on your employers' real problems, and employers hire the students they watched." />
+  <meta name="twitter:image:alt" content="For state leaders: your employers and your students, building AI together. ALL Applied AI Network." />
+  <meta name="twitter:image" content="https://all-ai-network.org/public/social/og-states.png" />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./landing.css" />
+  <link rel="stylesheet" href="./home.css" />
+  <link rel="stylesheet" href="./fx.css" />
+  <link rel="stylesheet" href="./vision.css" />
+  <link rel="stylesheet" href="./states.css" />
+</head>
+<body class="v-page st-page">
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="./" class="nav__brand">
+        <img src="./public/all-logo-transparent.png" alt="ALL Logo" class="nav__logo" />
+        <span>ALL Applied AI Network</span>
+      </a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="./students.html">Students</a></li>
+        <li><a href="./schools.html">Schools</a></li>
+        <li><a href="./companies.html">Companies</a></li>
+        <li><a href="./supporters.html">Supporters</a></li>
+        <li><a href="./states.html" class="active">States</a></li>
+        <li><a href="./about.html">About</a></li>
+      </ul>
+      <div class="nav__cta">
+        <a href="https://dashboard.all-ai-network.org/sign-in" class="nav__cta-link" rel="noopener" title="Already have an account?">Sign in</a>
+        <a href="./students.html#find" class="nav__cta-btn">Find a Chapter &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO: the promise on the left, the U.S. on the right ═══════════
+       Pick a state on the map or in the list (the list is the accessible way; the map is the quick one). The panel
+       under it speaks to that state: how many ALL chapters run there today (the dashboard's live list, as on the
+       home map) and the one call to make. ?state=OH opens the page on Ohio, so a link can be sent for one state.
+       Wisconsin, where ALL started, is the default. ts/states.ts draws the map from the home map's dot grid. -->
+  <header class="st-hero" id="top">
+    <div class="st-hero__bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="st-in st-hero__grid">
+      <div class="st-hero__copy">
+        <p class="st-eyebrow">For leaders in your state</p>
+        <h1 class="st-hero__t">Your employers and your students, <em>building AI together.</em></h1>
+        <p class="st-hero__lede">ALL is a nonprofit network of student AI chapters. In our Innovation Labs, students build working AI on your employers&rsquo; real problems, and those employers hire the students they watched.</p>
+        <!-- the state picker: type to narrow the list, arrows and Enter to pick (an ARIA combobox, ts/states.ts).
+             The <template> is the one list of state names the page reads. -->
+        <div class="st-pick" data-st-pick>
+          <p class="st-pick__k"><span class="st-pick__arr" aria-hidden="true"></span>Tap your state on the map</p>
+          <span class="st-sr" id="st-pick-k">Search for a state</span>
+          <div class="st-combo" data-st-combo>
+            <svg class="st-combo__ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="st-combo__in" type="text" value="" role="combobox" aria-labelledby="st-pick-k" aria-expanded="false" aria-controls="st-pick-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Or search a state" data-st-input />
+            <svg class="st-combo__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            <ul class="st-combo__list" id="st-pick-list" role="listbox" aria-labelledby="st-pick-k" data-st-options></ul>
+          </div>
+          <template data-st-states><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></template>
+        </div>
+      </div>
+
+      <div class="st-map" data-st-map>
+        <div class="st-map__svg" data-st-map-svg></div>
+        <p class="st-map__tip" data-st-tip hidden></p>
+        <div class="st-map__foot"><p class="st-map__more">Not on the map: <button type="button" data-st-quick="AK">Alaska</button><button type="button" data-st-quick="HI">Hawaii</button><button type="button" data-st-quick="DC">D.C.</button><button type="button" data-st-quick="RI">Rhode Island</button></p><p class="st-map__key"><span class="st-map__pin" aria-hidden="true"></span>An ALL chapter today</p></div>
+      </div>
+    </div>
+
+    <!-- the chosen state -->
+    <div class="st-in">
+      <section class="st-panel" aria-labelledby="st-panel-t" data-st-panel>
+        <div class="st-panel__main" aria-live="polite">
+          <p class="st-panel__k" data-st-kicker>Where ALL started</p>
+          <h2 class="st-panel__t" id="st-panel-t" data-st-name>Wisconsin</h2>
+          <p class="st-panel__d" data-st-desc>Students here run 3 ALL chapters, starting with the founding chapter at MSOE in Milwaukee. Its numbers are below.</p>
+          <ul class="st-panel__list" data-st-list></ul>
+        </div>
+        <div class="st-panel__count">
+          <p class="st-panel__n" data-st-count>3</p>
+          <p class="st-panel__nl" data-st-count-l>ALL chapters today</p>
+        </div>
+        <div class="st-panel__acts">
+          <a class="st-btn st-btn--main" href="./talk.html?topic=region" data-st-talk><span>Talk about <span data-st-name-2>Wisconsin</span></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <button type="button" class="st-btn" data-st-copy><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-st-copy-t>Copy a link for this state</span></button>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <!-- ═══════════ 1 · THE WISCONSIN MODEL: what happened around the founding chapter ═══════════
+       Every number has its source in the list at the end of the section (research/msoe-wisconsin-ai-outcomes.md
+       in the planning folder has the full tables). The two charts are different measures, each on its own axis,
+       side by side and never subtracted. Nothing here says the club caused the changes; the note says so. -->
+  <section class="st-sec st-model" id="wisconsin" aria-labelledby="st-model-h">
+    <div class="st-in">
+      <div class="st-head rv">
+        <p class="st-eyebrow">Where it started</p>
+        <h2 class="st-h2" id="st-model-h">The Wisconsin model.</h2>
+        <p class="st-lede">Our founding chapter began at the Milwaukee School of Engineering (MSOE) in 2020 and had about 20 members by 2022. Here is what it did.</p>
+      </div>
+
+      <!-- the chapter's own results: each number with a small picture of itself that builds as it scrolls in
+           (ts/states.ts counts the numbers up; states.css draws the pictures; reduced motion shows them finished) -->
+      <ul class="st-viz rv-group">
+        <li class="st-v st-v--ring" data-st-viz>
+          <svg class="st-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle class="st-ring__bg" cx="60" cy="60" r="50" />
+            <circle class="st-ring__fg" cx="60" cy="60" r="50" pathLength="100" style="--v:70" />
+          </svg>
+          <div class="st-v__txt">
+            <p class="st-v__n"><span data-st-num="70" data-suffix="%">70%</span></p>
+            <p class="st-v__l">of Direct Supply&rsquo;s AI-team hires came through the founding chapter<sup><a href="#st-src-1">1</a></sup></p>
+          </div>
+        </li>
+        <li class="st-v st-v--grow" data-st-viz>
+          <div class="st-v__txt">
+            <p class="st-v__n"><span data-st-num="20">20</span> <span class="st-v__arr" aria-hidden="true">&rarr;</span> <span data-st-num="600" data-suffix="+">600+</span></p>
+            <p class="st-v__l">members, from 2022 to 2025<sup><a href="#st-src-1">1</a></sup></p>
+          </div>
+          <div class="st-hbars" aria-hidden="true">
+            <p><span class="st-hbars__k">2022</span><span class="st-hbars__t"><i style="--w:3.3"></i></span></p>
+            <p><span class="st-hbars__k">2025</span><span class="st-hbars__t"><i class="is-g" style="--w:100"></i></span></p>
+          </div>
+        </li>
+        <li class="st-v st-v--people" data-st-viz>
+          <div class="st-v__txt">
+            <p class="st-v__n">5&ndash;10</p>
+            <p class="st-v__l">students a sponsor usually hires after one Innovation&nbsp;Lab<sup><a href="#st-src-1">1</a></sup></p>
+          </div>
+          <div aria-hidden="true"><div class="st-people" data-st-people></div><p class="st-key"><span><i class="is-g"></i>Usually hired</span><span><i class="is-ring"></i>Often hired too</span></p></div>
+        </li>
+        <li class="st-v st-v--dots" data-st-viz>
+          <div class="st-v__txt">
+            <p class="st-v__n"><span data-st-num="400" data-suffix="+">400+</span></p>
+            <p class="st-v__l">students in one fall 2026 Lab with Rockwell Automation. <b class="st-v__hl">200+ came from a Wisconsin campus with no AI club yet.</b><sup><a href="#st-src-1">1</a></sup></p>
+          </div>
+          <div aria-hidden="true"><div class="st-dots" data-st-dots="400" data-st-lit="200"></div><p class="st-key"><span><i></i>1 dot = 1 student</span><span><i class="is-g"></i>From the campus with no AI club</span></p></div>
+        </li>
+      </ul>
+
+      <div class="st-sources">
+        <ol class="st-sources__list">
+          <li id="st-src-1">ALL founding-chapter figures, from Direct Supply and the fall 2026 Lab. <a href="./about.html#numbers">Where our numbers come from</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 2 · WHAT IT COSTS THE STATE: nothing new ═══════════ -->
+  <section class="st-sec st-zero" aria-labelledby="st-zero-h">
+    <div class="st-in">
+      <div class="st-zero__card rv">
+        <p class="st-zero__n" aria-hidden="true">$0</p>
+        <div class="st-zero__body">
+          <h2 class="st-h2" id="st-zero-h">No new state budget. <span>Nothing to pass.</span></h2>
+          <ul class="st-zero__list">
+            <li>No appropriation, mandate or endorsement.</li>
+            <li>Employers pay for their own Labs, and their engineers mentor and judge.</li>
+            <li>Campus software stays as it is.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 3 · HOW IT WORKS: three steps, each with your part and ALL's part ═══════════
+       From the state leaders kit (Nov 2026). Anything not running yet says Planned. A line draws down the steps as
+       they scroll in (ts/states.ts sets --st-fill). -->
+  <section class="st-sec st-how" id="how" aria-labelledby="st-how-h">
+    <div class="st-in">
+      <div class="st-head rv">
+        <p class="st-eyebrow">How it works</p>
+        <h2 class="st-h2" id="st-how-h">Three steps. <span>Your part is small.</span></h2>
+      </div>
+      <ol class="st-steps" data-st-steps>
+        <li class="st-step rv" style="--c:#10b981;--c-rgb:16,185,129">
+          <span class="st-step__n" aria-hidden="true">01</span>
+          <div class="st-step__main">
+            <h3 class="st-step__t">Name one person per campus</h3>
+            <div class="st-step__cols">
+              <div class="st-part st-part--you"><p class="st-part__k">Your part</p><p>Ask your university systems to name one existing employee at each public campus, an estimated 3&ndash;5 hours a month.</p></div>
+              <div class="st-part"><p class="st-part__k">ALL does</p><p>Brings the playbooks and the platform. No AI club is needed to start.</p></div>
+            </div>
+          </div>
+          <div class="st-step__viz" aria-hidden="true">
+            <div class="st-sc st-sc--map"><div class="st-sc__shape" data-st-shape></div></div>
+            <p class="st-sc__cap"><b data-st-nm>Wisconsin</b> &middot; one named person at every public campus</p>
+          </div>
+        </li>
+        <li class="st-step rv" style="--c:#a855f7;--c-rgb:168,85,247">
+          <span class="st-step__n" aria-hidden="true">02</span>
+          <div class="st-step__main">
+            <h3 class="st-step__t">Invite your employers</h3>
+            <div class="st-step__cols">
+              <div class="st-part st-part--you"><p class="st-part__k">Your part</p><p>Introduce the employers you already work with.</p></div>
+              <div class="st-part"><p class="st-part__k">ALL does</p><p>Turns their problems into Innovation Labs. Employers pay for their own Labs, and their engineers mentor and judge.</p></div>
+            </div>
+          </div>
+          <div class="st-step__viz" aria-hidden="true">
+            <div class="st-sc st-sc--logos"><div class="st-logos" data-st-logos></div>
+              <div class="st-flow"><span class="st-flow__lab">Innovation Lab</span><span class="st-flow__arr"></span><span class="st-flow__out">5&ndash;10 hires per Lab</span></div>
+            </div>
+            <p class="st-sc__cap">Wisconsin employers our members work for or build with</p>
+          </div>
+        </li>
+        <li class="st-step rv" style="--c:#ec4899;--c-rgb:236,72,153">
+          <span class="st-step__n" aria-hidden="true">03</span>
+          <div class="st-step__main">
+            <h3 class="st-step__t">See the results</h3>
+            <div class="st-step__cols">
+              <div class="st-part st-part--you"><p class="st-part__k">Your part</p><p>Let the evaluator match graduates to state wage records.</p></div>
+              <div class="st-part"><p class="st-part__k">ALL does</p><p>Reports in-state jobs and starting pay, read by an independent evaluator from 2028. <span class="st-tag">Planned</span></p></div>
+            </div>
+          </div>
+          <div class="st-step__viz" aria-hidden="true">
+            <div class="st-sc st-sc--report">
+              <p class="st-rep__h"><span><b data-st-nm>Wisconsin</b> results report</span><span class="st-tag">Planned &middot; 2028</span></p>
+              <ul class="st-rep__rows">
+                <li><span>Graduates working in-state</span><i></i><em>&mdash;</em></li>
+                <li><span>Starting pay</span><i></i><em>&mdash;</em></li>
+                <li><span>Employers running Labs</span><i></i><em>&mdash;</em></li>
+              </ul>
+            </div>
+            <p class="st-sc__cap">No numbers until the evaluator&rsquo;s first report</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══════════ 4 · A STORY ═══════════ -->
+  <section class="st-sec st-story" aria-labelledby="st-story-h">
+    <div class="st-in">
+      <figure class="st-story__card rv">
+        <video class="st-story__media" data-loop muted loop playsinline preload="metadata" poster="./public/clips/lab-finals-hall.jpg" aria-hidden="true"><source src="./public/clips/lab-finals-hall.mp4" type="video/mp4" /></video>
+        <span class="st-story__shade" aria-hidden="true"></span>
+        <figcaption class="st-story__body">
+          <p class="st-eyebrow">Fall 2026 Lab, Wisconsin</p>
+          <h2 class="st-story__t" id="st-story-h">A campus with no AI club sent 200+ students to one Lab.</h2>
+          <p class="st-story__d">At a Wisconsin university that had no AI club yet, more than 200 students joined a 400+ student Innovation Lab with Rockwell Automation, a Wisconsin employer.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══════════ 5 · CLOSE: one ask, and the front page it could make (an imagined paper, clearly marked) ═══════════ -->
+  <section class="st-sec st-close" aria-labelledby="st-close-h">
+    <div class="st-in st-close__grid">
+      <div class="st-close__txt rv">
+        <p class="st-eyebrow">Your move</p>
+        <h2 class="st-h2" id="st-close-h">Be the state <span>that did this first.</span></h2>
+        <p class="st-lede">A short call with our founders. We&rsquo;ll bring a plan for <span data-st-name-3>Wisconsin</span>.</p>
+        <ul class="st-close__chips">
+          <li><b>$0</b> new state budget</li>
+          <li><b>1</b> person per campus</li>
+          <li>Employers <b>fund</b> their Labs</li>
+        </ul>
+        <div class="st-close__acts">
+          <a class="st-btn st-btn--main" href="./talk.html?topic=region">Talk with Us<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <figure class="st-news rv" data-st-news>
+        <div class="st-news__paper">
+          <header class="st-news__mast"><span>Tomorrow&rsquo;s edition</span><b><span data-st-nm>Wisconsin</span> Tomorrow</b><span>Fall 2027</span></header>
+          <p class="st-news__kick">Education &middot; Jobs &middot; AI</p>
+          <p class="st-news__h"><span data-st-nm>Wisconsin</span> brings AI Innovation Labs to every public campus</p>
+          <div class="st-news__body">
+            <img src="./public/companies/lab-winners-2026.jpg" alt="" width="1280" height="853" loading="lazy" />
+            <p>Students now build working AI for <span data-st-nm>Wisconsin</span> employers&rsquo; real problems, and those employers hire the students they watched. The state named one person per public campus. Employers pay for their own Labs.</p>
+          </div>
+        </div>
+        <figcaption class="st-news__stamp">Your headline</figcaption>
+      </figure>
+      <p class="st-print-only st-print-foot"><span data-st-print-url>all-ai-network.org/states.html?state=WI</span> &middot; Talk with us: all-ai-network.org/talk.html</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__brand-area">
+          <img src="./public/all-logo-transparent.png" alt="ALL Logo" class="footer__brand-logo" />
+          <span class="footer__brand">ALL Applied AI Network</span>
+        </div>
+        <p class="footer__legal">
+          ALL Applied AI Network Foundation, Inc. is a 501(c)(3) nonprofit.<br />
+          Content licensed under CC BY-SA 4.0. Code licensed under MIT.
+        </p>
+      </div>
+      <div class="footer__links">
+        <ul class="footer__link-col">
+          <li><a href="./students.html">For Students</a></li>
+          <li><a href="./schools.html">For Schools</a></li>
+          <li><a href="./companies.html">For Companies</a></li>
+          <li><a href="./supporters.html">For Supporters</a></li>
+          <li><a href="./states.html">For States</a></li>
+        </ul>
+        <ul class="footer__link-col">
+          <li><a href="./students.html#find">Find a Chapter</a></li>
+          <li><a href="./start-a-chapter.html">Start a Chapter</a></li>
+          <li><a href="./playbooks.html">Playbooks</a></li>
+          <li><a href="./tree.html">Learning Tree</a></li>
+          <li><a href="https://sponsors.all-ai-network.org" target="_blank" rel="noopener">Sponsor Site</a></li>
+        </ul>
+        <ul class="footer__link-col">
+          <li><a href="./about.html">About</a></li>
+          <li><a href="https://dashboard.all-ai-network.org/donate/msoe-ai-club" target="_blank" rel="noopener">Donate</a></li>
+          <li><a href="https://dashboard.all-ai-network.org" target="_blank" rel="noopener">Dashboard</a></li>
+          <li><a href="https://dashboard.all-ai-network.org/docs" target="_blank" rel="noopener">API Docs</a></li>
+          <li><a href="https://github.com/ALL-Applied-AI-Network" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+        <nav class="footer__group" aria-labelledby="footer-legal-title">
+          <p class="footer__group-title" id="footer-legal-title">Legal</p>
+          <ul class="footer__link-col">
+            <li><a href="./terms.html">Terms of Use</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./cookies.html">Cookie Notice</a></li>
+            <li><a href="./partner-terms.html">Partner Terms</a></li>
+            <li><a href="./talent-terms.html">Talent Data Agreement</a></li>
+            <li><a href="./sponsor-terms.html">Sponsor and Donor Terms</a></li>
+            <li><a href="./dpa.html">Data Processing Addendum</a></li>
+            <li><a href="./subprocessors.html">Subprocessors</a></li>
+            <li><a href="./security.html">Security</a></li>
+            <li><a href="./accessibility.html">Accessibility</a></li>
+            <li><a href="./event-code-of-conduct.html">Event Code of Conduct</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('nav-toggle'), links = document.getElementById('nav-links');
+    if (toggle && links) toggle.addEventListener('click', () => links.classList.toggle('nav__links--open'));
+  </script>
+  <script type="module" src="./ts/states.ts"></script>
+</body>
+</html>
