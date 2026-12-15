@@ -12,7 +12,7 @@
  *           for one state. Wisconsin, where ALL started, is the default.
  *   numbers the Wisconsin numbers count up as they scroll in, beside small pictures of themselves.
  *   steps   the line beside the three steps fills as they scroll past (--st-fill on [data-st-steps]).
- *   print   "Print a brief" prints the page as a two-page brief for the chosen state (states.css @media print).
+ *   print   no button; a browser print (Ctrl+P) still gives a clean two-page brief (states.css @media print).
  *
  * Reveals come from page.ts. Reduced motion: no pulsing pins, the line is drawn in full, loops stay posters.
  */
@@ -236,7 +236,6 @@ function mountButtons(): void {
     clearTimeout(timer);
     timer = window.setTimeout(() => { copy.classList.remove("is-done"); if (label) label.textContent = was; }, 2600);
   });
-  $("[data-st-print]")?.addEventListener("click", () => window.print());
   // the states the map leaves out (too far, or too small to draw)
   document.querySelectorAll<HTMLButtonElement>("[data-st-quick]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.stQuick!)));
 }
