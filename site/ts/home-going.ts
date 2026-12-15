@@ -20,14 +20,17 @@
  * a chapter is drawn where its school is known, or at its state's centre when only the state is; chapters
  * outside the lower 48 aren't drawn or counted. Reduced motion: no playing; the map shows the final state
  * (today's chapters and all three goals) and the counter rests on the 2031 goal, as the page's markup has it.
+ *
+ * The grids, the school places and the map's frame are exported for states.html's pick-your-state map
+ * (ts/states.ts), so both maps draw the same dots.
  */
 
-type Grid = { step: number; rows: string[] };
+export type Grid = { step: number; rows: string[] };
 type Dot = { x: number; y: number; s: number; t: number; on: boolean; el?: SVGCircleElement };
 type Pin = { x: number; y: number; key?: string; t: number };
 
-const CODES = "DE,DC,FL,GA,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,AL,AZ,AR,CA,CO,CT".split(",");
-const GRID_WIDE: Grid = { step: 14, rows: [
+export const CODES = "DE,DC,FL,GA,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,AL,AZ,AR,CA,CO,CT".split(",");
+export const GRID_WIDE: Grid = { step: 14, rows: [
     "....................................................................",
     "....n.nnn...........................................................",
     ".....nnnnnnnn.......................................................",
@@ -77,7 +80,7 @@ const GRID_WIDE: Grid = { step: 14, rows: [
     "..............................jjj.......................CC..........",
     "................................j...................................",
   ] };
-const GRID_NARROW: Grid = { step: 20, rows: [
+export const GRID_NARROW: Grid = { step: 20, rows: [
     "................................................",
     "...n.nnn........................................",
     "...nnnnnnESS................................L...",
@@ -112,12 +115,12 @@ const GRID_NARROW: Grid = { step: 20, rows: [
     ".....................jj...............CC........",
     ".....................jj................C........",
   ] };
-const AT: Record<string, [number, number]> = {home: [620.2, 192.7], berkeley: [40.7, 251.4], ncstate: [797.1, 332.5], winona: [559.1, 174.4], rose: [636.9, 271.1], platteville: [579.3, 202.6], madison: [596.2, 193.9], iit: [627.1, 219.2], iona: [855.6, 202.6], uf: [752.1, 478.6]};
-const CENTROID: Record<string, [number, number]> = {AL: [660, 420], AZ: [207, 371], CO: [327, 281], FL: [753, 502], GA: [723, 416], IN: [654, 260], KS: [449, 299], ME: [901, 89], MA: [880, 166], MN: [516, 126], NJ: [845, 222], NC: [786, 340], ND: [423, 99], OK: [463, 365], PA: [791, 218], SD: [423, 166], TX: [427, 456], WY: [304, 188], CT: [869, 183], MO: [551, 302], WV: [753, 275], IL: [604, 261], NM: [307, 382], AR: [554, 379], CA: [84, 279], DE: [837, 251], DC: [812, 259], IA: [531, 219], KY: [676, 311], MD: [816, 255], MI: [658, 160], MS: [607, 425], MT: [284, 95], NH: [876, 134], NY: [818, 165], OH: [711, 244], OR: [104, 128], TN: [662, 350], UT: [225, 260], VA: [788, 295], WA: [125, 55], WI: [585, 160], NE: [428, 231], SC: [765, 381], ID: [198, 140], NV: [142, 243], VT: [857, 130], LA: [566, 465], RI: [887, 177]};
+export const AT: Record<string, [number, number]> = {home: [620.2, 192.7], berkeley: [40.7, 251.4], ncstate: [797.1, 332.5], winona: [559.1, 174.4], rose: [636.9, 271.1], platteville: [579.3, 202.6], madison: [596.2, 193.9], iit: [627.1, 219.2], iona: [855.6, 202.6], uf: [752.1, 478.6]};
+export const CENTROID: Record<string, [number, number]> = {AL: [660, 420], AZ: [207, 371], CO: [327, 281], FL: [753, 502], GA: [723, 416], IN: [654, 260], KS: [449, 299], ME: [901, 89], MA: [880, 166], MN: [516, 126], NJ: [845, 222], NC: [786, 340], ND: [423, 99], OK: [463, 365], PA: [791, 218], SD: [423, 166], TX: [427, 456], WY: [304, 188], CT: [869, 183], MO: [551, 302], WV: [753, 275], IL: [604, 261], NM: [307, 382], AR: [554, 379], CA: [84, 279], DE: [837, 251], DC: [812, 259], IA: [531, 219], KY: [676, 311], MD: [816, 255], MI: [658, 160], MS: [607, 425], MT: [284, 95], NH: [876, 134], NY: [818, 165], OH: [711, 244], OR: [104, 128], TN: [662, 350], UT: [225, 260], VA: [788, 295], WA: [125, 55], WI: [585, 160], NE: [428, 231], SC: [765, 381], ID: [198, 140], NV: [142, 243], VT: [857, 130], LA: [566, 465], RI: [887, 177]};
 
-const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+export const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const VB = { x: 14, y: 8, w: 924, h: 580 };
+export const VB = { x: 14, y: 8, w: 924, h: 580 };
 const STATS = "https://dashboard.all-ai-network.org/api/public/network-stats";
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
@@ -139,7 +142,7 @@ SCALE.forEach((st) => { STAGE_OF[st] = 3; });
 PILOT.forEach((st) => { STAGE_OF[st] = 2; });
 
 /** Where each chapter's school is, matched on the university name the dashboard returns. */
-const PLACES: { re: RegExp; at: keyof typeof AT }[] = [
+export const PLACES: { re: RegExp; at: keyof typeof AT }[] = [
   { re: /milwaukee school of engineering|\bmsoe\b/i, at: "home" },
   { re: /california,?\s*berkeley|\buc\s*berkeley\b/i, at: "berkeley" },
   { re: /nc state|north carolina state/i, at: "ncstate" },

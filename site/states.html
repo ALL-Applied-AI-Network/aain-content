@@ -31,10 +31,9 @@
   <link rel="stylesheet" href="./home.css" />
   <link rel="stylesheet" href="./fx.css" />
   <link rel="stylesheet" href="./vision.css" />
-  <link rel="stylesheet" href="./aud-support.css" />
   <link rel="stylesheet" href="./states.css" />
 </head>
-<body class="v-page su-page st-page">
+<body class="v-page st-page">
   <nav class="nav">
     <div class="nav__inner">
       <a href="./" class="nav__brand">
@@ -56,55 +55,205 @@
     </div>
   </nav>
 
-  <!-- ═══════════ HERO: real Lab footage, the promise, one button ═══════════
-       The supporters page's hero (aud-support.css su-hero) in this page's cyan; no chapter bar. -->
-  <header class="su-hero st-hero" id="top">
-    <video class="su-hero__video" data-loop muted loop playsinline preload="auto" poster="./public/clips/lab-finals-crowd.jpg" aria-hidden="true">
-      <source src="./public/clips/lab-finals-crowd.mp4" type="video/mp4" />
-    </video>
-    <div class="su-hero__scrim" aria-hidden="true"></div>
-    <div class="su-in su-hero__inner">
-      <p class="su-eyebrow su-hero__k">For state leaders</p>
-      <h1 class="su-hero__t su-words st-hero__t">Your employers and your students, <em>building AI together.</em></h1>
-      <p class="st-hero__lede">ALL is a nonprofit network of student AI chapters. In our Innovation Labs, students build working AI on your employers&rsquo; real problems, and those employers hire the students they watched.</p>
-      <div class="su-hero__actions st-hero__actions">
-        <a class="su-go" href="./talk.html?topic=region"><span class="su-go__t">Talk with Us</span><span class="su-go__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
-        <a class="st-ghost" href="#how">How it works<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
+  <!-- ═══════════ HERO: the promise on the left, the U.S. on the right ═══════════
+       Pick a state on the map or in the list (the list is the accessible way; the map is the quick one). The panel
+       under it speaks to that state: how many ALL chapters run there today (the dashboard's live list, as on the
+       home map) and the one call to make. ?state=OH opens the page on Ohio, so a link can be sent for one state.
+       Wisconsin, where ALL started, is the default. ts/states.ts draws the map from the home map's dot grid. -->
+  <header class="st-hero" id="top">
+    <div class="st-hero__bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="st-in st-hero__grid">
+      <div class="st-hero__copy">
+        <p class="st-eyebrow">For leaders in your state</p>
+        <h1 class="st-hero__t">Your employers and your students, <em>building AI together.</em></h1>
+        <p class="st-hero__lede">ALL is a nonprofit network of student AI chapters. In our Innovation Labs, students build working AI on your employers&rsquo; real problems, and those employers hire the students they watched.</p>
+        <label class="st-pick">
+          <span class="st-pick__k">Pick your state</span>
+          <span class="st-pick__field">
+            <select data-st-select>
+              <option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI" selected>Wisconsin</option><option value="WY">Wyoming</option>
+            </select>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+          <span class="st-pick__or">or tap it on the map</span>
+        </label>
       </div>
+
+      <div class="st-map" data-st-map>
+        <div class="st-map__svg" data-st-map-svg></div>
+        <p class="st-map__tip" data-st-tip hidden></p>
+        <p class="st-map__key"><span class="st-map__pin" aria-hidden="true"></span>An ALL chapter today</p>
+      </div>
+    </div>
+
+    <!-- the chosen state -->
+    <div class="st-in">
+      <section class="st-panel" aria-labelledby="st-panel-t" data-st-panel>
+        <div class="st-panel__main" aria-live="polite">
+          <p class="st-panel__k" data-st-kicker>Where ALL started</p>
+          <h2 class="st-panel__t" id="st-panel-t" data-st-name>Wisconsin</h2>
+          <p class="st-panel__d" data-st-desc>Students here run 3 ALL chapters, starting with the founding chapter at MSOE in Milwaukee. Its numbers are below.</p>
+          <ul class="st-panel__list" data-st-list></ul>
+        </div>
+        <div class="st-panel__count">
+          <p class="st-panel__n" data-st-count>3</p>
+          <p class="st-panel__nl" data-st-count-l>ALL chapters today</p>
+        </div>
+        <div class="st-panel__acts">
+          <a class="st-btn st-btn--main" href="./talk.html?topic=region" data-st-talk>Talk about <span data-st-name-2>Wisconsin</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <button type="button" class="st-btn" data-st-copy><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-st-copy-t>Copy a link for this state</span></button>
+        </div>
+      </section>
     </div>
   </header>
 
-  <!-- ═══════════ 1 · WHAT IT HAS DONE: three numbers from the founding chapter ═══════════ -->
-  <section class="st-sec st-nums" aria-labelledby="st-nums-h">
-    <div class="su-in">
-      <h2 class="su-sr" id="st-nums-h">What a chapter has done</h2>
-      <ul class="st-nums__row rv-group">
-        <li class="st-num" style="--c:#10b981;--c-rgb:16,185,129">
-          <p class="st-num__n">5&ndash;10</p>
-          <p class="st-num__l">students a sponsor usually hires after one Innovation&nbsp;Lab</p>
+  <!-- ═══════════ 1 · THE WISCONSIN MODEL: what happened around the founding chapter ═══════════
+       Every number has its source in the list at the end of the section (research/msoe-wisconsin-ai-outcomes.md
+       in the planning folder has the full tables). The two charts are different measures, each on its own axis,
+       side by side and never subtracted. Nothing here says the club caused the changes; the note says so. -->
+  <section class="st-sec st-model" id="wisconsin" aria-labelledby="st-model-h">
+    <div class="st-in">
+      <div class="st-head rv">
+        <p class="st-eyebrow">Where it started</p>
+        <h2 class="st-h2" id="st-model-h">The Wisconsin model.</h2>
+        <p class="st-lede">Our founding chapter began at the Milwaukee School of Engineering (MSOE) in 2020 and had about 20 members by 2022. Here is what happened around it.</p>
+      </div>
+
+      <!-- the chapter's own results: each number with a small picture of itself that builds as it scrolls in
+           (ts/states.ts counts the numbers up; states.css draws the pictures; reduced motion shows them finished) -->
+      <h3 class="st-h3 rv">What the chapter did</h3>
+      <ul class="st-viz rv-group">
+        <li class="st-v st-v--ring" data-st-viz>
+          <svg class="st-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle class="st-ring__bg" cx="60" cy="60" r="50" />
+            <circle class="st-ring__fg" cx="60" cy="60" r="50" pathLength="100" style="--v:70" />
+          </svg>
+          <div class="st-v__txt">
+            <p class="st-v__n"><span data-st-num="70" data-suffix="%">70%</span></p>
+            <p class="st-v__l">of Direct Supply&rsquo;s AI-team hires came through the founding chapter<sup><a href="#st-src-1">1</a></sup></p>
+          </div>
         </li>
-        <li class="st-num" style="--c:#a855f7;--c-rgb:168,85,247">
-          <p class="st-num__n" data-count="70">70%</p>
-          <p class="st-num__l">of Direct Supply&rsquo;s AI-team hires, a Wisconsin employer, came through our founding chapter</p>
+        <li class="st-v st-v--grow" data-st-viz>
+          <div class="st-v__txt">
+            <p class="st-v__n"><span data-st-num="20">20</span> <span class="st-v__arr" aria-hidden="true">&rarr;</span> <span data-st-num="600" data-suffix="+">600+</span></p>
+            <p class="st-v__l">members, from 2022 to 2025<sup><a href="#st-src-1">1</a></sup></p>
+          </div>
+          <div class="st-hbars" aria-hidden="true">
+            <p><span class="st-hbars__k">2022</span><span class="st-hbars__t"><i style="--w:3.3"></i></span></p>
+            <p><span class="st-hbars__k">2025</span><span class="st-hbars__t"><i class="is-g" style="--w:100"></i></span></p>
+          </div>
         </li>
-        <li class="st-num" style="--c:#ec4899;--c-rgb:236,72,153">
-          <p class="st-num__n" data-count="400">400+</p>
-          <p class="st-num__l">students signed up for one fall&nbsp;2026 Lab with Rockwell&nbsp;Automation</p>
+        <li class="st-v st-v--people" data-st-viz>
+          <div class="st-v__txt">
+            <p class="st-v__n"><span data-st-num="5">5</span>&ndash;<span data-st-num="10">10</span></p>
+            <p class="st-v__l">students a sponsor usually hires after one Innovation&nbsp;Lab<sup><a href="#st-src-1">1</a></sup></p>
+          </div>
+          <div aria-hidden="true"><div class="st-people" data-st-people></div><p class="st-key"><span><i class="is-g"></i>Usually hired</span><span><i class="is-ring"></i>Often hired too</span></p></div>
+        </li>
+        <li class="st-v st-v--dots" data-st-viz>
+          <div class="st-v__txt">
+            <p class="st-v__n"><span data-st-num="400" data-suffix="+">400+</span></p>
+            <p class="st-v__l">students in one fall 2026 Lab with Rockwell Automation. <b class="st-v__hl">200+ came from a Wisconsin campus with no AI club yet.</b><sup><a href="#st-src-1">1</a></sup></p>
+          </div>
+          <div aria-hidden="true"><div class="st-dots" data-st-dots></div><p class="st-key"><span><i></i>1 dot = 1 student</span><span><i class="is-g"></i>From the campus with no AI club</span></p></div>
         </li>
       </ul>
-      <p class="st-src">Founding chapter figures, Milwaukee School of Engineering. 70%: Direct Supply, October 2026. <a href="./about.html#numbers">Where our numbers come from</a></p>
+
+      <!-- the market around it: two measures, two charts (never one axis, never subtracted) -->
+      <h3 class="st-h3 rv">While the job market for new grads got harder</h3>
+      <div class="st-charts rv-group">
+        <figure class="st-chart st-chart--us" data-st-viz>
+          <figcaption><b>Recent U.S. computer science grads out of work</b><span>Unemployment, ages 22&ndash;27<sup><a href="#st-src-2">2</a></sup></span></figcaption>
+          <div class="st-cols" role="img" aria-label="Recent U.S. computer science graduates out of work: 4.3% in 2022, 6.1% in 2023, 7.0% in 2024.">
+            <div class="st-col" style="--h:61.4" title="2022: 4.3%"><b data-st-num="4.3" data-dec="1" data-suffix="%">4.3%</b><i></i><span>2022</span></div>
+            <div class="st-col" style="--h:87.1" title="2023: 6.1%"><b data-st-num="6.1" data-dec="1" data-suffix="%">6.1%</b><i></i><span>2023</span></div>
+            <div class="st-col" style="--h:100" title="2024: 7.0%"><b data-st-num="7" data-dec="1" data-suffix="%">7.0%</b><i></i><span>2024</span></div>
+          </div>
+          <p class="st-chart__note"><span class="st-chart__tag st-chart__tag--up" aria-hidden="true">&uarr;</span>Going up is worse.</p>
+        </figure>
+        <figure class="st-chart st-chart--msoe" data-st-viz>
+          <figcaption><b>MSOE grads employed or in grad school</b><span>All majors, by graduating class<sup><a href="#st-src-3">3</a></sup></span></figcaption>
+          <div class="st-cols" role="img" aria-label="MSOE graduates employed or in graduate school: 99% for the class of 2021–22, 99% for 2022–23, 98% for 2023–24, 96% for 2024–25.">
+            <div class="st-col" style="--h:99" title="Class of 2021–22: 99%"><b data-st-num="99" data-suffix="%">99%</b><i></i><span>&rsquo;21&ndash;22</span></div>
+            <div class="st-col" style="--h:99" title="Class of 2022–23: 99%"><b data-st-num="99" data-suffix="%">99%</b><i></i><span>&rsquo;22&ndash;23</span></div>
+            <div class="st-col" style="--h:98" title="Class of 2023–24: 98%"><b data-st-num="98" data-suffix="%">98%</b><i></i><span>&rsquo;23&ndash;24</span></div>
+            <div class="st-col" style="--h:96" title="Class of 2024–25: 96%"><b data-st-num="96" data-suffix="%">96%</b><i></i><span>&rsquo;24&ndash;25</span></div>
+          </div>
+          <p class="st-chart__note"><span class="st-chart__tag" aria-hidden="true">&uarr;</span>Higher is better. Measured differently from the chart beside it, so the two aren&rsquo;t compared point for point.</p>
+        </figure>
+      </div>
+
+      <!-- the state around it -->
+      <h3 class="st-h3 rv">And Wisconsin started hiring for AI</h3>
+      <ul class="st-viz st-viz--3 rv-group">
+        <li class="st-v st-v--rise" data-st-viz>
+          <div class="st-v__txt">
+            <p class="st-v__n"><span data-st-num="1.32" data-dec="2" data-suffix="%">1.32%</span></p>
+            <p class="st-v__l">of all Wisconsin job postings asked for AI skills in 2025, up from 1.00% in 2024: about 11,200 postings<sup><a href="#st-src-4">4</a></sup></p>
+          </div>
+          <div class="st-mini" aria-hidden="true">
+            <div class="st-mini__c" style="--h:75.8"><b>1.00%</b><i></i><span>2024</span></div>
+            <div class="st-mini__c is-g" style="--h:100"><b>1.32%</b><i></i><span>2025</span></div>
+          </div>
+        </li>
+        <li class="st-v st-v--stack" data-st-viz>
+          <div class="st-v__txt">
+            <p class="st-v__n">$<span data-st-num="7">7</span>B+</p>
+            <p class="st-v__l">committed by Microsoft to AI in Wisconsin, with the first U.S. AI Co-Innovation Lab at UW&ndash;Milwaukee<sup><a href="#st-src-5">5</a></sup></p>
+          </div>
+          <div class="st-stack" aria-hidden="true">
+            <div class="st-stack__bar"><i style="--w:45.2"></i><i class="is-g" style="--w:54.8"></i></div>
+            <p class="st-stack__k"><span>2024 &middot; $3.3B</span><span>2025 &middot; $4B</span></p>
+          </div>
+        </li>
+        <li class="st-v st-v--rank" data-st-viz>
+          <div class="st-v__txt">
+            <p class="st-v__n">#<span data-st-num="6">6</span></p>
+            <p class="st-v__l">MSOE&rsquo;s place for job placement in LinkedIn&rsquo;s 2026 Top Colleges, counting 2020&ndash;2025 graduates<sup><a href="#st-src-6">6</a></sup></p>
+          </div>
+          <ol class="st-rank" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li class="is-on">6</li><li>7</li><li>8</li><li>9</li><li>10</li></ol>
+        </li>
+      </ul>
+
+      <div class="st-sources">
+        <p class="st-sources__note">These numbers show what happened alongside the chapter, not what it caused. Employers, MSOE and the state all did their part.</p>
+        <ol class="st-sources__list">
+          <li id="st-src-1">ALL founding-chapter figures, from Direct Supply and the fall 2026 Lab. <a href="./about.html#numbers">Where our numbers come from</a></li>
+          <li id="st-src-2">Federal Reserve Bank of New York, <a href="https://www.newyorkfed.org/research/college-labor-market" rel="noopener">The Labor Market for Recent College Graduates</a>, outcomes by major, 2022&ndash;2024 releases.</li>
+          <li id="st-src-3">MSOE Career Connections Center annual reports, 2023&ndash;2026 (<a href="https://msoe.s3.amazonaws.com/files/resources/career-connections-center-2026-annual-report.pdf" rel="noopener">2026 report</a>). Share of graduates who reported.</li>
+          <li id="st-src-4">Stanford HAI, <a href="https://hai.stanford.edu/ai-index" rel="noopener">AI Index</a> 2025 and 2026, Lightcast job-posting data.</li>
+          <li id="st-src-5">Microsoft, <a href="https://news.microsoft.com/source/2024/05/08/microsoft-announces-3-3-billion-investment-in-wisconsin-to-spur-artificial-intelligence-innovation-and-economic-growth/" rel="noopener">May 8, 2024</a> and <a href="https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/" rel="noopener">September 18, 2025</a>.</li>
+          <li id="st-src-6">MSOE, <a href="https://www.msoe.edu/about-msoe/news/details/msoe-named-a-top-university-for-job-placement-by-linkedin" rel="noopener">named a top university for job placement by LinkedIn</a>.</li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <!-- ═══════════ 2 · HOW IT WORKS: three steps, each with your part and ALL's part ═══════════
+  <!-- ═══════════ 2 · WHAT IT COSTS THE STATE: nothing new ═══════════ -->
+  <section class="st-sec st-zero" aria-labelledby="st-zero-h">
+    <div class="st-in">
+      <div class="st-zero__card rv">
+        <p class="st-zero__n" aria-hidden="true">$0</p>
+        <div class="st-zero__body">
+          <h2 class="st-h2" id="st-zero-h">No new state budget. <span>Nothing to pass.</span></h2>
+          <ul class="st-zero__list">
+            <li>No appropriation, mandate or endorsement.</li>
+            <li>Employers pay for their own Labs, and their engineers mentor and judge.</li>
+            <li>Campus software stays as it is.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 3 · HOW IT WORKS: three steps, each with your part and ALL's part ═══════════
        From the state leaders kit (Nov 2026). Anything not running yet says Planned. A line draws down the steps as
        they scroll in (ts/states.ts sets --st-fill). -->
   <section class="st-sec st-how" id="how" aria-labelledby="st-how-h">
-    <div class="su-in">
+    <div class="st-in">
       <div class="st-head rv">
-        <p class="su-eyebrow">How it works</p>
-        <h2 class="su-h2" id="st-how-h">Three steps. <span>No new budget line.</span></h2>
-        <p class="su-lede">No appropriation, mandate or endorsement. Employers pay for their own Labs, and campus software stays as it is.</p>
+        <p class="st-eyebrow">How it works</p>
+        <h2 class="st-h2" id="st-how-h">Three steps. <span>Your part is small.</span></h2>
       </div>
       <ol class="st-steps" data-st-steps>
         <li class="st-step rv" style="--c:#10b981;--c-rgb:16,185,129">
@@ -141,14 +290,14 @@
     </div>
   </section>
 
-  <!-- ═══════════ 3 · A STORY: the clearest proof for a state ═══════════ -->
+  <!-- ═══════════ 4 · A STORY ═══════════ -->
   <section class="st-sec st-story" aria-labelledby="st-story-h">
-    <div class="su-in">
+    <div class="st-in">
       <figure class="st-story__card rv">
         <video class="st-story__media" data-loop muted loop playsinline preload="metadata" poster="./public/clips/lab-conveyor.jpg" aria-hidden="true"><source src="./public/clips/lab-conveyor.mp4" type="video/mp4" /></video>
         <span class="st-story__shade" aria-hidden="true"></span>
         <figcaption class="st-story__body">
-          <p class="su-eyebrow">Fall 2026 Lab, Wisconsin</p>
+          <p class="st-eyebrow">Fall 2026 Lab, Wisconsin</p>
           <h2 class="st-story__t" id="st-story-h">A campus with no AI club sent 200+ students to one Lab.</h2>
           <p class="st-story__d">At a Wisconsin university that had no AI club yet, more than 200 students joined a 400+ student Innovation Lab with Rockwell Automation, a Wisconsin employer.</p>
         </figcaption>
@@ -156,15 +305,16 @@
     </div>
   </section>
 
-  <!-- ═══════════ 4 · CLOSE: one ask, and a way to pass the page on ═══════════ -->
+  <!-- ═══════════ 5 · CLOSE: one ask, and a two-page brief to print for the chosen state ═══════════ -->
   <section class="st-sec st-close" aria-labelledby="st-close-h">
-    <div class="su-in st-close__in rv">
-      <h2 class="su-h2" id="st-close-h">Tell us which campuses <span>to start with.</span></h2>
-      <p class="su-lede">A short call with our founders. We&rsquo;ll bring the plan for your state.</p>
+    <div class="st-in st-close__in rv">
+      <h2 class="st-h2" id="st-close-h">Tell us which campuses <span>to start with.</span></h2>
+      <p class="st-lede">A short call with our founders. We&rsquo;ll bring a plan for <span data-st-name-3>Wisconsin</span>.</p>
       <div class="st-close__acts">
-        <a class="su-go" href="./talk.html?topic=region"><span class="su-go__t">Talk with Us</span><span class="su-go__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
-        <button type="button" class="st-ghost" data-st-copy data-url="https://all-ai-network.org/states.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-st-copy-t>Copy this page&rsquo;s link</span></button>
+        <a class="st-btn st-btn--main" href="./talk.html?topic=region">Talk with Us<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <button type="button" class="st-btn" data-st-print><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>Print a brief</button>
       </div>
+      <p class="st-print-only st-print-foot"><span data-st-print-url>all-ai-network.org/states.html?state=WI</span> &middot; Talk with us: all-ai-network.org/talk.html</p>
     </div>
   </section>
 
