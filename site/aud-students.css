@@ -600,3 +600,8 @@ html .st-walk__stage.is-run .st-prof__skills span { opacity: 1; transform: none;
   .st-press__card > img.st-press__still { animation: none; }
   .st-ch, .st-ch__mk, .st-ch__more, .st-ch__join, .st-ch__join svg, .st-ch__acct svg, .st-fc__acct, .st-fc__acct-arr, .st-hired .hired__chip, .st-aim__head, .st-aim__port { transition: none; }
 }
+
+/* four reader doors (States joined the three others): four across, two by two on tablets */
+.st-also__row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1023px) { .st-also__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .st-also__row { grid-template-columns: 1fr; } }

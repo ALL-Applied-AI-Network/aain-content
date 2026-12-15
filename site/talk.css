@@ -459,3 +459,14 @@ html.js-rv .tk-week.is-in .is-pick { transition-delay: .13s, .13s, .9s, .9s; }
   .tk-also__row { grid-template-columns: minmax(0, 1fr); }
   .tk-door { aspect-ratio: 16 / 7.5; }
 }
+
+/* five reader doors (States joined the four): one row of portrait cards from 1200px, three over two below
+   (a six-column grid), one column on phones */
+.tk-also__row--five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 1200px) { .tk-also__row--five .tk-door { aspect-ratio: 4 / 5; } }
+@media (max-width: 1199px) {
+  .tk-also__row--five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tk-also__row--five > li { grid-column: span 2; }
+  .tk-also__row--five > li:nth-child(n+4) { grid-column: span 3; }
+}
+@media (max-width: 700px) { .tk-also__row--five { grid-template-columns: 1fr; } .tk-also__row--five > li, .tk-also__row--five > li:nth-child(n+4) { grid-column: auto; } }
