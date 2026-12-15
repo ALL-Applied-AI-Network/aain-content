@@ -369,7 +369,6 @@ function mountNumbers(): void {
     }
     dots.append(frag);
   });
-  document.querySelectorAll<HTMLElement>(".st-rank li").forEach((li, i) => li.style.setProperty("--i", String(i)));
 
   const nums = document.querySelectorAll<HTMLElement>("[data-st-num]");
   const show = (el: HTMLElement, v: number) => {
