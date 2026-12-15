@@ -634,7 +634,8 @@ html.js-rv .co-cards:not(.in) .co-arc__v { stroke-dashoffset: 314.16; }
 .co-np .co-acts { margin-top: 2rem; }
 .co-np__note { margin: 1.7rem 0 0; max-width: 34rem; font: 400 1rem/1.6 var(--co-body); color: var(--co-ink-2); text-wrap: pretty; }
 /* the ruler: every format on the same six-month track, its bar drawn to scale (--b, a share of six months).
-   A Lab runs four to eight weeks, so its bar is solid to four (--s) and hatched to eight. Thin ticks mark the
+   A Lab runs four to eight weeks, so its bar is solid to four (--s) and hatched to eight; a client project is
+   solid to ten and hatched to sixteen. Thin ticks mark the
    months. The bars fill left to right once the band is on screen (.in, from ts/page.ts), one after another (--d). */
 .co-len { list-style: none; margin: 1.9rem 0 0; padding: 0; display: grid; gap: 1.2rem; max-width: 34rem; }
 .co-len__row { --s: var(--b); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 1rem; row-gap: .6rem; }
