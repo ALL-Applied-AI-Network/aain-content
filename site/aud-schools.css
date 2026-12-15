@@ -664,8 +664,3 @@ html.sc-js .sc-close__media video:not(.is-ready) { opacity: 0; }
 .sc-arm__go:hover, .sc-arm__go:focus-visible { color: #0b0b0d; }
 .sc-go:hover, .sc-go:focus-visible { color: #fff; }
 .sc-book:hover, .sc-door:hover, .sc-door:focus-visible { color: #fff; }
-
-/* four reader doors (States joined the three others): four across, two by two on tablets */
-.sc-also__row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 1023px) { .sc-also__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 700px) { .sc-also__row { grid-template-columns: 1fr; } }

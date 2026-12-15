@@ -28,8 +28,6 @@
 .v-p--school  { --p: var(--v-violet); --p-rgb: var(--v-violet-rgb); }
 .v-p--company { --p: var(--v-pink);   --p-rgb: var(--v-pink-rgb); }
 .v-p--support { --p: var(--v-amber);  --p-rgb: var(--v-amber-rgb); }
-/* state leaders: green, for doors opening across a state (the home row's fifth door, states.html) */
-.v-p--state   { --p: #10b981;          --p-rgb: 16, 185, 129; }
 
 .v-in { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; }
 .v-sec { position: relative; padding: clamp(4rem, 8vw, 6.5rem) 0; }
@@ -288,7 +286,6 @@
 .hero__rotating-word[data-key="school"] .hero__rotating-word-text { background: linear-gradient(135deg, #c084fc, #a855f7); -webkit-background-clip: text; background-clip: text; }
 .hero__rotating-word[data-key="company"] .hero__rotating-word-text { background: linear-gradient(135deg, #f472b6, #ec4899); -webkit-background-clip: text; background-clip: text; }
 .hero__rotating-word[data-key="support"] .hero__rotating-word-text { background: linear-gradient(135deg, #fcd34d, #f59e0b); -webkit-background-clip: text; background-clip: text; }
-.hero__rotating-word[data-key="state"] .hero__rotating-word-text { background: linear-gradient(135deg, #6ee7b7, #10b981); -webkit-background-clip: text; background-clip: text; }
 /* the caret is the reader's colour too, so it turns with the phrase on the empty line, and it holds still while
    letters come and go (ts/hero-words.ts: .is-typing), blinking only at rest */
 .hero.v-hero-home .hero__rotating-word { --hw-rgb: 196, 181, 253; }
@@ -296,8 +293,7 @@
 .hero.v-hero-home .hero__rotating-word[data-key="school"] { --hw-rgb: 192, 132, 252; }
 .hero.v-hero-home .hero__rotating-word[data-key="company"] { --hw-rgb: 244, 114, 182; }
 .hero.v-hero-home .hero__rotating-word[data-key="support"] { --hw-rgb: 252, 211, 77; }
-.hero.v-hero-home .hero__rotating-word[data-key="state"] { --hw-rgb: 110, 231, 183; }
-.hero.v-hero-home .hero__rotating-word-cursor { background: rgba(var(--hw-rgb), .85); }
+.hero.v-hero-home .hero.v-hero-home .hero__rotating-word-cursor { background: rgba(var(--hw-rgb), .85); }
 .hero.v-hero-home .hero__rotating-word.is-typing .hero__rotating-word-cursor { animation: none; opacity: 1; }
 
 /* The mark draws itself at 80% of its box's height and 86% of its width (ts/hero-mark.ts), so the box runs past
@@ -340,7 +336,7 @@
    Each reader stands on its own ground: a hairline hatch in its colour hanging from its line and fading toward
    the foot, so the four read apart at a glance. Faint on the three waiting; on the lit reader a brighter hatch
    fills in behind its line as its footage plays. ---- */
-.hh-reel { position: relative; z-index: 2; width: min(1072px, calc(100% - 3rem)); margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(.5rem, 1vw, .8rem); padding-bottom: clamp(1.5rem, 4.4vh, 2.75rem); }
+.hh-reel { position: relative; z-index: 2; width: min(1072px, calc(100% - 3rem)); margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(.5rem, 1vw, .8rem); padding-bottom: clamp(1.5rem, 4.4vh, 2.75rem); }
 .hh-reel__i { --hh-pad: clamp(.75rem, 1.2vw, 1rem); position: relative; isolation: isolate; min-width: 0; padding-bottom: 1.15rem; }
 .hh-reel__i::before, .hh-reel__i::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 0 0 12px 12px;
@@ -441,9 +437,6 @@
   .hh-ask__q { font-size: .6rem; letter-spacing: .06em; white-space: nowrap; }
   .hh-ask__q::before { width: 14px; margin-right: .45rem; }
   .hh-share { height: 32px; padding: 0 .75rem; font-size: .8rem; }
-  /* five tabs share a phone's width: tighter letters */
-  .hh-reel__k { font-size: .55rem; letter-spacing: .02em; }
-  .hh-reel__tab { padding-left: .15rem; padding-right: .15rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hh-share { transition: none; } }
 
@@ -647,23 +640,12 @@ body.story #start .sc-door:hover .sc-door__go, body.story #start .sc-door:focus-
 body.story #start .sc-door:hover .sc-door__bar, body.story #start .sc-door:focus-visible .sc-door__bar { width: 100%; }
 body.story #start .sc-door:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
 /* the reveal (landing.css) holds transform on the list items, not the cards, so the lift still works */
-/* five doors: one row of five on wide screens; under 1200px three over two (a six-column grid, the top three
-   two columns wide, the bottom two three wide); one column on phones */
-body.story #start .hm-doors { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-@media (min-width: 1200px) { body.story #start .sc-door { aspect-ratio: 4 / 5; } body.story #start .hm-doors .sc-door__t { min-height: 3.6em; } }
-@media (max-width: 1199px) {
-  body.story #start .hm-doors { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  body.story #start .hm-doors > li { grid-column: span 2; }
-  body.story #start .hm-doors > li:nth-child(n+4) { grid-column: span 3; }
-  body.story #start .hm-doors > li:nth-child(n+4) .sc-door { aspect-ratio: 16 / 8; }
-}
+@media (max-width: 1023px) { body.story #start .hm-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* side by side, every title keeps a two-line slot, so the four reader labels sit on one line even when a
    title fits on one ("Help it reach every campus" at 1280) */
 @media (min-width: 701px) { body.story #start .sc-door__t { min-height: 2.4em; } }
 @media (max-width: 700px) {
   body.story #start .hm-doors { grid-template-columns: minmax(0, 1fr); }
-  body.story #start .hm-doors > li, body.story #start .hm-doors > li:nth-child(n+4) { grid-column: auto; }
-  body.story #start .hm-doors > li:nth-child(n+4) .sc-door { aspect-ratio: 16 / 7.5; }
   body.story #start .sc-door { aspect-ratio: 16 / 7.5; }
 }
 /* under the doors, the site's talk link, rule for rule the Find a Chapter page's (.al-talk, impact.css) */
