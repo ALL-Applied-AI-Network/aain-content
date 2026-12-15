@@ -463,7 +463,38 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
   .su-hero__t { font-size: clamp(2.35rem, 10.6vw, 2.9rem); line-height: 1.02; }
 }
 
-/* four reader doors (States joined the three others): four across, two by two on tablets */
-.su-also__row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 1023px) { .su-also__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 700px) { .su-also__row { grid-template-columns: 1fr; } }
+/* ── 2b · state leaders (#government): the states.html pathway, set as one way to help rather than a reader
+   of its own. First line white, the rest in the page's amber, like the hero's "build with AI." ── */
+.su-gov { padding-top: 0; }
+.su-gov__card {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: center;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem); border-radius: 24px; border: 1px solid rgba(var(--su-amber-rgb), .28);
+  background: radial-gradient(120% 90% at 0% 0%, rgba(var(--su-amber-rgb), .12), transparent 55%), rgba(255, 255, 255, .025);
+  box-shadow: 0 40px 90px -50px rgba(var(--su-amber-rgb), .55);
+}
+.su-gov__h { margin-top: .9rem; }
+.su-gov__h em { display: block; font-style: normal; color: var(--su-amber); text-shadow: 0 0 42px rgba(var(--su-amber-rgb), .35); }
+.su-gov__chips { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.su-gov__chips li { padding: .5rem .8rem; border-radius: 999px; border: 1px solid var(--su-line); background: rgba(255, 255, 255, .04); font: 500 .9rem/1 var(--su-body); color: var(--su-ink-2); }
+.su-gov__chips b { color: var(--su-gold); font-weight: 700; }
+.su-gov__actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+.su-gov__go {
+  display: inline-flex; align-items: center; height: 52px; padding: 0 1.5rem; border-radius: 999px; text-decoration: none;
+  font: 600 1.02rem/1 var(--su-display); color: #111113; background: linear-gradient(115deg, #f59e0b, #fbbf24 60%, #fcd34d);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 22px 50px -20px rgba(var(--su-amber-rgb), .95); transition: transform .3s var(--su-ease), box-shadow .3s;
+}
+.su-gov__go span { margin-left: .45rem; transition: transform .3s var(--su-ease); }
+.su-gov__go:hover span, .su-gov__go:focus-visible span { transform: translateX(3px); }
+.su-gov__go:hover, .su-gov__go:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -16px rgba(var(--su-amber-rgb), 1); }
+.su-gov__go:focus-visible { outline: 2px solid var(--su-gold); outline-offset: 4px; }
+.su-gov__talk { font: 500 .98rem/1.3 var(--su-body); color: var(--su-ink-2); text-decoration: underline; text-decoration-color: rgba(var(--su-amber-rgb), .6); text-underline-offset: 4px; }
+.su-gov__talk:hover, .su-gov__talk:focus-visible { color: var(--su-gold); }
+.su-gov__media { position: relative; margin: 0; overflow: hidden; border-radius: 18px; aspect-ratio: 16 / 10; border: 1px solid var(--su-line); }
+.su-gov__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.su-gov__media figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem .85rem; font: 500 .72rem/1.35 var(--su-mono); letter-spacing: .04em; color: #e9e9ee;
+  background: linear-gradient(0deg, rgba(10, 10, 12, .9), rgba(10, 10, 12, 0));
+}
+@media (max-width: 900px) { .su-gov__card { grid-template-columns: minmax(0, 1fr); } .su-gov__media { order: -1; } }
+@media (prefers-reduced-motion: reduce) { .su-gov__go { transition: none; } .su-gov__go:hover { transform: none; } }
+@media print { .su-gov__media { display: none; } }
