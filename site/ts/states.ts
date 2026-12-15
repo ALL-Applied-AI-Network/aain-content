@@ -19,6 +19,7 @@
 import "./page";
 import { mountLoops } from "./film-loop";
 import { GRID_WIDE, GRID_NARROW, CODES, ABC, AT, CENTROID, PLACES, VB, type Grid } from "./home-going";
+import { HIRED } from "./hired";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const STATS = "https://dashboard.all-ai-network.org/api/public/network-stats";
@@ -126,6 +127,60 @@ function drawMap(list: Chapter[]): void {
   mapHost.querySelectorAll<SVGGElement>("g[data-st]").forEach((el) => { groups[el.dataset.st!] = el; });
 }
 
+/* ─────────────── step 1: the chosen state's own dots, with a pin on campuses across it ───────────────
+   The pins are a picture of "one person on each public campus", spread over the state (farthest-point
+   picks from its dots), not real campus locations: the caption names no count. A state the map leaves
+   out (AK, HI, DC, RI) gets a small round cluster instead. */
+function drawShape(st: string): void {
+  const host = $("[data-st-shape]");
+  if (!host) return;
+  let pts = dotsAt.filter((d) => d.st === st).map((d) => [d.x, d.y] as [number, number]);
+  const step = pts.length > 1 ? Math.min(...pts.slice(1).map((p) => Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]))) || 14 : 14;
+  if (pts.length < 4) {
+    pts = [];
+    for (let ry = -3; ry <= 3; ry++) for (let rx = -4; rx <= 4; rx++) {
+      const x = rx * 14 + (ry % 2 ? 7 : 0), y = ry * 12.1;
+      if (Math.hypot(x, y) <= 42) pts.push([x, y]);
+    }
+  }
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const pad = step * 1.4;
+  const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
+  const w = Math.max(...xs) - Math.min(...xs) + pad * 2, h = Math.max(...ys) - Math.min(...ys) + pad * 2;
+  const r = (Math.min(step, 14) * 0.38).toFixed(1);
+  // pins: start nearest the middle, then keep taking the dot farthest from every pin so far
+  const k = Math.max(3, Math.min(7, Math.round(pts.length / 14)));
+  const cx = xs.reduce((a, b) => a + b, 0) / xs.length, cy = ys.reduce((a, b) => a + b, 0) / ys.length;
+  const pins: [number, number][] = [pts.reduce((b, p) => (Math.hypot(p[0] - cx, p[1] - cy) < Math.hypot(b[0] - cx, b[1] - cy) ? p : b))];
+  while (pins.length < k) pins.push(pts.reduce((b, p) => {
+    const dp = Math.min(...pins.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1])));
+    const db = Math.min(...pins.map((q) => Math.hypot(b[0] - q[0], b[1] - q[1])));
+    return dp > db ? p : b;
+  }));
+  const pr = Math.max(w, h) / 22;
+  host.innerHTML =
+    `<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" focusable="false">` +
+    pts.map((p, i) => `<circle class="st-sc__dot" cx="${p[0]}" cy="${p[1]}" r="${r}" style="--i:${i % 40}"/>`).join("") +
+    pins.map((p, i) => `<g class="st-sc__pin" style="--i:${i}" transform="translate(${p[0]} ${p[1]})"><circle class="st-sc__ring" r="${(pr * 1.9).toFixed(1)}"/><circle class="st-sc__core" r="${pr.toFixed(1)}"/><path class="st-sc__who" d="M0 ${(-pr * 0.55).toFixed(1)}m-${(pr * 0.28).toFixed(1)} 0a${(pr * 0.28).toFixed(1)} ${(pr * 0.28).toFixed(1)} 0 1 0 ${(pr * 0.56).toFixed(1)} 0a${(pr * 0.28).toFixed(1)} ${(pr * 0.28).toFixed(1)} 0 1 0 -${(pr * 0.56).toFixed(1)} 0M-${(pr * 0.5).toFixed(1)} ${(pr * 0.6).toFixed(1)}a${(pr * 0.5).toFixed(1)} ${(pr * 0.5).toFixed(1)} 0 0 1 ${pr.toFixed(1)} 0z"/></g>`).join("") +
+    `</svg>`;
+}
+
+/* ─────────────── step 2: Wisconsin employers from the shared hired-at list (hired.ts), on two belts ─────────────── */
+const WI_EMPLOYERS = ["Rockwell Automation", "Direct Supply", "Milwaukee Tool", "Johnson Controls", "SC Johnson", "Generac", "Baird", "Brady", "MGIC", "Associated Bank", "Medical College of Wisconsin", "Milwaukee Bucks", "Xorbix Technologies", "MKE Tech Hub Coalition"];
+function mountLogos(): void {
+  const host = $("[data-st-logos]");
+  if (!host) return;
+  const list = WI_EMPLOYERS.map((n) => HIRED.find((l) => l.name === n)).filter((l): l is (typeof HIRED)[number] => !!l);
+  const half = Math.ceil(list.length / 2);
+  const chip = (l: (typeof HIRED)[number]) => {
+    const hgt = Math.round((l.size ?? (l.kind === "tile" ? 36 : 26)) * 0.82);
+    const wid = Math.round((l.w / l.h) * hgt);
+    return `<span class="st-logo${l.kind === "tile" ? " st-logo--tile" : ""}${l.mono ? " st-logo--mono" : ""}"><img src="${l.file}" alt="" width="${wid}" height="${hgt}" style="height:${hgt}px${l.lift ? `;filter:brightness(${l.lift})` : ""}" loading="lazy" /></span>`;
+  };
+  host.innerHTML = [list.slice(0, half), list.slice(half)].map((row, i) =>
+    `<div class="st-logos__row${i ? " st-logos__row--rev" : ""}"><div class="st-logos__belt">${row.map(chip).join("")}${REDUCED ? "" : row.map(chip).join("")}</div></div>`).join("");
+}
+
 /* ─────────────── the panel ─────────────── */
 const panel = $("[data-st-panel]");
 let all: Chapter[] = FALLBACK;
@@ -145,7 +200,9 @@ function pick(st: string, how: "load" | "user" = "user"): void {
   Object.entries(groups).forEach(([code, el]) => el.classList.toggle("is-on", code === st));
   document.querySelectorAll<HTMLElement>("[data-st-quick]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.stQuick === st)));
 
-  setText("[data-st-name], [data-st-name-2], [data-st-name-3]", name);
+  setText("[data-st-name], [data-st-name-2], [data-st-name-3], [data-st-nm]", name);
+  drawShape(st);
+  if (how === "user" && !REDUCED) { const news = $("[data-st-news]"); if (news) { news.classList.remove("is-reprint"); void news.offsetWidth; news.classList.add("is-reprint"); } }
   setText("[data-st-count]", String(n));
   setText("[data-st-print-url]", `all-ai-network.org/states.html?state=${st}`);
   // the talk links carry the state, so the note starts "I’d like to bring ALL to Ohio."
@@ -402,6 +459,7 @@ const asked = codeOf(new URLSearchParams(location.search).get("state")) ?? HOME_
 drawMap(all);
 mountMap();
 mountSearch();
+mountLogos();
 mountButtons();
 pick(asked, "load");
 chapters().then((list) => { all = list; drawMap(all); pick(current, "load"); });
