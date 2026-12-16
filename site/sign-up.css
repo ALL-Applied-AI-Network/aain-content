@@ -3,13 +3,16 @@
    from the button with two doors: students and chapter officers to the
    chapter dashboard (cyan), companies and organizations to the sponsor
    portal (pink). Each door is one bold line with its app's mark, and its own
-   "Already have an account? Sign in" under it. Phones get the full width.
+   "Already have an account? Sign in" under it. Phones get the full width,
+   and the page under the header dims behind the panel (.signup-scrim), so
+   the choice has the screen to itself.
    ======================================================================== */
 
 .signup {
   position: fixed; z-index: 120; top: var(--signup-top, 64px); right: var(--signup-right, 24px);
   width: min(400px, calc(100vw - 24px)); padding: 12px 12px 14px; border-radius: 18px;
-  background: linear-gradient(180deg, rgba(30, 27, 44, .98), rgba(16, 16, 20, .985) 60%);
+  /* opaque: nothing on the page shows through the doors */
+  background: linear-gradient(180deg, #1e1b2c, #101014 60%);
   border: 1px solid rgba(255, 255, 255, .1);
   box-shadow: 0 34px 80px -24px rgba(0, 0, 0, .9), 0 24px 70px -36px rgba(168, 85, 247, .7);
   color: #f4f4f6; font-family: "Work Sans", system-ui, sans-serif;
@@ -54,11 +57,19 @@
 .signup__in a:hover, .signup__in a:focus-visible { color: var(--c); text-decoration-color: currentColor; }
 .signup__in a:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; border-radius: 3px; }
 
+/* the dimmed page behind the panel: phones only (on a wide screen the panel is a small drop-down beside the page).
+   It starts under the header, so the header and its Sign Up button stay lit; a tap on it closes the chooser. */
+.signup-scrim { display: none; }
 @media (max-width: 640px) {
   .signup { left: 12px; right: 12px; width: auto; transform-origin: 50% 0; }
   .signup__in { padding-left: 14px; }
+  .signup-scrim:not([hidden]) {
+    display: block; position: fixed; z-index: 110; left: 0; right: 0; bottom: 0; top: var(--signup-scrim-top, 56px);
+    background: rgba(0, 0, 0, .55); opacity: 0; transition: opacity .18s ease;
+  }
+  .signup-scrim.is-open { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .signup, .signup__opt, .signup__arr, .signup__x { transition: none; }
+  .signup, .signup__opt, .signup__arr, .signup__x, .signup-scrim { transition: none; }
   .signup { transform: none; }
 }

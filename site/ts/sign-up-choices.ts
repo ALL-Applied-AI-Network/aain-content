@@ -2,7 +2,7 @@
  * The header's one button, Sign Up (Ben, Dec 15 2026), opens a chooser with two doors. Each door carries its own
  * "Already have an account? Sign in", so a returning visitor signs in on the side they belong to.
  *
- * Pure data, so scripts/test-site-round4.mjs can check every destination without a browser.
+ * Pure data, so scripts/test-site-pages.mjs can check every destination without a browser.
  */
 export type SignUpChoice = {
   key: "chapter" | "sponsor";

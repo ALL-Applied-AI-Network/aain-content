@@ -1,15 +1,18 @@
 // What Ben asked of the public pages (his notes of Dec 15 2026, section A, plus B3 and B4 wherever the site or the
-// legal pages state them). Static checks on the HTML, CSS and TS sources, so they run without a browser or a build:
+// legal pages state them). Checks on the HTML, CSS and TS sources, and the Sign Up chooser and the Talk page's topic
+// order driven in a small DOM (scripts/mini-dom.mjs), so they run without a browser or a build:
 //
 //   node --import tsx --test scripts/test-site-pages.mjs        (npm run test:site; also part of npm run validate)
 //
 // R4_ROOT=<a checkout> runs the same checks against another copy of the repository (used to show each one fails
-// on the code before the change).
+// on the code before the change). The two B4 tests are a guard, and say so: no page stated a tier's price before or
+// after the change, so the second can't fail on either; the first shows the check fires on wrong prices.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { MiniDocument, MiniWindow, makeUser } from "./mini-dom.mjs";
 
 const root = process.env.R4_ROOT ? resolve(process.env.R4_ROOT) : resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const site = join(root, "site");
@@ -68,19 +71,164 @@ test("A1: the legal page generator writes the same header", () => {
   assert.doesNotMatch(nav, /Find a Chapter|>Sign in</);
 });
 
+const DOORS = [
+  ["I’m a student or chapter officer", "https://dashboard.all-ai-network.org/sign-up", "https://dashboard.all-ai-network.org/sign-in"],
+  ["I’m with a company or organization", "https://sponsors.all-ai-network.org/sign-up", "https://sponsors.all-ai-network.org/sign-in"],
+];
+
 test("A1: the chooser's two doors, each with its own sign-in", async () => {
   const { SIGN_UP_CHOICES } = await import(pathToFileURL(join(site, "ts/sign-up-choices.ts")).href);
-  assert.deepEqual(
-    SIGN_UP_CHOICES.map((c) => [c.who, c.signUp, c.signIn]),
-    [
-      ["I’m a student or chapter officer", "https://dashboard.all-ai-network.org/sign-up", "https://dashboard.all-ai-network.org/sign-in"],
-      ["I’m with a company or organization", "https://sponsors.all-ai-network.org/sign-up", "https://sponsors.all-ai-network.org/sign-in"],
-    ],
-  );
+  assert.deepEqual(SIGN_UP_CHOICES.map((c) => [c.who, c.signUp, c.signIn]), DOORS);
   for (const c of SIGN_UP_CHOICES) assert.ok(has(c.mark.replace(/^\.\//, "")), `${c.mark} is in the repository's public/`);
-  const ui = read("site/ts/sign-up.ts");
-  assert.match(ui, /Already have an account\? /, "each door says Already have an account? Sign in");
+  assert.match(read("site/ts/sign-up.ts"), /mountSignUp\(document, window\)/, "the page entry mounts the chooser");
   assert.match(read("site/vite.config.ts"), /src="\.\/ts\/sign-up\.ts"/, "the build adds the chooser to every page with the header");
+});
+
+/* The chooser itself, driven in a small DOM (scripts/mini-dom.mjs): a header with About, a menu toggle and Sign Up,
+   then the page. sign-up-chooser.ts takes the document and window as arguments, so this is the real module. */
+async function chooserPage({ width = 1440 } = {}) {
+  const { mountSignUp, HIDE_AFTER_MS } = await import(pathToFileURL(join(site, "ts/sign-up-chooser.ts")).href);
+  const doc = new MiniDocument();
+  const win = new MiniWindow();
+  doc.documentElement.clientWidth = width;
+  const nav = doc.createElement("nav");
+  nav.className = "nav";
+  nav._rect = { top: 0, bottom: 64, left: 0, right: width, width, height: 64 };
+  const about = doc.createElement("a");
+  about.href = "./about.html";
+  about.textContent = "About";
+  const menu = doc.createElement("button");
+  menu.className = "nav__toggle";
+  const cta = doc.createElement("div");
+  cta.className = "nav__cta";
+  const signUp = doc.createElement("a");
+  signUp.className = "nav__cta-btn";
+  signUp.href = "./get-started.html";
+  signUp.setAttribute("data-signup", "");
+  signUp.setAttribute("aria-expanded", "false");
+  signUp.textContent = "Sign Up";
+  signUp._rect = { top: 12, bottom: 52, left: width - 140, right: width - 24, width: 116, height: 40 };
+  cta.append(signUp);
+  nav.append(about, menu, cta);
+  const main = doc.createElement("main");
+  const students = doc.createElement("a");
+  students.href = "./students.html";
+  students.textContent = "Students";
+  main.append(students);
+  doc.body.append(nav, main);
+  mountSignUp(doc, win);
+  const user = makeUser(doc);
+  const panel = () => doc.querySelector("#signup");
+  const scrim = () => doc.querySelector(".signup-scrim");
+  const isOpen = () => signUp.getAttribute("aria-expanded") === "true" && panel() !== null && !panel().hidden;
+  /** let the open ease in, or the close ease out, all the way */
+  const settle = () => { win.frames(); win.advance(HIDE_AFTER_MS + 50); };
+  return { doc, win, user, about, menu, signUp, students, panel, scrim, isOpen, settle, HIDE_AFTER_MS };
+}
+
+test("A1: Sign Up opens the chooser, and each door's links go to its own sign-up and sign-in", async () => {
+  const p = await chooserPage();
+  assert.equal(p.panel(), null, "nothing is built before the first click");
+  const followed = p.user.click(p.signUp);
+  assert.equal(followed, false, "a plain click opens the chooser instead of following the link");
+  p.settle();
+  assert.ok(p.isOpen(), "the chooser is open and Sign Up says so (aria-expanded)");
+  assert.ok(p.panel().classList.contains("is-open"));
+  assert.equal(p.signUp.getAttribute("aria-controls"), "signup");
+  assert.deepEqual(
+    p.doc.body.children.map((n) => n.localName + (n.className ? `.${n.className.split(" ")[0]}` : "")),
+    ["nav.nav", "div.signup-scrim", "div.signup", "main"],
+    "the panel comes right after the header (the scrim just before it), so Tab runs from Sign Up into the doors",
+  );
+  const opts = p.panel().querySelectorAll(".signup__opt");
+  assert.deepEqual(
+    opts.map((li) => [li.querySelector(".signup__who").textContent, li.querySelector(".signup__go").href, li.querySelector(".signup__in a").href]),
+    DOORS,
+    "each door's big link goes to its sign-up, and its own Sign in to its sign-in",
+  );
+  for (const li of opts) assert.equal(li.querySelector(".signup__in").textContent, "Already have an account? Sign in");
+  assert.ok(p.doc.activeElement === opts[0].querySelector(".signup__go"), "focus moves to the first door");
+});
+
+test("A1: a new-tab click on Sign Up still follows the link", async () => {
+  const p = await chooserPage();
+  for (const mod of ["metaKey", "ctrlKey", "shiftKey"]) {
+    assert.equal(p.user.click(p.signUp, { [mod]: true }), true, `${mod} click is left to the browser`);
+    assert.equal(p.panel(), null);
+  }
+});
+
+test("A1: Shift+Tab back past Sign Up closes the chooser (and Tab on past the last door does too)", async () => {
+  const p = await chooserPage();
+  p.user.click(p.signUp);
+  p.settle();
+  // Shift+Tab from the first door: the Close button, then Sign Up, then the header's links
+  p.user.tabTo(p.panel().querySelector(".signup__x"));
+  assert.ok(p.isOpen(), "the Close button is part of the chooser");
+  p.user.tabTo(p.signUp);
+  assert.ok(p.isOpen(), "back on Sign Up, the chooser stays open");
+  p.user.tabTo(p.about);
+  assert.equal(p.signUp.getAttribute("aria-expanded"), "false", "focus on About closes it");
+  p.settle();
+  assert.ok(p.panel().hidden, "and it is hidden once it has eased shut");
+  assert.ok(p.doc.activeElement === p.about, "focus stays where the visitor took it");
+  // the other way: Tab past the last link in the chooser, into the page
+  p.user.click(p.signUp);
+  p.settle();
+  p.user.tabTo(p.panel().querySelectorAll(".signup__in a")[1]);
+  assert.ok(p.isOpen());
+  p.user.tabTo(p.students);
+  p.settle();
+  assert.ok(!p.isOpen() && p.panel().hidden, "Tab on into the page closes it");
+});
+
+test("A1: Escape closes the chooser and returns focus to Sign Up only from the chooser itself", async () => {
+  const p = await chooserPage();
+  p.user.click(p.signUp);
+  p.settle();
+  p.user.key("Escape");
+  p.settle();
+  assert.ok(!p.isOpen() && p.panel().hidden);
+  assert.ok(p.doc.activeElement === p.signUp, "Escape from a door puts focus back on Sign Up");
+  // Escape when the chooser is shut does nothing to focus
+  p.user.tabTo(p.about);
+  p.user.key("Escape");
+  assert.ok(p.doc.activeElement === p.about, "focus stays on About");
+});
+
+test("A1: closing twice in a row (focus moving out, then the click that moved it) can't hide a chooser reopened at once", async () => {
+  const p = await chooserPage();
+  p.user.click(p.signUp);
+  p.settle();
+  // a click on the header's menu toggle: its focus closes the chooser, then the click reaches the document
+  p.user.click(p.menu);
+  assert.equal(p.signUp.getAttribute("aria-expanded"), "false");
+  p.win.advance(Math.floor(p.HIDE_AFTER_MS / 3));
+  // and Sign Up again, before the first close has finished easing shut
+  p.user.click(p.signUp);
+  p.settle();
+  p.win.advance(1000);
+  assert.ok(p.isOpen(), "the reopened chooser stays open, with Sign Up saying so");
+  assert.ok(p.panel().classList.contains("is-open"));
+});
+
+test("A1: on a phone the page dims behind the chooser, and a tap on it closes the chooser", async () => {
+  const p = await chooserPage({ width: 390 });
+  p.user.click(p.signUp);
+  p.settle();
+  const scrim = p.scrim();
+  assert.ok(scrim && !scrim.hidden && scrim.classList.contains("is-open"), "the scrim is shown with the panel");
+  assert.equal(scrim.style.getPropertyValue("--signup-scrim-top"), "64px", "it starts under the header");
+  assert.equal(scrim.getAttribute("aria-hidden"), "true");
+  p.user.click(scrim);
+  p.settle();
+  assert.ok(!p.isOpen() && p.panel().hidden && scrim.hidden, "a tap on the dimmed page closes the chooser and the scrim");
+  const css = read("site/sign-up.css");
+  const panelRule = /\n\.signup \{[^}]*\}/.exec(css)?.[0] ?? "";
+  assert.match(panelRule, /background: linear-gradient\(180deg, #[0-9a-f]{6}, #[0-9a-f]{6} 60%\)/, "the panel is opaque, so the page can't show through it");
+  const phone = /@media \(max-width: 640px\) \{[\s\S]*?\n\}/.exec(css)?.[0] ?? "";
+  assert.match(phone, /\.signup-scrim:not\(\[hidden\]\) \{[^}]*background: rgba\(0, 0, 0, \.55\)/, "phones dim the page at 55%");
+  assert.match(css, /\n\.signup-scrim \{ display: none; \}/, "wide screens show no scrim");
 });
 
 test("A1: Find a Chapter stays reachable from every page's footer", () => {
