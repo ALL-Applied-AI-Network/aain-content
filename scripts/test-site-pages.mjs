@@ -203,3 +203,38 @@ test("A6: no sponsor is named under a tier (the site has no record of who holds 
   assert.match(text, allowed, `unexpected words in the band: "${text}"`);
   assert.doesNotMatch(band, /<img(?![^>]*public\/brand\/tier-)[^>]*>/, "no logo other than the tier cubes");
 });
+
+/* ───────────────────────────── B3, B4 · terms and prices wherever the site or the legal pages state them ───────────────────────────── */
+
+const LEGAL = ["terms", "privacy", "cookies", "partner-terms", "talent-terms", "sponsor-terms", "dpa", "subprocessors", "security", "accessibility", "event-code-of-conduct"];
+
+test("B3: no page offers a membership longer than one school year", () => {
+  const multiYear = /\b(?:two|three|2|3)[- ]years?\b(?:[^.]{0,40}\b(?:term|commitment|membership|partner))|\bmulti-?year\b|longer term|unless the tier shows/i;
+  for (const page of pages) {
+    const text = words(read(`site/${page}`));
+    // other uses of years (record keeping, how long a club ran) are fine; a membership or tier term is not
+    for (const m of text.matchAll(new RegExp(multiYear.source, "gi"))) {
+      assert.fail(`${page}: "${text.slice(Math.max(0, m.index - 80), m.index + 120)}"`);
+    }
+  }
+  const partner = words(read("site/partner-terms.html"));
+  assert.match(partner, /17\.1 Term\.[^]*?which is one school year for every tier/, "Partner Terms 17.1: every tier is one school year");
+});
+
+test("B3: the Partner Terms that changed carry the new version and date, and the sitemap says so", () => {
+  const html = read("site/partner-terms.html");
+  assert.match(html, /Effective <time datetime="2026-12-16">December 16, 2026<\/time>/);
+  assert.match(html, /Version 2026-12-16/);
+  assert.match(read("public/sitemap.xml"), /<loc>https:\/\/all-ai-network\.org\/partner-terms<\/loc>\s*<lastmod>2026-12-16<\/lastmod>/);
+});
+
+test("B4: no page states a Member price or Labs per tier that differ from $15,000 with one Lab, Labs at $10,000", () => {
+  for (const page of pages) {
+    const text = words(read(`site/${page}`));
+    for (const m of text.matchAll(/\bMembers?\b[^.]{0,80}?\$(\d[\d,]*)(?:,000|K)?/g)) {
+      assert.match(m[0], /\$15,000|\$15K/, `${page}: a Member price other than $15,000: "${m[0]}"`);
+    }
+    assert.doesNotMatch(text, /\$25,000|\$25K/, `${page}: Member is no longer $25,000`);
+    assert.doesNotMatch(text, /Members?\b[^.]{0,60}\b(?:two|2) Labs included/i, `${page}: Member includes one Lab`);
+  }
+});
