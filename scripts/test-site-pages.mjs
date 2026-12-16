@@ -430,7 +430,9 @@ test("B3: no page offers a membership longer than one school year", () => {
   const multiYear = /\b(?:two|three|2|3)[- ]years?\b(?:[^.]{0,40}\b(?:term|commitment|membership|partner))|\bmulti-?year\b|longer term|unless the tier shows/i;
   for (const page of pages) {
     const text = words(read(`site/${page}`));
-    // other uses of years (record keeping, how long a club ran) are fine; a membership or tier term is not
+    // other uses of years (record keeping, how long a club ran) are fine; a membership or tier term is not. Left for
+    // Ben: the Sponsor and Donor Terms 3.10 Network Supporter gift, whose agreed annual amount "holds for three
+    // years". It is a gift, not a Partner Program tier, and binds no one to give again; whether B3 covers it is his call.
     for (const m of text.matchAll(new RegExp(multiYear.source, "gi"))) {
       assert.fail(`${page}: "${text.slice(Math.max(0, m.index - 80), m.index + 120)}"`);
     }
@@ -446,13 +448,46 @@ test("B3: the Partner Terms that changed carry the new version and date, and the
   assert.match(read("public/sitemap.xml"), /<loc>https:\/\/all-ai-network\.org\/partner-terms<\/loc>\s*<lastmod>2026-12-16<\/lastmod>/);
 });
 
-test("B4: no page states a Member price or Labs per tier that differ from $15,000 with one Lab, Labs at $10,000", () => {
-  for (const page of pages) {
-    const text = words(read(`site/${page}`));
-    for (const m of text.matchAll(/\bMembers?\b[^.]{0,80}?\$(\d[\d,]*)(?:,000|K)?/g)) {
-      assert.match(m[0], /\$15,000|\$15K/, `${page}: a Member price other than $15,000: "${m[0]}"`);
+/**
+ * Problems with a tier price in some text (B4): Member is $15,000 with one Lab included, a Lab added to a tier is
+ * $10,000, and Member with two Labs comes to $25,000. A sentence that names Member and a price must say $15,000 (or
+ * $25,000 with two Labs), a Lab's own price must be $10,000, and Member never includes two Labs.
+ */
+function tierPriceProblems(text) {
+  const out = [];
+  const labPrice = /\$(\d[\d,]*)\s*(?:each|per Lab|a Lab|for each Lab)\b|\bLabs? at \$(\d[\d,]*)/g;
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    for (const m of sentence.matchAll(labPrice)) {
+      if ((m[1] ?? m[2]) !== "10,000") out.push(`a Lab at $${m[1] ?? m[2]}, not $10,000: "${sentence}"`);
     }
-    assert.doesNotMatch(text, /\$25,000|\$25K/, `${page}: Member is no longer $25,000`);
-    assert.doesNotMatch(text, /Members?\b[^.]{0,60}\b(?:two|2) Labs included/i, `${page}: Member includes one Lab`);
+    if (!/\bMembers?\b/.test(sentence)) continue;
+    if (/\b(?:two|2) Labs included\b/i.test(sentence)) out.push(`Member includes one Lab, not two: "${sentence}"`);
+    const tierPrices = [...sentence.replace(labPrice, " ").matchAll(/\$(\d[\d,]*)/g)].map((m) => m[1]);
+    for (const price of tierPrices) {
+      const ok = price === "15,000" || (price === "25,000" && /\b(?:two|2) Labs\b/.test(sentence));
+      if (!ok) out.push(`a Member price of $${price}: "${sentence}"`);
+    }
   }
+  return out;
+}
+
+test("B4 (a guard): the price check catches a wrong Member price, a wrong Lab price and two Labs included", () => {
+  // no site or legal page states a tier's price today (the legal pages point to the sponsor portal), so the check on
+  // the pages below can only guard; these lines show it fires on the old prices and passes the new ones
+  for (const bad of [
+    "Member: $25,000 a year, 2 Labs included.",
+    "Members start at $20,000 for the school year.",
+    "Add Labs at $12,000 each.",
+    "Run a Lab for $8,000 per Lab.",
+  ]) assert.notDeepEqual(tierPriceProblems(bad), [], `flags "${bad}"`);
+  for (const good of [
+    "Member starts at one Lab for $15,000.",
+    "Members can add Labs at $10,000 each and reach $25,000 with two Labs.",
+    "Run a Lab: $10,000 a Lab.",
+    "Each side's liability is capped at the greater of $10,000 and the fees you paid ALL.",
+  ]) assert.deepEqual(tierPriceProblems(good), [], `passes "${good}"`);
+});
+
+test("B4 (a guard): no page states a Member price or Labs per tier other than $15,000 with one Lab, Labs at $10,000", () => {
+  for (const page of pages) assert.deepEqual(tierPriceProblems(words(read(`site/${page}`))), [], page);
 });
