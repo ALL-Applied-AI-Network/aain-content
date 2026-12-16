@@ -87,67 +87,69 @@
     <div class="tk-in tk-body">
       <!-- ═══════════ TOPICS: one card per reason to get in touch, each in its reader's colour ═══════════
            Real radio buttons, so arrow keys move through them. Order follows the nav: campuses (violet), companies
-           and nonprofits (pink), supporters (amber), then anything else (cyan). Phones scroll them sideways. -->
+           and nonprofits (pink), supporters (amber), then anything else (cyan); data-g names the group, and talk.css
+           leaves a little more space where it changes. A topic the address names moves to the top (talk-asked.ts).
+           Phones scroll them sideways. -->
       <div class="tk-side">
       <fieldset class="tk-topics" data-tk-topics>
         <legend class="tk-topics__h">What&rsquo;s it about?</legend>
         <div class="tk-topics__list" data-tk-list>
-          <label class="tk-topic" style="--c:#a855f7">
+          <label class="tk-topic" data-g="campus" style="--c:#a855f7">
             <input type="radio" name="topic" value="chapter" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 9.4 12 4l9 5.4" /><path d="M5.2 10.4v7.6M9.7 10.4v7.6M14.3 10.4v7.6M18.8 10.4v7.6" /><path d="M3 20.5h18" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">Start or run a chapter</span><span class="tk-topic__d">For students, faculty and universities</span></span>
           </label>
-          <label class="tk-topic" style="--c:#ec4899">
+          <label class="tk-topic" data-g="co" style="--c:#ec4899">
             <input type="radio" name="topic" value="lab" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8.6 3h6.8" /><path d="M10 3v6.2L4.7 18.3A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.6-2.7L14 9.2V3" /><path d="M7.3 14.6h9.4" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">Sponsor a Lab</span><span class="tk-topic__d">Bring a real problem to student teams</span></span>
           </label>
-          <label class="tk-topic" style="--c:#ec4899">
+          <label class="tk-topic" data-g="co" style="--c:#ec4899">
             <input type="radio" name="topic" value="project" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="4.5" width="17" height="16" rx="2" /><path d="M3.5 9h17M8 2.5v4M16 2.5v4" /><path d="M7.5 13h9M7.5 16.5h5" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">Longer projects</span><span class="tk-topic__d">A client project or a research group</span></span>
           </label>
-          <label class="tk-topic" style="--c:#ec4899">
+          <label class="tk-topic" data-g="co" style="--c:#ec4899">
             <input type="radio" name="topic" value="hire" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="7.4" width="18" height="12.6" rx="2.2" /><path d="M8.6 7.4V5.6A1.6 1.6 0 0 1 10.2 4h3.6a1.6 1.6 0 0 1 1.6 1.6v1.8" /><path d="M3 12.6h18" /><path d="M10.4 12.6v1.7h3.2v-1.7" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">Hire students</span><span class="tk-topic__d">Meet students who already build with AI</span></span>
           </label>
-          <label class="tk-topic" style="--c:#ec4899">
+          <label class="tk-topic" data-g="co" style="--c:#ec4899">
             <input type="radio" name="topic" value="nonprofit" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21v-8.4" /><path d="M12 12.6c0-4.1 2.7-6.8 7.2-6.8 0 4.5-2.7 6.8-7.2 6.8Z" /><path d="M12 15.6c0-3.4-2.2-5.6-6-5.6 0 3.7 2.2 5.6 6 5.6Z" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">Nonprofit projects</span><span class="tk-topic__d">Bring a problem for students to solve</span></span>
           </label>
-          <label class="tk-topic" style="--c:#f59e0b">
+          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
             <input type="radio" name="topic" value="intro" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="5.8" r="2.5" /><circle cx="4.9" cy="17.6" r="2.5" /><circle cx="19.1" cy="17.6" r="2.5" /><path d="M10.7 8 6.2 15.4M13.3 8l4.5 7.4" /><path d="M7.6 17.6h8.8" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">Introduce someone</span><span class="tk-topic__d">A foundation, university or employer</span></span>
           </label>
-          <label class="tk-topic" style="--c:#f59e0b">
+          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
             <input type="radio" name="topic" value="speak" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0" /><path d="M12 17.6V21M8.6 21h6.8" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">Speak at an event</span><span class="tk-topic__d">Give a talk at a chapter speaker night</span></span>
           </label>
-          <label class="tk-topic" style="--c:#f59e0b">
+          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
             <input type="radio" name="topic" value="support" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20.2s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.6 10c0 5.6-7.6 10.2-7.6 10.2Z" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">Support ALL</span><span class="tk-topic__d">Help the network reach more campuses</span></span>
           </label>
-          <label class="tk-topic" style="--c:#f59e0b">
+          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
             <input type="radio" name="topic" value="region" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20.6s-6.2-5.2-6.2-10.3a6.2 6.2 0 0 1 12.4 0c0 5.1-6.2 10.3-6.2 10.3Z" /><circle cx="12" cy="10.2" r="2.3" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">Bring ALL to a new region</span><span class="tk-topic__d">Back the first chapters and Labs there</span></span>
           </label>
-          <label class="tk-topic" style="--c:#f59e0b">
+          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
             <input type="radio" name="topic" value="states" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.2v3" /><path d="M8.2 9.6a3.8 3.8 0 0 1 7.6 0" /><path d="M5.6 9.6h12.8" /><path d="M7 12.6v5.2M10.3 12.6v5.2M13.7 12.6v5.2M17 12.6v5.2" /><path d="M4.4 20.6h15.2M5.6 17.8h12.8" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">Work with your state</span><span class="tk-topic__d">For state leaders and tech hubs</span></span>
           </label>
-          <label class="tk-topic" style="--c:#f59e0b">
+          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
             <input type="radio" name="topic" value="compute" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="1.8" /><rect x="9.6" y="9.6" width="4.8" height="4.8" rx=".6" /><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">List your compute</span><span class="tk-topic__d">For compute providers</span></span>
           </label>
-          <label class="tk-topic" style="--c:#22d3ee">
+          <label class="tk-topic" data-g="any" style="--c:#22d3ee">
             <input type="radio" name="topic" value="general" />
             <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 12a7.6 7.6 0 0 1-11.1 6.8L4 20.2l1.4-4.6A7.6 7.6 0 1 1 20 12Z" /><path d="M8.7 12h.01M12 12h.01M15.3 12h.01" stroke-width="2.4" /></svg></span>
             <span class="tk-topic__txt"><span class="tk-topic__t">Something else</span><span class="tk-topic__d">Anything that doesn&rsquo;t fit above</span></span>

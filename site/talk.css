@@ -172,8 +172,12 @@
   border: 1px solid var(--tk-line); background: rgba(255, 255, 255, .022);
   transition: border-color .35s, background-color .35s, box-shadow .45s, transform .35s var(--tk-ease);
 }
-/* a little more space where the colour changes: before the companies (2), the supporters (6) and Something else */
-.tk-topic:nth-child(2), .tk-topic:nth-child(6), .tk-topic:last-child { margin-top: .45rem; }
+/* a little more space where the reader group (data-g, so the colour) changes: before the companies, the supporters
+   and Something else, and after a topic the address moved to the top (talk-asked.ts) */
+.tk-topic[data-g="campus"] + .tk-topic:not([data-g="campus"]),
+.tk-topic[data-g="co"] + .tk-topic:not([data-g="co"]),
+.tk-topic[data-g="sup"] + .tk-topic:not([data-g="sup"]),
+.tk-topic[data-g="any"] + .tk-topic { margin-top: .45rem; }
 .tk-topic input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .tk-topic__ic {
   display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border-radius: 11px;
@@ -442,8 +446,10 @@ html.js-rv .tk-week.is-in .is-pick { transition-delay: .13s, .13s, .9s, .9s; }
   }
   .tk-topics__list::-webkit-scrollbar { display: none; }
   .tk-topic { scroll-snap-align: start; align-items: start; padding: .8rem .9rem .85rem .75rem; }
-  .tk-topic:nth-child(n) { margin-top: 0; }
-  .tk-topic:nth-child(2), .tk-topic:nth-child(6), .tk-topic:last-child { margin-left: .5rem; }
+  .tk-topic[data-g="campus"] + .tk-topic:not([data-g="campus"]),
+  .tk-topic[data-g="co"] + .tk-topic:not([data-g="co"]),
+  .tk-topic[data-g="sup"] + .tk-topic:not([data-g="sup"]),
+  .tk-topic[data-g="any"] + .tk-topic { margin-top: 0; margin-left: .5rem; }
   .tk-num { position: relative; left: auto; top: auto; flex: none; }
   .tk-card--note::after { display: none; }
 }

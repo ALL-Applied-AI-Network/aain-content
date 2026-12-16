@@ -306,6 +306,48 @@ test("A2, A3: the Talk page has the states and compute topics those buttons open
   }
 });
 
+test("A2, A3: a topic named in the address leads the Talk page's list, so its lit card is on the first screen", async () => {
+  const { leadWithAsked } = await import(pathToFileURL(join(site, "ts/talk-asked.ts")).href);
+  const html = read("site/talk.html");
+  const values = [...html.matchAll(/<input type="radio" name="topic" value="([a-z]+)" \/>/g)].map((m) => m[1]);
+  assert.equal(values.length, 12);
+  const list = () => {
+    const doc = new MiniDocument();
+    const l = doc.createElement("div");
+    l.className = "tk-topics__list";
+    for (const v of values) {
+      const card = doc.createElement("label");
+      card.className = "tk-topic";
+      const input = doc.createElement("input");
+      Object.assign(input, { type: "radio", name: "topic", value: v });
+      card.append(input);
+      l.append(card);
+    }
+    doc.body.append(l);
+    return l;
+  };
+  const order = (l) => l.children.map((c) => c.querySelector("input").value);
+  for (const t of ["states", "compute", "region", "lab"]) {
+    const l = list();
+    assert.equal(leadWithAsked(l, t), true, `${t} moves`);
+    assert.deepEqual(order(l), [t, ...values.filter((v) => v !== t)], `${t} leads and the rest keep their order`);
+    assert.equal(l.getAttribute("data-asked"), t);
+  }
+  for (const t of ["general", "chapter", null, "nope"]) {
+    const l = list();
+    assert.equal(leadWithAsked(l, t), false, `${t}: nothing moves`);
+    assert.deepEqual(order(l), values);
+  }
+  // talk.ts moves the card before it chooses the topic (so a phone's strip then starts on it)
+  assert.match(read("site/ts/talk.ts"), /leadWithAsked\(list, isTopic\(asked\) \? asked : null\);\s*\n\s*choose\(isTopic\(asked\)/);
+  // the gaps between reader groups follow each card's group, not its position, so a moved card can't break them
+  const groupOf = { "#a855f7": "campus", "#ec4899": "co", "#f59e0b": "sup", "#22d3ee": "any" };
+  const cards = [...html.matchAll(/<label class="tk-topic" data-g="([a-z]+)" style="--c:(#[0-9a-f]{6})">/g)];
+  assert.equal(cards.length, 12, "every card names its group");
+  for (const [, g, c] of cards) assert.equal(g, groupOf[c], `a ${c} card is in the ${groupOf[c]} group`);
+  assert.doesNotMatch(read("site/talk.css"), /\.tk-topic:nth-child|\.tk-topic:last-child/, "no spacing by position");
+});
+
 /* ───────────────────────────── A4 · Companies ───────────────────────────── */
 
 test("A4: the Companies page no longer ends on Bring a problem / Pick how long students spend on it", () => {

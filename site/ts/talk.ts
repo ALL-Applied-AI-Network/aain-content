@@ -1,7 +1,8 @@
 /**
  * talk.ts — talk.html, "Talk with us". Every contact button on the site lands here as ./talk.html?topic=<topic>.
  *
- *   topics  twelve cards (real radio buttons) in their readers' colours. Choosing one sets the page's colour, the
+ *   topics  twelve cards (real radio buttons) in their readers' colours; the one the address names leads the list
+ *           (talk-asked.ts). Choosing one sets the page's colour, the
  *           headline and the line under it, the document title, the URL, the form's organisation label and the
  *           message's starter (only while the visitor hasn't written their own words).
  *   step 1  the note: name, email, organisation (optional), message. It posts JSON to the dashboard's network
@@ -16,6 +17,7 @@
  */
 import "./page";
 import { mountLoops } from "./film-loop";
+import { leadWithAsked } from "./talk-asked";
 
 const TOPICS = ["chapter", "lab", "project", "hire", "nonprofit", "intro", "speak", "support", "region", "states", "compute", "general"] as const;
 type Topic = (typeof TOPICS)[number];
@@ -499,6 +501,8 @@ function showTime(t: Topic): void {
 /* ─────────────── wiring ─────────────── */
 function start(): void {
   const asked = new URL(location.href).searchParams.get("topic");
+  // the topic the address names leads the list, so its lit card is in sight on the first screen (talk-asked.ts)
+  leadWithAsked(list, isTopic(asked) ? asked : null);
   choose(isTopic(asked) ? asked : "general", { animate: false, fromUser: false });
   // a page that knows the place (states.html sends ?place=Ohio) finishes the region starter for the visitor
   const place = new URL(location.href).searchParams.get("place")?.trim().slice(0, 60);
