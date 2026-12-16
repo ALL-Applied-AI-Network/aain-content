@@ -288,7 +288,12 @@ test("A3: compute providers get a section above the states section, starting fro
   const steps = [...cx.matchAll(/<p class="su-cx__t">([^<]+)/g)].map((m) => m[1].trim());
   assert.deepEqual(steps, ["Agree to the Basics", "Go Live as Listed", "Earn Reviewed"]);
   const says = [...cx.matchAll(/<p class="su-cx__d">([^<]+)<\/p>/g)].map((m) => m[1].replace(/&rsquo;/g, "'"));
-  assert.equal(says[0], "Free for students, no card, no training on their prompts.");
+  // the basics a provider agrees to are all the ones the dashboard's admin holds a listing to (a surprise charge,
+  // marketing without opt-in or training on prompts gets it pulled), said short but in full
+  assert.equal(says[0], "Free for students, no card, no surprise charges, no training on their prompts, no marketing without opt-in.");
+  for (const basic of [/free for students/i, /no card/, /no surprise charges/, /no training on their prompts/, /no marketing without opt-in/]) {
+    assert.match(says[0], basic, `Agree to the Basics names ${basic}`);
+  }
   assert.equal(says[1], "Live right away, marked as not yet reviewed by ALL.");
   assert.doesNotMatch(text, /Same order, same card/, "no dashboard-internal wording");
   assert.match(text, /Listing opens once our provider data agreement is ready\. Tell us now and we'll write when it is\./);
