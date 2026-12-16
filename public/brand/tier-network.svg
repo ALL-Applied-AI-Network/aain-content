@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" role="img" aria-label="Network Partner">
+<title>Network Partner</title>
+<style>
+.aain-tier-network-halo{opacity:.55}
+@media (prefers-reduced-motion:no-preference){
+.aain-tier-network-halo{animation:aain-tier-network-breathe 4.2s ease-in-out infinite}
+.aain-tier-network-sym{animation:aain-tier-network-pulse 3.2s ease-in-out infinite}
+}
+@keyframes aain-tier-network-breathe{50%{opacity:.8}}
+@keyframes aain-tier-network-pulse{50%{opacity:.72}}
+</style>
+<defs>
+<linearGradient id="aain-tier-network-top" gradientUnits="userSpaceOnUse" x1="100" y1="80" x2="100" y2="142"><stop offset="0" stop-color="#f3e8ff"/><stop offset="0.4" stop-color="#c084fc"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+<linearGradient id="aain-tier-network-right" gradientUnits="userSpaceOnUse" x1="126.85" y1="126.5" x2="126.85" y2="188.5"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#7e22ce"/></linearGradient>
+<linearGradient id="aain-tier-network-left" gradientUnits="userSpaceOnUse" x1="73.15" y1="126.5" x2="73.15" y2="188.5"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+<radialGradient id="aain-tier-network-floor" gradientUnits="userSpaceOnUse" cx="100" cy="173" r="71.3" gradientTransform="translate(100 173) scale(1 0.58) translate(-100 -173)"><stop offset="0" stop-color="#a855f7" stop-opacity="0.55"/><stop offset="0.5" stop-color="#a855f7" stop-opacity="0.18"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
+<filter id="aain-tier-network-halo-f" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="aain-tier-network-glow" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="0.9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="100" cy="173" rx="74.4" ry="43.4" fill="url(#aain-tier-network-floor)"/>
+<polygon class="aain-tier-network-halo" points="100,80 153.69,111 153.69,173 100,204 46.31,173 46.31,111" fill="#a855f7" filter="url(#aain-tier-network-halo-f)"/>
+<polygon points="46.31,111 100,142 100,204 46.31,173" fill="url(#aain-tier-network-left)"/>
+<polygon points="153.69,111 100,142 100,204 153.69,173" fill="url(#aain-tier-network-right)"/>
+<polygon points="100,80 153.69,111 100,142 46.31,111" fill="url(#aain-tier-network-top)"/>
+<polygon points="100,80 153.69,111 153.69,173 100,204 46.31,173 46.31,111" fill="none" stroke="#f3e8ff" stroke-opacity=".8" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M46.31,111 L100,142 L153.69,111 M100,142 L100,204" fill="none" stroke="#faf5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="aain-tier-network-sym" filter="url(#aain-tier-network-glow)"><g transform="matrix(0.866 0.5 -0.866 0.5 100 80) translate(10.54 10.54) scale(1.71) rotate(-45 12 12)"><g fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6 3.4 18.4h17.2Z"/><path d="M12 13.4V3.6M12 13.4 3.4 18.4M12 13.4l8.6 5" stroke-width="1.73"/></g><g fill="#ffffff"><circle cx="12" cy="3.6" r="3.4"/><circle cx="3.4" cy="18.4" r="3.4"/><circle cx="20.6" cy="18.4" r="3.4"/><circle cx="12" cy="13.4" r="2.3"/></g></g></g>
+</svg>

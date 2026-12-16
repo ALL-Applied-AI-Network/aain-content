@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="./vision.css" />
   <link rel="stylesheet" href="./impact-stats.css" />
   <link rel="stylesheet" href="./home-going.css" />
+  <link rel="stylesheet" href="./home-partners.css" />
 </head>
 <body class="story">
   <nav class="rail" data-rail aria-label="Sections of this page"></nav>
@@ -237,7 +238,8 @@
 
   <!-- ═══════════ WHERE IT'S GOING: once the map is on screen it plays by itself, once: one club in 2022, today's
        chapters, then the goals for 2027, 2028 and 2031 filling the country, the count climbing with it. The support
-       ask stays beside it the whole time (ts/home-going.ts). Then the doors to every other page, then the footer. ═══════════ -->
+       ask stays beside it the whole time (ts/home-going.ts). Then the Partner Program's tiers, the doors to every
+       other page, then the footer. ═══════════ -->
   <section class="v-sec hg" id="next" data-rail="Where it&rsquo;s going" data-hg>
     <div class="hg__in">
       <div class="hg__copy">
@@ -271,6 +273,45 @@
           <p class="hg__key" aria-hidden="true"><span><i class="hg__key-pin"></i>A chapter today</span><span><i class="hg__key-goal"></i>A goal, drawn by state (illustrative)</span></p>
           <button type="button" class="hg__replay" data-hg-replay hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Replay</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PARTNERS: the Partner Program's four tiers under the support ask, top tier first, in the round 4
+       tier cubes (the sponsor portal's Sponsorship page carries the same art: bigger, bolder and richer going up, the
+       Title Partner's cube holding the cosmos). The site has no record of which companies hold which tier, so it
+       names none: each tier shows itself, and one button leads to the tiers on the sponsor portal. ═══════════ -->
+  <section class="v-sec hp" id="partners" data-rail="Partners" aria-labelledby="hp-h">
+    <div class="v-in">
+      <div class="hp__head rv">
+        <p class="v-eyebrow">The Partner Program</p>
+        <h2 class="v-h2" id="hp-h">Partner With ALL for the <span class="v-grad">School&nbsp;Year</span></h2>
+        <p class="hp__lede">Every tier runs Innovation Labs with chapters.</p>
+      </div>
+      <ol class="hp__tiers rv-group" aria-label="Partner Program tiers, top tier first">
+        <li class="hp-tier hp-tier--title" style="--t:#c084fc;--t-rgb:192, 132, 252">
+          <span class="hp-tier__glow" aria-hidden="true"></span>
+          <img class="hp-tier__cube" src="./public/brand/tier-title.svg" alt="" width="200" height="230" loading="lazy" decoding="async" />
+          <h3 class="hp-tier__name">Title Partners</h3>
+        </li>
+        <li class="hp-tier hp-tier--national" style="--t:#ec4899;--t-rgb:236, 72, 153">
+          <span class="hp-tier__glow" aria-hidden="true"></span>
+          <img class="hp-tier__cube" src="./public/brand/tier-national.svg" alt="" width="200" height="230" loading="lazy" decoding="async" />
+          <h3 class="hp-tier__name">National Partners</h3>
+        </li>
+        <li class="hp-tier hp-tier--network" style="--t:#a855f7;--t-rgb:168, 85, 247">
+          <span class="hp-tier__glow" aria-hidden="true"></span>
+          <img class="hp-tier__cube" src="./public/brand/tier-network.svg" alt="" width="200" height="230" loading="lazy" decoding="async" />
+          <h3 class="hp-tier__name">Network Partners</h3>
+        </li>
+        <li class="hp-tier hp-tier--member" style="--t:#22d3ee;--t-rgb:34, 211, 238">
+          <span class="hp-tier__glow" aria-hidden="true"></span>
+          <img class="hp-tier__cube" src="./public/brand/tier-member.svg" alt="" width="200" height="230" loading="lazy" decoding="async" />
+          <h3 class="hp-tier__name">Members</h3>
+        </li>
+      </ol>
+      <div class="hp__go rv">
+        <a class="hp-btn" href="https://sponsors.all-ai-network.org/guest/sponsorship" rel="noopener"><span>Become a Partner</span><span class="hp-btn__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
     </div>
   </section>

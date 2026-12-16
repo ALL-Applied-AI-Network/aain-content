@@ -177,3 +177,29 @@ test("A5: every $4,000 on the site says the decided words, and none ties it to a
     }
   }
 });
+
+/* ───────────────────────────── A6 · the landing page's partner tiers ───────────────────────────── */
+
+test("A6: the landing page shows the four tiers, top first, in the new tier cubes, after the support ask", () => {
+  const html = read("site/index.html");
+  const band = section(html, "partners");
+  assert.ok(band, "the landing page has a #partners band");
+  assert.ok(html.indexOf('id="next"') < html.indexOf('id="partners"'), "it follows Where it's going and its support ask");
+  assert.ok(html.indexOf('id="partners"') < html.indexOf('id="start"'), "and comes before the doors and the footer");
+  const names = [...band.matchAll(/<h3 class="hp-tier__name">([^<]+)<\/h3>/g)].map((m) => m[1]);
+  assert.deepEqual(names, ["Title Partners", "National Partners", "Network Partners", "Members"]);
+  const cubes = [...band.matchAll(/src="\.\/public\/brand\/(tier-[a-z]+\.svg)"/g)].map((m) => m[1]);
+  assert.deepEqual(cubes, ["tier-title.svg", "tier-national.svg", "tier-network.svg", "tier-member.svg"]);
+  for (const c of cubes) assert.ok(has(`public/brand/${c}`), `public/brand/${c} exists`);
+  assert.match(band, /href="https:\/\/sponsors\.all-ai-network\.org\/[^"]*"[^>]*>[\s\S]*?Become a Partner/, "one call to become a partner, on the sponsor portal");
+  assert.match(html, /<link rel="stylesheet" href="\.\/home-partners\.css" \/>/);
+});
+
+test("A6: no sponsor is named under a tier (the site has no record of who holds which tier)", () => {
+  const band = section(read("site/index.html"), "partners");
+  const text = words(band);
+  // the band's only words: its heading, the lede, the four tier names and the button
+  const allowed = /^The Partner Program Partner With ALL for the School Year Every tier runs Innovation Labs with chapters\. Title Partners National Partners Network Partners Members Become a Partner$/;
+  assert.match(text, allowed, `unexpected words in the band: "${text}"`);
+  assert.doesNotMatch(band, /<img(?![^>]*public\/brand\/tier-)[^>]*>/, "no logo other than the tier cubes");
+});

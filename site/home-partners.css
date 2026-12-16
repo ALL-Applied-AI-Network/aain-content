@@ -1,0 +1,63 @@
+/* ========================================================================
+   home-partners.css: the home page's Partner Program band (#partners), under
+   "Where it's going" and its support ask. The four tiers, top tier first,
+   each in its round 4 cube (public/brand/tier-*.svg). The cubes share one
+   200 x 230 box with one floor line, so at one size they compare honestly:
+   bigger, bolder and richer going up. Each cube runs its own motion inside
+   its SVG (and keeps still under reduced motion). No sponsor names: the
+   site has no record of who holds which tier.
+   ======================================================================== */
+
+.hp { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+/* the band carries on from the support ask above: a hairline in the supporters' amber fading out from the centre */
+.hp::before { content: ""; position: absolute; top: 0; left: 50%; width: min(760px, 80%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(var(--v-amber-rgb), .45), transparent); }
+.hp__head { text-align: center; margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem); }
+.hp__head .v-eyebrow { --p: var(--v-amber); }
+.hp__head .v-h2 { margin-bottom: .7rem; }
+.hp__lede { margin: 0 auto; max-width: 34rem; font: 400 clamp(1rem, 1.3vw, 1.12rem)/1.55 var(--v-body); color: var(--v-ink-2); }
+
+.hp__tiers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.6rem, 1.6vw, 1.25rem); align-items: end; }
+.hp-tier {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center;
+  padding: clamp(.5rem, 1.5vw, 1rem) .75rem clamp(1.1rem, 2vw, 1.5rem); border-radius: 22px;
+  border: 1px solid rgba(var(--t-rgb), .2); background: linear-gradient(180deg, rgba(var(--t-rgb), .07), rgba(255, 255, 255, .015) 70%);
+  transition: border-color .35s, transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s;
+}
+/* a pool of the tier's colour behind the cube, stronger going up */
+.hp-tier__glow { position: absolute; z-index: -1; left: 50%; top: 42%; width: 70%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(var(--t-rgb), var(--g, .16)), transparent); pointer-events: none; }
+.hp-tier--member { --g: .1; }
+.hp-tier--network { --g: .16; }
+.hp-tier--national { --g: .22; }
+.hp-tier--title { --g: .3; border-color: rgba(255, 255, 255, .34); background: radial-gradient(120% 80% at 50% 0%, rgba(124, 58, 237, .22), transparent 65%), linear-gradient(180deg, rgba(var(--t-rgb), .08), rgba(255, 255, 255, .015) 70%); box-shadow: 0 30px 70px -40px rgba(124, 58, 237, .9); }
+.hp-tier__cube { display: block; width: 100%; max-width: 230px; height: auto; aspect-ratio: 200 / 230; }
+.hp-tier__name { margin: .4rem 0 0; font: 700 clamp(1rem, 1.55vw, 1.3rem)/1.15 var(--v-display); letter-spacing: -.015em; color: var(--v-ink); text-align: center; }
+/* the tier's colour as a short bar under its name; the Title Partner's is the neon */
+.hp-tier__name::after { content: ""; display: block; width: 2.2rem; height: 3px; margin: .6rem auto 0; border-radius: 3px; background: var(--t); box-shadow: 0 0 12px rgba(var(--t-rgb), .8); }
+.hp-tier--title .hp-tier__name::after { width: 3rem; background: var(--v-grad); }
+.hp-tier:hover { border-color: rgba(var(--t-rgb), .55); transform: translateY(-4px); box-shadow: 0 30px 70px -40px rgba(var(--t-rgb), .9); }
+
+.hp__go { display: flex; justify-content: center; margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+/* the site's neon pill, bold and white on the gradient */
+.hp-btn {
+  display: inline-flex; align-items: center; gap: .9rem; height: 56px; padding: 0 7px 0 1.6rem; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  font: 700 1.04rem/1 var(--v-display); letter-spacing: -.01em; color: #fff;
+  background: linear-gradient(115deg, #3b82f6, #a855f7 50%, #ec4899); background-size: 160% 100%; background-position: 0 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 22px 50px -20px rgba(var(--v-violet-rgb), .95);
+  transition: background-position .6s ease, box-shadow .35s, transform .25s;
+}
+.hp-btn__arr { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .95); color: #111113; }
+.hp-btn__arr svg { width: 18px; height: 18px; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.hp-btn:hover, .hp-btn:focus-visible { color: #fff; background-position: 100% 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, .28), 0 26px 60px -16px rgba(var(--v-pink-rgb), .95); }
+.hp-btn:hover .hp-btn__arr svg, .hp-btn:focus-visible .hp-btn__arr svg { transform: translateX(3px); }
+.hp-btn:active { transform: scale(.98); }
+.hp-btn:focus-visible { outline: 2px solid var(--v-cyan); outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .hp__tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .hp-tier { justify-content: flex-end; }
+  .hp-tier__cube { max-width: 180px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-tier, .hp-btn, .hp-btn__arr svg { transition: none; }
+  .hp-tier:hover { transform: none; }
+}

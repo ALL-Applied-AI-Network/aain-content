@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" role="img" aria-label="Member">
+<title>Member</title>
+<defs>
+<linearGradient id="aain-tier-member-top" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="100" y2="152"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+<linearGradient id="aain-tier-member-right" gradientUnits="userSpaceOnUse" x1="122.52" y1="139" x2="122.52" y2="191"><stop offset="0" stop-color="#14b8d8"/><stop offset="1" stop-color="#0891b2"/></linearGradient>
+<linearGradient id="aain-tier-member-left" gradientUnits="userSpaceOnUse" x1="77.48" y1="139" x2="77.48" y2="191"><stop offset="0" stop-color="#0a7fa0"/><stop offset="1" stop-color="#0c4a6e"/></linearGradient>
+<radialGradient id="aain-tier-member-gloss" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="41.6"><stop offset="0" stop-color="#ffffff" stop-opacity="0.4"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<radialGradient id="aain-tier-member-shadow" gradientUnits="userSpaceOnUse" cx="100" cy="178" r="54.6" gradientTransform="translate(100 178) scale(1 0.58) translate(-100 -178)"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="0.55" stop-color="#22d3ee" stop-opacity="0.12"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="100" cy="178" rx="58.24" ry="33.8" fill="url(#aain-tier-member-shadow)"/>
+<polygon points="54.97,126 100,152 100,204 54.97,178" fill="url(#aain-tier-member-left)"/>
+<polygon points="145.03,126 100,152 100,204 145.03,178" fill="url(#aain-tier-member-right)"/>
+<polygon points="100,100 145.03,126 100,152 54.97,126" fill="url(#aain-tier-member-top)"/>
+<polygon points="100,100 145.03,126 100,152 54.97,126" fill="url(#aain-tier-member-gloss)"/>
+<polygon points="100,100 145.03,126 145.03,178 100,204 54.97,178 54.97,126" fill="none" stroke="#cffafe" stroke-opacity=".75" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M54.97,126 L100,152 L145.03,126 M100,152 L100,204" fill="none" stroke="#ecfeff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="matrix(0.866 0.5 -0.866 0.5 100 100) translate(9.36 9.36) scale(1.39) rotate(-45 12 12)"><circle cx="12" cy="12" r="8.4" fill="none" stroke="#ffffff" stroke-width="2.3"/><circle cx="12" cy="12" r="3.9" fill="#ffffff"/><circle cx="20.4" cy="12" r="3.1" fill="#ffffff" stroke="#2bd8f0" stroke-width="1.8"/></g>
+</svg>

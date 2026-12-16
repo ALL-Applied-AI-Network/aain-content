@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" role="img" aria-label="National Partner">
+<title>National Partner</title>
+<style>
+.aain-tier-national-ring{fill:none;stroke:#f472b6;stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0}
+.aain-tier-national-ring-still{fill:none;stroke:#f472b6;stroke-opacity:.45;stroke-width:1}
+.aain-tier-national-sheen{transform:translateX(-108.94px)}
+@media (prefers-reduced-motion:no-preference){
+.aain-tier-national-ring{animation:aain-tier-national-ring 3.4s ease-out infinite}.aain-tier-national-ring2{animation-delay:-1.7s}
+.aain-tier-national-sheen{animation:aain-tier-national-sheen 5.5s cubic-bezier(.45,0,.2,1) 1.2s infinite}
+.aain-tier-national-halo{animation:aain-tier-national-breathe 4.6s ease-in-out infinite}
+}
+@keyframes aain-tier-national-ring{from{transform:scale(.7);opacity:.85}to{transform:scale(1.25);opacity:0}}
+@keyframes aain-tier-national-sheen{0%{transform:translateX(-108.94px)}40%,100%{transform:translateX(134.58px)}}
+@keyframes aain-tier-national-breathe{50%{opacity:.7}}
+</style>
+<defs>
+<linearGradient id="aain-tier-national-top" gradientUnits="userSpaceOnUse" x1="100" y1="56" x2="100" y2="130"><stop offset="0" stop-color="#ffffff"/><stop offset="0.25" stop-color="#fce7f3"/><stop offset="0.6" stop-color="#f472b6"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+<linearGradient id="aain-tier-national-right" gradientUnits="userSpaceOnUse" x1="132.04" y1="111.5" x2="132.04" y2="185.5"><stop offset="0" stop-color="#ec4899"/><stop offset="0.65" stop-color="#be185d"/><stop offset="1" stop-color="#9d174d"/></linearGradient>
+<linearGradient id="aain-tier-national-left" gradientUnits="userSpaceOnUse" x1="67.96" y1="111.5" x2="67.96" y2="185.5"><stop offset="0" stop-color="#a21caf"/><stop offset="1" stop-color="#581c87"/></linearGradient>
+<linearGradient id="aain-tier-national-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="aain-tier-national-floor" gradientUnits="userSpaceOnUse" cx="100" cy="167" r="81.4" gradientTransform="translate(100 167) scale(1 0.58) translate(-100 -167)"><stop offset="0" stop-color="#ec4899" stop-opacity="0.6"/><stop offset="0.45" stop-color="#a855f7" stop-opacity="0.22"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
+<radialGradient id="aain-tier-national-gloss" gradientUnits="userSpaceOnUse" cx="100" cy="56" r="66.6"><stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<clipPath id="aain-tier-national-clip"><polygon points="100,56 164.08,93 164.08,167 100,204 35.92,167 35.92,93"/></clipPath>
+<filter id="aain-tier-national-halo-f" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="aain-tier-national-halo-f2" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="aain-tier-national-glow" x="-120%" y="-120%" width="340%" height="340%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="100" cy="167" rx="84.36" ry="48.84" fill="url(#aain-tier-national-floor)"/>
+<polygon class="aain-tier-national-ring-still" points="100,122.6 176.9,167 100,211.4 23.1,167"/>
+<polygon class="aain-tier-national-ring" points="100,122.6 176.9,167 100,211.4 23.1,167"/>
+<polygon class="aain-tier-national-ring aain-tier-national-ring2" points="100,122.6 176.9,167 100,211.4 23.1,167"/>
+<g class="aain-tier-national-halo">
+<polygon points="100,56 164.08,93 164.08,167 100,204 35.92,167 35.92,93" fill="#a855f7" opacity=".55" filter="url(#aain-tier-national-halo-f2)"/>
+<polygon points="100,56 164.08,93 164.08,167 100,204 35.92,167 35.92,93" fill="#ec4899" opacity=".75" filter="url(#aain-tier-national-halo-f)"/>
+</g>
+<polygon points="35.92,93 100,130 100,204 35.92,167" fill="url(#aain-tier-national-left)"/>
+<polygon points="164.08,93 100,130 100,204 164.08,167" fill="url(#aain-tier-national-right)"/>
+<polygon points="100,56 164.08,93 100,130 35.92,93" fill="url(#aain-tier-national-top)"/>
+<polygon points="100,56 164.08,93 100,130 35.92,93" fill="url(#aain-tier-national-gloss)"/>
+<g clip-path="url(#aain-tier-national-clip)"><g class="aain-tier-national-sheen"><rect x="74.37" y="36" width="28.2" height="188" fill="url(#aain-tier-national-band)" transform="rotate(24 88.46 130)"/></g></g>
+<polygon points="100,56 164.08,93 164.08,167 100,204 35.92,167 35.92,93" fill="none" stroke="#fce7f3" stroke-opacity=".9" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M35.92,93 L100,130 L164.08,93 M100,130 L100,204" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#aain-tier-national-glow)"><g transform="matrix(0.866 0.5 -0.866 0.5 100 56) translate(11.84 11.84) scale(2.1) rotate(-45 12 12)"><polygon points="12,2.2 14.59,9.24 22.08,9.52 16.18,14.16 18.23,21.38 12,17.2 5.77,21.38 7.82,14.16 1.92,9.52 9.41,9.24" fill="#ffffff" stroke-linejoin="round"/></g></g>
+</svg>
