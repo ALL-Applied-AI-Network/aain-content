@@ -160,3 +160,20 @@ test("A4: the Companies page no longer ends on Bring a problem / Pick how long s
   assert.doesNotMatch(html, /href="#community"/, "no link points at the removed band");
   assert.doesNotMatch(read("site/aud-companies.css"), /\.co-np|\.co-len|\.co-print/, "its styles went with it");
 });
+
+/* ───────────────────────────── A5 · the $4,000 ───────────────────────────── */
+
+test("A5: every $4,000 on the site says the decided words, and none ties it to a $5,000 prize pool", () => {
+  const decided = /\$4,000 to your chapter for every Innovation Lab it hosts by 2028, while it runs its events on ALL/;
+  assert.match(words(read("site/students.html")), decided, "students page");
+  assert.match(words(read("site/schools.html")), decided, "schools page, the Lab band");
+  assert.match(words(read("site/schools.html")), /\$4,000 for every Innovation Lab your chapter hosts by 2028 while it runs its events on ALL/, "schools page, the short list");
+  for (const page of pages) {
+    const text = words(read(`site/${page}`));
+    for (const m of text.matchAll(/\$4,000[^.]{0,160}/g)) {
+      assert.match(m[0], /by 2028/, `${page}: "${m[0]}" says by 2028`);
+      assert.match(m[0], /runs its events on ALL/, `${page}: "${m[0]}" says while it runs its events on ALL`);
+      assert.doesNotMatch(m[0], /prize pool/, `${page}: "${m[0]}" no longer mentions a prize pool`);
+    }
+  }
+});
