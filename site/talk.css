@@ -429,7 +429,8 @@ html.js-rv .tk-week.is-in .is-pick { transition-delay: .13s, .13s, .9s, .9s; }
 }
 
 /* tablets and phones: one column. The route goes (the steps say the same), the cards scroll sideways in a strip,
-   and the step numbers move into their cards. */
+   and the step numbers move into their cards. Each card in the strip is as tall as its own text (align-items:
+   start), so a two-line card the address picked doesn't stretch to a four-line neighbour and sit half empty. */
 @media (max-width: 980px) {
   .tk-head__in { grid-template-columns: minmax(0, 1fr); }
   .tk-route { display: none; }
@@ -438,7 +439,7 @@ html.js-rv .tk-week.is-in .is-pick { transition-delay: .13s, .13s, .9s, .9s; }
   .tk-card--note, .tk-card--time, .tk-body--cal .tk-card--time { grid-column: 1; grid-row: auto; }
   .tk-topics { position: static; }
   .tk-topics__list {
-    grid-auto-flow: column; grid-auto-columns: minmax(16.5rem, 1fr); gap: .6rem;
+    grid-auto-flow: column; grid-auto-columns: minmax(16.5rem, 1fr); align-items: start; gap: .6rem;
     margin: 0 -1.5rem; padding: .35rem 1.5rem 1rem; overflow-x: auto; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; scroll-padding-inline: 1.5rem; scrollbar-width: none;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);

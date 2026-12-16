@@ -353,6 +353,17 @@ test("A2, A3: a topic named in the address leads the Talk page's list, so its li
   assert.doesNotMatch(read("site/talk.css"), /\.tk-topic:nth-child|\.tk-topic:last-child/, "no spacing by position");
 });
 
+test("A2, A3: on a phone each card in the Talk page's sideways strip is as tall as its own text", () => {
+  // the strip is a one-row grid; without align-items: start every card stretches to the tallest, so a two-line card
+  // the address moved to the front (List your compute) sat half empty beside a four-line neighbour
+  const css = read("site/talk.css");
+  const at = css.indexOf("@media (max-width: 980px)");
+  assert.ok(at >= 0, "talk.css has its tablet and phone block");
+  const list = /\.tk-topics__list\s*\{([^}]*)\}/.exec(css.slice(at))?.[1] ?? "";
+  assert.match(list, /grid-auto-flow:\s*column/, "the block's .tk-topics__list rule is the sideways strip");
+  assert.match(list, /align-items:\s*start/, "the strip's cards keep their own height instead of stretching to the row");
+});
+
 /* ───────────────────────────── A4 · Companies ───────────────────────────── */
 
 test("A4: the Companies page no longer ends on Bring a problem / Pick how long students spend on it", () => {
