@@ -14,5 +14,5 @@
 <polygon points="100,100 145.03,126 100,152 54.97,126" fill="url(#aain-tier-member-gloss)"/>
 <polygon points="100,100 145.03,126 145.03,178 100,204 54.97,178 54.97,126" fill="none" stroke="#cffafe" stroke-opacity=".75" stroke-width="1.2" stroke-linejoin="round"/>
 <path d="M54.97,126 L100,152 L145.03,126 M100,152 L100,204" fill="none" stroke="#ecfeff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="matrix(0.866 0.5 -0.866 0.5 100 100) translate(9.36 9.36) scale(1.39) rotate(-45 12 12)"><circle cx="12" cy="12" r="8.4" fill="none" stroke="#ffffff" stroke-width="2.3"/><circle cx="12" cy="12" r="3.9" fill="#ffffff"/><circle cx="20.4" cy="12" r="3.1" fill="#ffffff" stroke="#2bd8f0" stroke-width="1.8"/></g>
+<g transform="matrix(0.866 0.5 -0.866 0.5 100 100) translate(7.8 7.8) scale(1.52) rotate(-45 12 12)"><circle cx="12" cy="6.6" r="5.4" fill="#ffffff"/><circle cx="12" cy="6.6" r="2.1" fill="#2bd8f0"/><rect x="10.6" y="10.4" width="2.8" height="12" rx="1.2" fill="#ffffff"/><rect x="12.6" y="15.4" width="4.4" height="2.5" rx=".8" fill="#ffffff"/><rect x="12.6" y="19.4" width="3.4" height="2.5" rx=".8" fill="#ffffff"/></g>
 </svg>

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ALL sponsor portal">
+<style>.aain-fav-portal-t{display:none}@media (max-width:24px){.aain-fav-portal-t{display:inline}.aain-fav-portal-f{display:none}}</style>
 <defs>
 <linearGradient id="aain-fav-portal-top" gradientUnits="userSpaceOnUse" x1="32" y1="2" x2="32" y2="32"><stop offset="0" stop-color="#f3e8ff"/><stop offset="0.35" stop-color="#c084fc"/><stop offset="1" stop-color="#9333ea"/></linearGradient>
 <linearGradient id="aain-fav-portal-left" gradientUnits="userSpaceOnUse" x1="19.01" y1="24.5" x2="19.01" y2="54.5"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
@@ -7,7 +8,14 @@
 <polygon points="6.02,17 32,32 32,62 6.02,47" fill="url(#aain-fav-portal-left)"/>
 <polygon points="57.98,17 32,32 32,62 57.98,47" fill="url(#aain-fav-portal-right)"/>
 <polygon points="32,2 57.98,17 32,32 6.02,17" fill="url(#aain-fav-portal-top)"/>
+<g class="aain-fav-portal-f">
 <g transform="matrix(0.866 0.5 0 1 6.02 17)"><path d="M11.82,5.87L5.71,24.81L6.49,25.33L11.21,25.33L12.56,20.67L17.37,20.67L18.83,25.35L24.29,25.35L24.29,24.13L18.31,5.87ZM14.81,11.92L16.22,15.57L15.91,16.64L13.62,16.21Z" fill="#ffffff" fill-rule="evenodd"/></g>
 <polygon points="32,2 57.98,17 57.98,47 32,62 6.02,47 6.02,17" fill="none" stroke="#0b0b12" stroke-width="1.6" stroke-linejoin="round"/>
 <path d="M6.02,17 L32,32 L57.98,17 M32,32 L32,62" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="aain-fav-portal-t">
+<g transform="matrix(0.866 0.5 0 1 6.02 17)"><path d="M5,27.25L15,2.75L25,27.25M8.4,18.92L21.6,18.92" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<polygon points="32,2 57.98,17 57.98,47 32,62 6.02,47 6.02,17" fill="none" stroke="#0b0b12" stroke-width="3" stroke-linejoin="round"/>
+<path d="M6.02,17 L32,32 L57.98,17 M32,32 L32,62" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
 </svg>
