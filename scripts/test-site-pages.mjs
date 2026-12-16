@@ -147,3 +147,16 @@ test("A2, A3: the Talk page has the states and compute topics those buttons open
     assert.match(ts, new RegExp(`\\n  ${t}: "all-ai-network/`), `BOOKING has ${t}`);
   }
 });
+
+/* ───────────────────────────── A4 · Companies ───────────────────────────── */
+
+test("A4: the Companies page no longer ends on Bring a problem / Pick how long students spend on it", () => {
+  const html = read("site/companies.html");
+  const text = words(html);
+  assert.ok(!section(html, "community"), "the #community band is gone");
+  assert.doesNotMatch(text, /Pick how long students spend on/);
+  assert.doesNotMatch(text, /Tell us about your problem/);
+  assert.doesNotMatch(text, /At Hacksgiving, the hackathon our founding chapter runs/);
+  assert.doesNotMatch(html, /href="#community"/, "no link points at the removed band");
+  assert.doesNotMatch(read("site/aud-companies.css"), /\.co-np|\.co-len|\.co-print/, "its styles went with it");
+});
