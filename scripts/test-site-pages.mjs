@@ -386,13 +386,31 @@ test("A6: the landing page shows the four tiers, top first, in the new tier cube
   assert.ok(band, "the landing page has a #partners band");
   assert.ok(html.indexOf('id="next"') < html.indexOf('id="partners"'), "it follows Where it's going and its support ask");
   assert.ok(html.indexOf('id="partners"') < html.indexOf('id="start"'), "and comes before the doors and the footer");
-  const names = [...band.matchAll(/<h3 class="hp-tier__name">([^<]+)<\/h3>/g)].map((m) => m[1]);
+  const names = [...band.matchAll(/<h3 class="hp-tier__name">(?:<a [^>]*>)?([^<]+)(?:<\/a>)?<\/h3>/g)].map((m) => m[1]);
   assert.deepEqual(names, ["Title Partners", "National Partners", "Network Partners", "Members"]);
   const cubes = [...band.matchAll(/src="\.\/public\/brand\/(tier-[a-z]+\.svg)"/g)].map((m) => m[1]);
   assert.deepEqual(cubes, ["tier-title.svg", "tier-national.svg", "tier-network.svg", "tier-member.svg"]);
   for (const c of cubes) assert.ok(has(`public/brand/${c}`), `public/brand/${c} exists`);
-  assert.match(band, /href="https:\/\/sponsors\.all-ai-network\.org\/[^"]*"[^>]*>[\s\S]*?Become a Partner/, "one call to become a partner, on the sponsor portal");
+  assert.match(band, /<a class="hp-btn" href="https:\/\/sponsors\.all-ai-network\.org\/guest\/sponsorship"[^>]*>[\s\S]*?Become a Partner/, "one call to become a partner, on the sponsor portal");
   assert.match(html, /<link rel="stylesheet" href="\.\/home-partners\.css" \/>/);
+});
+
+test("A6: each tier card links to the sponsor portal's Sponsorship page with that tier picked", () => {
+  const band = section(read("site/index.html"), "partners");
+  const tiers = [...band.matchAll(/<li class="hp-tier hp-tier--([a-z]+)"[\s\S]*?<\/li>/g)];
+  assert.equal(tiers.length, 4);
+  for (const [li, key] of tiers) {
+    // the portal reads ?tier=member|network|national|title; #partner is its Partner with ALL section
+    assert.match(
+      li,
+      new RegExp(`<h3 class="hp-tier__name"><a class="hp-tier__a" href="https://sponsors\\.all-ai-network\\.org/guest/sponsorship\\?tier=${key}#partner" rel="noopener">[^<]+</a></h3>`),
+      `the ${key} card links to its tier`,
+    );
+  }
+  assert.deepEqual(tiers.map((m) => m[1]), ["title", "national", "network", "member"]);
+  const css = read("site/home-partners.css");
+  assert.match(css, /\.hp-tier__a::before \{[^}]*position: absolute; inset: 0;/, "the link covers the whole card");
+  assert.match(css, /\.hp-tier:has\(\.hp-tier__a:focus-visible\) \{ outline:/, "a keyboard focus ring on the card");
 });
 
 test("A6: no sponsor is named under a tier (the site has no record of who holds which tier)", () => {
