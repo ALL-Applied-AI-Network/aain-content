@@ -6,7 +6,8 @@
    The page, top to bottom: the hero with four student projects on footage
    (its chapter bar is the stories section, folded in), the reach in numbers
    with the shared outcomes card (impact-stats.css) and the hired-at band,
-   the ways to help, and the doors to the other readers' pages (the same
+   the ways to help, compute providers (#compute), state leaders
+   (#government), and the doors to the other readers' pages (the same
    doors the schools page closes on).
    ======================================================================== */
 
@@ -463,8 +464,60 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
   .su-hero__t { font-size: clamp(2.35rem, 10.6vw, 2.9rem); line-height: 1.02; }
 }
 
-/* ── 2b · state leaders (#government): the states.html pathway, set as one way to help rather than a reader
-   of its own. First line white, the rest in the page's amber, like the hero's "build with AI." ── */
+/* ── 2b · compute providers (#compute): the dashboard Compute tab's invite, moved here. A card in the brand's neon
+   (compute is the one card on this page that isn't amber): the words and the button on the left, the path a
+   listing takes on the right, its three numbers on one line that lights as the card comes in. ── */
+.su-cx { padding-bottom: clamp(2rem, 4vw, 3rem); }
+.su-cx__card {
+  --cx: #22d3ee; --cx-rgb: 34, 211, 238;
+  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem); border-radius: 24px; border: 1px solid rgba(var(--cx-rgb), .26);
+  background: radial-gradient(110% 90% at 100% 0%, rgba(168, 85, 247, .14), transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(var(--cx-rgb), .1), transparent 60%), rgba(255, 255, 255, .025);
+  box-shadow: 0 40px 90px -50px rgba(var(--cx-rgb), .5);
+}
+.su-cx__card .su-eyebrow { color: var(--cx); }
+.su-cx__h em { display: block; font-style: normal; background: var(--su-neon); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .06em; }
+.su-cx__go { margin-top: 1.75rem; display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+.su-cx__btn {
+  display: inline-flex; align-items: center; height: 52px; padding: 0 1.5rem; border-radius: 999px; text-decoration: none;
+  font: 600 1.02rem/1 var(--su-display); color: #0b0b0d; background: linear-gradient(115deg, #22d3ee, #67e8f9 55%, #c4b5fd);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 22px 50px -20px rgba(var(--cx-rgb), .9); transition: transform .3s var(--su-ease), box-shadow .3s;
+}
+.su-cx__btn span { margin-left: .45rem; transition: transform .3s var(--su-ease); }
+.su-cx__btn:hover, .su-cx__btn:focus-visible { color: #0b0b0d; transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -16px rgba(var(--cx-rgb), 1); }
+.su-cx__btn:hover span, .su-cx__btn:focus-visible span { transform: translateX(3px); }
+.su-cx__btn:focus-visible { outline: 2px solid var(--cx); outline-offset: 4px; }
+.su-cx__note { margin: 0; max-width: 30rem; font: 400 .92rem/1.5 var(--su-body); color: var(--su-ink-3); text-wrap: pretty; }
+
+.su-cx__steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+/* the line through the three numbers */
+.su-cx__steps::before { content: ""; position: absolute; left: 1.35rem; top: 1.6rem; bottom: 1.6rem; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--cx), #a855f7 55%, #ec4899); opacity: .55; transform-origin: top; transition: transform 1.1s var(--su-ease) .15s; }
+html.js-rv .su-cx__card:not(.in) .su-cx__steps::before { transform: scaleY(0); }
+.su-cx__st {
+  position: relative; display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); column-gap: 1rem; row-gap: .3rem; align-items: start;
+  padding: 1rem 1.1rem 1.05rem .9rem; border-radius: 16px; border: 1px solid var(--su-line); background: rgba(12, 12, 16, .55);
+  transition: opacity .6s var(--su-ease), transform .6s var(--su-ease), border-color .3s; transition-delay: calc(var(--i) * 120ms + 150ms);
+}
+html.js-rv .su-cx__card:not(.in) .su-cx__st { opacity: 0; transform: translateX(18px); }
+.su-cx__st:hover { border-color: rgba(var(--cx-rgb), .4); transition-delay: 0s; }
+.su-cx__n {
+  grid-row: 1 / span 2; position: relative; z-index: 1; display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 12px;
+  font: 700 1.15rem/1 var(--su-display); color: #0b0b0d; background: var(--cx); box-shadow: 0 0 24px rgba(var(--cx-rgb), .45);
+}
+.su-cx__st:nth-child(2) .su-cx__n { background: #a855f7; color: #fff; box-shadow: 0 0 24px rgba(168, 85, 247, .45); }
+.su-cx__st:nth-child(3) .su-cx__n { background: #ec4899; color: #fff; box-shadow: 0 0 24px rgba(236, 72, 153, .45); }
+.su-cx__t { margin: .15rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; font: 600 1.08rem/1.25 var(--su-display); letter-spacing: -.01em; color: var(--su-ink); }
+.su-cx__d { margin: 0; font: 400 .93rem/1.5 var(--su-body); color: var(--su-ink-2); text-wrap: pretty; }
+/* the badges a listing card carries: Listed (quiet), then Reviewed (lit) */
+.su-cx__tag { display: inline-flex; align-items: center; gap: .3rem; padding: .28rem .55rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .16); font: 600 .62rem/1 var(--su-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--su-ink-2); }
+.su-cx__tag svg { width: .8rem; height: .8rem; }
+.su-cx__tag--ok { border-color: rgba(52, 211, 153, .5); background: rgba(52, 211, 153, .12); color: #6ee7b7; }
+@media (max-width: 900px) { .su-cx__card { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .su-cx__btn, .su-cx__btn span, .su-cx__st, .su-cx__steps::before { transition: none; } .su-cx__btn:hover { transform: none; } }
+
+/* ── 2c · state leaders (#government): a section of this page (Ben, Dec 15), not a door to another one. First line
+   white, the rest in the page's amber, like the hero's "build with AI." What collaborating looks like sits in its
+   own row under the words, then one button to the Talk page. ── */
 .su-gov { padding-top: 0; }
 .su-gov__card {
   position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: center;
@@ -474,9 +527,11 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
 }
 .su-gov__h { margin-top: .9rem; }
 .su-gov__h em { display: block; font-style: normal; color: var(--su-amber); text-shadow: 0 0 42px rgba(var(--su-amber-rgb), .35); }
-.su-gov__chips { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-.su-gov__chips li { padding: .5rem .8rem; border-radius: 999px; border: 1px solid var(--su-line); background: rgba(255, 255, 255, .04); font: 500 .9rem/1 var(--su-body); color: var(--su-ink-2); }
-.su-gov__chips b { color: var(--su-gold); font-weight: 700; }
+.su-gov__how { margin-top: 1.4rem; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .9rem; align-items: start; padding: 1rem 1.1rem; border-radius: 16px; border: 1px solid rgba(var(--su-amber-rgb), .22); background: rgba(var(--su-amber-rgb), .06); }
+.su-gov__how-ic { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 12px; background: rgba(var(--su-amber-rgb), .16); color: var(--su-gold); }
+.su-gov__how-ic svg { width: 1.45rem; height: 1.45rem; }
+.su-gov__how p { margin: 0; font: 400 1rem/1.55 var(--su-body); color: var(--su-ink-2); text-wrap: pretty; }
+.su-gov__how b { display: block; margin-bottom: .2rem; font: 600 1rem/1.3 var(--su-display); color: var(--su-ink); }
 .su-gov__actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
 .su-gov__go {
   display: inline-flex; align-items: center; height: 52px; padding: 0 1.5rem; border-radius: 999px; text-decoration: none;
@@ -485,10 +540,8 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
 }
 .su-gov__go span { margin-left: .45rem; transition: transform .3s var(--su-ease); }
 .su-gov__go:hover span, .su-gov__go:focus-visible span { transform: translateX(3px); }
-.su-gov__go:hover, .su-gov__go:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -16px rgba(var(--su-amber-rgb), 1); }
+.su-gov__go:hover, .su-gov__go:focus-visible { color: #111113; transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -16px rgba(var(--su-amber-rgb), 1); }
 .su-gov__go:focus-visible { outline: 2px solid var(--su-gold); outline-offset: 4px; }
-.su-gov__talk { font: 500 .98rem/1.3 var(--su-body); color: var(--su-ink-2); text-decoration: underline; text-decoration-color: rgba(var(--su-amber-rgb), .6); text-underline-offset: 4px; }
-.su-gov__talk:hover, .su-gov__talk:focus-visible { color: var(--su-gold); }
 .su-gov__media { position: relative; margin: 0; overflow: hidden; border-radius: 18px; aspect-ratio: 16 / 10; border: 1px solid var(--su-line); }
 .su-gov__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .su-gov__media figcaption {

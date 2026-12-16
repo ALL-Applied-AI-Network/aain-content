@@ -108,3 +108,42 @@ test("A7: the tab icon is the brain logo, with PNG and touch icons beside it", (
   }
   assert.match(read("site/vite.config.ts"), /\["CNAME", "robots\.txt", "sitemap\.xml", "favicon\.ico"\]/, "/favicon.ico is copied to the domain root");
 });
+
+/* ───────────────────────────── A2, A3 · Supporters: compute providers, then the states ───────────────────────────── */
+
+test("A2: working with a state is a section of the Supporters page, and nothing there leads away to states.html", () => {
+  const html = read("site/supporters.html");
+  const gov = section(html, "government");
+  assert.ok(gov, "the Supporters page has its #government section");
+  const text = words(gov);
+  assert.match(text, /Real AI Experiences to Your State's Future Innovators/i);
+  assert.match(text, /at No Extra Cost/i);
+  assert.match(text, /connect technologists to companies, like MKE Tech Hub/);
+  assert.match(gov, /href="\.\/talk\.html\?topic=states"/, "its call to action opens the Talk page on the states topic");
+  assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ""), /href="\.\/states\.html/, "no link on the Supporters page sends people to states.html");
+  assert.ok(has("site/states.html"), "states.html itself stays live");
+});
+
+test("A3: compute providers get a section above the states section, with the dashboard's words", () => {
+  const html = read("site/supporters.html");
+  const cx = section(html, "compute");
+  assert.ok(cx, "the Supporters page has a #compute section");
+  assert.ok(html.indexOf('id="compute"') < html.indexOf('id="government"'), "compute comes before the states section");
+  const text = words(cx);
+  assert.match(text, /Your Compute Could Be the Next One Here\./);
+  const steps = [...cx.matchAll(/<p class="su-cx__t">([^<]+)/g)].map((m) => m[1].trim());
+  assert.deepEqual(steps, ["Agree to the Basics", "Go Live as Listed", "Earn Reviewed"]);
+  assert.match(text, /Listing opens once our provider data agreement is ready\. Tell us now and we'll write when it is\./);
+  assert.match(cx, /href="\.\/talk\.html\?topic=compute"/, "its call to action opens the Talk page on the compute topic");
+});
+
+test("A2, A3: the Talk page has the states and compute topics those buttons open", () => {
+  const ts = read("site/ts/talk.ts");
+  const topics = /const TOPICS = \[([^\]]+)\]/.exec(ts)?.[1] ?? "";
+  for (const t of ["states", "compute"]) {
+    assert.match(topics, new RegExp(`"${t}"`), `TOPICS has ${t}`);
+    assert.match(read("site/talk.html"), new RegExp(`<input type="radio" name="topic" value="${t}" />`), `talk.html has a ${t} card`);
+    assert.match(ts, new RegExp(`\\n  ${t}: \\{\\n    intent:`), `WORDS has ${t}`);
+    assert.match(ts, new RegExp(`\\n  ${t}: "all-ai-network/`), `BOOKING has ${t}`);
+  }
+});

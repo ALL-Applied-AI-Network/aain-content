@@ -1,7 +1,7 @@
 /**
  * talk.ts — talk.html, "Talk with us". Every contact button on the site lands here as ./talk.html?topic=<topic>.
  *
- *   topics  ten cards (real radio buttons) in their readers' colours. Choosing one sets the page's colour, the
+ *   topics  twelve cards (real radio buttons) in their readers' colours. Choosing one sets the page's colour, the
  *           headline and the line under it, the document title, the URL, the form's organisation label and the
  *           message's starter (only while the visitor hasn't written their own words).
  *   step 1  the note: name, email, organisation (optional), message. It posts JSON to the dashboard's network
@@ -17,7 +17,7 @@
 import "./page";
 import { mountLoops } from "./film-loop";
 
-const TOPICS = ["chapter", "lab", "project", "hire", "nonprofit", "intro", "speak", "support", "region", "general"] as const;
+const TOPICS = ["chapter", "lab", "project", "hire", "nonprofit", "intro", "speak", "support", "region", "states", "compute", "general"] as const;
 type Topic = (typeof TOPICS)[number];
 
 /* ═══════════════════════════════ BOOKING: one scheduler per topic ═══════════════════════════════
@@ -32,6 +32,10 @@ const BOOKING: Record<Topic, string | null> = {
   nonprofit: "all-ai-network/plan-an-innovation-lab",
   support: "all-ai-network/support-all",
   region: "all-ai-network/support-all",
+  // a state leader or a tech hub: the same conversation as bringing ALL to a region
+  states: "all-ai-network/support-all",
+  // a compute provider who wants to list: an Introduction until the provider data agreement is ready
+  compute: "all-ai-network/introduction",
   // Four meeting types: hiring, speaking and anything else start with an Introduction.
   hire: "all-ai-network/introduction",
   intro: "all-ai-network/introduction",
@@ -121,6 +125,23 @@ const WORDS: Record<Topic, Words> = {
     lede: "Back its first chapters and Innovation Labs. We’ll walk you through the plan.",
     org: "Organization",
     starter: "I’d like to bring ALL to ",
+  },
+  // the Supporters page's state section (Ben, Dec 15): collaborating means connecting us to the groups in a state
+  // that already connect technologists to companies
+  states: {
+    intent: "other",
+    h1: ["Bring real AI experiences", "to your state."],
+    lede: "At no extra cost to your state. Connect us to the groups there that already connect technologists to companies, like MKE Tech Hub.",
+    org: "Agency or organization",
+    starter: "I’d like to bring real AI experiences to students in ",
+  },
+  // the Supporters page's compute section: listing opens once the provider data agreement is ready
+  compute: {
+    intent: "other",
+    h1: ["List your compute", "for student teams."],
+    lede: "Listing opens once our provider data agreement is ready. Tell us now and we’ll write when it is.",
+    org: "Company",
+    starter: "We’d like to list ",
   },
   general: {
     intent: "other",
