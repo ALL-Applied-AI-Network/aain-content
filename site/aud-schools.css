@@ -279,7 +279,7 @@ html.sc-js .sc-team:not(.is-team) .sc-lab__team::before { transform: scaleX(.2);
 .sc-lab__pay { display: flex; align-items: center; gap: 1.3rem; margin: auto 0 0; padding-top: 1.35rem; border-top: 1px solid var(--sc-line); transition: opacity .7s var(--sc-ease), transform .7s var(--sc-ease); }
 .sc-lab__team + .sc-lab__pay { margin-top: 1.5rem; }
 .sc-lab__pay b { flex: none; padding-right: .04em; font: 700 clamp(2.7rem, 4.3vw, 3.6rem)/.9 var(--sc-display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-.sc-lab__pay span { max-width: 23rem; font: 500 clamp(1rem, 1.3vw, 1.1rem)/1.4 var(--sc-display); letter-spacing: -.01em; color: var(--sc-ink); text-wrap: pretty; }
+.sc-lab__pay span { max-width: 30rem; font: 500 clamp(1rem, 1.3vw, 1.1rem)/1.4 var(--sc-display); letter-spacing: -.01em; color: var(--sc-ink); text-wrap: pretty; }
 html.sc-js .sc-team:not(.is-paid) .sc-lab__pay { opacity: 0; transform: translate3d(0, 10px, 0); }
 
 /* 01 organize · how we do it, after the platform: a recent Lab on film (its silent loop until it's asked for),

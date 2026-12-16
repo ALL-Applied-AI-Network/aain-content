@@ -156,6 +156,9 @@
    A row each: the symbol in a tile of its reader's colour, the title, one line. The chosen card is lit: its tile
    fills, an edge of its colour runs down the left, a glow sits under it. A little extra space between colours. */
 .tk-topics { position: sticky; top: calc(var(--nav-height, 56px) + 1.25rem); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+/* twelve cards stand about 820px tall: on a window too short to hold them under the header, the list scrolls with the
+   page instead of sticking, so the last cards are never out of reach */
+@media (max-height: 899px) { .tk-topics { position: static; } }
 .tk-topics__h {
   float: left; width: 100%; display: flex; align-items: center; gap: .65rem; margin: 0 0 1rem; padding: 0;
   font: 600 .72rem/1 var(--tk-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--tk-ink-3);

@@ -35,7 +35,8 @@
   transition: border-color .2s, background-color .2s, box-shadow .25s;
 }
 .signup__opt[data-k="sponsor"] { --c: #ec4899; --c-rgb: 236, 72, 153; }
-.signup__opt:hover, .signup__opt:focus-within { border-color: rgba(var(--c-rgb), .6); background: rgba(var(--c-rgb), .07); box-shadow: 0 16px 40px -26px rgba(var(--c-rgb), .9); }
+/* lit on hover or keyboard focus (not on the focus the panel moves to its first door when a click opens it) */
+.signup__opt:hover, .signup__opt:has(:focus-visible) { border-color: rgba(var(--c-rgb), .6); background: rgba(var(--c-rgb), .07); box-shadow: 0 16px 40px -26px rgba(var(--c-rgb), .9); }
 
 .signup__go { display: grid; grid-template-columns: 44px minmax(0, 1fr) 36px; align-items: center; gap: 14px; padding: 14px 12px 12px 14px; color: inherit; text-decoration: none; }
 .signup__go:hover, .signup__go:focus-visible { color: inherit; }

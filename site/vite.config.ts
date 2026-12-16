@@ -226,6 +226,8 @@ export default defineConfig({
     // At build: copy content files into dist/
     {
       name: "copy-content-build",
+      // builds only: Vite also calls closeBundle when a dev server stops, which would copy the whole content tree
+      apply: "build" as const,
       // the content goes wherever the build went, so `vite build --outDir <dir>` makes a whole site there too
       configResolved(config) {
         contentOutDir = resolve(config.root, config.build.outDir);
