@@ -267,20 +267,30 @@ test("A2: working with a state is a section of the Supporters page, and nothing 
   assert.match(text, /Real AI Experiences to Your State's Future Innovators/i);
   assert.match(text, /at No Extra Cost/i);
   assert.match(text, /connect technologists to companies, like MKE Tech Hub/);
+  // the bold label sits on its own line, so the sentence under it starts with a capital
+  assert.match(gov, /<b>What collaborating looks like:<\/b> Connecting us to /, "the sentence after the bold label starts with a capital");
   assert.match(gov, /href="\.\/talk\.html\?topic=states"/, "its call to action opens the Talk page on the states topic");
   assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ""), /href="\.\/states\.html/, "no link on the Supporters page sends people to states.html");
   assert.ok(has("site/states.html"), "states.html itself stays live");
 });
 
-test("A3: compute providers get a section above the states section, with the dashboard's words", () => {
+test("A3: compute providers get a section above the states section, starting from the dashboard's words", () => {
   const html = read("site/supporters.html");
   const cx = section(html, "compute");
   assert.ok(cx, "the Supporters page has a #compute section");
   assert.ok(html.indexOf('id="compute"') < html.indexOf('id="government"'), "compute comes before the states section");
   const text = words(cx);
-  assert.match(text, /Your Compute Could Be the Next One Here\./);
+  // the dashboard's "Your Compute Could Be the Next One Here." pointed at the list under it; this page has no list,
+  // so the words name the real place a listing shows: the Available Compute list in each chapter's dashboard
+  assert.match(text, /List Your Compute Where Student Teams Pick It\./);
+  assert.doesNotMatch(text, /Next One Here/, "no \"here\" pointing at a list this page doesn't have");
+  assert.match(text, /pick their compute from the Available Compute list in their chapter dashboard/);
   const steps = [...cx.matchAll(/<p class="su-cx__t">([^<]+)/g)].map((m) => m[1].trim());
   assert.deepEqual(steps, ["Agree to the Basics", "Go Live as Listed", "Earn Reviewed"]);
+  const says = [...cx.matchAll(/<p class="su-cx__d">([^<]+)<\/p>/g)].map((m) => m[1].replace(/&rsquo;/g, "'"));
+  assert.equal(says[0], "Free for students, no card, no training on their prompts.");
+  assert.equal(says[1], "Live right away, marked as not yet reviewed by ALL.");
+  assert.doesNotMatch(text, /Same order, same card/, "no dashboard-internal wording");
   assert.match(text, /Listing opens once our provider data agreement is ready\. Tell us now and we'll write when it is\./);
   assert.match(cx, /href="\.\/talk\.html\?topic=compute"/, "its call to action opens the Talk page on the compute topic");
 });
