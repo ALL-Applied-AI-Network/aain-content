@@ -74,7 +74,10 @@ function build(): HTMLElement {
     const to = e.relatedTarget as Node | null;
     if (to && !p.contains(to) && to !== opener) close();
   });
-  document.body.append(p);
+  // right after the header, so Tab runs from the button into the doors and then on into the page (which closes it)
+  const nav = document.querySelector(".nav");
+  if (nav) nav.after(p);
+  else document.body.append(p);
   return p;
 }
 
