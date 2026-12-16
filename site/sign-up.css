@@ -1,0 +1,63 @@
+/* ========================================================================
+   sign-up.css: the header's Sign Up chooser (ts/sign-up.ts). A panel drops
+   from the button with two doors: students and chapter officers to the
+   chapter dashboard (cyan), companies and organizations to the sponsor
+   portal (pink). Each door is one bold line with its app's mark, and its own
+   "Already have an account? Sign in" under it. Phones get the full width.
+   ======================================================================== */
+
+.signup {
+  position: fixed; z-index: 120; top: var(--signup-top, 64px); right: var(--signup-right, 24px);
+  width: min(400px, calc(100vw - 24px)); padding: 12px 12px 14px; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(30, 27, 44, .98), rgba(16, 16, 20, .985) 60%);
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: 0 34px 80px -24px rgba(0, 0, 0, .9), 0 24px 70px -36px rgba(168, 85, 247, .7);
+  color: #f4f4f6; font-family: "Work Sans", system-ui, sans-serif;
+  opacity: 0; transform: translateY(-8px) scale(.985); transform-origin: 85% 0;
+  transition: opacity .16s ease, transform .22s cubic-bezier(.2, .8, .2, 1);
+}
+.signup[hidden] { display: none; }
+.signup.is-open { opacity: 1; transform: none; }
+/* the site's neon along the top edge */
+.signup::before { content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #22d3ee, #a855f7 55%, #ec4899); box-shadow: 0 0 14px rgba(168, 85, 247, .6); }
+
+.signup__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 2px 10px 8px; }
+.signup__h { margin: 0; font: 700 .74rem/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .24em; text-transform: uppercase; color: #fff; }
+.signup__x { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #8a8a96; cursor: pointer; transition: background-color .2s, color .2s; }
+.signup__x svg { width: 18px; height: 18px; }
+.signup__x:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.signup__x:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+
+.signup__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.signup__opt {
+  --c: #22d3ee; --c-rgb: 34, 211, 238;
+  border-radius: 14px; border: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .03); overflow: hidden;
+  transition: border-color .2s, background-color .2s, box-shadow .25s;
+}
+.signup__opt[data-k="sponsor"] { --c: #ec4899; --c-rgb: 236, 72, 153; }
+.signup__opt:hover, .signup__opt:focus-within { border-color: rgba(var(--c-rgb), .6); background: rgba(var(--c-rgb), .07); box-shadow: 0 16px 40px -26px rgba(var(--c-rgb), .9); }
+
+.signup__go { display: grid; grid-template-columns: 44px minmax(0, 1fr) 36px; align-items: center; gap: 14px; padding: 14px 12px 12px 14px; color: inherit; text-decoration: none; }
+.signup__go:hover, .signup__go:focus-visible { color: inherit; }
+.signup__go:focus-visible { outline: 2px solid var(--c); outline-offset: -3px; border-radius: 14px; }
+.signup__mark { display: block; width: 44px; height: 44px; }
+.signup__txt { display: block; min-width: 0; }
+.signup__who { display: block; font: 700 1.04rem/1.22 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.012em; color: #fff; text-wrap: balance; }
+.signup__where { display: block; margin-top: 6px; font: 700 .66rem/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--c); }
+.signup__arr { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(var(--c-rgb), .14); color: var(--c); transition: background-color .2s, color .2s, transform .25s cubic-bezier(.2, .8, .2, 1); }
+.signup__arr svg { width: 17px; height: 17px; }
+.signup__go:hover .signup__arr, .signup__go:focus-visible .signup__arr { background: var(--c); color: #0b0b0d; transform: translateX(3px); }
+
+.signup__in { margin: 0; padding: 10px 14px 12px 72px; border-top: 1px solid rgba(255, 255, 255, .06); font-size: .84rem; line-height: 1.3; color: #8f8f9b; }
+.signup__in a { color: #ececf1; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(var(--c-rgb), .55); text-underline-offset: .22em; transition: color .2s, text-decoration-color .2s; }
+.signup__in a:hover, .signup__in a:focus-visible { color: var(--c); text-decoration-color: currentColor; }
+.signup__in a:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; border-radius: 3px; }
+
+@media (max-width: 640px) {
+  .signup { left: 12px; right: 12px; width: auto; transform-origin: 50% 0; }
+  .signup__in { padding-left: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signup, .signup__opt, .signup__arr, .signup__x { transition: none; }
+  .signup { transform: none; }
+}

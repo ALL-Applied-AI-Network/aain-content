@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ALL chapter">
+<defs>
+<linearGradient id="aain-chapter-g" gradientUnits="userSpaceOnUse" x1="12" y1="10" x2="52" y2="54"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.35" stop-color="#3b82f6"/><stop offset="0.68" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+<radialGradient id="aain-chapter-core" gradientUnits="userSpaceOnUse" cx="30.5" cy="30.5" r="7.4"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#fdf4ff"/><stop offset="1" stop-color="#f0abfc"/></radialGradient>
+<radialGradient id="aain-chapter-halo" gradientUnits="userSpaceOnUse" cx="32" cy="32" r="17.76"><stop offset="0" stop-color="#f0abfc" stop-opacity="0.55"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
+</defs>
+<g>
+<circle cx="32" cy="32" r="17.76" fill="url(#aain-chapter-halo)"/>
+<path d="M32 32L46.94,16.53M32 32L46.94,47.47M32 32L10.5,32" stroke="url(#aain-chapter-g)" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+<path d="M46.94,16.53A21.5 21.5 0 1 0 46.94,47.47" fill="none" stroke="url(#aain-chapter-g)" stroke-width="7" stroke-linecap="round"/>
+<circle cx="46.94" cy="16.53" r="6.2" fill="url(#aain-chapter-g)" stroke="#0b0b12" stroke-width="2.6"/>
+<circle cx="46.94" cy="47.47" r="6.2" fill="url(#aain-chapter-g)" stroke="#0b0b12" stroke-width="2.6"/>
+<circle cx="10.5" cy="32" r="6.2" fill="url(#aain-chapter-g)" stroke="#0b0b12" stroke-width="2.6"/>
+<circle cx="32" cy="32" r="7.4" fill="url(#aain-chapter-core)" stroke="#0b0b12" stroke-width="2.2"/>
+</g>
+</svg>

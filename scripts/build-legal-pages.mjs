@@ -288,8 +288,7 @@ const NAV = `  <nav class="nav" aria-label="Main">
         <li><a href="./about.html">About</a></li>
       </ul>
       <div class="nav__cta">
-        <a href="https://dashboard.all-ai-network.org/sign-in" class="nav__cta-link" rel="noopener" title="Already have an account?">Sign in</a>
-        <a href="./students.html#find" class="nav__cta-btn">Find a Chapter &rarr;</a>
+        <a href="./get-started.html" class="nav__cta-btn" data-signup aria-haspopup="dialog" aria-expanded="false">Sign Up</a>
       </div>
     </div>
   </nav>`;
@@ -381,7 +380,9 @@ function head({ title, description, page }) {
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${SOCIAL_IMAGE}" />
   <meta name="twitter:image:alt" content="${esc(SOCIAL_ALT)}" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./public/favicon-32.png" />
   <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="apple-touch-icon" href="./public/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -451,7 +452,9 @@ function aliasPage(alias) {
   <meta http-equiv="refresh" content="0; url=./${alias.to}.html" />
   <link rel="canonical" href="${ORIGIN}/${alias.to}" />
   <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./public/favicon-32.png" />
   <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="apple-touch-icon" href="./public/apple-touch-icon.png" />
   <script>location.replace('./${alias.to}.html' + location.hash);</script>
   <style>body{margin:0;background:#111113;color:#a0a0ad;font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#22d3ee}</style>
 </head>

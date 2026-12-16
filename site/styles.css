@@ -202,12 +202,11 @@ img {
   color: var(--text-primary);
 }
 
-/* ---------- Nav CTAs ----------
- * Persistent Sign in / Get started buttons in the right end of the
- * navbar so visitors landing on any page (Home, Toolkit, Impact,
- * Tree, etc.) always have a one-click path to the decision tree
- * at /get-started.html. Per Brett's feedback: the front-door has
- * to be present on every surface, not just buried in the hero.
+/* ---------- Nav CTA ----------
+ * One button at the right end of the navbar on every page: Sign Up
+ * (Ben, Dec 15 2026). It opens the chooser in ts/sign-up.ts: the
+ * chapter dashboard or the sponsor portal, each with its own sign-in.
+ * Without script it is a link to /get-started.html.
  */
 .nav__cta {
   display: flex;
@@ -1869,9 +1868,8 @@ body:has(.tree-page) {
     display: block;
   }
 
-  /* On mobile, hide the secondary "Sign in" link and keep only the
-     primary "Get started" button. Saves space + ensures the front-
-     door is still one tap away. */
+  /* On mobile the header keeps its one button, Sign Up, beside the
+     menu. (.nav__cta-link is the older secondary link.) */
   .nav__cta-link {
     display: none;
   }
@@ -3103,7 +3101,7 @@ body:has(.tree-page) {
   }
 }
 
-/* seven links + two CTAs: keep every label on one line */
+/* the menu links + the Sign Up button: keep every label on one line */
 .nav__links { gap: 1.05rem; }
 .nav__links a, .nav__cta-link, .nav__cta-btn { white-space: nowrap; }
 .nav__links a { font-size: .92rem; }

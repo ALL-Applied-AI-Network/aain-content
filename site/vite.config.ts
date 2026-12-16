@@ -26,6 +26,8 @@ const MIME_TYPES: Record<string, string> = {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const contentRoot = resolve(__dirname, "..");
+/** Where the build writes (build.outDir, resolved); copy-content-build copies the content beside it. */
+let contentOutDir = resolve(contentRoot, "dist");
 
 export default defineConfig({
   root: resolve(__dirname),
@@ -86,14 +88,18 @@ export default defineConfig({
     },
   },
   plugins: [
-    // One session-aware navigation implementation for every public page.
+    // One session-aware navigation implementation for every public page: the signed-in account (site-account.ts)
+    // and, for everyone else, the header's Sign Up chooser (sign-up.ts).
     {
       name: "site-account-navigation",
       transformIndexHtml: {
         order: "pre" as const,
         handler(html: string) {
           if (!html.includes('class="nav__cta"')) return html;
-          return html.replace("</body>", '<script type="module" src="./ts/site-account.ts"></script></body>');
+          return html.replace(
+            "</body>",
+            '<script type="module" src="./ts/site-account.ts"></script><script type="module" src="./ts/sign-up.ts"></script></body>',
+          );
         },
       },
     },
@@ -220,8 +226,12 @@ export default defineConfig({
     // At build: copy content files into dist/
     {
       name: "copy-content-build",
+      // the content goes wherever the build went, so `vite build --outDir <dir>` makes a whole site there too
+      configResolved(config) {
+        contentOutDir = resolve(config.root, config.build.outDir);
+      },
       closeBundle() {
-        const dist = resolve(contentRoot, "dist");
+        const dist = contentOutDir;
 
         // Copy content directories
         const dirs = ["learning", "playbooks", "workshops"];
@@ -248,8 +258,9 @@ export default defineConfig({
 
         // Copy CNAME for GitHub Pages custom domain, plus the crawl files.
         // robots.txt / sitemap.xml must sit at the domain root to count —
-        // Ad Grants ads need their landing pages crawlable.
-        for (const file of ["CNAME", "robots.txt", "sitemap.xml"]) {
+        // Ad Grants ads need their landing pages crawlable. favicon.ico goes
+        // there too: browsers and crawlers ask for /favicon.ico on their own.
+        for (const file of ["CNAME", "robots.txt", "sitemap.xml", "favicon.ico"]) {
           const src = resolve(contentRoot, "public", file);
           if (existsSync(src)) {
             cpSync(src, resolve(dist, file));
