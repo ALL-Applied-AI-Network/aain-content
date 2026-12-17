@@ -382,10 +382,10 @@ test("A4: the Companies page no longer ends on Bring a problem / Pick how long s
 /* ───────────────────────────── A5 · the $4,000 ───────────────────────────── */
 
 test("A5: every $4,000 on the site says the decided words, and none ties it to a $5,000 prize pool", () => {
-  const decided = /\$4,000 to your chapter for every Innovation Lab it hosts by 2028, once it has been active on ALL for 4 months/;
+  const decided = /\$4,000 to your chapter for every Innovation Lab it hosts with ALL by 2028, once it has been active on ALL for 4 months/;
   assert.match(words(read("site/students.html")), decided, "students page");
   assert.match(words(section(read("site/schools.html"), "organize")), decided, "schools page, the call to action under the platform");
-  assert.match(words(read("site/schools.html")), /\$4,000 for every Innovation Lab your chapter hosts by 2028 once it has been active on ALL for 4 months/, "schools page, the short list");
+  assert.match(words(read("site/schools.html")), /\$4,000 for every Innovation Lab your chapter hosts with ALL by 2028 once it has been active on ALL for 4 months/, "schools page, the short list");
   for (const page of pages) {
     const text = words(read(`site/${page}`));
     for (const m of text.matchAll(/\$4,000[^.]{0,160}/g)) {
