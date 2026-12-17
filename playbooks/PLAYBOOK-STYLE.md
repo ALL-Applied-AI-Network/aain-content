@@ -38,7 +38,7 @@ A numbered checklist or a short table.
 - **Exactly three Start here keys**, each a single line. The dashboard shows them as three cards.
 - **Three chapters** (Getting Started has four). Each opens with a bold lead of one or two sentences, under 260 characters.
 - **Checklists and short tables beat prose.** Numbered lists with a bold opener are best: the dashboard lists the bold openers as a preview.
-- **Name the dashboard feature for each job.** Most chapters close with an "In the dashboard" line; Sponsorship gathers its into one table. Use the names on screen: Events → New Event, the QR tile, Invite/Import Members, Request From the ALL Network, Sponsors → Requests, Compute → Find Compute, Funding → Money, the run sheet, Deliverables, Badges → New Certificate.
+- **Name the dashboard feature for each job.** Most chapters close with an "In the dashboard" line; Sponsorship gathers its into one table. Use the names on screen: Events → New Event, the QR tile, Invite/Import Members, the event's Sponsors section (Add a Sponsor, Organize This With ALL's Team), Sponsors → Companies, Compute → Find Compute, Funding → Money, the run sheet, Deliverables, Badges → New Certificate.
 - **Length:** about 500 to 800 words. If it runs longer, cut the story, not the steps.
 
 ## Voice

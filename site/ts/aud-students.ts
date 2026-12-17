@@ -8,7 +8,7 @@
  *   join     the two films' lines braid together into "combines" in the heading, which takes both colours; one
  *            line runs on from under it, forks into the two ways in, runs down every step of each as you scroll
  *            (each step lights as it passes), and meets again at the profile both paths fill. Each step's title
- *            is its benefit; on the start path the Lab step's run sheet ticks itself off and the $4,000 card
+ *            is its benefit; on the start path the Lab step's run sheet ticks itself off and the $2,000 card
  *            lights as the line reaches them (CSS keys both off the lit node)
  *   hired    lines from the profile card to the logos sliding by in the hired-at marquee (hired.ts), then the
  *            two-number card (impact-stats.ts, shared with the home page)
@@ -1380,7 +1380,7 @@ function initChapters(): void {
   else go();
 }
 
-/* ── the $4,000 card: the braided line a cheque prints its amount on, running from the number toward the card's edge.
+/* ── the $2,000 card: the braided line a cheque prints its amount on, running from the number toward the card's edge.
       Six fine waves of one length, each a sixth of a turn behind the next, plait into the rope. It is drawn in the
       card's own pixels (redrawn when the card changes size), so the braid keeps its size at every width and sits
       on the number's middle. pathLength="1" lets the CSS draw it in (stroke-dashoffset 1 → 0) when the join line

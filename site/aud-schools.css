@@ -10,7 +10,7 @@
    the card's colour, opening on its tab (.sc-tab: the card's wire comes down
    into its node, and it holds under the header while its part is read):
    01 organize (one statement: the platform as one assembled scene and what
-   our team helps with, then the $4,000 and Start a Chapter, then "what's
+   our team helps with, then the $2,000 and Start a Chapter, then "what's
    your experience?": a recent Lab on film and the playbooks), 02 connect
    (the companies, the arrow from Direct Supply to its director's words, the
    outcomes card); the
@@ -29,7 +29,7 @@
   --sc-mono: "JetBrains Mono", ui-monospace, monospace;
   --sc-grad: linear-gradient(90deg, #c084fc, #a855f7 42%, #ec4899);
   /* 01 Organize's neon starts in its card's cyan (the site's own cyan-to-violet run), so the part's headings
-     and its $4,000 read as the cyan card's; 02 Connect keeps the page's violet to pink, which ends on its pink */
+     and its $2,000 read as the cyan card's; 02 Connect keeps the page's violet to pink, which ends on its pink */
   --sc-grad-org: linear-gradient(90deg, #22d3ee, #818cf8 55%, #a855f7);
   --sc-ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -244,7 +244,7 @@ html.sc-js .sc-netw:not(.is-on) .sc-arm__list li { opacity: 0; transform: transl
 /* the request is the chapter's own step: white, not the team's colour */
 .sc-lab__track li.sc-lab__you.is-lit .sc-lab__dot { background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)), #18171d; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .8), 0 0 0 5px var(--sc-panel), 0 0 20px -6px rgba(255, 255, 255, .6); }
 
-/* 01 organize · the ask: the $4,000 for each Lab a chapter hosts on the platform, and Start a Chapter */
+/* 01 organize · the ask: the $2,000 for each Lab a chapter hosts with ALL, and Start a Chapter */
 .sc-cash { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; margin-top: clamp(2.6rem, 5vw, 3.6rem); padding: clamp(1.4rem, 3vw, 2.1rem) clamp(1.4rem, 3.2vw, 2.4rem); border-radius: 24px; border: 1px solid rgba(var(--c-rgb), .3); background: radial-gradient(55% 160% at 0% 50%, rgba(var(--c-rgb), .13), transparent 70%), radial-gradient(45% 160% at 100% 50%, rgba(168, 85, 247, .13), transparent 70%), var(--sc-panel); box-shadow: 0 40px 90px -60px rgba(var(--c-rgb), .9), inset 0 1px 0 rgba(255, 255, 255, .05); }
 .sc-cash__pay { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.6rem); margin: 0; }
 .sc-cash__pay b { flex: none; padding-right: .04em; font: 700 clamp(3rem, 5.4vw, 4.4rem)/.9 var(--sc-display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }

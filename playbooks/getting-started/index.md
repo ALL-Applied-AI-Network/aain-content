@@ -85,7 +85,7 @@ MSOE AI Club (MAIC) was three years old before it grew. The turnaround started w
 5. **Say what you're not.** Not a math study group, not a lecture series, not only for CS majors.
 :::
 
-**In the dashboard:** sign up and create the chapter, then work through **Getting Started → Verified Chapter**: your Chapter Profile, officers, members, your site, a first event, a first check-in and a first request to ALL. Each step checks itself off, and when they're all done ALL's team reviews your chapter. Verification opens your API key, company search, the officer directory and the badge, and for US chapters with the chapter agreement signed, money. Your **Website** is live from the first day.
+**In the dashboard:** sign up and create the chapter, then work through **Getting Started → Verified Chapter**: your Chapter Profile, officers, members, your site, a first event, a first check-in and a first sponsor added to an event. Each step checks itself off, and when they're all done ALL's team reviews your chapter. Verification opens your API key, company search, the officer directory and the badge, and for US chapters with the chapter agreement signed, money. Your **Website** is live from the first day.
 
 ## First semester
 
@@ -113,7 +113,7 @@ Every other Thursday, 6:30 to 7:30, the same room all year, with free food every
 | Put an event on the calendar | **Events → New Event**: Speaker, Workshop or Social for the pulse; Hackathon, Innovation Lab or Research Group for the depth |
 | Take attendance | The event's **QR** tile. Enlarge it on the projector and people scan |
 | Bring your roster in | **Invite/Import Members** on Home or Members: a sign-up QR, a spreadsheet, or another platform |
-| Ask for a speaker, judges, a venue or money | **Sponsors → Requests**, or **Request From the ALL Network** inside New Event |
+| Find a sponsor or a speaker | The event's **Sponsors** section: **Add a Sponsor** picks a company on ALL, and ALL's team introduces you, or adds one you know |
 | Show it publicly | Your **Website** lists every published event, your officers and the leaderboard |
 
 [Show me, 0:09](https://all-ai-network.org/public/film/how/gs-first.mp4)

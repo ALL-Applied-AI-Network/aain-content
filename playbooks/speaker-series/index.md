@@ -29,7 +29,7 @@ The pulse of the chapter: a speaker or a workshop every other week, in the same 
 
 > Hi [Name], I'm [your name], president of [club] at [school]. We host a speaker every other week for students who want to hear what people are actually building with AI. Would you have 45 minutes on a [weekday] evening to talk about [a specific topic]? It's a room of students who chose to be there.
 
-**In the dashboard:** **Events → New Event → Speaker** (or Workshop). Short of a name? **Request From the ALL Network** inside New Event asks ALL's team for a speaker.
+**In the dashboard:** **Events → New Event → Speaker** (or Workshop). Short of a name? **Add a Sponsor** in the event's **Sponsors** section searches the companies on ALL, and ALL's team introduces you to the one you pick.
 
 [Show me, 0:09](https://all-ai-network.org/public/film/how/speaker-new.mp4)
 

@@ -63,7 +63,7 @@ type Words = {
 const WORDS: Record<Topic, Words> = {
   chapter: {
     intent: "other",
-    lede: "Our team runs sponsored Labs with chapters at no cost to the chapter. The platform has every tool to run your own events.",
+    lede: "Every tool to run your events is free, and so is finding sponsors on the network. Our team organizes sponsored Labs with your chapter, at no cost to it.",
     org: "School or university",
     starter: "I’d like to start a chapter at ",
   },

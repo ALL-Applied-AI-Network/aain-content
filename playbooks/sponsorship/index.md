@@ -28,7 +28,7 @@ Your chapter is a sponsored project of the ALL Applied AI Network Foundation, a 
 1. **Speakers you already hosted.** They've seen the students. Every conversation that started this way was warmer than a cold one.
 2. **Alumni at the company.** A warm introduction from someone who went to your school.
 3. **Faculty with endowed or discretionary funds.** Faster than a corporate budget, with less paperwork.
-4. **The network.** A company can back the whole network instead of one club at one school, a much lower bar, and ALL's team works your requests.
+4. **The network.** A company can back the whole network instead of one club at one school, a much lower bar. Pick from the network's companies on any event, free, or have ALL's team organize a Lab with you.
 :::
 
 ## The repeatable version
@@ -60,7 +60,7 @@ Your chapter is a sponsored project of the ALL Applied AI Network Foundation, a 
 | Turn gifts on | **Getting Started → Verified Chapter**: finish its steps and ALL's team reviews your chapter. Gifts also need the chapter agreement, and US chapters only for now |
 | Your tiers and the sponsors you already have | **Funding → Involvement Page** |
 | Every dollar in and out, and spending approvals | **Funding → Money** |
-| Ask ALL's team for a sponsor, speaker, judges, a venue or money | **Sponsors → Requests** |
+| Find a sponsor for an event | The event's **Sponsors** section: **Add a Sponsor** picks a company on ALL, and ALL's team introduces you, or adds your own. On an Innovation Lab or another project, **Organize This With ALL's Team** has ALL's team find the sponsor and work out the funding with you |
 | Find companies near you and where your alumni work, or check a career-fair list, and have ALL introduce you | **Sponsors → Companies → Find More Companies**, once your chapter is verified (US chapters only) |
 
 [Show me, 0:09](https://all-ai-network.org/public/film/how/spons-setup.mp4)

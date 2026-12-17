@@ -6,13 +6,13 @@
  *
  *   • the hero headline, arriving a word at a time (the neon line's words each carry their slice of the gradient)
  *   • the overview, why an ALL chapter: our network's mark, a wire from it down into each of its two cards
- *     (01 organize events, 02 connect students), whose rows come in as the wire lands; the $4,000 counts up
+ *     (01 organize events, 02 connect students), whose rows come in as the wire lands; the $2,000 counts up
  *   • each part's tab (01 organize, 02 connect): it holds under the header while its part is read, its line
  *     filling as it goes (the card's wire comes down into its node; CSS)
  *   • 01 organize: the platform, a dashboard scene assembling itself when it scrolls in, scaled as one piece on
  *     narrower screens, each piece named with what it does and what our team does with you: the attendance count
- *     goes up by one each time the QR's scan line passes, and the sponsored events card runs a Lab from the
- *     request to the day on a loop; then the $4,000 counts up
+ *     goes up by one each time the QR's scan line passes, and the sponsored events card runs a Lab from
+ *     Organize with ALL to the day on a loop; then the $2,000 counts up
  *   • 02 connect: an arrow from Direct Supply's logo to what its Applied AI Director said, in the part's
  *     colour, and the 70%
  *   • the map: live chapters from the dashboard's public endpoint, each wired back to the founding chapter, and
@@ -51,7 +51,7 @@ function sample(stops: typeof GRAD, t: number): RGB {
 const rgb = (c: RGB, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const f1 = (n: number) => n.toFixed(1);
 
-/** Count a figure up from zero, keeping whatever sits around the number ("70%", "$4,000"). */
+/** Count a figure up from zero, keeping whatever sits around the number ("70%", "$2,000"). */
 function countUp(el: HTMLElement, ms = 1000): void {
   const target = Number(el.dataset.scN);
   const m = (el.textContent || "").match(/^([^\d]*)(\d[\d,.]*)(.*)$/);
@@ -179,7 +179,7 @@ function mountNetwork(): void {
       p.style.strokeDashoffset = "0";
     });
     window.setTimeout(() => net.classList.add("is-wired"), REDUCED ? 0 : 760);
-    // the $4,000 counts as its row starts to come in (the second row: .6s + 120ms, aud-schools.css)
+    // the $2,000 counts as its row starts to come in (the second row: .6s + 120ms, aud-schools.css)
     net.querySelectorAll<HTMLElement>("[data-sc-n]").forEach((el) => window.setTimeout(() => countUp(el, 1100), REDUCED ? 0 : 720));
   };
 
@@ -233,11 +233,11 @@ function mountTabs(): void {
   kick();
 }
 
-/* ───────────────────────────── 01 organize: an Innovation Lab, from the request to the day ───────────────────────────── */
+/* ───────────────────────────── 01 organize: an Innovation Lab, from Organize with ALL to the day ───────────────────────────── */
 /** The sponsored events card in the scene runs a Lab on a loop while it's on screen: the line travels stop to stop
- *  (request, sponsors, problem statement, prizes, Lab day), each stop lights as it's reached and pulses while it's
+ *  (Organize with ALL, sponsors, problem statement, prizes, Lab day), each stop lights as it's reached and pulses while it's
  *  the current one, and the card's latest row says what just happened (the stop's data-row and data-when). After the
- *  Lab day it rests, then starts again from the request. Off screen or in a hidden tab it waits where it is.
+ *  Lab day it rests, then starts again from Organize with ALL. Off screen or in a hidden tab it waits where it is.
  *  Reduced motion (or no IntersectionObserver): it holds on Sponsor confirmed, the first two stops lit. */
 function mountTeam(): void {
   const team = document.querySelector<HTMLElement>("[data-sc-team]");
@@ -274,7 +274,7 @@ function mountTeam(): void {
   document.addEventListener("visibilitychange", wake);
 }
 
-/** The ask under the statement: its $4,000 counts up once, as it scrolls in. */
+/** The ask under the statement: its $2,000 counts up once, as it scrolls in. */
 function mountCash(): void {
   const cash = document.querySelector<HTMLElement>("[data-sc-cash]");
   const n = cash?.querySelector<HTMLElement>("[data-sc-n]");

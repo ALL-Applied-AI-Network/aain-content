@@ -379,16 +379,18 @@ test("A4: the Companies page no longer ends on Bring a problem / Pick how long s
   assert.doesNotMatch(read("site/aud-companies.css"), /\.co-np|\.co-len|\.co-print/, "its styles went with it");
 });
 
-/* ───────────────────────────── A5 · the $4,000 ───────────────────────────── */
+/* ───────────────────────────── A5 · the $2,000 ───────────────────────────── */
 
-test("A5: every $4,000 on the site says the decided words, and none ties it to a $5,000 prize pool", () => {
-  const decided = /\$4,000 to your chapter for every Innovation Lab it hosts with ALL by 2028, once it has been active on ALL for 4 months/;
+test("A5: every $2,000 on the site says the decided words, and none ties it to a $5,000 prize pool (Ben, Dec 17: $2,000, was $4,000)", () => {
+  const decided = /\$2,000 to your chapter for every Innovation Lab it hosts with ALL by 2028, once it has been active on ALL for 4 months/;
   assert.match(words(read("site/students.html")), decided, "students page");
   assert.match(words(section(read("site/schools.html"), "organize")), decided, "schools page, the call to action under the platform");
-  assert.match(words(read("site/schools.html")), /\$4,000 for every Innovation Lab your chapter hosts with ALL by 2028 once it has been active on ALL for 4 months/, "schools page, the short list");
+  assert.match(words(read("site/schools.html")), /\$2,000 for every Innovation Lab your chapter hosts with ALL by 2028 once it has been active on ALL for 4 months/, "schools page, the short list");
   for (const page of pages) {
     const text = words(read(`site/${page}`));
-    for (const m of text.matchAll(/\$4,000[^.]{0,160}/g)) {
+    for (const m of text.matchAll(/\$2,000[^.]{0,160}/g)) {
+      // a career fair's booth cost ($2,000–$10,000, companies.html) is not the chapter's Lab money
+      if (!/Innovation Lab/.test(m[0])) continue;
       assert.match(m[0], /by 2028/, `${page}: "${m[0]}" says by 2028`);
       assert.match(m[0], /active on ALL for 4 months/, `${page}: "${m[0]}" says what the chapter must do on ALL`);
       assert.doesNotMatch(m[0], /prize pool/, `${page}: "${m[0]}" no longer mentions a prize pool`);
@@ -616,7 +618,7 @@ test("S8: each principle has one card, and its section opens on a slim tab wired
   assert.match(ts, /\n  mountTabs\(\);/, "the tabs' line follows the reading");
 });
 
-test("S9: Organize events is one statement (the platform with what our team does), then the $4,000 and Start a Chapter, then What's your experience?", () => {
+test("S9: Organize events is one statement (the platform with what our team does), then the $2,000 and Start a Chapter, then What's your experience?", () => {
   const org = section(read("site/schools.html"), "organize");
   const at = (needle) => { const i = org.indexOf(needle); assert.ok(i >= 0, `#organize has ${needle}`); return i; };
   // one statement: the scene's pieces each say what the platform does and what our team does with you
@@ -624,16 +626,16 @@ test("S9: Organize events is one statement (the platform with what our team does
   assert.deepEqual(tags, [
     "Track attendance: Members scan in at the door.",
     "Your chapter site: Events and RSVPs, always up to date.",
-    "Sponsored events and Labs: We connect you with sponsors and help you organize them, at no cost.",
+    "Sponsored events and Labs: Find sponsors on the network for any event, free. For a Lab, our team organizes it with you.",
     "Manage funding: Gifts, reimbursements and prizes in one place. We take $0.",
   ]);
-  // how easy a Lab is: the sponsored events card runs one from the request to the day
+  // how easy a Lab is: the sponsored events card runs one from Organize with ALL to the day (no request menu, Dec 17)
   const steps = [...org.matchAll(/<span class="sc-lab__t">([^<]+)<\/span>/g)].map((m) => m[1]);
-  assert.deepEqual(steps, ["You request it", "Sponsors", "Problem statement", "Prizes", "Lab day"]);
+  assert.deepEqual(steps, ["Organize with ALL", "Sponsors", "Problem statement", "Prizes", "Lab day"]);
   assert.ok(at("data-sc-track") > at('class="sc-piece sc-piece--req"') && at("data-sc-track") < at('class="sc-piece sc-piece--fund"'), "the Lab's steps are inside the sponsored events card");
   assert.doesNotMatch(org, /sc-helps|sc-onb|sc-team__k|sc-sub\b/, "no separate list of features or of what we help with");
   // then the ask, then the experience
-  assert.ok(at("data-sc-desk") < at("data-sc-cash") && at("data-sc-cash") < at("sc-exp"), "statement, then the $4,000, then the experience");
+  assert.ok(at("data-sc-desk") < at("data-sc-cash") && at("data-sc-cash") < at("sc-exp"), "statement, then the $2,000, then the experience");
   const cash = /<div class="sc-cash rv" data-sc-cash>[\s\S]*?<\/div>/.exec(org)[0];
   assert.match(cash, /href="https:\/\/dashboard\.all-ai-network\.org\/sign-up\?role=officer"[^>]*><span class="sc-go__t">Start a Chapter</);
   assert.match(words(org), /What's your experience\? Watch a Lab, read the playbooks\./);
@@ -721,4 +723,47 @@ test("Officers host their events and ALL helps organize: no page says ALL runs a
     assert.doesNotMatch(said, /(our|ALL's) team (runs|running) (?!for Partner)|we run (sponsored|the rest)|running the day|runs (each|the) Lab with/i, page);
   }
   assert.match(words(read("site/terms.html")), /The Chapter remains the host\. ALL does not staff or supervise in-person events/);
+});
+
+/* ───────────────────────────── Dec 17 · one sponsor section on every event, and $2,000 ───────────────────────────── */
+
+test("Sponsors on every event (Ben, Dec 17): no page or playbook names the retired request menus, and the $2,000 replaces the $4,000 everywhere", () => {
+  const books = readdirSync(join(root, "playbooks"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `playbooks/${d.name}/index.md`).filter(has);
+  assert.ok(books.length >= 6, "the six playbooks");
+  const retired = /Request From the ALL Network|Sponsors → Requests|File a request|You request it|Ask the network|request to ALL|request with ALL|works your requests|helps you find speakers|asking ALL for a sponsor/;
+  for (const f of [...pages.map((p) => `site/${p}`), ...books, "playbooks/PLAYBOOK-STYLE.md", "site/ts/talk.ts"]) {
+    const text = f.endsWith(".html") ? words(read(f)) : read(f);
+    assert.doesNotMatch(text, retired, `${f}: no retired request menu`);
+    assert.doesNotMatch(text, /\$4,000|\$4K\b/, `${f}: the Lab money is $2,000 now`);
+  }
+  // the count-ups read the attribute, so it moves with the words
+  const schools = read("site/schools.html");
+  assert.equal((schools.match(/data-sc-n="2000">\$2,000</g) ?? []).length, 2, "both of the schools page's figures count up to 2,000");
+  assert.doesNotMatch(schools, /data-sc-n="4000"/);
+  // where a playbook names the money, it says the decided words too
+  for (const f of books) {
+    for (const m of read(f).replace(/\s+/g, " ").matchAll(/\$2,000[^.]{0,160}/g)) {
+      assert.match(m[0], /by 2028/, `${f}: "${m[0]}" says by 2028`);
+      assert.match(m[0], /active on ALL for 4 months/, `${f}: "${m[0]}" says what the chapter must do on ALL`);
+    }
+  }
+  assert.match(read("playbooks/innovation-labs/index.md"), /\*\*Organize This With ALL's Team\*\* has ALL's team find the sponsor, write the problem statements with you and work out the funding\./);
+  assert.match(read("playbooks/speaker-series/index.md"), /\*\*Add a Sponsor\*\* in the event's \*\*Sponsors\*\* section searches the companies on ALL/, "a speaker comes from the network's companies, with no request to ALL");
+  // start a chapter: the kit's third tab is the event's Sponsors section, and the network card says so
+  const start = read("site/start-a-chapter.html");
+  assert.match(start, /<span class="kit__n">03<\/span><span class="kit__t">Sponsors<\/span>/);
+  assert.match(words(start), /A sponsor section on every event\. Pick a company on ALL and our team introduces you, or add a contact of your own\. It's free on every event\./);
+  assert.match(words(section(start, "sponsors")), /Sponsors on every event Each event has a Sponsors section\./);
+  // the narrative: the tools and finding sponsors are free; our team organizes sponsored Labs with the chapter
+  assert.match(words(read("site/students.html")), /Find speakers and sponsors among the companies on ALL, free\./);
+  assert.match(read("site/ts/talk.ts"), /lede: "Every tool to run your events is free, and so is finding sponsors on the network\. Our team organizes sponsored Labs with your chapter, at no cost to it\."/);
+});
+
+test("Terms 5.1 and 6.1 follow the event's Sponsors section (built from collateral/legal, Dec 17)", () => {
+  const terms = words(read("site/terms.html"));
+  assert.match(terms, /publishing its first event, checking in its first members and adding a sponsor to an event\. When those steps are done/);
+  assert.match(terms, /On any of its events, a Chapter can add the companies it would like as sponsors: a company on the Platform, which ALL's team may then introduce to the Chapter, or a company the Chapter contacts itself\. Adding a company does not by itself make it an Event Sponsor\./);
+  assert.match(terms, /For a project event the Chapter chooses to organize with ALL's team, such as an Innovation Lab, ALL's team also helps the Chapter organize it/);
+  assert.doesNotMatch(terms, /asking ALL for a sponsor|judges, speakers and mentors/);
+  assert.match(terms, /Version 2026-12-17/, "the version line stays");
 });

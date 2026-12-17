@@ -37,7 +37,7 @@ The third, in 2025, built AI tools for the Milwaukee Domes Alliance: over 50 stu
 
 **No partner this semester?** ALL AI Network runs a network-wide event each semester, so your members still have something real to join.
 
-**In the dashboard:** **Events → New Event → Hackathon** sets it up as a project event with a run sheet: Sign-Up, Teams, GitHub, Deliverables, Finished projects. **Request From the ALL Network** in the same flow asks for judges, mentors, food or money.
+**In the dashboard:** **Events → New Event → Hackathon** sets it up as a project event with a run sheet: Sign-Up, Teams, GitHub, Deliverables, Finished projects. Its **Sponsors** section adds sponsors: pick a company on ALL and ALL's team introduces you, or add one you know. **Organize This With ALL's Team** has ALL's team find the sponsor, write the problem statement with you and work out the funding.
 
 [Show me, 0:13](https://all-ai-network.org/public/film/how/hack-new.mp4)
 

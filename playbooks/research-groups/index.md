@@ -36,7 +36,7 @@ Other groups matched brain histology to MRI with the Medical College of Wisconsi
 - **The bar.** 3–5 hours/week, weekly group meetings, at least one deliverable every 4 weeks. Two missed meetings without notice and a member is out.
 :::
 
-**In the dashboard:** **Events → New Event → Research Group** sets up one group: its problem (Our Own Question, A Partner's Problem, or Find Us a Problem, which files a request with ALL), one team of 3 to 8, and check-ins every 2 or 4 weeks. A year's groups sit together under one cohort event.
+**In the dashboard:** **Events → New Event → Research Group** sets up one group: its problem (Our Own Question or A Partner's Problem, or one ALL's team finds with you when you organize it with ALL), one team of 3 to 8, and check-ins every 2 or 4 weeks. A year's groups sit together under one cohort event.
 
 [Show me, 0:11](https://all-ai-network.org/public/film/how/rg-new.mp4)
 

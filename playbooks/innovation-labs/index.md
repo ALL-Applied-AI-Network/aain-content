@@ -33,7 +33,7 @@ The founding chapter has also run Labs with Xorbix (Fall 2025) and with Persiste
 
 **Ask for a mentor.** A sponsor engineer with weekly office hours is what makes it a Lab and not a long hackathon.
 
-**In the dashboard:** **Sponsors → Requests → A Problem to Work On** asks ALL's team to find a company with one. **Sponsors → Companies → Find More Companies** shows companies near your school and where your school's alumni work, and checks a list you paste, such as a career-fair list; **Request an Intro from ALL** has ALL's team reach out for you. It opens once your chapter is verified (US chapters only).
+**In the dashboard:** in the Lab's **Sponsors** section, **Add a Sponsor** picks a company on ALL or one you name. **Organize This With ALL's Team** has ALL's team find the sponsor, write the problem statements with you and work out the funding. Your chapter gets $2,000 for every Innovation Lab it hosts with ALL by 2028, once it has been active on ALL for 4 months. **Sponsors → Companies → Find More Companies** shows companies near your school and where your school's alumni work, and checks a list you paste, such as a career-fair list; **Request an Intro from ALL** has ALL's team reach out for you. It opens once your chapter is verified (US chapters only).
 
 [Show me, 0:11](https://all-ai-network.org/public/film/how/labs-pitch.mp4)
 
