@@ -1,26 +1,23 @@
 /**
  * talk.ts — talk.html, "Talk with us". Every contact button on the site lands here as ./talk.html?topic=<topic>.
  *
- *   topics  twelve cards (real radio buttons) in their readers' colours; the one the address names leads the list
- *           (talk-asked.ts). Choosing one sets the page's colour, the
- *           headline and the line under it, the document title, the URL, the form's organisation label and the
- *           message's starter (only while the visitor hasn't written their own words).
- *   step 1  the note: name, email, organisation (optional), message. It posts JSON to the dashboard's network
- *           inbox, which saves it in ALL's inbox, emails ALL's team and confirms to the sender. A designed success
- *           state replaces the form; 400s land on their field, 429s and network failures say what to do.
- *   step 2  a time to talk: a Cal.com scheduler for the topic when BOOKING below has a link for it (Cal.com's own
- *           inline embed, loaded only when the panel comes near the screen); otherwise the panel says we'll email
- *           times within two business days.
+ *   topic   "Let's talk about ___": a dropdown (a native select) in the headline, grouped by reader. The address's
+ *           ?topic= picks it (talk-topic.ts). Choosing one sets the page's colour, the symbol beside the dropdown,
+ *           the line under it, the document title, the URL, the note's organisation label and the message's starter
+ *           (only while the visitor hasn't written their own words), and the calendar.
+ *   panel   one panel, the calendar and the note together (Ben, Dec 16):
+ *     time  a Cal.com scheduler for the topic when BOOKING below has a link for it (Cal.com's own inline embed),
+ *           leading the panel on the first screen; otherwise it says we'll email times within two business days.
+ *     note  name, email, organisation (optional), message. It posts JSON to the dashboard's network inbox, which
+ *           saves it in ALL's inbox, emails ALL's team and confirms to the sender. A designed success state replaces
+ *           the form; 400s land on their field, 429s and network failures say what to do.
  *   doors   the readers' pages, as the reader pages close on.
  *
- * Reduced motion: the headline doesn't rise word by word, the route's light doesn't travel, nothing draws.
+ * Reduced motion: the line under the dropdown changes without moving, nothing draws.
  */
 import "./page";
 import { mountLoops } from "./film-loop";
-import { leadWithAsked } from "./talk-asked";
-
-const TOPICS = ["chapter", "lab", "project", "hire", "nonprofit", "intro", "speak", "support", "region", "states", "compute", "general"] as const;
-type Topic = (typeof TOPICS)[number];
+import { TOPICS, isTopic, topicFrom, type Topic } from "./talk-topic";
 
 /* ═══════════════════════════════ BOOKING: one scheduler per topic ═══════════════════════════════
    A Cal.com event link for each topic, written as Cal.com shows it after cal.com/: "<username>/<event-slug>"
@@ -55,8 +52,7 @@ type Intent = "problem" | "talk" | "judge_mentor" | "goods" | "hire" | "give" | 
 type Words = {
   /** what the note is filed as in ALL's inbox (the API's allowed values) */
   intent: Intent;
-  /** the headline: plain words, then the part in the topic's colour */
-  h1: [string, string];
+  /** the line under "Let's talk about ___" */
   lede: string;
   /** the label on the optional organisation field */
   org: string;
@@ -67,63 +63,54 @@ type Words = {
 const WORDS: Record<Topic, Words> = {
   chapter: {
     intent: "other",
-    h1: ["Start or run a chapter", "at your school."],
     lede: "Our team runs sponsored Labs with chapters at no cost to the chapter. The platform has every tool to run your own events.",
     org: "School or university",
     starter: "I’d like to start a chapter at ",
   },
   lab: {
     intent: "problem",
-    h1: ["Bring a real problem", "to an Innovation Lab."],
-    lede: "Student teams build on it for four to eight weeks. A Lab costs about $10K on average, and sponsors usually hire 5 to 10 students after one.",
+    lede: "Bring a real problem. Student teams build on it for four to eight weeks. A Lab costs about $10K on average, and sponsors usually hire 5 to 10 students after one.",
     org: "Company",
     starter: "We’d like students to work on ",
   },
   project: {
     intent: "problem",
-    h1: ["Bring a problem", "for a whole semester."],
-    lede: "One student team can take it on as a client project for a semester, or a research group can spend about six months on one question.",
+    lede: "Bring a problem: one student team can take it on as a client project for a semester, or a research group can spend about six months on one question.",
     org: "Company or organization",
     starter: "We’d like a student team to take on ",
   },
   hire: {
     intent: "hire",
-    h1: ["Hire students", "who build with AI."],
     lede: "Members have been hired at NASA, NVIDIA, SpaceX and more. Tell us the roles and where they’re based.",
     org: "Company",
     starter: "We’re hiring for ",
   },
   nonprofit: {
     intent: "problem",
-    h1: ["Bring a problem", "from your nonprofit."],
     lede: "At Hacksgiving, students in our founding chapter have built for three local nonprofits. Tell us what you need.",
     org: "Nonprofit",
     starter: "Our nonprofit could use help with ",
   },
   intro: {
     intent: "other",
-    h1: ["Introduce someone", "to ALL."],
     lede: "A foundation, a university leader or a company that hires. Tell us who, and why you think we should meet.",
     org: "Organization",
     starter: "I’d like to introduce you to ",
   },
   speak: {
     intent: "talk",
-    h1: ["Give a talk", "at a chapter event."],
     lede: "Chapters host speaker nights on their campuses. A talk takes about an hour.",
     org: "Organization",
     starter: "I’d like to give a talk about ",
   },
   support: {
     intent: "give",
-    h1: ["Help ALL reach", "more campuses."],
     lede: "Tell us how you’d like to help, whether that’s a gift, your time or your network.",
     org: "Organization",
     starter: "I’d like to support ALL by ",
   },
   region: {
     intent: "other",
-    h1: ["Bring ALL", "to a new region."],
     lede: "Back its first chapters and Innovation Labs. We’ll walk you through the plan.",
     org: "Organization",
     starter: "I’d like to bring ALL to ",
@@ -132,43 +119,35 @@ const WORDS: Record<Topic, Words> = {
   // that already connect technologists to companies
   states: {
     intent: "other",
-    h1: ["Bring real AI experiences", "to your state."],
-    lede: "At no extra cost to your state. Connect us to the groups there that already connect technologists to companies, like MKE Tech Hub.",
+    lede: "Bring real AI experiences to your state at no extra cost. Connect us to the groups there that already connect technologists to companies, like MKE Tech Hub.",
     org: "Agency or organization",
     starter: "I’d like to bring real AI experiences to students in ",
   },
   // the Supporters page's compute section: listing opens once the provider data agreement is ready
   compute: {
     intent: "other",
-    h1: ["List your compute", "for student teams."],
     lede: "Listing opens once our provider data agreement is ready. Tell us now and we’ll write when it is.",
     org: "Company",
     starter: "We’d like to list ",
   },
   general: {
     intent: "other",
-    // not "Talk with us": the eyebrow above already says that
-    h1: ["How can we", "help?"],
-    lede: "Send our team a note, or pick a time to talk.",
+    lede: "Pick a time to talk with our team, or send us a note.",
     org: "Organization",
     starter: "",
   },
 };
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const isTopic = (v: unknown): v is Topic => typeof v === "string" && (TOPICS as readonly string[]).includes(v);
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 
 /* ─────────────── the page's pieces ─────────────── */
 const body = document.body;
 const copy = $("[data-tk-copy]");
-const eyebrow = copy ? $(".tk-eyebrow", copy) : null;
-const h1 = $("[data-tk-h1]");
 const lede = $("[data-tk-lede]");
-const routeIcon = $("[data-tk-route-icon]");
-const list = $("[data-tk-list]");
-const radios = Array.from(document.querySelectorAll<HTMLInputElement>('[data-tk-topics] input[name="topic"]'));
-const about = $("[data-tk-about]");
+const pick = $<HTMLSelectElement>("[data-tk-topic]");
+const pickBox = $("[data-tk-pick]");
+const icon = $<SVGUseElement>("[data-tk-icon]");
 const steps = $("[data-tk-steps]");
 const bodyGrid = $(".tk-body");
 const form = $<HTMLFormElement>("[data-tk-form]");
@@ -195,90 +174,50 @@ const calFail = $("[data-tk-cal-fail]");
 let topic: Topic = "general";
 let sent: { name: string; email: string } | null = null;
 
-const cardOf = (t: Topic) => radios.find((r) => r.value === t)?.closest<HTMLElement>(".tk-topic") ?? null;
-const titleOf = (t: Topic) => cardOf(t)?.querySelector(".tk-topic__t")?.textContent?.trim() ?? "Talk with us";
-const colorOf = (t: Topic) => cardOf(t)?.style.getPropertyValue("--c").trim() || "#22d3ee";
+const optionOf = (t: Topic) => Array.from(pick?.options ?? []).find((o) => o.value === t) ?? null;
+const titleOf = (t: Topic) => optionOf(t)?.dataset.title ?? "Talk with us";
+const colorOf = (t: Topic) => optionOf(t)?.dataset.c || "#22d3ee";
 
-/* ─────────────── the headline: plain words rise in one at a time, then the coloured part ─────────────── */
-function headline(el: HTMLElement, t: Topic, split: boolean): void {
-  const [plain, accent] = WORDS[t].h1;
-  el.textContent = "";
-  let i = 0;
-  for (const part of plain.split(/(\s+)/)) {
-    if (!part) continue;
-    if (/^\s+$/.test(part)) { el.append(part); continue; }
-    if (!split) { el.append(part); continue; }
-    const s = document.createElement("span");
-    s.className = "tk-w";
-    s.style.setProperty("--i", String(i++));
-    s.textContent = part;
-    el.append(s);
-  }
-  el.append(" ");
-  const em = document.createElement("em");
-  em.textContent = accent;
-  if (split) { em.classList.add("tk-w"); em.style.setProperty("--i", String(i + 1)); }
-  el.append(em);
-}
-
+/* ─────────────── the line under the dropdown ─────────────── */
 let swap = 0;
 function showCopy(t: Topic, animate: boolean): void {
-  if (!h1 || !lede) return;
+  if (!lede) return;
   const run = ++swap;
-  const put = () => {
-    if (run !== swap) return;
-    // the block keeps its height but centres a shorter topic, so the eyebrow can sit higher or lower for the new
-    // words: it glides there instead of jumping (the headline and lede are hidden at this moment, then rise in)
-    const y0 = animate && eyebrow ? eyebrow.getBoundingClientRect().top : 0;
-    headline(h1, t, !REDUCED);
-    lede.textContent = WORDS[t].lede;
-    h1.classList.add("tk-split");
-    h1.classList.remove("is-in", "is-out");
-    lede.classList.remove("is-out");
-    if (REDUCED) { h1.classList.add("is-in"); return; }
-    if (animate && eyebrow) {
-      const dy = y0 - eyebrow.getBoundingClientRect().top;
-      if (Math.abs(dy) > 1) eyebrow.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.2, .8, .2, 1)" });
-    }
-    // two frames so the hidden state paints before the words rise
-    requestAnimationFrame(() => requestAnimationFrame(() => { if (run === swap) h1.classList.add("is-in"); }));
-  };
+  const put = () => { if (run === swap) { lede.textContent = WORDS[t].lede; lede.classList.remove("is-out"); } };
   if (!animate || REDUCED) { put(); return; }
-  h1.classList.add("is-out");
   lede.classList.add("is-out");
   window.setTimeout(put, 170);
 }
 
-/** The headline block keeps the height of its tallest topic at this width, so a choice never moves the list. */
+/** The line keeps the height of its longest topic at this width, so a choice never moves the panel under it. */
 function holdCopyHeight(): void {
-  if (!copy || !h1 || !lede || !copy.parentElement) return;
-  const probe = copy.cloneNode(true) as HTMLElement;
-  probe.removeAttribute("data-tk-copy");
+  if (!copy || !lede || !copy.parentElement) return;
+  const probe = lede.cloneNode(true) as HTMLElement;
+  probe.removeAttribute("id");
+  probe.removeAttribute("data-tk-lede");
   probe.setAttribute("aria-hidden", "true");
-  Object.assign(probe.style, { position: "absolute", left: "0", top: "0", visibility: "hidden", pointerEvents: "none", minHeight: "0", width: `${copy.getBoundingClientRect().width}px` });
-  copy.parentElement.append(probe);
-  const ph1 = probe.querySelector<HTMLElement>("[data-tk-h1]")!, pl = probe.querySelector<HTMLElement>("[data-tk-lede]")!;
-  ph1.classList.remove("is-out"); pl.classList.remove("is-out");
+  probe.classList.remove("is-out");
+  Object.assign(probe.style, { position: "absolute", left: "0", top: "0", visibility: "hidden", pointerEvents: "none", width: `${lede.getBoundingClientRect().width}px` });
+  copy.append(probe);
   let max = 0;
-  for (const t of TOPICS) {
-    headline(ph1, t, false);
-    pl.textContent = WORDS[t].lede;
-    max = Math.max(max, probe.getBoundingClientRect().height);
-  }
+  for (const t of TOPICS) { probe.textContent = WORDS[t].lede; max = Math.max(max, probe.getBoundingClientRect().height); }
   probe.remove();
   copy.style.minHeight = `${Math.ceil(max)}px`;
 }
 
-/* ─────────────── the route: your note → ALL's team → a time to talk ─────────────── */
-function showRouteIcon(t: Topic): void {
-  const svg = cardOf(t)?.querySelector("svg");
-  if (!routeIcon || !svg) return;
-  const clone = svg.cloneNode(true) as SVGSVGElement;
-  // each stroke draws itself in (pathLength 1 lets one dash length fit every shape)
-  clone.querySelectorAll("path, circle, rect").forEach((s) => s.setAttribute("pathLength", "1"));
-  routeIcon.replaceChildren(clone);
-  if (!REDUCED) requestAnimationFrame(() => requestAnimationFrame(() => clone.classList.add("is-drawn")));
-  else clone.classList.add("is-drawn");
+/** A select is as wide as its longest option; this one is as wide as the chosen words, so the sentence reads on. */
+function fitPick(): void {
+  if (!pick || !pickBox) return;
+  const o = optionOf(topic);
+  if (!o) return;
+  const m = document.createElement("span");
+  const cs = getComputedStyle(pick);
+  Object.assign(m.style, { position: "absolute", visibility: "hidden", whiteSpace: "pre", font: cs.font, letterSpacing: cs.letterSpacing });
+  m.textContent = o.text;
+  pickBox.append(m);
+  const w = m.getBoundingClientRect().width;
+  m.remove();
+  pick.style.width = `${Math.ceil(w + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2)}px`;
 }
 
 /* ─────────────── the message starter ───────────────
@@ -299,26 +238,17 @@ function choose(t: Topic, opts: { animate: boolean; fromUser: boolean }): void {
   topic = t;
   body.dataset.topic = t;
   body.style.setProperty("--tk-c", colorOf(t));
-  radios.forEach((r) => { r.checked = r.value === t; });
-  const title = titleOf(t);
-  document.title = t === "general" ? "Talk with us · ALL Applied AI Network" : `${title} · Talk with us · ALL Applied AI Network`;
-  if (about) about.textContent = title;
+  if (pick && pick.value !== t) pick.value = t;
+  icon?.setAttribute("href", `#tk-i-${t}`);
+  fitPick();
+  document.title = t === "general" ? "Talk with us · ALL Applied AI Network" : `${titleOf(t)} · Talk with us · ALL Applied AI Network`;
   if (orgLabel) orgLabel.textContent = WORDS[t].org;
   setStarter(t);
-  if (changed) { showCopy(t, opts.animate); showRouteIcon(t); }
+  if (changed) showCopy(t, opts.animate);
   // the URL says the topic, so the page can be shared or bookmarked as it is
   const url = new URL(location.href);
   if (url.searchParams.get("topic") !== t) { url.searchParams.set("topic", t); history.replaceState(history.state, "", url); }
-  keepInView(t, opts.animate);
   showTime(t);
-}
-
-/** Phones and tablets scroll the cards sideways: keep the chosen one in view, without moving the page. */
-function keepInView(t: Topic, smooth: boolean): void {
-  const card = cardOf(t);
-  if (!list || !card || list.scrollWidth <= list.clientWidth + 2) return;
-  const left = card.offsetLeft - (list.clientWidth - card.offsetWidth) / 2;
-  list.scrollTo({ left: Math.max(0, left), behavior: smooth && !REDUCED ? "smooth" : "auto" });
 }
 
 /* ─────────────── step 1: the note ─────────────── */
@@ -500,17 +430,16 @@ function showTime(t: Topic): void {
 
 /* ─────────────── wiring ─────────────── */
 function start(): void {
-  const asked = new URL(location.href).searchParams.get("topic");
-  // the topic the address names leads the list, so its lit card is in sight on the first screen (talk-asked.ts)
-  leadWithAsked(list, isTopic(asked) ? asked : null);
-  choose(isTopic(asked) ? asked : "general", { animate: false, fromUser: false });
+  // the topic the address names is the one the dropdown opens on (talk-topic.ts)
+  const asked = topicFrom(location.search);
+  choose(asked, { animate: false, fromUser: false });
   // a page that knows the place (states.html sends ?place=Ohio) finishes the region starter for the visitor
   const place = new URL(location.href).searchParams.get("place")?.trim().slice(0, 60);
   if (asked === "region" && place && field.message && untouched()) field.message.value = `${WORDS.region.starter}${place}. `;
   // colours ease between topics only after the first paint, so the page never fades in from amber
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("tk-ready")));
 
-  radios.forEach((r) => r.addEventListener("change", () => { if (r.checked && isTopic(r.value)) choose(r.value, { animate: true, fromUser: true }); }));
+  pick?.addEventListener("change", () => { if (isTopic(pick.value)) choose(pick.value, { animate: true, fromUser: true }); });
 
   // the caret waits at the end of the starter, ready to carry on
   field.message?.addEventListener("focus", () => {
@@ -523,13 +452,14 @@ function start(): void {
   $("[data-tk-again]")?.addEventListener("click", again);
 
   holdCopyHeight();
-  void document.fonts?.ready.then(holdCopyHeight);
+  void document.fonts?.ready.then(() => { holdCopyHeight(); fitPick(); });
   if (copy && "ResizeObserver" in window) {
     let w = copy.getBoundingClientRect().width;
-    new ResizeObserver(() => { const nw = copy.getBoundingClientRect().width; if (Math.abs(nw - w) > 1) { w = nw; holdCopyHeight(); } }).observe(copy);
+    new ResizeObserver(() => { const nw = copy.getBoundingClientRect().width; if (Math.abs(nw - w) > 1) { w = nw; holdCopyHeight(); fitPick(); } }).observe(copy);
   }
 
-  // step 2 wakes as it nears the screen: the week drawing plays once, and a scheduler (if the topic has one) loads
+  // the calendar is on the first screen, so it loads as the page opens (the observer answers at once); a window
+  // scrolled away from it still loads it before it comes into view
   if (timeCard && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -539,7 +469,7 @@ function start(): void {
         showTime(topic);
         io.disconnect();
       }
-    }, { rootMargin: "320px 0px" });
+    }, { rootMargin: "600px 0px" });
     io.observe(timeCard);
   } else { timeNear = true; week?.classList.add("is-in"); showTime(topic); }
 

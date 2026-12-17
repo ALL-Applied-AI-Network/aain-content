@@ -52,138 +52,110 @@
   </nav>
 
   <main>
-    <!-- ═══════════ HEAD: the topic's headline, and where a note goes ═══════════
-         The headline and the line under it change with the topic (ts/talk.ts holds every topic's words); the block
-         keeps the height of its tallest topic, so choosing a topic never moves the list under the pointer. The route
-         on the right is the whole process in one picture: your note, to ALL's team, to a time to talk. -->
+    <!-- the topics' symbols, drawn once: the dropdown shows the chosen one beside it -->
+    <svg class="tk-sprite" aria-hidden="true" focusable="false"><defs>
+      <symbol id="tk-i-chapter" viewBox="0 0 24 24"><path d="M3 9.4 12 4l9 5.4" /><path d="M5.2 10.4v7.6M9.7 10.4v7.6M14.3 10.4v7.6M18.8 10.4v7.6" /><path d="M3 20.5h18" /></symbol>
+      <symbol id="tk-i-lab" viewBox="0 0 24 24"><path d="M8.6 3h6.8" /><path d="M10 3v6.2L4.7 18.3A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.6-2.7L14 9.2V3" /><path d="M7.3 14.6h9.4" /></symbol>
+      <symbol id="tk-i-project" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="2" /><path d="M3.5 9h17M8 2.5v4M16 2.5v4" /><path d="M7.5 13h9M7.5 16.5h5" /></symbol>
+      <symbol id="tk-i-hire" viewBox="0 0 24 24"><rect x="3" y="7.4" width="18" height="12.6" rx="2.2" /><path d="M8.6 7.4V5.6A1.6 1.6 0 0 1 10.2 4h3.6a1.6 1.6 0 0 1 1.6 1.6v1.8" /><path d="M3 12.6h18" /><path d="M10.4 12.6v1.7h3.2v-1.7" /></symbol>
+      <symbol id="tk-i-nonprofit" viewBox="0 0 24 24"><path d="M12 21v-8.4" /><path d="M12 12.6c0-4.1 2.7-6.8 7.2-6.8 0 4.5-2.7 6.8-7.2 6.8Z" /><path d="M12 15.6c0-3.4-2.2-5.6-6-5.6 0 3.7 2.2 5.6 6 5.6Z" /></symbol>
+      <symbol id="tk-i-intro" viewBox="0 0 24 24"><circle cx="12" cy="5.8" r="2.5" /><circle cx="4.9" cy="17.6" r="2.5" /><circle cx="19.1" cy="17.6" r="2.5" /><path d="M10.7 8 6.2 15.4M13.3 8l4.5 7.4" /><path d="M7.6 17.6h8.8" /></symbol>
+      <symbol id="tk-i-speak" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0" /><path d="M12 17.6V21M8.6 21h6.8" /></symbol>
+      <symbol id="tk-i-support" viewBox="0 0 24 24"><path d="M12 20.2s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.6 10c0 5.6-7.6 10.2-7.6 10.2Z" /></symbol>
+      <symbol id="tk-i-region" viewBox="0 0 24 24"><path d="M12 20.6s-6.2-5.2-6.2-10.3a6.2 6.2 0 0 1 12.4 0c0 5.1-6.2 10.3-6.2 10.3Z" /><circle cx="12" cy="10.2" r="2.3" /></symbol>
+      <symbol id="tk-i-states" viewBox="0 0 24 24"><path d="M12 3.2v3" /><path d="M8.2 9.6a3.8 3.8 0 0 1 7.6 0" /><path d="M5.6 9.6h12.8" /><path d="M7 12.6v5.2M10.3 12.6v5.2M13.7 12.6v5.2M17 12.6v5.2" /><path d="M4.4 20.6h15.2M5.6 17.8h12.8" /></symbol>
+      <symbol id="tk-i-compute" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.8" /><rect x="9.6" y="9.6" width="4.8" height="4.8" rx=".6" /><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" /></symbol>
+      <symbol id="tk-i-general" viewBox="0 0 24 24"><path d="M20 12a7.6 7.6 0 0 1-11.1 6.8L4 20.2l1.4-4.6A7.6 7.6 0 1 1 20 12Z" /><path d="M8.7 12h.01M12 12h.01M15.3 12h.01" stroke-width="2.4" /></symbol>
+    </defs></svg>
+    <!-- ═══════════ HEAD: what the talk is about, as one sentence with a dropdown in it ═══════════
+         "Let's talk about ___": the dropdown is the topic (a native select, so the arrow keys, screen readers and a
+         phone's own picker all work). ?topic= in the address picks it before anything is shown (ts/talk-topic.ts),
+         and choosing another sets the page's colour, the line under it, the title, the address, the note's starter
+         and the calendar. Grouped by reader, in the nav's order: campuses, companies and nonprofits, supporters. -->
     <header class="tk-head">
       <div class="tk-in tk-head__in">
+        <p class="tk-eyebrow">Talk with us</p>
+        <h1 class="tk-h1">
+          <label class="tk-h1__l" for="tk-topic">Let&rsquo;s talk about</label>
+          <span class="tk-pick" data-tk-pick>
+            <span class="tk-pick__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><use href="#tk-i-general" data-tk-icon /></svg></span>
+            <select class="tk-pick__sel" id="tk-topic" name="topic" data-tk-topic aria-describedby="tk-lede">
+              <optgroup label="For campuses">
+                <option value="chapter" data-c="#a855f7" data-title="Start or run a chapter">starting or running a chapter</option>
+              </optgroup>
+              <optgroup label="For companies and nonprofits">
+                <option value="lab" data-c="#ec4899" data-title="Sponsor a Lab">sponsoring an Innovation Lab</option>
+                <option value="project" data-c="#ec4899" data-title="Longer projects">a longer project</option>
+                <option value="hire" data-c="#ec4899" data-title="Hire students">hiring students</option>
+                <option value="nonprofit" data-c="#ec4899" data-title="Nonprofit projects">a project for your nonprofit</option>
+              </optgroup>
+              <optgroup label="For supporters">
+                <option value="intro" data-c="#f59e0b" data-title="Introduce someone">introducing someone</option>
+                <option value="speak" data-c="#f59e0b" data-title="Speak at an event">speaking at an event</option>
+                <option value="support" data-c="#f59e0b" data-title="Support ALL">supporting ALL</option>
+                <option value="region" data-c="#f59e0b" data-title="Bring ALL to a new region">bringing ALL to a new region</option>
+                <option value="states" data-c="#f59e0b" data-title="Work with your state">working with your state</option>
+                <option value="compute" data-c="#f59e0b" data-title="List your compute">listing your compute</option>
+              </optgroup>
+              <optgroup label="Anything else">
+                <option value="general" data-c="#22d3ee" data-title="Something else" selected>something else</option>
+              </optgroup>
+            </select>
+            <svg class="tk-pick__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6" /></svg>
+          </span>
+        </h1>
         <div class="tk-head__copy" data-tk-copy>
-          <p class="tk-eyebrow">Talk with us</p>
-          <h1 class="tk-h1" data-tk-h1>How can we <em>help?</em></h1>
-          <p class="tk-lede" data-tk-lede>Send our team a note, or pick a time to talk.</p>
+          <p class="tk-lede" id="tk-lede" data-tk-lede>Send our team a note, or pick a time to talk.</p>
         </div>
-        <figure class="tk-route" aria-hidden="true">
-          <svg class="tk-route__wire" viewBox="0 0 400 64" preserveAspectRatio="none" focusable="false">
-            <path class="tk-route__line" d="M64 32 H336" pathLength="1" />
-            <path class="tk-route__run" d="M64 32 H336" pathLength="1" />
-          </svg>
-          <div class="tk-route__node tk-route__node--you">
-            <span class="tk-route__disc" data-tk-route-icon></span>
-            <span class="tk-route__k">Your note</span>
-          </div>
-          <div class="tk-route__node tk-route__node--all">
-            <span class="tk-route__disc"><img src="./public/all-logo-transparent.png" alt="" /></span>
-            <span class="tk-route__k">ALL&rsquo;s team</span>
-          </div>
-          <div class="tk-route__node tk-route__node--time">
-            <span class="tk-route__disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6" /><path d="M3.5 9.8h17M8.2 3v4M15.8 3v4" /><path d="m9.2 14.6 2 2 3.8-3.9" /></svg></span>
-            <span class="tk-route__k">A time to talk</span>
-          </div>
-        </figure>
       </div>
     </header>
-
+    <!-- ═══════════ ONE PANEL: the calendar and the note together (Ben, Dec 16) ═══════════
+         The calendar leads, on the first screen: Cal.com's booker for the topic (ts/talk.ts BOOKING), loaded as the
+         page opens. Beside it, or under it on a phone, the note to ALL's inbox (it saves the note, emails ALL and
+         confirms to the sender). A topic with no booking link yet says we'll email times instead. -->
     <div class="tk-in tk-body">
-      <!-- ═══════════ TOPICS: one card per reason to get in touch, each in its reader's colour ═══════════
-           Real radio buttons, so arrow keys move through them. Order follows the nav: campuses (violet), companies
-           and nonprofits (pink), supporters (amber), then anything else (cyan); data-g names the group, and talk.css
-           leaves a little more space where it changes. A topic the address names moves to the top (talk-asked.ts).
-           Phones scroll them sideways. -->
-      <div class="tk-side">
-      <fieldset class="tk-topics" data-tk-topics>
-        <legend class="tk-topics__h">What&rsquo;s it about?</legend>
-        <div class="tk-topics__list" data-tk-list>
-          <label class="tk-topic" data-g="campus" style="--c:#a855f7">
-            <input type="radio" name="topic" value="chapter" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 9.4 12 4l9 5.4" /><path d="M5.2 10.4v7.6M9.7 10.4v7.6M14.3 10.4v7.6M18.8 10.4v7.6" /><path d="M3 20.5h18" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">Start or run a chapter</span><span class="tk-topic__d">For students, faculty and universities</span></span>
-          </label>
-          <label class="tk-topic" data-g="co" style="--c:#ec4899">
-            <input type="radio" name="topic" value="lab" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8.6 3h6.8" /><path d="M10 3v6.2L4.7 18.3A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.6-2.7L14 9.2V3" /><path d="M7.3 14.6h9.4" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">Sponsor a Lab</span><span class="tk-topic__d">Bring a real problem to student teams</span></span>
-          </label>
-          <label class="tk-topic" data-g="co" style="--c:#ec4899">
-            <input type="radio" name="topic" value="project" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="4.5" width="17" height="16" rx="2" /><path d="M3.5 9h17M8 2.5v4M16 2.5v4" /><path d="M7.5 13h9M7.5 16.5h5" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">Longer projects</span><span class="tk-topic__d">A client project or a research group</span></span>
-          </label>
-          <label class="tk-topic" data-g="co" style="--c:#ec4899">
-            <input type="radio" name="topic" value="hire" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="7.4" width="18" height="12.6" rx="2.2" /><path d="M8.6 7.4V5.6A1.6 1.6 0 0 1 10.2 4h3.6a1.6 1.6 0 0 1 1.6 1.6v1.8" /><path d="M3 12.6h18" /><path d="M10.4 12.6v1.7h3.2v-1.7" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">Hire students</span><span class="tk-topic__d">Meet students who already build with AI</span></span>
-          </label>
-          <label class="tk-topic" data-g="co" style="--c:#ec4899">
-            <input type="radio" name="topic" value="nonprofit" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 21v-8.4" /><path d="M12 12.6c0-4.1 2.7-6.8 7.2-6.8 0 4.5-2.7 6.8-7.2 6.8Z" /><path d="M12 15.6c0-3.4-2.2-5.6-6-5.6 0 3.7 2.2 5.6 6 5.6Z" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">Nonprofit projects</span><span class="tk-topic__d">Bring a problem for students to solve</span></span>
-          </label>
-          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
-            <input type="radio" name="topic" value="intro" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="5.8" r="2.5" /><circle cx="4.9" cy="17.6" r="2.5" /><circle cx="19.1" cy="17.6" r="2.5" /><path d="M10.7 8 6.2 15.4M13.3 8l4.5 7.4" /><path d="M7.6 17.6h8.8" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">Introduce someone</span><span class="tk-topic__d">A foundation, university or employer</span></span>
-          </label>
-          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
-            <input type="radio" name="topic" value="speak" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0" /><path d="M12 17.6V21M8.6 21h6.8" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">Speak at an event</span><span class="tk-topic__d">Give a talk at a chapter speaker night</span></span>
-          </label>
-          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
-            <input type="radio" name="topic" value="support" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20.2s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.6 10c0 5.6-7.6 10.2-7.6 10.2Z" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">Support ALL</span><span class="tk-topic__d">Help the network reach more campuses</span></span>
-          </label>
-          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
-            <input type="radio" name="topic" value="region" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20.6s-6.2-5.2-6.2-10.3a6.2 6.2 0 0 1 12.4 0c0 5.1-6.2 10.3-6.2 10.3Z" /><circle cx="12" cy="10.2" r="2.3" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">Bring ALL to a new region</span><span class="tk-topic__d">Back the first chapters and Labs there</span></span>
-          </label>
-          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
-            <input type="radio" name="topic" value="states" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.2v3" /><path d="M8.2 9.6a3.8 3.8 0 0 1 7.6 0" /><path d="M5.6 9.6h12.8" /><path d="M7 12.6v5.2M10.3 12.6v5.2M13.7 12.6v5.2M17 12.6v5.2" /><path d="M4.4 20.6h15.2M5.6 17.8h12.8" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">Work with your state</span><span class="tk-topic__d">For state leaders and tech hubs</span></span>
-          </label>
-          <label class="tk-topic" data-g="sup" style="--c:#f59e0b">
-            <input type="radio" name="topic" value="compute" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="1.8" /><rect x="9.6" y="9.6" width="4.8" height="4.8" rx=".6" /><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">List your compute</span><span class="tk-topic__d">For compute providers</span></span>
-          </label>
-          <label class="tk-topic" data-g="any" style="--c:#22d3ee">
-            <input type="radio" name="topic" value="general" />
-            <span class="tk-topic__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 12a7.6 7.6 0 0 1-11.1 6.8L4 20.2l1.4-4.6A7.6 7.6 0 1 1 20 12Z" /><path d="M8.7 12h.01M12 12h.01M15.3 12h.01" stroke-width="2.4" /></svg></span>
-            <span class="tk-topic__txt"><span class="tk-topic__t">Something else</span><span class="tk-topic__d">Anything that doesn&rsquo;t fit above</span></span>
-          </label>
-        </div>
-      </fieldset>
-      </div>
-
-      <!-- ═══════════ THE TWO STEPS: a note to ALL's inbox, then a time to talk ═══════════
-           The note posts to the dashboard's network inbox (it saves the note, emails ALL and confirms to the sender).
-           The second step embeds a scheduler for the topic when ts/talk.ts has a booking link for it, across the full
-           width so the booker has room for its calendar and times side by side; until then it sits under the note and
-           says we'll reply with times. The rail between the two numbers fills once the note is sent. -->
-      <div class="tk-steps" data-tk-steps>
-
-        <section class="tk-card tk-card--note" id="note" aria-labelledby="tk-note-h" data-tk-note>
-          <div class="tk-card__head">
-            <span class="tk-num" aria-hidden="true"><span class="tk-num__n">1</span><svg class="tk-num__ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 12.5 4 4 8-8.5" pathLength="1" /></svg></span>
-            <h2 class="tk-card__t" id="tk-note-h">Send a note</h2>
-            <p class="tk-card__about"><span class="tk-sr">About </span><span data-tk-about>Something else</span></p>
+      <section class="tk-panel" data-tk-steps aria-label="Pick a time or send a note">
+        <div class="tk-panel__time" id="time" data-tk-time>
+          <div class="tk-panel__head">
+            <span class="tk-panel__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6" /><path d="M3.5 9.8h17M8.2 3v4M15.8 3v4" /><path d="m9.2 14.6 2 2 3.8-3.9" /></svg></span>
+            <h2 class="tk-panel__t" id="tk-time-h">Pick a time</h2>
+            <a class="tk-panel__skip" href="#note">Or send a note<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
           </div>
-
+          <!-- no scheduler for this topic yet: we send times by email -->
+          <div class="tk-later" data-tk-later>
+            <p class="tk-later__d" data-tk-later-d>Send your note and we&rsquo;ll email you a few times to talk within two business days.</p>
+            <div class="tk-week" aria-hidden="true" data-tk-week>
+              <div class="tk-week__col"><span class="tk-week__k">Mon</span><i></i><i></i><i></i></div>
+              <div class="tk-week__col"><span class="tk-week__k">Tue</span><i></i><i class="is-pick"></i><i></i></div>
+              <div class="tk-week__col"><span class="tk-week__k">Wed</span><i></i><i></i><i></i></div>
+              <div class="tk-week__col"><span class="tk-week__k">Thu</span><i></i><i></i><i></i></div>
+              <div class="tk-week__col"><span class="tk-week__k">Fri</span><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <!-- a scheduler for this topic: Cal.com's inline embed, loaded as the page opens -->
+          <div class="tk-cal" data-tk-cal hidden>
+            <p class="tk-cal__d">See the open times and book a call. You&rsquo;ll get an invite by email.</p>
+            <div class="tk-cal__frame" data-tk-cal-frame></div>
+            <p class="tk-cal__by"><a href="https://cal.com/privacy" target="_blank" rel="noopener">Scheduling by Cal.com<span class="tk-sr"> (Cal.com&rsquo;s privacy policy, opens in a new tab)</span></a></p>
+            <p class="tk-cal__fail" data-tk-cal-fail hidden>The calendar didn&rsquo;t load. Send us a note and we&rsquo;ll email you a few times instead.</p>
+          </div>
+        </div>
+        <div class="tk-panel__or" aria-hidden="true"><span>or</span></div>
+        <div class="tk-panel__note" id="note" data-tk-note>
+          <div class="tk-panel__head">
+            <span class="tk-panel__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 3 10.4 13.6" /><path d="M21 3 14.4 21l-4-7.4L3 9.6 21 3Z" /></svg></span>
+            <h2 class="tk-panel__t" id="tk-note-h">Send a note</h2>
+          </div>
           <form class="tk-form" data-tk-form novalidate>
-            <div class="tk-form__row">
-              <div class="tk-field" data-tk-field="name">
-                <label class="tk-field__l" for="tk-name">Name</label>
-                <input class="tk-field__in" id="tk-name" name="name" type="text" autocomplete="name" maxlength="200" required aria-describedby="tk-name-err" />
-                <p class="tk-field__err" id="tk-name-err" aria-live="polite"></p>
-              </div>
-              <div class="tk-field" data-tk-field="email">
-                <label class="tk-field__l" for="tk-email">Email</label>
-                <input class="tk-field__in" id="tk-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="320" required aria-describedby="tk-email-err" />
-                <p class="tk-field__err" id="tk-email-err" aria-live="polite"></p>
-              </div>
+            <div class="tk-field" data-tk-field="name">
+              <label class="tk-field__l" for="tk-name">Name</label>
+              <input class="tk-field__in" id="tk-name" name="name" type="text" autocomplete="name" maxlength="200" required aria-describedby="tk-name-err" />
+              <p class="tk-field__err" id="tk-name-err" aria-live="polite"></p>
+            </div>
+            <div class="tk-field" data-tk-field="email">
+              <label class="tk-field__l" for="tk-email">Email</label>
+              <input class="tk-field__in" id="tk-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="320" required aria-describedby="tk-email-err" />
+              <p class="tk-field__err" id="tk-email-err" aria-live="polite"></p>
             </div>
             <div class="tk-field" data-tk-field="company">
               <label class="tk-field__l" for="tk-company"><span data-tk-org-label>Organization</span> <span class="tk-field__opt">optional</span></label>
@@ -191,7 +163,7 @@
             </div>
             <div class="tk-field" data-tk-field="message">
               <label class="tk-field__l" for="tk-message">Message</label>
-              <textarea class="tk-field__in tk-field__in--area" id="tk-message" name="message" rows="5" maxlength="5000" required aria-describedby="tk-message-err"></textarea>
+              <textarea class="tk-field__in tk-field__in--area" id="tk-message" name="message" rows="4" maxlength="5000" required aria-describedby="tk-message-err"></textarea>
               <p class="tk-field__err" id="tk-message-err" aria-live="polite"></p>
             </div>
             <!-- for bots only: people never see or reach it, and anything typed here is dropped by the inbox -->
@@ -209,7 +181,6 @@
             </div>
             <noscript><p class="tk-form__alert">This form needs JavaScript. Email hello@all-ai-network.org instead.</p></noscript>
           </form>
-
           <!-- shown once the inbox has the note -->
           <div class="tk-done" data-tk-done hidden tabindex="-1">
             <svg class="tk-done__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false"><circle class="tk-done__ring" cx="32" cy="32" r="28" pathLength="1" /><path class="tk-done__tick" d="m20 33 8 8 16-17" pathLength="1" /></svg>
@@ -217,33 +188,8 @@
             <p class="tk-done__d" data-tk-done-d>We&rsquo;ll reply by email.</p>
             <button class="tk-done__again" type="button" data-tk-again>Send another note</button>
           </div>
-        </section>
-
-        <section class="tk-card tk-card--time" id="time" aria-labelledby="tk-time-h" data-tk-time>
-          <div class="tk-card__head">
-            <span class="tk-num" aria-hidden="true"><span class="tk-num__n">2</span></span>
-            <h2 class="tk-card__t" id="tk-time-h">Pick a time</h2>
-          </div>
-          <!-- no scheduler for this topic yet: we send times by email -->
-          <div class="tk-later" data-tk-later>
-            <p class="tk-later__d" data-tk-later-d>Send your note and we&rsquo;ll email you a few times to talk within two business days.</p>
-            <div class="tk-week" aria-hidden="true" data-tk-week>
-              <div class="tk-week__col"><span class="tk-week__k">Mon</span><i></i><i></i><i></i></div>
-              <div class="tk-week__col"><span class="tk-week__k">Tue</span><i></i><i class="is-pick"></i><i></i></div>
-              <div class="tk-week__col"><span class="tk-week__k">Wed</span><i></i><i></i><i></i></div>
-              <div class="tk-week__col"><span class="tk-week__k">Thu</span><i></i><i></i><i></i></div>
-              <div class="tk-week__col"><span class="tk-week__k">Fri</span><i></i><i></i><i></i></div>
-            </div>
-          </div>
-          <!-- a scheduler for this topic: Cal.com's inline embed, loaded only when this panel comes near the screen -->
-          <div class="tk-cal" data-tk-cal hidden>
-            <p class="tk-cal__d">See the open times and book a call. You&rsquo;ll get an invite by email.</p>
-            <div class="tk-cal__frame" data-tk-cal-frame></div>
-            <p class="tk-cal__by"><a href="https://cal.com/privacy" target="_blank" rel="noopener">Scheduling by Cal.com<span class="tk-sr"> (Cal.com&rsquo;s privacy policy, opens in a new tab)</span></a></p>
-            <p class="tk-cal__fail" data-tk-cal-fail hidden>The calendar didn&rsquo;t load. Send a note above and we&rsquo;ll email you a few times instead.</p>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   </main>
 

@@ -300,68 +300,62 @@ test("A3: compute providers get a section above the states section, starting fro
   assert.match(cx, /href="\.\/talk\.html\?topic=compute"/, "its call to action opens the Talk page on the compute topic");
 });
 
-test("A2, A3: the Talk page has the states and compute topics those buttons open", () => {
+test("A2, A3: the Talk page has the states and compute topics those buttons open", async () => {
+  const { TOPICS } = await import(pathToFileURL(join(site, "ts/talk-topic.ts")).href);
   const ts = read("site/ts/talk.ts");
-  const topics = /const TOPICS = \[([^\]]+)\]/.exec(ts)?.[1] ?? "";
   for (const t of ["states", "compute"]) {
-    assert.match(topics, new RegExp(`"${t}"`), `TOPICS has ${t}`);
-    assert.match(read("site/talk.html"), new RegExp(`<input type="radio" name="topic" value="${t}" />`), `talk.html has a ${t} card`);
+    assert.ok(TOPICS.includes(t), `TOPICS has ${t}`);
+    assert.match(read("site/talk.html"), new RegExp(`<option value="${t}" data-c="#[0-9a-f]{6}" data-title="[^"]+">`), `talk.html's dropdown has ${t}`);
     assert.match(ts, new RegExp(`\\n  ${t}: \\{\\n    intent:`), `WORDS has ${t}`);
     assert.match(ts, new RegExp(`\\n  ${t}: "all-ai-network/`), `BOOKING has ${t}`);
   }
 });
 
-test("A2, A3: a topic named in the address leads the Talk page's list, so its lit card is on the first screen", async () => {
-  const { leadWithAsked } = await import(pathToFileURL(join(site, "ts/talk-asked.ts")).href);
-  const html = read("site/talk.html");
-  const values = [...html.matchAll(/<input type="radio" name="topic" value="([a-z]+)" \/>/g)].map((m) => m[1]);
-  assert.equal(values.length, 12);
-  const list = () => {
-    const doc = new MiniDocument();
-    const l = doc.createElement("div");
-    l.className = "tk-topics__list";
-    for (const v of values) {
-      const card = doc.createElement("label");
-      card.className = "tk-topic";
-      const input = doc.createElement("input");
-      Object.assign(input, { type: "radio", name: "topic", value: v });
-      card.append(input);
-      l.append(card);
-    }
-    doc.body.append(l);
-    return l;
-  };
-  const order = (l) => l.children.map((c) => c.querySelector("input").value);
-  for (const t of ["states", "compute", "region", "lab"]) {
-    const l = list();
-    assert.equal(leadWithAsked(l, t), true, `${t} moves`);
-    assert.deepEqual(order(l), [t, ...values.filter((v) => v !== t)], `${t} leads and the rest keep their order`);
-    assert.equal(l.getAttribute("data-asked"), t);
+test("S7: the address's ?topic= picks the Talk page's dropdown, and every Talk link on the site names a real topic", async () => {
+  const { TOPICS, topicFrom } = await import(pathToFileURL(join(site, "ts/talk-topic.ts")).href);
+  assert.equal(topicFrom("?topic=states"), "states");
+  assert.equal(topicFrom("?topic=region&place=Ohio"), "region");
+  assert.equal(topicFrom("https://all-ai-network.org/talk.html?topic=lab#time"), "lab");
+  assert.equal(topicFrom("?topic=Compute"), "compute");
+  for (const none of ["", "?topic=", "?topic=nope", "?place=Ohio"]) assert.equal(topicFrom(none), "general", `${none || "no query"} opens on something else`);
+  // talk.ts chooses the address's topic before anything is shown, and choosing sets the dropdown
+  const ts = read("site/ts/talk.ts");
+  assert.match(ts, /const asked = topicFrom\(location\.search\);\s*\n\s*choose\(asked, \{ animate: false, fromUser: false \}\);/);
+  assert.match(ts, /if \(pick && pick\.value !== t\) pick\.value = t;/);
+  // every option is a topic and every topic an option
+  const values = [...read("site/talk.html").matchAll(/<option value="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual([...values].sort(), [...TOPICS].sort());
+  // every button on the site that opens the Talk page asks for a topic the dropdown has
+  for (const page of pages) {
+    for (const m of read(`site/${page}`).matchAll(/href="\.\/talk\.html\?topic=([a-z]+)/g)) assert.ok(TOPICS.includes(m[1]), `${page}: ?topic=${m[1]}`);
   }
-  for (const t of ["general", "chapter", null, "nope"]) {
-    const l = list();
-    assert.equal(leadWithAsked(l, t), false, `${t}: nothing moves`);
-    assert.deepEqual(order(l), values);
+  for (const file of readdirSync(join(site, "ts"))) {
+    for (const m of read(`site/ts/${file}`).matchAll(/talk\.html\?topic=([a-z]+)/g)) assert.ok(TOPICS.includes(m[1]), `ts/${file}: ?topic=${m[1]}`);
   }
-  // talk.ts moves the card before it chooses the topic (so a phone's strip then starts on it)
-  assert.match(read("site/ts/talk.ts"), /leadWithAsked\(list, isTopic\(asked\) \? asked : null\);\s*\n\s*choose\(isTopic\(asked\)/);
-  // the gaps between reader groups follow each card's group, not its position, so a moved card can't break them
-  const groupOf = { "#a855f7": "campus", "#ec4899": "co", "#f59e0b": "sup", "#22d3ee": "any" };
-  const cards = [...html.matchAll(/<label class="tk-topic" data-g="([a-z]+)" style="--c:(#[0-9a-f]{6})">/g)];
-  assert.equal(cards.length, 12, "every card names its group");
-  for (const [, g, c] of cards) assert.equal(g, groupOf[c], `a ${c} card is in the ${groupOf[c]} group`);
-  assert.doesNotMatch(read("site/talk.css"), /\.tk-topic:nth-child|\.tk-topic:last-child/, "no spacing by position");
 });
 
-test("A2, A3: on a phone each card in the Talk page's sideways strip is as tall as its own text", () => {
-  // the strip is a one-row grid; without align-items: start every card stretches to the tallest, so a two-line card
-  // the address moved to the front (List your compute) sat half empty beside a four-line neighbour
+test("S7: the Talk page is one panel, the calendar first and the note beside it, with the topic a dropdown in the headline", () => {
+  const html = read("site/talk.html");
+  assert.doesNotMatch(html, /type="radio"|class="tk-topic"/, "no column of topic cards");
+  const h1 = /<h1 class="tk-h1">[\s\S]*?<\/h1>/.exec(html)?.[0] ?? "";
+  assert.match(h1, /<label class="tk-h1__l" for="tk-topic">Let&rsquo;s talk about<\/label>/);
+  assert.match(h1, /<select class="tk-pick__sel" id="tk-topic" name="topic" data-tk-topic aria-describedby="tk-lede">/);
+  assert.deepEqual([...h1.matchAll(/<optgroup label="([^"]+)">/g)].map((m) => m[1]), ["For campuses", "For companies and nonprofits", "For supporters", "Anything else"]);
+  assert.equal((h1.match(/<option /g) ?? []).length, 12);
+  const panel = /<section class="tk-panel"[\s\S]*?<\/section>/.exec(html)?.[0] ?? "";
+  assert.ok(panel, "one panel");
+  const cal = panel.indexOf("data-tk-cal"), note = panel.indexOf("data-tk-form");
+  assert.ok(cal > 0 && note > 0, "the panel holds both the calendar and the note");
+  assert.ok(cal < note, "the calendar comes first (and so first on a phone)");
+  assert.match(panel, /<a class="tk-panel__skip" href="#note">Or send a note/, "a phone can jump from the calendar to the note");
+  assert.equal((html.match(/<section class="tk-/g) ?? []).length, 1, "no second card for the time");
   const css = read("site/talk.css");
-  const at = css.indexOf("@media (max-width: 980px)");
-  assert.ok(at >= 0, "talk.css has its tablet and phone block");
-  const list = /\.tk-topics__list\s*\{([^}]*)\}/.exec(css.slice(at))?.[1] ?? "";
-  assert.match(list, /grid-auto-flow:\s*column/, "the block's .tk-topics__list rule is the sideways strip");
-  assert.match(list, /align-items:\s*start/, "the strip's cards keep their own height instead of stretching to the row");
+  assert.match(css, /\.tk-panel \{\n  position: relative; display: grid; grid-template-columns: minmax\(0, 1fr\) auto minmax\(280px, 312px\);/, "side by side: the calendar takes the wide column");
+  const phone = css.slice(css.indexOf("@media (max-width: 900px)"));
+  assert.match(phone, /\.tk-panel \{ grid-template-columns: minmax\(0, 1fr\); gap: 0; \}/, "stacked on a phone");
+  // the booker loads as the page opens, not when scrolled to, and every topic keeps its own booking link
+  assert.match(read("site/ts/talk.ts"), /\{ rootMargin: "600px 0px" \}/);
+  assert.doesNotMatch(read("site/ts/talk.ts"), /: null,\n/, "every topic has a booking link");
 });
 
 /* ───────────────────────────── A4 · Companies ───────────────────────────── */

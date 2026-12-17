@@ -3,11 +3,11 @@
    lands here with ?topic=. Every class starts with tk-. Behaviour in
    ts/talk.ts; reveals from page.ts (.rv-group).
    The page takes the colour of the chosen topic (--tk-c, set by talk.ts
-   from the topic card's --c): violet for campuses, pink for companies and
+   from the topic option's data-c): violet for campuses, pink for companies and
    nonprofits, amber for supporters, cyan for anything else. --tk-c is a
    registered colour, so it eases from one topic to the next.
-   Top to bottom: the headline with the route a note takes, the topic cards
-   beside the two steps (a note, then a time to talk), the readers' doors.
+   Top to bottom: "Let's talk about ___" with the topic's dropdown, one panel
+   with the calendar and the note side by side, the readers' doors.
    ======================================================================== */
 
 @property --tk-c { syntax: "<color>"; inherits: true; initial-value: #22d3ee; }
@@ -39,8 +39,10 @@
 .tk-eyebrow::before { content: ""; flex: none; width: 1.7rem; height: 2px; border-radius: 2px; background: currentColor; }
 
 /* ================================================================ THE HEAD
-   A glow in the topic's colour and a faint dot grid behind the headline; the route on the right. */
-.tk-head { position: relative; isolation: isolate; padding: clamp(2.25rem, 5.5vh, 3.5rem) 0 clamp(1.9rem, 4vh, 2.6rem); }
+   A glow in the topic's colour and a faint dot grid behind one sentence: "Let's talk about ___", the blank a dropdown
+   in the topic's colour with its symbol. The line under it changes with the topic and keeps its tallest height
+   (talk.ts), so the panel under it never moves. Kept short, so the calendar is on the first screen. */
+.tk-head { position: relative; isolation: isolate; padding: clamp(1.6rem, 4vh, 2.6rem) 0 clamp(1.3rem, 3vh, 1.9rem); }
 .tk-head::before {
   content: ""; position: absolute; inset: 0 0 -6rem; z-index: -1; pointer-events: none;
   background:
@@ -52,225 +54,97 @@
   background-image: radial-gradient(rgba(255, 255, 255, .16) 1px, transparent 1.4px); background-size: 26px 26px;
   -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 10%, #000 10%, transparent 75%); mask-image: radial-gradient(ellipse 70% 80% at 50% 10%, #000 10%, transparent 75%);
 }
-.tk-head__in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 2rem 4rem; align-items: center; }
-/* min-height (set by talk.ts) is the tallest topic's; a shorter one sits in the middle of it */
-.tk-head__copy { position: relative; display: flex; flex-direction: column; justify-content: center; }
+.tk-head__in { position: relative; }
+.tk-eyebrow { margin-bottom: .95rem; }
 .tk-h1 {
-  margin: 0; max-width: 19ch; color: #fff;
-  font: 700 clamp(2.3rem, 3.9vw, 3.55rem)/1.03 var(--tk-display); letter-spacing: -.036em;
-  /* hidden until talk.ts has written the topic's words, with a failsafe in case it never runs */
-  opacity: 0; animation: tk-show 0s linear 1.2s forwards;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .3em .42em; margin: 0; color: #fff;
+  font: 700 clamp(2rem, 3.1vw, 2.65rem)/1.08 var(--tk-display); letter-spacing: -.034em;
 }
-.tk-h1.tk-split { opacity: 1; animation: none; }
-@keyframes tk-show { to { opacity: 1; } }
-@media (scripting: none) { .tk-h1 { opacity: 1; animation: none; } }
-.tk-h1 em {
-  display: inline-block; font-style: normal; color: var(--tk-c);
-  text-shadow: 0 0 42px color-mix(in srgb, var(--tk-c) 35%, transparent);
+.tk-h1__l { cursor: default; }
+/* the dropdown: the topic's words in its colour, its symbol before them and a chevron after, on a pill that lights
+   up on hover and focus. The select itself carries the words (talk.ts fits its width to them); the symbol and the
+   chevron sit over its padding and let clicks through. */
+.tk-pick { position: relative; display: inline-flex; align-items: center; max-width: 100%; min-width: 0; }
+.tk-pick__sel {
+  -webkit-appearance: none; appearance: none; max-width: 100%; min-width: 0; height: 1.62em; margin: 0;
+  padding: 0 1.6em 0 1.72em; border: 0; border-radius: 999px; cursor: pointer; outline: none;
+  font: inherit; letter-spacing: inherit; color: var(--tk-c); text-overflow: ellipsis;
+  background: color-mix(in srgb, var(--tk-c) 9%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tk-c) 45%, transparent), 0 14px 44px -22px color-mix(in srgb, var(--tk-c) 90%, transparent);
+  text-shadow: 0 0 36px color-mix(in srgb, var(--tk-c) 40%, transparent);
+  transition: box-shadow .3s, background-color .3s;
 }
-/* anything else speaks in the brand's own gradient */
-.tk-page[data-topic="general"] .tk-h1 em {
-  padding-bottom: .06em; background: var(--tk-neon); -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent; text-shadow: none;
-}
-.tk-h1 .tk-w {
-  display: inline-block; opacity: 0; transform: translateY(.45em) rotate(1.2deg); filter: blur(8px);
-  transition: opacity .7s var(--tk-ease), transform .85s var(--tk-ease), filter .8s var(--tk-ease);
-  transition-delay: calc(var(--i) * 60ms + 40ms);
-}
-.tk-h1.is-in .tk-w { opacity: 1; transform: none; filter: none; }
-.tk-h1, .tk-lede { transition: opacity .17s ease, translate .17s ease; }
-.tk-h1.is-out, .tk-lede.is-out { opacity: 0; translate: 0 -6px; }
+.tk-pick__sel option, .tk-pick__sel optgroup { font: 500 1rem/1.4 var(--tk-body); letter-spacing: 0; color: #f4f4f6; background: #18181c; text-shadow: none; }
+.tk-pick__sel optgroup { font-weight: 600; color: #9d9da8; }
+.tk-pick__sel:hover { background: color-mix(in srgb, var(--tk-c) 14%, transparent); box-shadow: inset 0 0 0 1.5px var(--tk-c), 0 14px 44px -18px color-mix(in srgb, var(--tk-c) 100%, transparent); }
+.tk-pick__sel:focus-visible { box-shadow: inset 0 0 0 1.5px var(--tk-c), 0 0 0 4px color-mix(in srgb, var(--tk-c) 28%, transparent); }
+.tk-pick__ic, .tk-pick__chev { position: absolute; top: 50%; pointer-events: none; color: var(--tk-c); translate: 0 -50%; }
+.tk-pick__ic { left: .42em; display: grid; place-items: center; width: 1.06em; height: 1.06em; border-radius: 50%; background: var(--tk-c); color: #111113; box-shadow: 0 0 22px color-mix(in srgb, var(--tk-c) 55%, transparent); }
+.tk-pick__ic svg { width: .62em; height: .62em; }
+.tk-pick__chev { right: .5em; width: .62em; height: .62em; transition: translate .25s var(--tk-ease); }
+.tk-pick:hover .tk-pick__chev { translate: 0 -38%; }
+.tk-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.tk-head__copy { margin-top: .95rem; }
 .tk-lede {
-  margin: 1.1rem 0 0; max-width: 41rem; text-wrap: balance;
-  font: 400 clamp(1.02rem, 1.25vw, 1.14rem)/1.6 var(--tk-body); color: var(--tk-ink-2);
+  margin: 0; max-width: 46rem; text-wrap: pretty;
+  font: 400 clamp(1rem, 1.2vw, 1.1rem)/1.6 var(--tk-body); color: var(--tk-ink-2);
+  transition: opacity .17s ease, translate .17s ease;
 }
-.tk-lede:not(.is-out) { transition: opacity .5s var(--tk-ease) .25s, translate .5s var(--tk-ease) .25s; }
+.tk-lede.is-out { opacity: 0; translate: 0 -6px; }
+.tk-lede:not(.is-out) { transition: opacity .45s var(--tk-ease), translate .45s var(--tk-ease); }
 @media (prefers-reduced-motion: reduce) {
-  .tk-h1, .tk-lede, .tk-h1 .tk-w { transition: none; }
-  .tk-h1.is-out, .tk-lede.is-out { opacity: 1; translate: none; }
+  .tk-lede, .tk-lede:not(.is-out), .tk-pick__sel, .tk-pick__chev { transition: none; }
+  .tk-lede.is-out { opacity: 1; translate: none; }
 }
 
-/* ---------------------------------------------------------------- the route
-   Three stops on one line: the topic's own symbol (drawn in when the topic changes), ALL, a calendar. A short light
-   runs along the line from the note to ALL to the time, and each stop answers as it passes. */
-.tk-route { position: relative; height: 7.25rem; margin: 0; }
-.tk-route__wire { position: absolute; left: 0; top: 0; width: 100%; height: 4rem; overflow: visible; }
-.tk-route__line { fill: none; stroke: rgba(255, 255, 255, .2); stroke-width: 1.5; stroke-dasharray: .006 .012; vector-effect: non-scaling-stroke; }
-.tk-route__run {
-  fill: none; stroke: var(--tk-c); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke;
-  stroke-dasharray: .14 1.2; stroke-dashoffset: .14; filter: drop-shadow(0 0 6px var(--tk-c));
-  animation: tk-run 4.6s cubic-bezier(.45, 0, .3, 1) .8s infinite;
+/* ================================================================ THE PANEL: the calendar and the note, as one
+   One card. The calendar leads and takes the wide column; the note sits beside it, the two parted by a hairline with
+   "or" on it. A line of the topic's colour runs along the top edge. On a phone they stack, calendar first. */
+.tk-body { padding-bottom: clamp(4rem, 8vw, 6rem); }
+.tk-panel {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(280px, 312px); gap: 0 clamp(1.2rem, 2vw, 1.75rem);
+  padding: clamp(1.15rem, 1.8vw, 1.5rem); border-radius: 24px; border: 1px solid rgba(255, 255, 255, .09);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .016));
+  box-shadow: 0 40px 90px -56px rgba(0, 0, 0, .95), 0 30px 80px -70px color-mix(in srgb, var(--tk-c) 80%, transparent);
 }
-@keyframes tk-run { 0% { stroke-dashoffset: .14; opacity: 1; } 62% { stroke-dashoffset: -1; opacity: 1; } 63%, 100% { stroke-dashoffset: -1; opacity: 0; } }
-.tk-route__node { position: absolute; top: 0; display: grid; justify-items: center; gap: .7rem; translate: -50% 0; }
-.tk-route__node--you { left: 16%; }
-.tk-route__node--all { left: 50%; }
-.tk-route__node--time { left: 84%; }
-.tk-route__disc {
-  position: relative; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%;
-  background: #141417; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); color: var(--tk-ink);
+.tk-panel::before {
+  content: ""; position: absolute; top: -1px; left: 8%; right: 8%; height: 1px; border-radius: 1px;
+  background: linear-gradient(90deg, transparent, var(--tk-c), transparent); opacity: .9;
 }
-.tk-route__disc svg { width: 1.7rem; height: 1.7rem; }
-.tk-route__disc img { width: 2.6rem; height: 2.6rem; object-fit: contain; }
-.tk-route__node--you .tk-route__disc {
-  background: var(--tk-c); color: #111113;
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--tk-c) 16%, transparent), 0 0 34px color-mix(in srgb, var(--tk-c) 50%, transparent);
+.tk-panel__time, .tk-panel__note { min-width: 0; }
+.tk-panel__head { display: flex; align-items: center; gap: .75rem; min-height: 2.5rem; margin-bottom: 1rem; }
+.tk-panel__ic {
+  flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 12px;
+  color: var(--tk-c); background: color-mix(in srgb, var(--tk-c) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tk-c) 35%, transparent);
 }
-.tk-route__node--you svg path, .tk-route__node--you svg circle, .tk-route__node--you svg rect { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.tk-route__node--you svg.is-drawn path, .tk-route__node--you svg.is-drawn circle, .tk-route__node--you svg.is-drawn rect { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--tk-ease) .1s; }
-/* the speech bubble's dots are points, not strokes: they don't draw */
-.tk-route__node--you svg [stroke-width="2.4"] { stroke-dasharray: none; }
-.tk-route__node--all .tk-route__disc, .tk-route__node--time .tk-route__disc { animation: tk-ping 4.6s ease .8s infinite; }
-.tk-route__node--time .tk-route__disc { animation-name: tk-ping-late; }
-/* each stop lights as the light's head reaches it (about 24% and 41% into the run, which eases) */
-@keyframes tk-ping {
-  0%, 20%, 44%, 100% { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
-  28% { box-shadow: inset 0 0 0 1.5px var(--tk-c), 0 0 26px color-mix(in srgb, var(--tk-c) 45%, transparent); }
+.tk-panel__ic svg { width: 1.25rem; height: 1.25rem; }
+.tk-panel__t { margin: 0; font: 600 clamp(1.25rem, 1.7vw, 1.45rem)/1.15 var(--tk-display); letter-spacing: -.02em; color: #fff; }
+/* on a phone the note is under the calendar: a jump to it */
+.tk-panel__skip { display: none; }
+/* the hairline between the two, with "or" on it */
+.tk-panel__or { position: relative; display: grid; place-items: center; width: 1px; }
+.tk-panel__or::before { content: ""; position: absolute; top: .5rem; bottom: .5rem; left: 0; width: 1px; background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .14) 12%, rgba(255, 255, 255, .14) 88%, transparent); }
+.tk-panel__or span {
+  position: relative; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  background: #17171b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+  font: 600 .64rem/1 var(--tk-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tk-ink-3);
 }
-@keyframes tk-ping-late {
-  0%, 38%, 66%, 100% { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
-  47% { box-shadow: inset 0 0 0 1.5px var(--tk-c), 0 0 26px color-mix(in srgb, var(--tk-c) 45%, transparent); }
-}
-.tk-route__node--time .tk-route__disc { color: var(--tk-ink); }
-.tk-route__k { font: 600 .64rem/1 var(--tk-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--tk-ink-3); white-space: nowrap; }
-.tk-route__node--you .tk-route__k { color: var(--tk-c); }
-@media (prefers-reduced-motion: reduce) {
-  .tk-route__run { animation: none; opacity: 0; }
-  .tk-route__node--all .tk-route__disc, .tk-route__node--time .tk-route__disc { animation: none; }
-  .tk-route__node--you svg path, .tk-route__node--you svg circle, .tk-route__node--you svg rect { stroke-dasharray: none; transition: none; }
-}
-
-/* ================================================================ THE BODY: topics beside the two steps */
-.tk-body {
-  --g: 3.4rem; --num: 2.3rem; --num-top: 1.75rem; --gap: 1.25rem;
-  display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: var(--gap) clamp(2rem, 4vw, 3.5rem);
-  align-items: start; padding-bottom: clamp(4rem, 8vw, 6rem);
-}
-/* the topics hold their place beside both steps; with a scheduler, only beside the note (the booker takes the
-   full width under them) */
-.tk-side { grid-column: 1; grid-row: 1 / span 2; align-self: stretch; }
-.tk-body--cal .tk-side { grid-row: 1; }
-
-/* ---------------------------------------------------------------- the topic cards
-   A row each: the symbol in a tile of its reader's colour, the title, one line. The chosen card is lit: its tile
-   fills, an edge of its colour runs down the left, a glow sits under it. A little extra space between colours. */
-.tk-topics { position: sticky; top: calc(var(--nav-height, 56px) + 1.25rem); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
-/* twelve cards stand about 820px tall: on a window too short to hold them under the header, the list scrolls with the
-   page instead of sticking, so the last cards are never out of reach */
-@media (max-height: 899px) { .tk-topics { position: static; } }
-.tk-topics__h {
-  float: left; width: 100%; display: flex; align-items: center; gap: .65rem; margin: 0 0 1rem; padding: 0;
-  font: 600 .72rem/1 var(--tk-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--tk-ink-3);
-}
-.tk-topics__h::before { content: ""; flex: none; width: 1.7rem; height: 2px; border-radius: 2px; background: currentColor; }
-.tk-topics__list { clear: both; display: grid; gap: .4rem; }
-.tk-topic {
-  --c: #22d3ee;
-  position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .9rem;
-  padding: .5rem .9rem .5rem .5rem; border-radius: 14px; cursor: pointer;
-  border: 1px solid var(--tk-line); background: rgba(255, 255, 255, .022);
-  transition: border-color .35s, background-color .35s, box-shadow .45s, transform .35s var(--tk-ease);
-}
-/* a little more space where the reader group (data-g, so the colour) changes: before the companies, the supporters
-   and Something else, and after a topic the address moved to the top (talk-asked.ts) */
-.tk-topic[data-g="campus"] + .tk-topic:not([data-g="campus"]),
-.tk-topic[data-g="co"] + .tk-topic:not([data-g="co"]),
-.tk-topic[data-g="sup"] + .tk-topic:not([data-g="sup"]),
-.tk-topic[data-g="any"] + .tk-topic { margin-top: .45rem; }
-.tk-topic input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
-.tk-topic__ic {
-  display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border-radius: 11px;
-  background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c);
-  transition: background-color .35s, color .35s, box-shadow .45s;
-}
-.tk-topic__ic svg { display: block; width: 1.4rem; height: 1.4rem; }
-.tk-topic__txt { display: grid; gap: .18rem; min-width: 0; }
-.tk-topic__t { font: 600 1rem/1.2 var(--tk-display); letter-spacing: -.01em; color: var(--tk-ink); }
-.tk-topic__d { font: 400 .84rem/1.35 var(--tk-body); color: var(--tk-ink-3); transition: color .35s; }
-.tk-topic:hover { border-color: color-mix(in srgb, var(--c) 42%, transparent); background: color-mix(in srgb, var(--c) 5%, transparent); }
-.tk-topic:has(input:checked) {
-  border-color: color-mix(in srgb, var(--c) 75%, transparent);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 15%, transparent), color-mix(in srgb, var(--c) 4%, transparent) 70%);
-  box-shadow: inset 3px 0 0 var(--c), 0 18px 44px -26px color-mix(in srgb, var(--c) 90%, transparent);
-}
-.tk-topic:has(input:checked) .tk-topic__ic { background: var(--c); color: #111113; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 45%, transparent); }
-.tk-topic:has(input:checked) .tk-topic__d { color: var(--tk-ink-2); }
-.tk-topic:has(input:focus-visible) { outline: 2px solid var(--c); outline-offset: 3px; }
-.tk-topic:active { transform: scale(.985); }
-@media (prefers-reduced-motion: reduce) { .tk-topic, .tk-topic__ic, .tk-topic__d { transition: none; } .tk-topic:active { transform: none; } }
-
-/* ---------------------------------------------------------------- the two steps
-   The numbers sit in a gutter to the left of the cards, joined by a rail. Once the note is in, the first number
-   becomes a tick and the rail fills down to the second. */
-/* the steps are the body grid's own items: the note beside the topics, the time under it (or across the width) */
-.tk-steps { display: contents; }
-.tk-card--note, .tk-card--time { grid-column: 2; margin-left: var(--g); }
-.tk-card--note { grid-row: 1; }
-.tk-card--time { grid-row: 2; }
-.tk-body--cal .tk-card--time { grid-column: 1 / -1; margin-left: 0; }
-.tk-body--cal .tk-card--time .tk-num { position: relative; left: auto; top: auto; flex: none; }
-.tk-body--cal .tk-card--note::after { display: none; }
-.tk-card {
-  position: relative; border-radius: 22px; padding: clamp(1.4rem, 2.5vw, 2.1rem);
-  border: 1px solid rgba(255, 255, 255, .09);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .018));
-  box-shadow: 0 30px 80px -50px rgba(0, 0, 0, .9);
-}
-/* a line of the topic's colour along the top edge of the step that's next */
-.tk-card::before {
-  content: ""; position: absolute; top: -1px; left: 12%; right: 12%; height: 1px; border-radius: 1px;
-  background: linear-gradient(90deg, transparent, var(--tk-c), transparent); opacity: .85; transition: opacity .5s;
-}
-.tk-card--time::before { opacity: 0; }
-.tk-steps.is-sent .tk-card--note::before { opacity: 0; }
-.tk-steps.is-sent .tk-card--time::before { opacity: .85; }
-.tk-card__head { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; }
-.tk-card__t { margin: 0; font: 600 clamp(1.35rem, 1.9vw, 1.6rem)/1.15 var(--tk-display); letter-spacing: -.02em; color: #fff; }
-.tk-card__about { margin: 0 0 0 auto; font: 600 .68rem/1.2 var(--tk-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--tk-c); }
-
-.tk-num {
-  position: absolute; left: calc(-1 * var(--g)); top: var(--num-top);
-  display: grid; place-items: center; width: var(--num); height: var(--num); border-radius: 50%;
-  background: #111113; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .2); color: var(--tk-ink-3);
-  font: 600 .9rem/1 var(--tk-mono); transition: background-color .45s, color .45s, box-shadow .45s;
-}
-.tk-num__ok { position: absolute; width: 1.05rem; height: 1.05rem; opacity: 0; }
-.tk-num__ok path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-/* the step that's next is lit */
-.tk-card--note .tk-num, .tk-steps.is-sent .tk-card--time .tk-num {
-  background: var(--tk-c); color: #111113;
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--tk-c) 15%, transparent), 0 0 24px color-mix(in srgb, var(--tk-c) 45%, transparent);
-}
-.tk-steps.is-sent .tk-card--note .tk-num { background: #111113; color: var(--tk-c); box-shadow: inset 0 0 0 1.5px var(--tk-c); }
-.tk-steps.is-sent .tk-card--note .tk-num__n { opacity: 0; }
-.tk-steps.is-sent .tk-card--note .tk-num__ok { opacity: 1; }
-.tk-steps.is-sent .tk-card--note .tk-num__ok path { stroke-dashoffset: 0; transition: stroke-dashoffset .5s var(--tk-ease) .15s; }
-/* the rail: from under the first number to the second, through the gap between the cards */
-.tk-card--note::after {
-  content: ""; position: absolute; left: calc(-1 * var(--g) + var(--num) / 2 - 1px); width: 2px;
-  top: calc(var(--num-top) + var(--num) + .5rem); bottom: calc(-1 * (var(--gap) + var(--num-top)) + .5rem);
-  border-radius: 2px; background: linear-gradient(var(--tk-c), var(--tk-c)) 0 0 / 100% 0 no-repeat, rgba(255, 255, 255, .12);
-  transition: background-size 1s var(--tk-swing) .2s;
-}
-.tk-steps.is-sent .tk-card--note::after { background-size: 100% 100%, auto; }
-@media (prefers-reduced-motion: reduce) {
-  .tk-card--note::after, .tk-num, .tk-steps.is-sent .tk-card--note .tk-num__ok path { transition: none; }
-}
+/* once the note is in, the note's icon turns to a tick */
+.tk-panel.is-sent .tk-panel__note .tk-panel__ic { color: #111113; background: var(--tk-c); }
 
 /* ---------------------------------------------------------------- step 1: the note */
-.tk-form { margin-top: .4rem; }
-.tk-form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
-.tk-field { display: grid; gap: .45rem; margin-top: 1.05rem; min-width: 0; }
+.tk-form { margin-top: 0; }
+.tk-field { display: grid; gap: .4rem; min-width: 0; }
+.tk-field + .tk-field { margin-top: .85rem; }
 .tk-field__l { font: 600 .88rem/1.2 var(--tk-display); letter-spacing: -.005em; color: var(--tk-ink-2); }
 .tk-field__opt { margin-left: .4rem; font: 500 .62rem/1 var(--tk-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--tk-ink-3); }
 .tk-field__in {
-  display: block; width: 100%; height: 3.25rem; margin: 0; padding: 0 1rem; border-radius: 12px; outline: none;
+  display: block; width: 100%; height: 3rem; margin: 0; padding: 0 1rem; border-radius: 12px; outline: none;
   border: 1px solid rgba(255, 255, 255, .13); background: rgba(10, 10, 12, .55); color: var(--tk-ink);
   font: 400 1rem/1.4 var(--tk-body); caret-color: var(--tk-c);
   transition: border-color .25s, box-shadow .25s, background-color .25s;
 }
-.tk-field__in--area { height: auto; min-height: 8.75rem; padding: .85rem 1rem; line-height: 1.55; resize: vertical; }
+.tk-field__in--area { height: auto; min-height: 7.5rem; padding: .85rem 1rem; line-height: 1.55; resize: vertical; }
 .tk-field__in::placeholder { color: #5f5f6b; }
 .tk-field__in:hover { border-color: rgba(255, 255, 255, .22); }
 .tk-field__in:focus { border-color: var(--tk-c); background: rgba(10, 10, 12, .82); box-shadow: 0 0 0 4px color-mix(in srgb, var(--tk-c) 20%, transparent); }
@@ -288,7 +162,7 @@
   background: rgba(248, 113, 113, .08); color: #fecaca; font: 400 .94rem/1.5 var(--tk-body);
 }
 .tk-form__alert[hidden] { display: none; }
-.tk-form__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.75rem; margin-top: 1.4rem; }
+.tk-form__foot { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem 1.5rem; margin-top: 1.2rem; }
 .tk-form__alt { margin: 0; font: 400 .92rem/1.5 var(--tk-body); color: var(--tk-ink-3); }
 .tk-mail { color: var(--tk-ink-2); white-space: nowrap; -webkit-user-select: all; user-select: all; }
 
@@ -346,7 +220,7 @@
 
 /* ---------------------------------------------------------------- step 2: a time to talk
    No scheduler yet: a line, and a drawn week whose open times appear one by one until one is picked. */
-.tk-later { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem 2.5rem; margin-top: .9rem; }
+.tk-later { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem 2.5rem; margin-top: .2rem; }
 .tk-later[hidden] { display: none; }
 .tk-later__d { margin: 0; max-width: 24rem; font: 400 1rem/1.6 var(--tk-body); color: var(--tk-ink-2); text-wrap: pretty; }
 .tk-week { display: grid; grid-template-columns: repeat(5, 3.1rem); gap: .45rem; padding: .9rem; border-radius: 16px; background: rgba(10, 10, 12, .5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
@@ -369,7 +243,7 @@ html.js-rv .tk-week.is-in .is-pick { transition-delay: .13s, .13s, .9s, .9s; }
 
 /* a scheduler for the topic: Cal.com's inline booker in a dark frame, with a soft shimmer until it is ready */
 .tk-cal[hidden] { display: none; }
-.tk-cal__d { margin: .9rem 0 1.1rem; font: 400 1rem/1.6 var(--tk-body); color: var(--tk-ink-2); }
+.tk-cal__d { margin: -.35rem 0 .9rem; font: 400 .96rem/1.55 var(--tk-body); color: var(--tk-ink-2); }
 .tk-cal__frame { position: relative; min-height: 34rem; border-radius: 16px; overflow: hidden; background: rgba(10, 10, 12, .55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
 .tk-cal__frame::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; transition: opacity .5s;
@@ -419,51 +293,34 @@ html.js-rv .tk-week.is-in .is-pick { transition-delay: .13s, .13s, .9s, .9s; }
 
 /* ================================================================ RESPONSIVE */
 @media (max-width: 1100px) {
-  .tk-head__in { grid-template-columns: minmax(0, 1fr) 320px; gap: 2rem 2.5rem; }
-  .tk-route__disc { width: 3.5rem; height: 3.5rem; }
-  .tk-route__wire { height: 3.5rem; }
-  .tk-route__k { font-size: .58rem; letter-spacing: .13em; }
-  .tk-body { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+  .tk-panel { grid-template-columns: minmax(0, 1fr) auto minmax(260px, 290px); }
   .tk-also__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tk-door { aspect-ratio: 16 / 8.5; }
 }
 
-/* tablets and phones: one column. The route goes (the steps say the same), the cards scroll sideways in a strip,
-   and the step numbers move into their cards. Each card in the strip is as tall as its own text (align-items:
-   start), so a two-line card the address picked doesn't stretch to a four-line neighbour and sit half empty. */
-@media (max-width: 980px) {
-  .tk-head__in { grid-template-columns: minmax(0, 1fr); }
-  .tk-route { display: none; }
-  .tk-body { --g: 0rem; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  .tk-side, .tk-body--cal .tk-side { grid-row: auto; margin-bottom: .75rem; }
-  .tk-card--note, .tk-card--time, .tk-body--cal .tk-card--time { grid-column: 1; grid-row: auto; }
-  .tk-topics { position: static; }
-  .tk-topics__list {
-    grid-auto-flow: column; grid-auto-columns: minmax(16.5rem, 1fr); align-items: start; gap: .6rem;
-    margin: 0 -1.5rem; padding: .35rem 1.5rem 1rem; overflow-x: auto; overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory; scroll-padding-inline: 1.5rem; scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+/* tablets and phones: one column, the calendar first, then "or" across the width, then the note. A jump to the note
+   sits beside Pick a time. */
+@media (max-width: 900px) {
+  .tk-panel { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .tk-panel__or { width: auto; height: 1px; margin: 1.6rem 0; }
+  .tk-panel__or::before { top: 0; bottom: auto; left: .5rem; right: .5rem; width: auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .14) 12%, rgba(255, 255, 255, .14) 88%, transparent); }
+  .tk-panel__skip {
+    display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; padding: .45rem .7rem; border-radius: 999px;
+    font: 600 .84rem/1 var(--tk-display); color: var(--tk-ink-2); text-decoration: none; white-space: nowrap;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); transition: color .25s, box-shadow .25s;
   }
-  .tk-topics__list::-webkit-scrollbar { display: none; }
-  .tk-topic { scroll-snap-align: start; align-items: start; padding: .8rem .9rem .85rem .75rem; }
-  .tk-topic[data-g="campus"] + .tk-topic:not([data-g="campus"]),
-  .tk-topic[data-g="co"] + .tk-topic:not([data-g="co"]),
-  .tk-topic[data-g="sup"] + .tk-topic:not([data-g="sup"]),
-  .tk-topic[data-g="any"] + .tk-topic { margin-top: 0; margin-left: .5rem; }
-  .tk-num { position: relative; left: auto; top: auto; flex: none; }
-  .tk-card--note::after { display: none; }
+  .tk-panel__skip svg { width: 14px; height: 14px; color: var(--tk-c); }
+  .tk-panel__skip:hover, .tk-panel__skip:focus-visible { color: #fff; box-shadow: inset 0 0 0 1px var(--tk-c); }
+  .tk-panel__note { scroll-margin-top: calc(var(--nav-height, 56px) + 1rem); }
 }
 @media (max-width: 640px) {
   .tk-in { width: calc(100% - 2.5rem); }
-  .tk-topics__list {
-    margin: 0 -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; grid-auto-columns: minmax(15.25rem, 78%);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.1rem, #000 calc(100% - 1.1rem), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 1.1rem, #000 calc(100% - 1.1rem), transparent);
-  }
-  .tk-card { border-radius: 18px; padding: 1.25rem 1.1rem 1.35rem; }
-  .tk-card__about { margin-left: 0; flex-basis: 100%; }
-  .tk-form__row { grid-template-columns: minmax(0, 1fr); }
+  .tk-h1 { font-size: clamp(1.7rem, 7.4vw, 2rem); }
+  /* the dropdown takes its own line at a size that fits the longest topic */
+  .tk-pick { font-size: clamp(1.08rem, 4.9vw, 1.3rem); letter-spacing: -.02em; }
+  .tk-panel { margin: 0 -.5rem; padding: 1.1rem .9rem 1.3rem; border-radius: 20px; }
+  .tk-panel__t { font-size: 1.2rem; }
+  .tk-cal__frame, .tk-cal__embed { min-height: 30rem; }
   .tk-send { height: 56px; }
   .tk-later { grid-template-columns: minmax(0, 1fr); }
   .tk-week { grid-template-columns: repeat(5, minmax(0, 1fr)); }
