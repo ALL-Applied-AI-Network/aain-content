@@ -200,7 +200,7 @@ html.js-rv .st-step:has(> .st-node.is-on) .st-run li { color: var(--st-ink); }
 html.js-rv .st-step:has(> .st-node.is-on) .st-run li::before { background-color: var(--p); background-size: 72%; box-shadow: 0 0 12px rgba(var(--p-rgb), .55); }
 
 /* the $4,000: a card across the words and picture columns. Grey until the line reaches it; then the neon wipes
-   across the number (the same light as "application" above), the braided line a cheque prints its amount on draws
+   across the number (the same light as "resume" above), the braided line a cheque prints its amount on draws
    in from the number to the card's edge, and the card's edge glows. aud-students.ts draws the braid. */
 .st-cash { position: relative; isolation: isolate; overflow: hidden; grid-column: 2 / -1; margin-top: .1rem; padding: 1.35rem 1.45rem 1.45rem; border-radius: 18px;
   background: radial-gradient(120% 150% at 0% 0%, rgba(168,85,247,.2), transparent 58%), radial-gradient(90% 120% at 100% 100%, rgba(236,72,153,.12), transparent 60%), #16121c;

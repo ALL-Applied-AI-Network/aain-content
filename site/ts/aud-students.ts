@@ -1,7 +1,7 @@
 /**
  * aud-students.ts: the student's page (students.html) as one story.
  *   hero     the headline lands word by word over a silent loop; Join a Chapter scrolls to Find your chapter
- *   problem  a live count of applications sent on LinkedIn since the page opened (LinkedIn's own rate, about
+ *   problem  a live count of resumes sent on LinkedIn since the page opened (LinkedIn's own rate, about
  *            11,000 a minute), beside a pile of look-alike résumés that never stops growing; yours, with YOU
  *            across the top, lifts out of it and lights. Then "real experience" and "real connections" each
  *            draw a wire to the film that shows them (the UN talk on Vimeo, the Physical AI Lab film)
@@ -20,6 +20,7 @@ import { mountFx } from "./fx";
 import { mountHired } from "./hired";
 import { mountLoops, mountFilmButtons } from "./film-loop";
 import { mountImpactStats } from "./impact-stats";
+import { START_A_CHAPTER } from "./start-chapter";
 import type { GeoPermissibleObjects } from "d3";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -76,7 +77,7 @@ function initWords(): void {
   requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add("is-in")));
 }
 
-/* ── the live count: applications sent on LinkedIn since this page opened, at LinkedIn's rate. performance.now()
+/* ── the live count: resumes sent on LinkedIn since this page opened, at LinkedIn's rate. performance.now()
       is the time since the page was opened. It ticks at uneven moments (every 70-180 ms), so each step is a
       different size, the way a real feed lands, while the total always matches the rate. Reduced motion: once a
       second. Off screen it stops writing, and catches up when it is back. ── */
@@ -1258,7 +1259,6 @@ function initChapters(): void {
   const input = root?.querySelector<HTMLInputElement>("[data-st-fc-q]");
   const count = root?.querySelector<HTMLElement>("[data-st-fc-count]");
   const live = root?.querySelector<HTMLElement>("[data-st-fc-live]");
-  const startBtn = root?.querySelector<HTMLAnchorElement>("[data-st-fc-start]");
   const globeBox = root?.querySelector<HTMLElement>("[data-st-globe]");
   if (!root || !list || !input || !count || !live || !globeBox) return;
   const fmt = new Intl.NumberFormat("en-US");
@@ -1336,11 +1336,9 @@ function initChapters(): void {
     count.textContent = words.length ? `${hits.size} of ${total}` : `${total} chapters`;
     input.parentElement?.classList.toggle("is-typing", !!words.length);
     const none = list.querySelector<HTMLElement>("[data-st-none]");
-    const startHref = `./start-a-chapter.html${raw && !hits.size ? `?school=${encodeURIComponent(raw)}` : ""}`;
-    if (startBtn) startBtn.href = startHref;
     if (none) {
       none.hidden = !!hits.size || !words.length;
-      if (!none.hidden) none.innerHTML = `<p class="st-ch__none-t">No chapter at &ldquo;${esc(raw)}&rdquo; yet.</p><a class="st-ch__none-go" href="${esc(startHref)}">Start one there in about 30&nbsp;minutes<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>`;
+      if (!none.hidden) none.innerHTML = `<p class="st-ch__none-t">No chapter at &ldquo;${esc(raw)}&rdquo; yet.</p><a class="st-ch__none-go" href="${esc(START_A_CHAPTER)}" rel="noopener">Start one there in about 30&nbsp;minutes<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>`;
     }
     globe.setMatch(words.length ? hits : null);
     if (words.length && hits.size === 1) preview([...hits][0]);

@@ -1,4 +1,5 @@
 import { mountLoops } from "./film-loop";
+import { START_A_CHAPTER } from "./start-chapter";
 /**
  * impact-page.ts — US map + live stats from the network-api.
  *
@@ -507,7 +508,7 @@ function renderChapterCards(chapters: NetworkChapter[]): void {
   const sorted = [...live].sort((a, b) => b.events_90d - a.events_90d || b.members_count - a.members_count);
   const maxEv = Math.max(1, ...sorted.map((c) => c.events_90d));
   const start = `
-        <a class="impact-chapter-card fc-start" href="./start-a-chapter.html" data-start>
+        <a class="impact-chapter-card fc-start" href="${START_A_CHAPTER}" rel="noopener" data-start>
           <span class="fc-start__k">Your school</span>
           <span class="fc-start__t">No chapter here yet?</span>
           <span class="fc-start__d">Start one in about thirty minutes, with the playbooks, the dashboard and a chapter site. Free.</span>
@@ -565,7 +566,6 @@ function mountSearch(): void {
   const out = document.getElementById("fc-result");
   const grid = document.getElementById("impact-chapters");
   if (!input || !out || !grid) return;
-  const startCard = grid.querySelector<HTMLAnchorElement>("[data-start]");
   const run = () => {
     const raw = input.value.trim();
     const q = raw.toLowerCase();
@@ -579,8 +579,6 @@ function mountSearch(): void {
     });
     const soonHits = Array.from(document.querySelectorAll<HTMLElement>("#fc-soon [data-q]")).filter((x) => words.length && hit(x.dataset.q ?? ""));
     document.querySelectorAll<HTMLElement>("#fc-soon [data-q]").forEach((x) => x.classList.toggle("is-hit", soonHits.includes(x)));
-    const startHref = `./start-a-chapter.html${raw ? `?school=${encodeURIComponent(raw)}` : ""}`;
-    if (startCard) startCard.href = startHref;
     if (!words.length) { out.innerHTML = ""; return; }
     const safe = escapeHtml(raw);
     if (shown) {
@@ -588,7 +586,7 @@ function mountSearch(): void {
     } else if (soonHits.length) {
       out.innerHTML = `A chapter at &ldquo;${safe}&rdquo; is setting up now. <a href="./talk.html?topic=general">Ask us to connect you &rarr;</a>`;
     } else {
-      out.innerHTML = `No chapter at &ldquo;${safe}&rdquo; yet. <a href="${escapeAttr(startHref)}">Start one in about thirty minutes &rarr;</a>`;
+      out.innerHTML = `No chapter at &ldquo;${safe}&rdquo; yet. <a href="${escapeAttr(START_A_CHAPTER)}" rel="noopener">Start one in about thirty minutes &rarr;</a>`;
     }
   };
   input.addEventListener("input", run);

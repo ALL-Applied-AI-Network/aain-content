@@ -523,3 +523,54 @@ test("B4 (a guard): the price check catches a wrong Member price, a wrong Lab pr
 test("B4 (a guard): no page states a Member price or Labs per tier other than $15,000 with one Lab, Labs at $10,000", () => {
   for (const page of pages) assert.deepEqual(tierPriceProblems(words(read(`site/${page}`))), [], page);
 });
+
+/* ───────────────────────────── S2 to S13 · Ben's round 5 notes (Dec 16 2026) ───────────────────────────── */
+
+test("S2: the Students page says how many students tackled the Lab's problems, in the About page's numbers", () => {
+  const text = words(read("site/students.html"));
+  assert.match(text, /Rockwell Automation, NVIDIA, and OpenAI had over 400 students sign up to tackle their industry problems for a \$28K prize pool\./);
+  assert.doesNotMatch(text, /sponsored the fall 2026 Physical AI Innovation Lab/);
+  // never invent: both numbers are the ones the About page already states for that Lab
+  const about = words(read("site/about.html"));
+  assert.match(about, /with a \$28K prize pool\. 400\+ students signed up/);
+});
+
+test("S3: the Students page says resumes, not applications", () => {
+  const html = read("site/students.html");
+  // the source link's address keeps its own words; everything a reader sees says resume
+  const text = words(html.replace(/href="[^"]*"/g, ""));
+  assert.doesNotMatch(text, /\bapplications?\b/i, "no application(s) left in the words");
+  assert.match(text, /About 11,000 resumes are sent on LinkedIn every minute\./);
+  assert.match(text, /resumes sent on LinkedIn since you opened this page\./);
+  assert.match(text, /your resume lands in an ever-growing pile\./);
+  assert.match(text, /you are the resume that lights up\./);
+});
+
+test("S4: every Start a Chapter on the site goes straight to the dashboard's sign-up for starting a chapter", async () => {
+  const { START_A_CHAPTER } = await import(pathToFileURL(join(site, "ts/start-chapter.ts")).href);
+  // aain-api: /sign-up?role=officer is the self-serve Start a chapter path; a new account lands in /me/start-chapter
+  assert.equal(START_A_CHAPTER, "https://dashboard.all-ai-network.org/sign-up?role=officer");
+  const esc = START_A_CHAPTER.replace(/[.?]/g, "\\$&");
+  const starts = /Start a Chapter|Start one|Start Onboarding|Start from Scratch|Create or Claim Your Chapter/;
+  let seen = 0;
+  for (const page of pages.filter((p) => p !== "toolkit.html")) {
+    const html = read(`site/${page}`).replace(/<!--[\s\S]*?-->/g, "");
+    for (const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+      if (!starts.test(words(m[2]))) continue;
+      seen++;
+      assert.match(m[1], new RegExp(`href="${esc}"`), `${page}: "${words(m[2])}" links to the dashboard's Start a chapter sign-up`);
+    }
+    assert.doesNotMatch(html, /href="\.\/start-a-chapter\.html(?:\?[^"#]*)?"/, `${page}: no link to the old page itself (its #playbooks and #workshops parts stay)`);
+  }
+  assert.ok(seen >= 15, `found the site's Start a Chapter links (${seen})`);
+  // the links the pages write from script use the same address
+  for (const ts of ["aud-students.ts", "impact-page.ts"]) {
+    const src = read(`site/ts/${ts}`);
+    assert.match(src, /import \{ START_A_CHAPTER \} from "\.\/start-chapter";/, `${ts} imports the address`);
+    assert.doesNotMatch(src, /start-a-chapter\.html/, `${ts} no longer writes the old page's address`);
+  }
+  assert.match(read("scripts/build-legal-pages.mjs"), new RegExp(`<a href="${esc}" rel="noopener">Start a Chapter</a>`), "the legal pages' footer");
+  // the old page keeps working at its address (redirects and old links)
+  assert.ok(has("site/start-a-chapter.html"));
+  assert.match(read("site/toolkit.html"), /url=\.\/start-a-chapter\.html/);
+});
