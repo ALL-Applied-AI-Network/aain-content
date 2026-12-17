@@ -63,6 +63,8 @@ export default defineConfig({
         // "Talk with us": every contact button on the site lands here with ?topic=, a note to ALL's inbox and a
         // time to talk (ts/talk.ts).
         talk: resolve(__dirname, "talk.html"),
+        // One donation page, no account: posts to the dashboard, which opens Stripe's checkout (ts/donate.ts).
+        donate: resolve(__dirname, "donate.html"),
         // The rest of the legal set (privacy model of 2026-10-12). All are
         // generated from the reviewed Markdown by
         // scripts/build-legal-pages.mjs; edit the Markdown, not the HTML.

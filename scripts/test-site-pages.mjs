@@ -624,7 +624,7 @@ test("S9: Organize events is one statement (the platform with what our team does
   assert.deepEqual(tags, [
     "Track attendance: Members scan in at the door.",
     "Your chapter site: Events and RSVPs, always up to date.",
-    "Sponsored events and Labs: We connect you with sponsors and run them with you, at no cost.",
+    "Sponsored events and Labs: We connect you with sponsors and help you organize them, at no cost.",
     "Manage funding: Gifts, reimbursements and prizes in one place. We take $0.",
   ]);
   // how easy a Lab is: the sponsored events card runs one from the request to the day
@@ -679,8 +679,46 @@ test("S12: Pick the help that fits you gains a fifth way, Back us financially, w
   const cards = (h) => [...h.matchAll(/<li class="hp-tier[\s\S]*?<\/li>/g)].map((m) => m[0]);
   assert.deepEqual(cards(tiers), cards(home), "the same four cards as the home page, each linking to the portal with its tier picked");
   for (const k of TIER_KEYS) assert.match(tiers, new RegExp(`href="https://sponsors\\.all-ai-network\\.org/guest/sponsorship\\?tier=${k}#partner"`));
-  assert.match(words(tiers), /^Interested in Supporting\? Pick the Tier That's Right for You Members Network Partners National Partners Title Partners Become a Partner$/);
+  assert.match(words(tiers), /^Interested in Supporting\? Pick the Tier That's Right for You Members Network Partners National Partners Title Partners Become a Partner Or give any amount$/);
   assert.match(html, /<link rel="stylesheet" href="\.\/home-partners\.css" \/>/);
   // the stair's line reaches the fifth step on every layout (rows of any length, then a snake on tablets)
   assert.match(read("site/ts/aud-support.ts"), /const snake = !vertical && rows\.length > 1;/);
+});
+
+/* ───────────────────────────── Dec 17 2026 · one donation page, and officers host their events ───────────────────────────── */
+
+test("Donate: every footer opens the one donation page, which posts to the dashboard and needs no account", async () => {
+  for (const page of pages.filter((p) => footerOf(read(`site/${p}`)))) {
+    assert.match(footerOf(read(`site/${page}`)), /<li><a href="\.\/donate\.html">Donate<\/a><\/li>/, `${page}: the footer's Donate`);
+  }
+  assert.match(read("scripts/build-legal-pages.mjs"), /<li><a href="\.\/donate\.html">Donate<\/a><\/li>/);
+  assert.match(read("site/vite.config.ts"), /donate: resolve\(__dirname, "donate\.html"\)/, "the build includes the page");
+  const html = read("site/donate.html");
+  assert.match(html, /<form class="gv-form"[^>]*action="https:\/\/dashboard\.all-ai-network\.org\/api\/public\/foundation-gift" method="post"/);
+  for (const name of ["amount", "custom", "method", "cover"]) assert.match(html, new RegExp(`name="${name}"`), `the field the dashboard reads: ${name}`);
+  assert.match(words(html), /501\(c\)\(3\) nonprofit, EIN 42-3604980/);
+  for (const m of html.matchAll(/(?:src|poster)="\.\/public\/([^"]+)"/g)) assert.ok(has(`public/${m[1]}`), `${m[1]} is in public/`);
+  // every reason the dashboard can send back has words on the page
+  const ts = read("site/ts/donate.ts");
+  for (const reason of ["amount", "too_large", "busy", "unavailable", "failed"]) assert.match(ts, new RegExp(`\\n  ${reason}: "`), reason);
+});
+
+test("Donate: the fee sums match the dashboard's (src/lib/donation-fees.ts)", async () => {
+  const f = await import(pathToFileURL(join(site, "ts/gift-fees.ts")).href);
+  assert.deepEqual([f.feeCents("card", 10000), f.feeCents("bank", 10000), f.feeCents("bank", 10_000_00)], [250, 230, 650]);
+  assert.deepEqual([f.coverCents("card", 10000), f.coverCents("bank", 10000)], [256, 232]);
+  for (const g of [100, 137, 2500, 9999, 50000, 62500, 500000, 4_000_000]) for (const m of ["card", "bank"]) {
+    const add = f.coverCents(m, g), left = (x) => g + x - f.feeCents(m, g + x);
+    assert.ok(left(add) >= g && left(add - 1) < g, `${m} ${g}: ${add} is the least that leaves the whole gift`);
+  }
+  assert.deepEqual(["250", "$1,000.50", "0.5"].map(f.parseCents), [25000, 100050, 50]);
+  assert.ok(["-5", "1e5", "12.345", ""].every((v) => Number.isNaN(f.parseCents(v))));
+});
+
+test("Officers host their events and ALL helps organize: no page says ALL runs a Lab or the day (Ben, Dec 17)", () => {
+  for (const page of pages) {
+    const said = words(read(`site/${page}`));
+    assert.doesNotMatch(said, /(our|ALL's) team (runs|running) (?!for Partner)|we run (sponsored|the rest)|running the day|runs (each|the) Lab with/i, page);
+  }
+  assert.match(words(read("site/terms.html")), /The Chapter remains the host\. ALL does not staff or supervise in-person events/);
 });

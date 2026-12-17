@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate · ALL Applied AI Network</title>
+  <meta name="description" content="Give any amount to ALL Applied AI Network Foundation, a 501(c)(3) nonprofit, and help students build with AI at more schools. Card, bank account or check, with no account to make." />
+  <link rel="canonical" href="https://all-ai-network.org/donate.html" />
+  <meta property="og:title" content="Donate · ALL Applied AI Network" />
+  <meta property="og:description" content="Give any amount to ALL Applied AI Network Foundation, a 501(c)(3) nonprofit, and help students build with AI at more schools. Card, bank account or check, with no account to make." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://all-ai-network.org/donate.html" />
+  <meta property="og:site_name" content="ALL Applied AI Network" />
+  <meta property="og:image" content="https://all-ai-network.org/public/social/og-support.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Donate · ALL Applied AI Network" />
+  <meta name="twitter:description" content="Give any amount to ALL Applied AI Network Foundation, a 501(c)(3) nonprofit, and help students build with AI at more schools. Card, bank account or check, with no account to make." />
+  <meta name="twitter:image" content="https://all-ai-network.org/public/social/og-support.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./public/favicon-32.png" />
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="apple-touch-icon" href="./public/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./landing.css" />
+  <link rel="stylesheet" href="./fx.css" />
+  <link rel="stylesheet" href="./donate.css" />
+</head>
+<body class="gv-page">
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="./" class="nav__brand">
+        <img src="./public/all-logo-transparent.png" alt="ALL Logo" class="nav__logo" />
+        <span>ALL Applied AI Network</span>
+      </a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="./students.html">Students</a></li>
+        <li><a href="./schools.html">Schools</a></li>
+        <li><a href="./companies.html">Companies</a></li>
+        <li><a href="./supporters.html">Supporters</a></li>
+        <li><a href="./about.html">About</a></li>
+      </ul>
+      <div class="nav__cta">
+        <a href="./get-started.html" class="nav__cta-link nav__cta-link--signup" data-signup aria-haspopup="dialog" aria-expanded="false">Sign Up</a>
+        <a href="./talk.html?topic=support" class="nav__cta-btn">Talk with Us &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ═══════════ GIVE: real footage on the left, the form on the right ═══════════
+         One page, no account (Ben, Dec 17 2026). The form is a plain HTML form that posts to the dashboard's
+         /api/public/foundation-gift, which answers with Stripe's own checkout page, so it works without any script.
+         ts/donate.ts adds the rest: the footage and its line follow the amount, the button says the amount and the
+         way to pay, the fee is worked out (ts/gift-fees.ts, the dashboard's own rates), and the thank-you and the
+         reasons the dashboard sends back (?thanks=, ?gift_error=) are shown. -->
+    <section class="gv" id="give" aria-labelledby="gv-h">
+      <div class="gv-stage">
+        <div class="gv-media" aria-hidden="true">
+        <video class="gv-clip" data-gv-clip="25" muted loop playsinline preload="none" poster="./public/clips/food.jpg" style="object-position:50% 40%"><source src="./public/clips/food.mp4" type="video/mp4" /></video>
+        <video class="gv-clip is-on" data-gv-clip="100" muted loop playsinline preload="auto" poster="./public/clips/students-explain.jpg" style="object-position:62% 50%"><source src="./public/clips/students-explain.mp4" type="video/mp4" /></video>
+        <video class="gv-clip" data-gv-clip="500" muted loop playsinline preload="none" poster="./public/clips/atrium.jpg" style="object-position:50% 50%"><source src="./public/clips/atrium.mp4" type="video/mp4" /></video>
+        <video class="gv-clip" data-gv-clip="5000" muted loop playsinline preload="none" poster="./public/clips/chapter-stage.jpg" style="object-position:50% 60%"><source src="./public/clips/chapter-stage.mp4" type="video/mp4" /></video>
+        </div>
+        <span class="gv-scrim" aria-hidden="true"></span>
+        <div class="gv-say">
+          <p class="gv-eyebrow">Donate</p>
+          <h1 class="gv-h1" id="gv-h">Help a student<br />build <em>something real.</em></h1>
+        </div>
+        <!-- what a gift this size can pay for, over the footage of it -->
+        <div class="gv-caps" data-gv-caps aria-live="polite">
+          <p class="gv-cap" data-gv-cap="25" hidden><b>$25</b><span>Snacks for a chapter&rsquo;s first meeting</span></p>
+          <p class="gv-cap is-on" data-gv-cap="100"><b>$100</b><span>Cloud credits for one student team</span></p>
+          <p class="gv-cap" data-gv-cap="500" hidden><b>$500</b><span>A new chapter&rsquo;s first build night</span></p>
+          <p class="gv-cap" data-gv-cap="5000" hidden><b>$5,000</b><span>The prize pool for one Innovation&nbsp;Lab</span></p>
+          <p class="gv-cap" data-gv-cap="other" hidden><b data-gv-other></b><span>Shared tools, new chapters and events across campuses</span></p>
+        </div>
+      </div>
+
+      <div class="gv-side">
+        <form class="gv-form" data-gv-form action="https://dashboard.all-ai-network.org/api/public/foundation-gift" method="post" accept-charset="utf-8">
+          <p class="gv-note gv-note--bad" data-gv-error role="alert" hidden></p>
+          <fieldset class="gv-set">
+            <legend class="gv-l">Amount</legend>
+            <div class="gv-amts">
+            <label class="gv-amt"><input type="radio" name="amount" value="25" data-words="Snacks for a chapter&rsquo;s first meeting" /><span class="gv-amt__n">$25</span><span class="gv-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></span></label>
+            <label class="gv-amt"><input type="radio" name="amount" value="100" data-words="Cloud credits for one student team" checked /><span class="gv-amt__n">$100</span><span class="gv-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></span></label>
+            <label class="gv-amt"><input type="radio" name="amount" value="500" data-words="A new chapter&rsquo;s first build night" /><span class="gv-amt__n">$500</span><span class="gv-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></span></label>
+            <label class="gv-amt"><input type="radio" name="amount" value="5000" data-words="The prize pool for one Innovation&nbsp;Lab" /><span class="gv-amt__n">$5,000</span><span class="gv-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></span></label>
+            </div>
+            <label class="gv-other"><span class="gv-other__s" aria-hidden="true">$</span><span class="gv-sr">Another amount in dollars</span><input type="text" name="custom" inputmode="decimal" autocomplete="off" placeholder="Another amount" maxlength="12" data-gv-custom /></label>
+          </fieldset>
+
+          <fieldset class="gv-set">
+            <legend class="gv-l">How you&rsquo;ll give</legend>
+            <div class="gv-pays">
+              <label class="gv-pay"><input type="radio" name="method" value="card" checked /><span class="gv-pay__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13.5" rx="2.4"/><path d="M3 10h18M6.8 15h3.4"/></svg></span><span class="gv-pay__t">Card</span><small data-gv-fee="card">2.2% + 30&cent; fee</small></label>
+              <label class="gv-pay"><input type="radio" name="method" value="bank" /><span class="gv-pay__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 9.4 12 4l8.5 5.4"/><path d="M5.6 10v7.4M10 10v7.4M14 10v7.4M18.4 10v7.4M3.5 20h17"/></svg></span><span class="gv-pay__t">Bank</span><small data-gv-fee="bank">0.8% + $1.50 fee</small></label>
+              <label class="gv-pay"><input type="radio" name="method" value="check" /><span class="gv-pay__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13.5" rx="2.4"/><path d="m3.8 7.4 8.2 6 8.2-6"/></svg></span><span class="gv-pay__t">Check</span><small class="is-free">No fee</small></label>
+            </div>
+          </fieldset>
+
+          <div class="gv-online" data-gv-online>
+            <label class="gv-cover"><input type="checkbox" name="cover" value="1" /><span class="gv-cover__sw" aria-hidden="true"></span><span data-gv-cover>Add the payment fee, so ALL gets your whole gift</span></label>
+            <button class="gv-go" type="submit"><span data-gv-go>Continue to Give</span></button>
+            <p class="gv-safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>You&rsquo;ll pay on Stripe&rsquo;s secure page.</p>
+          </div>
+
+          <!-- a check is mailed: where, and what to write on it -->
+          <div class="gv-check" data-gv-check hidden>
+            <dl class="gv-check__slip">
+              <div><dt>Payable to</dt><dd>ALL Applied AI Network Foundation</dd></div>
+              <div><dt>Memo</dt><dd>Donation</dd></div>
+              <div><dt>Mail to</dt><dd data-gv-addr>1237 North Van Buren Street, Unit&nbsp;306<br />Milwaukee, WI 53202</dd></div>
+            </dl>
+            <p class="gv-check__n">Add a note with your email, so we can send your tax receipt.</p>
+            <button class="gv-go gv-go--quiet" type="button" data-gv-copy>Copy the Address</button>
+          </div>
+        </form>
+
+        <!-- after Stripe: the thank-you takes the form's place -->
+        <div class="gv-thanks" data-gv-thanks tabindex="-1" hidden>
+          <span class="gv-thanks__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></span>
+          <h2 class="gv-thanks__h">Thank you.</h2>
+          <p class="gv-thanks__p" data-gv-thanks-card>Your gift went through. Your tax receipt is on its way to your email.</p>
+          <p class="gv-thanks__p" data-gv-thanks-bank hidden>Your bank payment has started. Banks take about 4 business days, and we email your tax receipt once it clears.</p>
+          <a class="gv-go" href="./supporters.html">See What Students Build</a>
+          <a class="gv-thanks__again" href="./donate.html">Give again</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ what people ask before they give ═══════════ -->
+    <section class="gv-more" aria-label="About your gift">
+      <div class="gv-in gv-more__row">
+        <div class="gv-fact">
+          <h2 class="gv-fact__t">Where it goes</h2>
+          <p>Shared tools, new chapters and events across campuses. The amounts above are examples, and we use each gift where students need it most.</p>
+        </div>
+        <div class="gv-fact">
+          <h2 class="gv-fact__t">Your tax receipt</h2>
+          <p>ALL Applied AI Network Foundation, Inc. is a 501(c)(3) nonprofit, EIN&nbsp;42-3604980. Gifts are tax-deductible as the law allows, and nothing is given in return for one.</p>
+        </div>
+        <a class="gv-fact gv-fact--go" href="./talk.html?topic=support">
+          <h2 class="gv-fact__t">A larger gift<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></span></h2>
+          <p>For a donor-advised fund, a foundation grant or an employer match, talk with us first.</p>
+        </a>
+        <a class="gv-fact gv-fact--go" href="https://dashboard.all-ai-network.org/donate/msoe-ai-club" rel="noopener">
+          <h2 class="gv-fact__t">One chapter<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg></span></h2>
+          <p>Give straight to the MSOE AI Club, our founding chapter.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__brand-area">
+          <img src="./public/all-logo-transparent.png" alt="ALL Logo" class="footer__brand-logo" />
+          <span class="footer__brand">ALL Applied AI Network</span>
+        </div>
+        <p class="footer__legal">
+          ALL Applied AI Network Foundation, Inc. is a 501(c)(3) nonprofit.<br />
+          Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Code licensed under MIT.
+        </p>
+      </div>
+      <div class="footer__links">
+        <ul class="footer__link-col">
+          <li><a href="./students.html">For Students</a></li>
+          <li><a href="./schools.html">For Schools</a></li>
+          <li><a href="./companies.html">For Companies</a></li>
+          <li><a href="./supporters.html">For Supporters</a></li>
+        </ul>
+        <ul class="footer__link-col">
+          <li><a href="./students.html#find">Find a Chapter</a></li>
+          <li><a href="https://dashboard.all-ai-network.org/sign-up?role=officer" rel="noopener">Start a Chapter</a></li>
+          <li><a href="./playbooks.html">Playbooks</a></li>
+          <li><a href="./tree.html">Learning Tree</a></li>
+          <li><a href="https://sponsors.all-ai-network.org" target="_blank" rel="noopener">Sponsor Site</a></li>
+        </ul>
+        <ul class="footer__link-col">
+          <li><a href="./about.html">About</a></li>
+          <li><a href="./donate.html">Donate</a></li>
+          <li><a href="https://dashboard.all-ai-network.org" target="_blank" rel="noopener">Dashboard</a></li>
+          <li><a href="https://dashboard.all-ai-network.org/docs" target="_blank" rel="noopener">API Docs</a></li>
+          <li><a href="https://github.com/ALL-Applied-AI-Network" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+        <nav class="footer__group" aria-labelledby="footer-legal-title">
+          <p class="footer__group-title" id="footer-legal-title">Legal</p>
+          <ul class="footer__link-col">
+            <li><a href="./terms.html">Terms of Use</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./cookies.html">Cookie Notice</a></li>
+            <li><a href="./partner-terms.html">Partner Terms</a></li>
+            <li><a href="./talent-terms.html">Talent Data Agreement</a></li>
+            <li><a href="./sponsor-terms.html">Sponsor and Donor Terms</a></li>
+            <li><a href="./dpa.html">Data Processing Addendum</a></li>
+            <li><a href="./subprocessors.html">Subprocessors</a></li>
+            <li><a href="./security.html">Security</a></li>
+            <li><a href="./accessibility.html">Accessibility</a></li>
+            <li><a href="./event-code-of-conduct.html">Event Code of Conduct</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('nav-toggle'), links = document.getElementById('nav-links');
+    if (toggle && links) toggle.addEventListener('click', () => links.classList.toggle('nav__links--open'));
+  </script>
+  <script type="module" src="./ts/donate.ts"></script>
+</body>
+</html>
