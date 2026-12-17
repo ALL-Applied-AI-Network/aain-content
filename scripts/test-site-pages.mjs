@@ -475,9 +475,9 @@ test("B3: no page offers a membership longer than one school year", () => {
 
 test("B3: the Partner Terms that changed carry the new version and date, and the sitemap says so", () => {
   const html = read("site/partner-terms.html");
-  assert.match(html, /Effective <time datetime="2026-12-16">December 16, 2026<\/time>/);
-  assert.match(html, /Version 2026-12-16/);
-  assert.match(read("public/sitemap.xml"), /<loc>https:\/\/all-ai-network\.org\/partner-terms<\/loc>\s*<lastmod>2026-12-16<\/lastmod>/);
+  assert.match(html, /Effective <time datetime="2026-12-17">December 17, 2026<\/time>/);
+  assert.match(html, /Version 2026-12-17/);
+  assert.match(read("public/sitemap.xml"), /<loc>https:\/\/all-ai-network\.org\/partner-terms<\/loc>\s*<lastmod>2026-12-17<\/lastmod>/);
 });
 
 /**
