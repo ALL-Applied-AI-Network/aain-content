@@ -1873,6 +1873,11 @@ body:has(.tree-page) {
   .nav__cta-link {
     display: none;
   }
+  /* Sign Up stays beside Talk with Us on phones: it is the only way in. */
+  .nav__cta-link.nav__cta-link--signup {
+    display: inline;
+    font-size: 0.82rem;
+  }
   .nav__cta {
     margin-left: auto;
     margin-right: 0.75rem;
@@ -3127,3 +3132,22 @@ body:has(.tree-page) {
 .film-dlg__x { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); background: transparent; color: #fff; font-size: 1.35rem; line-height: 1; cursor: pointer; }
 .film-dlg__x:hover, .film-dlg__x:focus-visible { border-color: #fff; }
 .film-dlg__v { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+
+/* ── Talk link: the "Questions first? Talk with us" link that sits to the
+   right of a page's main button, for pages without their own copy of it
+   (the al-talk / co-talk / sc-talk links on other pages look the same). */
+.talk-link { display: inline-flex; align-items: center; gap: .9rem; color: var(--lp-ink, #f4f4f6); text-decoration: none; }
+.talk-link__ic { width: 50px; height: 50px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(17, 17, 19, .4); transition: border-color .3s, background-color .3s, transform .3s cubic-bezier(.2, .7, .2, 1); }
+.talk-link__ic svg { width: 20px; height: 20px; }
+.talk-link__txt { display: flex; flex-direction: column; gap: .38rem; text-align: left; }
+.talk-link__txt small { font: 500 .7rem/1 var(--lp-mono, "JetBrains Mono", ui-monospace, monospace); letter-spacing: .1em; text-transform: uppercase; color: rgba(244, 244, 246, .72); }
+.talk-link__txt b { display: inline-flex; align-items: center; gap: .35rem; width: fit-content; padding-bottom: 4px; font: 600 1.08rem/1 var(--lp-display, "Space Grotesk", system-ui, sans-serif); letter-spacing: -.01em; color: var(--lp-ink, #f4f4f6); background: linear-gradient(#c084fc, #c084fc) 0 100% / 30% 1.5px no-repeat; transition: background-size .45s cubic-bezier(.2, .7, .2, 1); }
+.talk-link__txt b svg { width: 16px; height: 16px; color: #c084fc; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.talk-link:hover .talk-link__ic, .talk-link:focus-visible .talk-link__ic { border-color: #c084fc; background: rgba(168, 85, 247, .28); transform: rotate(-8deg); }
+.talk-link:hover b, .talk-link:focus-visible b { background-size: 100% 1.5px; }
+.talk-link:hover b svg, .talk-link:focus-visible b svg { transform: translate(2px, -2px); }
+.talk-link:focus-visible { outline: 2px solid #c084fc; outline-offset: 6px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .talk-link__ic, .talk-link__txt b, .talk-link__txt b svg { transition: none; } }
+/* A page's main button with its talk link to the right; wraps under on narrow cards. */
+.talk-row { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+.talk-row .talk-link__txt b, .talk-row .al-talk__txt b, .sc-cash .sc-talk b { white-space: nowrap; }

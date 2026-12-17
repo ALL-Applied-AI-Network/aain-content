@@ -51,14 +51,15 @@ const navPages = pages.filter((p) => read(`site/${p}`).includes('class="nav__cta
 
 /* ───────────────────────────── A1 · Sign Up ───────────────────────────── */
 
-test("A1: every header has one button, Sign Up, and no separate Sign in or Find a Chapter", () => {
+test("A1: every header has Sign Up (the chooser) and one button, Talk with Us, and no separate Sign in or Find a Chapter", () => {
   assert.ok(navPages.length >= 25, `expected the reader and legal pages to carry the header, found ${navPages.length}`);
   for (const page of navPages) {
     const nav = navOf(read(`site/${page}`));
     const cta = /<div class="nav__cta">([\s\S]*?)<\/div>/.exec(nav)?.[1] ?? "";
-    const buttons = cta.match(/<(a|button)\b/g) ?? [];
-    assert.equal(buttons.length, 1, `${page}: the header should have exactly one button`);
-    assert.match(cta, /<a [^>]*class="nav__cta-btn"[^>]*\bdata-signup\b[^>]*>Sign Up<\/a>/, `${page}: the button reads Sign Up and opens the chooser`);
+    assert.equal((cta.match(/class="nav__cta-btn"/g) ?? []).length, 1, `${page}: the header should have exactly one button`);
+    assert.match(cta, /<a [^>]*class="nav__cta-btn"[^>]*>Talk with Us &rarr;<\/a>/, `${page}: the button reads Talk with Us`);
+    assert.match(cta, /<a href="\.\/talk\.html(\?topic=[a-z]+)?" class="nav__cta-btn"/, `${page}: the button opens the Talk page`);
+    assert.match(cta, /<a [^>]*class="nav__cta-link nav__cta-link--signup"[^>]*\bdata-signup\b[^>]*>Sign Up<\/a>/, `${page}: Sign Up stays beside it and opens the chooser`);
     assert.doesNotMatch(nav, /Find a Chapter/, `${page}: Find a Chapter left the header`);
     assert.doesNotMatch(nav, />Sign in</i, `${page}: the separate Sign in link left the header`);
   }
@@ -67,7 +68,8 @@ test("A1: every header has one button, Sign Up, and no separate Sign in or Find 
 test("A1: the legal page generator writes the same header", () => {
   const gen = read("scripts/build-legal-pages.mjs");
   const nav = /const NAV = `([\s\S]*?)`;/.exec(gen)?.[1] ?? "";
-  assert.match(nav, /class="nav__cta-btn" data-signup[^>]*>Sign Up<\/a>/);
+  assert.match(nav, /class="nav__cta-link nav__cta-link--signup" data-signup[^>]*>Sign Up<\/a>/);
+  assert.match(nav, /<a href="\.\/talk\.html\?topic=general" class="nav__cta-btn">Talk with Us &rarr;<\/a>/);
   assert.doesNotMatch(nav, /Find a Chapter|>Sign in</);
 });
 
@@ -448,8 +450,8 @@ test("A6: each tier card links to the sponsor portal's Sponsorship page with tha
 test("A6: no sponsor is named under a tier (the site has no record of who holds which tier)", () => {
   const band = section(read("site/index.html"), "partners");
   const text = words(band);
-  // the band's only words: its heading, the four tier names and the button
-  const allowed = /^Interested in Supporting\? Pick the Tier That's Right for You Members Network Partners National Partners Title Partners Become a Partner$/;
+  // the band's only words: its heading, the four tier names, the button and the talk link beside it
+  const allowed = /^Interested in Supporting\? Pick the Tier That's Right for You Members Network Partners National Partners Title Partners Become a Partner Questions first\? Talk with us$/;
   assert.match(text, allowed, `unexpected words in the band: "${text}"`);
   assert.doesNotMatch(band, /<img(?![^>]*public\/brand\/tier-)[^>]*>/, "no logo other than the tier crystals");
 });
