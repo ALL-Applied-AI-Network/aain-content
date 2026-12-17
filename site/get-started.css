@@ -500,3 +500,5 @@
   .al-go, .al-go::before, .al-talk__ic, .al-talk__txt b, .al-talk__txt b svg, .al-more, .al-more svg { transition: none; }
   .al-go:hover .al-go__arr svg, .al-go:focus-visible .al-go__arr svg { animation: none; }
 }
+.gs-role-card__acts { margin-top: 0.5rem; }
+.gs-role-card__acts .gs-role-card__cta { margin-top: 0; }
