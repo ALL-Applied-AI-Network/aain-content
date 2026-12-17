@@ -60,7 +60,7 @@ Your chapter is a sponsored project of the ALL Applied AI Network Foundation, a 
 | Turn gifts on | **Getting Started → Verified Chapter**: finish its steps and ALL's team reviews your chapter. Gifts also need the chapter agreement, and US chapters only for now |
 | Your tiers and the sponsors you already have | **Funding → Involvement Page** |
 | Every dollar in and out, and spending approvals | **Funding → Money** |
-| Find a sponsor for an event | The event's **Sponsors** section: **Add a Sponsor** picks a company on ALL, and ALL's team introduces you, or adds your own. On an Innovation Lab or another project, **Organize This With ALL's Team** has ALL's team find the sponsor and work out the funding with you |
+| Find a sponsor for an event | The event's **Sponsors** section: **Add a Sponsor** picks a company on ALL (ALL's team introduces you) or adds your own. On an Innovation Lab or another project, **Organize This With ALL's Team** has ALL's team find the sponsor and work out the funding with you |
 | Find companies near you and where your alumni work, or check a career-fair list, and have ALL introduce you | **Sponsors → Companies → Find More Companies**, once your chapter is verified (US chapters only) |
 
 [Show me, 0:09](https://all-ai-network.org/public/film/how/spons-setup.mp4)

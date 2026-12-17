@@ -30,7 +30,8 @@ interface NetworkChapter {
   members_count: number;
   events_90d: number;
   tools: string[];
-  status: "active";
+  /** "active" = an Active Chapter (chapters.active_since), else "starting" (Dec 17; it was always "active"). */
+  status: "active" | "starting";
 }
 
 interface NetworkPartnership {

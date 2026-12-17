@@ -113,7 +113,7 @@ Every other Thursday, 6:30 to 7:30, the same room all year, with free food every
 | Put an event on the calendar | **Events → New Event**: Speaker, Workshop or Social for the pulse; Hackathon, Innovation Lab or Research Group for the depth |
 | Take attendance | The event's **QR** tile. Enlarge it on the projector and people scan |
 | Bring your roster in | **Invite/Import Members** on Home or Members: a sign-up QR, a spreadsheet, or another platform |
-| Find a sponsor or a speaker | The event's **Sponsors** section: **Add a Sponsor** picks a company on ALL, and ALL's team introduces you, or adds one you know |
+| Find a sponsor or a speaker | The event's **Sponsors** section: **Add a Sponsor** picks a company on ALL (ALL's team introduces you) or adds one you know |
 | Show it publicly | Your **Website** lists every published event, your officers and the leaderboard |
 
 [Show me, 0:09](https://all-ai-network.org/public/film/how/gs-first.mp4)
