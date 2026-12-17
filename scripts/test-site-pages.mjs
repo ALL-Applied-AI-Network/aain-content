@@ -394,21 +394,37 @@ test("A5: every $4,000 on the site says the decided words, and none ties it to a
   }
 });
 
-/* ───────────────────────────── A6 · the landing page's partner tiers ───────────────────────────── */
+/* ───────────────────────────── A6, S1 · the landing page's partner tiers ───────────────────────────── */
 
-test("A6: the landing page shows the four tiers, top first, in the new tier cubes, after the support ask", () => {
+const TIER_KEYS = ["member", "network", "national", "title"];
+const TIER_NAMES = ["Members", "Network Partners", "National Partners", "Title Partners"];
+
+test("S1: the landing page shows the four tiers, lowest on the left, in the round 7 crystals, after the support ask", () => {
   const html = read("site/index.html");
   const band = section(html, "partners");
   assert.ok(band, "the landing page has a #partners band");
   assert.ok(html.indexOf('id="next"') < html.indexOf('id="partners"'), "it follows Where it's going and its support ask");
   assert.ok(html.indexOf('id="partners"') < html.indexOf('id="start"'), "and comes before the doors and the footer");
   const names = [...band.matchAll(/<h3 class="hp-tier__name">(?:<a [^>]*>)?([^<]+)(?:<\/a>)?<\/h3>/g)].map((m) => m[1]);
-  assert.deepEqual(names, ["Title Partners", "National Partners", "Network Partners", "Members"]);
+  assert.deepEqual(names, TIER_NAMES, "Members, Network Partners, National Partners, Title Partners");
   const cubes = [...band.matchAll(/src="\.\/public\/brand\/(tier-[a-z]+\.svg)"/g)].map((m) => m[1]);
-  assert.deepEqual(cubes, ["tier-title.svg", "tier-national.svg", "tier-network.svg", "tier-member.svg"]);
-  for (const c of cubes) assert.ok(has(`public/brand/${c}`), `public/brand/${c} exists`);
+  assert.deepEqual(cubes, TIER_KEYS.map((k) => `tier-${k}.svg`));
+  for (const k of TIER_KEYS) {
+    // the round 7 crystals: smoked glass with the tier's mark etched on top (round 4's cubes had none)
+    const svg = read(`public/brand/tier-${k}.svg`);
+    assert.match(svg, new RegExp(`id="aain-tier-${k}-etch"`), `tier-${k}.svg is the round 7 crystal`);
+    assert.doesNotMatch(svg, /<script|href="http/, `tier-${k}.svg runs nothing and fetches nothing`);
+  }
   assert.match(band, /<a class="hp-btn" href="https:\/\/sponsors\.all-ai-network\.org\/guest\/sponsorship"[^>]*>[\s\S]*?Become a Partner/, "one call to become a partner, on the sponsor portal");
   assert.match(html, /<link rel="stylesheet" href="\.\/home-partners\.css" \/>/);
+});
+
+test("S1: the band's heading asks Interested in Supporting? with Pick the Tier That's Right for You in neon, and nothing else", () => {
+  const band = section(read("site/index.html"), "partners");
+  assert.match(band, /<h2 class="v-h2" id="hp-h">Interested in Supporting\? <span class="hp__l2 v-grad">Pick the Tier That&rsquo;s Right for&nbsp;You<\/span><\/h2>/);
+  assert.doesNotMatch(band, /The Partner Program|v-eyebrow/, "no kicker");
+  assert.doesNotMatch(words(band), /Every tier runs Innovation Labs/, "no line under the heading");
+  assert.match(read("site/home-partners.css"), /\.hp__l2 \{ display: block;/, "the neon line sits on its own line");
 });
 
 test("A6: each tier card links to the sponsor portal's Sponsorship page with that tier picked", () => {
@@ -423,7 +439,7 @@ test("A6: each tier card links to the sponsor portal's Sponsorship page with tha
       `the ${key} card links to its tier`,
     );
   }
-  assert.deepEqual(tiers.map((m) => m[1]), ["title", "national", "network", "member"]);
+  assert.deepEqual(tiers.map((m) => m[1]), TIER_KEYS);
   const css = read("site/home-partners.css");
   assert.match(css, /\.hp-tier__a::before \{[^}]*position: absolute; inset: 0;/, "the link covers the whole card");
   assert.match(css, /\.hp-tier:has\(\.hp-tier__a:focus-visible\) \{ outline:/, "a keyboard focus ring on the card");
@@ -432,10 +448,10 @@ test("A6: each tier card links to the sponsor portal's Sponsorship page with tha
 test("A6: no sponsor is named under a tier (the site has no record of who holds which tier)", () => {
   const band = section(read("site/index.html"), "partners");
   const text = words(band);
-  // the band's only words: its heading, the lede, the four tier names and the button
-  const allowed = /^The Partner Program Partner With ALL for the School Year Every tier runs Innovation Labs with chapters\. Title Partners National Partners Network Partners Members Become a Partner$/;
+  // the band's only words: its heading, the four tier names and the button
+  const allowed = /^Interested in Supporting\? Pick the Tier That's Right for You Members Network Partners National Partners Title Partners Become a Partner$/;
   assert.match(text, allowed, `unexpected words in the band: "${text}"`);
-  assert.doesNotMatch(band, /<img(?![^>]*public\/brand\/tier-)[^>]*>/, "no logo other than the tier cubes");
+  assert.doesNotMatch(band, /<img(?![^>]*public\/brand\/tier-)[^>]*>/, "no logo other than the tier crystals");
 });
 
 /* ───────────────────────────── B3, B4 · terms and prices wherever the site or the legal pages state them ───────────────────────────── */

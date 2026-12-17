@@ -1,46 +1,53 @@
 /* ========================================================================
-   home-partners.css: the home page's Partner Program band (#partners), under
-   "Where it's going" and its support ask. The four tiers, top tier first,
-   each in its round 4 cube (public/brand/tier-*.svg). The cubes share one
-   200 x 230 box with one floor line, so at one size they compare honestly:
-   bigger, bolder and richer going up. Each cube runs its own motion inside
-   its SVG (and keeps still under reduced motion). No sponsor names: the
-   site has no record of who holds which tier. Each card links to the
-   portal's Sponsorship page with its tier picked.
+   home-partners.css: the Partner Program band (#partners) on the home page,
+   under "Where it's going" and its support ask, and on the Supporters page
+   under Back Us Financially. The four tiers, lowest on the left, each in its
+   round 7 crystal (public/brand/tier-*.svg). The crystals share one 200 x 230
+   box with one floor line, so at one size they compare honestly: going up,
+   the material steps up (no sill, glass, steel, black and platinum) and the
+   size barely changes. The cards stay quiet so the crystals carry the tier:
+   a hairline in the tier's colour, a small pool of light, no loud aura. Each
+   crystal runs its own slow sheen inside its SVG (still under reduced
+   motion). No sponsor names: the site has no record of who holds which
+   tier. Each card links to the portal's page with its tier picked.
    ======================================================================== */
 
 .hp { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
 /* the band carries on from the support ask above: a hairline in the supporters' amber fading out from the centre */
 .hp::before { content: ""; position: absolute; top: 0; left: 50%; width: min(760px, 80%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(var(--v-amber-rgb), .45), transparent); }
-.hp__head { text-align: center; margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem); }
+.hp__head { text-align: center; margin-bottom: clamp(1.75rem, 3.8vw, 2.75rem); }
 .hp__head .v-eyebrow { --p: var(--v-amber); }
-.hp__head .v-h2 { margin-bottom: .7rem; }
-.hp__lede { margin: 0 auto; max-width: 34rem; font: 400 clamp(1rem, 1.3vw, 1.12rem)/1.55 var(--v-body); color: var(--v-ink-2); }
+.hp__head .v-h2 { margin: 0; }
+/* the second line, in the neon, on its own line */
+.hp__l2 { display: block; padding-bottom: .06em; }
 
 .hp__tiers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.6rem, 1.6vw, 1.25rem); align-items: end; }
 .hp-tier {
   position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center;
-  padding: clamp(.5rem, 1.5vw, 1rem) .75rem clamp(1.1rem, 2vw, 1.5rem); border-radius: 22px;
-  border: 1px solid rgba(var(--t-rgb), .2); background: linear-gradient(180deg, rgba(var(--t-rgb), .07), rgba(255, 255, 255, .015) 70%);
+  padding: clamp(.75rem, 1.8vw, 1.25rem) .75rem clamp(1.1rem, 2vw, 1.5rem); border-radius: 20px;
+  border: 1px solid rgba(var(--t-rgb), .16); background: linear-gradient(180deg, rgba(var(--t-rgb), .045), rgba(255, 255, 255, .012) 62%), #121215;
   transition: border-color .35s, transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s;
 }
-/* a pool of the tier's colour behind the cube, stronger going up */
-.hp-tier__glow { position: absolute; z-index: -1; left: 50%; top: 42%; width: 70%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(var(--t-rgb), var(--g, .16)), transparent); pointer-events: none; }
-.hp-tier--member { --g: .1; }
-.hp-tier--network { --g: .16; }
-.hp-tier--national { --g: .22; }
-.hp-tier--title { --g: .3; border-color: rgba(255, 255, 255, .34); background: radial-gradient(120% 80% at 50% 0%, rgba(124, 58, 237, .22), transparent 65%), linear-gradient(180deg, rgba(var(--t-rgb), .08), rgba(255, 255, 255, .015) 70%); box-shadow: 0 30px 70px -40px rgba(124, 58, 237, .9); }
-.hp-tier__cube { display: block; width: 100%; max-width: 230px; height: auto; aspect-ratio: 200 / 230; }
-.hp-tier__name { margin: .4rem 0 0; font: 700 clamp(1rem, 1.55vw, 1.3rem)/1.15 var(--v-display); letter-spacing: -.015em; color: var(--v-ink); text-align: center; }
-/* the tier's colour as a short bar under its name; the Title Partner's is the neon */
-.hp-tier__name::after { content: ""; display: block; width: 2.2rem; height: 3px; margin: .6rem auto 0; border-radius: 3px; background: var(--t); box-shadow: 0 0 12px rgba(var(--t-rgb), .8); }
-.hp-tier--title .hp-tier__name::after { width: 3rem; background: var(--v-grad); }
+/* a small pool of the tier's colour low behind the crystal, where its light settles; a touch stronger going up */
+.hp-tier__glow { position: absolute; z-index: -1; left: 50%; top: 58%; width: 62%; aspect-ratio: 1.6; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(var(--t-rgb), var(--g, .12)), transparent); pointer-events: none; }
+.hp-tier--member { --g: .08; }
+.hp-tier--network { --g: .11; }
+.hp-tier--national { --g: .14; }
+/* the top tier: a platinum hairline and a faint cosmos light from above, nothing louder */
+.hp-tier--title { --g: .16; border-color: rgba(231, 229, 244, .26); background: radial-gradient(110% 70% at 50% 0%, rgba(124, 58, 237, .12), transparent 62%), linear-gradient(180deg, rgba(var(--t-rgb), .05), rgba(255, 255, 255, .012) 62%), #121215; }
+/* the crystals' shared box is 200 x 230 with the floor at y = 204; every crystal starts below y = 54, so the card
+   shows the box from y = 54 down (object-fit crops the empty sky above it) and all four still share one floor */
+.hp-tier__cube { display: block; width: 100%; max-width: 220px; height: auto; aspect-ratio: 200 / 176; object-fit: cover; object-position: 50% 100%; }
+.hp-tier__name { margin: .35rem 0 0; font: 700 clamp(1rem, 1.5vw, 1.25rem)/1.15 var(--v-display); letter-spacing: -.015em; color: var(--v-ink); text-align: center; }
+/* the tier's colour as a fine rule under its name; the Title Partner's is the neon */
+.hp-tier__name::after { content: ""; display: block; width: 1.9rem; height: 2px; margin: .65rem auto 0; border-radius: 2px; background: var(--t); box-shadow: 0 0 8px rgba(var(--t-rgb), .55); }
+.hp-tier--title .hp-tier__name::after { width: 2.6rem; background: var(--v-grad); }
 /* the whole card is the tier's link (the name is the link text; its ::before covers the card) */
 .hp-tier__a { color: inherit; text-decoration: none; }
 .hp-tier__a::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .hp-tier__a:hover, .hp-tier__a:focus-visible { color: inherit; }
 .hp-tier__a:focus-visible { outline: none; }
-.hp-tier:hover, .hp-tier:has(.hp-tier__a:focus-visible) { border-color: rgba(var(--t-rgb), .55); transform: translateY(-4px); box-shadow: 0 30px 70px -40px rgba(var(--t-rgb), .9); }
+.hp-tier:hover, .hp-tier:has(.hp-tier__a:focus-visible) { border-color: rgba(var(--t-rgb), .5); transform: translateY(-3px); box-shadow: 0 28px 60px -42px rgba(var(--t-rgb), .8); }
 .hp-tier:has(.hp-tier__a:focus-visible) { outline: 2px solid var(--t); outline-offset: 4px; }
 
 .hp__go { display: flex; justify-content: center; margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
@@ -62,7 +69,7 @@
 @media (max-width: 760px) {
   .hp__tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   .hp-tier { justify-content: flex-end; }
-  .hp-tier__cube { max-width: 180px; }
+  .hp-tier__cube { max-width: 170px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hp-tier, .hp-btn, .hp-btn__arr svg { transition: none; }
