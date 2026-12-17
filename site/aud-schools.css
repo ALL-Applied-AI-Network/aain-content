@@ -7,11 +7,13 @@
    the overview, why an ALL chapter (our network and the two things it does
    for a chapter, each a card over real Lab footage: 01 organize events in
    cyan, 02 connect students in pink); then one section for each card, in
-   the card's colour, opening on a bar that repeats the two cards with its
-   own lit (.sc-div): 01 organize (our team's onboarding and sponsored events
-   with the $4,000, the platform as one assembled scene, then how we do it:
-   a recent Lab on film and the playbooks), 02 connect (the companies, the
-   arrow from Direct Supply to its director's words, the outcomes card); the
+   the card's colour, opening on its tab (.sc-tab: the card's wire comes down
+   into its node, and it holds under the header while its part is read):
+   01 organize (one statement: the platform as one assembled scene and what
+   our team helps with, then the $4,000 and Start a Chapter, then "what's
+   your experience?": a recent Lab on film and the playbooks), 02 connect
+   (the companies, the arrow from Direct Supply to its director's words, the
+   outcomes card); the
    chapters already on the map; the ask over the Lab's packed hall; the other
    readers' doors.
    ======================================================================== */
@@ -160,8 +162,8 @@ html.sc-pre .sc-hero .sc-acts { animation-delay: 1.05s; }
   linear-gradient(0deg, var(--sc-panel) 0%, rgba(21, 20, 25, .74) 24%, rgba(21, 20, 25, 0) 60%),
   linear-gradient(0deg, rgba(var(--a-rgb), .2), rgba(var(--a-rgb), 0) 46%); }
 .sc-arm__h { position: absolute; left: clamp(1.2rem, 2.4vw, 1.75rem); bottom: .55rem; margin: 0; font: 700 clamp(1.75rem, 2.9vw, 2.4rem)/1 var(--sc-display); letter-spacing: -.035em; color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, .55); }
-/* the part's number over its name: a short rule in its colour, then the number, the same over a card and over
-   its section's bar (.sc-div), so 01 and 02 at the top are the 01 and 02 further down */
+/* the part's number over its name: a short rule in its colour, then the number; its section's tab carries the
+   same number in its node, so 01 and 02 at the top are the 01 and 02 further down */
 .sc-num { display: flex; align-items: center; gap: .65rem; margin-bottom: .75rem; font: 600 .74rem/1 var(--sc-mono); letter-spacing: .22em; color: var(--a); text-shadow: 0 1px 10px rgba(0, 0, 0, .7); }
 .sc-num::before { content: ""; width: 1.7rem; height: 3px; border-radius: 2px; background: var(--a); box-shadow: 0 0 14px rgba(var(--a-rgb), .9); }
 /* the jump to the card's own section, the doors' round arrow turned to point down the page */
@@ -182,16 +184,16 @@ html.sc-js .sc-netw:not(.is-on) .sc-arm__list li { opacity: 0; transform: transl
 
 
 /* ================================================== 01 ORGANIZE · 02 CONNECT
-   One section for each card, in the card's colour (--c), and each opens on the bar below: the two cards
-   again, side by side as they sit in the overview, with this section's own lit and playing, and the other
-   one grey and still, a link to its section. */
+   One section for each overview card, in the card's colour (--c). Each opens on its tab (.sc-tab), never a
+   second copy of the card: the card's wire comes down into the tab's numbered node, and the tab holds under the
+   header while its part is on screen, so the reader always sees which of the two they're in. Its line fills as
+   the part is read, and its far end jumps to the other part. */
 .sc-band { isolation: isolate; padding: clamp(3.75rem, 6.5vw, 5.5rem) 0; scroll-margin-top: calc(var(--nav-height, 56px) - 1rem); }
-.sc-part { padding-top: clamp(1.5rem, 3vw, 2.25rem); scroll-margin-top: calc(var(--nav-height, 56px) + .5rem); }
+.sc-part { padding-top: clamp(1.5rem, 3vw, 2.25rem); scroll-margin-top: var(--nav-height, 56px); }
 /* a wash of the part's colour behind its heading, fading out well inside the section's edges */
 .sc-band::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(34% 22% at 4% 16%, rgba(var(--c-rgb), .085), rgba(var(--c-rgb), 0) 100%); }
 /* and where one part hands over to the next, a full-width seam in the new part's colour */
 .sc-part::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, rgba(var(--c-rgb), 0), rgba(var(--c-rgb), .5) 50%, rgba(var(--c-rgb), 0)); }
-.sc-eye--band { color: var(--c); }
 .sc-h2--band { font-size: clamp(2rem, 3.7vw, 3rem); }
 /* every part's heading is two lines, white then neon: the neon part always starts the second line */
 .sc-h2--band em { display: block; }
@@ -199,92 +201,67 @@ html.sc-js .sc-netw:not(.is-on) .sc-arm__list li { opacity: 0; transform: transl
 .sc-band .sc-more svg { color: var(--c); }
 .sc-band .sc-more { background-image: linear-gradient(var(--c), var(--c)); }
 
-/* the bar: the two parts in the overview's two columns. The part on screen is lit: its footage plays under
-   its number and name, its border and glow take its colour, and a rule in that colour draws along its foot as
-   it arrives. The other is its still frame in grey, its name dimmed, with a round arrow to its section; on
-   hover it takes its colour back. */
-.sc-div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2rem, 2.6vw, 2.2rem); margin-bottom: clamp(3rem, 5.5vw, 4.25rem); }
-.sc-div__part { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; min-height: clamp(96px, 9.4vw, 132px); padding: clamp(1rem, 1.9vw, 1.45rem) clamp(1.2rem, 2.4vw, 1.75rem); border-radius: 20px; border: 1px solid rgba(255, 255, 255, .08); background: #0e0e11; color: var(--sc-ink-3); text-decoration: none; }
-.sc-div__media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
-.sc-div__shade { position: absolute; inset: 0; z-index: -1; background:
-  linear-gradient(90deg, rgba(14, 14, 17, .92) 0%, rgba(14, 14, 17, .72) 42%, rgba(14, 14, 17, .3) 100%),
-  linear-gradient(0deg, rgba(var(--a-rgb), .24), rgba(var(--a-rgb), 0) 62%); }
-.sc-div__t { margin: 0; font: 700 clamp(1.55rem, 2.8vw, 2.4rem)/1 var(--sc-display); letter-spacing: -.035em; color: inherit; }
-.sc-div__t .sc-num { margin-bottom: .7rem; }
-.sc-div__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--a), rgba(var(--a-rgb), .55)); box-shadow: 0 0 18px rgba(var(--a-rgb), .9); transform-origin: 0 50%; transition: transform 1.1s var(--sc-ease) .35s; }
-html.js-rv .sc-div:not(.in) .sc-div__bar { transform: scaleX(0); }
-.sc-div__part.is-on { border-color: rgba(var(--a-rgb), .55); color: #fff; box-shadow: 0 34px 80px -46px rgba(var(--a-rgb), .85), inset 0 0 0 1px rgba(var(--a-rgb), .12); }
-.sc-div__part.is-on .sc-div__t { text-shadow: 0 2px 24px rgba(0, 0, 0, .55); }
-/* the other part: grey and still until it's pointed at */
-.sc-div__part:not(.is-on) .sc-div__media { filter: grayscale(1) brightness(.55); opacity: .4; transition: filter .5s, opacity .5s, transform 1.1s var(--sc-ease); }
-.sc-div__part:not(.is-on) .sc-div__shade { background: linear-gradient(90deg, rgba(14, 14, 17, .94) 0%, rgba(14, 14, 17, .78) 50%, rgba(14, 14, 17, .45) 100%); }
-.sc-div__part:not(.is-on) .sc-num { color: var(--sc-ink-3); text-shadow: none; transition: color .4s; }
-.sc-div__part:not(.is-on) .sc-num::before { background: rgba(255, 255, 255, .22); box-shadow: none; transition: background-color .4s, box-shadow .4s; }
-.sc-div__part:not(.is-on) .sc-div__t { transition: color .4s; }
-.sc-div__go { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); color: var(--sc-ink-2); transition: background-color .35s, border-color .35s, color .35s, transform .4s var(--sc-ease); }
-.sc-div__go svg { width: 18px; height: 18px; }
-a.sc-div__part { transition: border-color .4s, box-shadow .4s; }
-a.sc-div__part:hover, a.sc-div__part:focus-visible { border-color: rgba(var(--a-rgb), .5); color: #fff; }
-a.sc-div__part:hover .sc-div__media, a.sc-div__part:focus-visible .sc-div__media { filter: grayscale(.15) brightness(.8); opacity: .75; transform: scale(1.04); }
-a.sc-div__part:hover .sc-num, a.sc-div__part:focus-visible .sc-num { color: var(--a); }
-a.sc-div__part:hover .sc-num::before, a.sc-div__part:focus-visible .sc-num::before { background: var(--a); box-shadow: 0 0 14px rgba(var(--a-rgb), .9); }
-a.sc-div__part:hover .sc-div__go, a.sc-div__part:focus-visible .sc-div__go { background: var(--a); border-color: var(--a); color: #0b0b0d; }
-a.sc-div__part:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
+/* the tab: one slim row, the same height stuck or not (so nothing under it moves); stuck, it takes a frosted
+   backing and a hairline. ts mountTabs sets --p (how far through the part) and .is-stuck. */
+.sc-tab { position: sticky; top: var(--nav-height, 56px); z-index: 30; margin: calc(-1 * clamp(1.5rem, 3vw, 2.25rem)) 0 clamp(2.2rem, 4.2vw, 3.2rem); padding: .85rem 0; transition: background-color .35s, box-shadow .35s; }
+.sc-tab.is-stuck { background: rgba(17, 17, 19, .84); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 rgba(var(--c-rgb), .22), 0 18px 40px -30px rgba(0, 0, 0, .9); }
+.sc-tab__in { display: flex; align-items: center; gap: clamp(.75rem, 1.4vw, 1rem); }
+.sc-tab__node { position: relative; flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font: 600 .74rem/1 var(--sc-mono); letter-spacing: .06em; color: #fff; background: radial-gradient(circle at 50% 35%, rgba(var(--c-rgb), .38), rgba(var(--c-rgb), .08) 70%), #141318; box-shadow: inset 0 0 0 1.5px var(--c), 0 0 22px -4px rgba(var(--c-rgb), .9); }
+/* the card's wire, arriving from above into the node (gone once the tab sticks) */
+.sc-tab__node::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 2px; height: clamp(2.6rem, 5vw, 3.6rem); margin-left: -1px; border-radius: 2px; background: linear-gradient(180deg, rgba(var(--c-rgb), 0), var(--c)); box-shadow: 0 0 10px rgba(var(--c-rgb), .6); transition: opacity .3s; }
+.sc-tab.is-stuck .sc-tab__node::before, .sc-tab.has-wire .sc-tab__node::before { opacity: 0; }
+.sc-tab__t { flex: none; margin: 0; font: 700 clamp(1.3rem, 2.1vw, 1.7rem)/1 var(--sc-display); letter-spacing: -.03em; color: #fff; }
+.sc-tab__line { position: relative; flex: 1; min-width: 2rem; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.sc-tab__line i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--c), rgba(var(--c-rgb), .45)); box-shadow: 0 0 10px rgba(var(--c-rgb), .8); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.sc-tab__to { flex: none; display: inline-flex; align-items: center; gap: .55rem; padding: .45rem .5rem .45rem .7rem; border-radius: 999px; font: 600 .92rem/1 var(--sc-display); color: var(--sc-ink-3); text-decoration: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); transition: color .3s, box-shadow .3s, background-color .3s; }
+.sc-tab__to-n { font: 600 .68rem/1 var(--sc-mono); letter-spacing: .08em; color: var(--sc-ink-3); }
+.sc-tab__to svg { width: 15px; height: 15px; }
+#organize .sc-tab__to { --o: #ec4899; --o-rgb: 236, 72, 153; }
+#connections .sc-tab__to { --o: #22d3ee; --o-rgb: 34, 211, 238; }
+.sc-tab__to:hover, .sc-tab__to:focus-visible { color: #fff; background: rgba(var(--o-rgb), .1); box-shadow: inset 0 0 0 1px rgba(var(--o-rgb), .6); }
+.sc-tab__to:hover .sc-tab__to-n, .sc-tab__to:focus-visible .sc-tab__to-n { color: var(--o); }
+.sc-tab__to:focus-visible { outline: 2px solid var(--o); outline-offset: 3px; }
 
-/* a second, smaller heading inside a part, for the next piece of it (Organize: the platform) */
-.sc-sub { margin: clamp(4.25rem, 7.5vw, 6rem) 0 clamp(1.6rem, 3vw, 2.4rem); }
-.sc-sub .sc-eye { margin-bottom: .95rem; }
-.sc-h3 { margin: 0; font: 700 clamp(1.6rem, 2.55vw, 2.15rem)/1.1 var(--sc-display); letter-spacing: -.03em; color: var(--sc-ink); text-wrap: balance; }
-.sc-h3 em { font-style: normal; background: var(--sc-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-/* 01 organize · what our team does with a chapter: onboarding (three ticks), then sponsored events (a track from
-   the request to the Lab day, our team's bracket under the four steps it runs, and the $4,000). ts
-   mountTeam ticks the list and fills the track once, stop by stop; reduced motion shows it all lit. */
-.sc-team { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.9fr); gap: clamp(.9rem, 1.6vw, 1.2rem); }
-.sc-onb, .sc-lab { position: relative; min-width: 0; padding: clamp(1.3rem, 2.4vw, 1.8rem); border-radius: 22px; border: 1px solid rgba(var(--c-rgb), .2); background: radial-gradient(90% 120% at 0% 0%, rgba(var(--c-rgb), .07), transparent 60%), var(--sc-panel); }
-.sc-team__k { display: flex; align-items: center; gap: .65rem; margin: 0 0 1.4rem; font: 600 .74rem/1 var(--sc-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--c); }
-/* each tile's mark is an icon, not a number, so it never reads as the part's own 01 and 02 */
-.sc-team__k b { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: rgba(var(--c-rgb), .12); box-shadow: inset 0 0 0 1px rgba(var(--c-rgb), .5); color: #fff; }
-.sc-team__k b svg { width: 14px; height: 14px; }
-
-.sc-onb { display: flex; flex-direction: column; }
-/* the three rows share the tile's height, so its foot lines up with the Lab tile's beside it */
-.sc-onb__list { flex: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: .6rem; }
-.sc-onb__list li { display: flex; align-items: center; gap: .85rem; padding: .85rem .95rem; border-radius: 14px; background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); font: 600 1rem/1.2 var(--sc-display); letter-spacing: -.01em; color: #fff; }
-.sc-tick { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--c); color: #06262c; box-shadow: 0 0 18px -3px rgba(var(--c-rgb), .9); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), background-color .4s, box-shadow .4s, color .4s; transition-delay: calc(.25s + var(--i) * .3s); }
-.sc-tick svg { width: 15px; height: 15px; stroke-dasharray: 22; stroke-dashoffset: 0; transition: stroke-dashoffset .45s var(--sc-ease); transition-delay: calc(.4s + var(--i) * .3s); }
-html.sc-js .sc-team:not(.is-on) .sc-tick { transform: scale(.7); background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .2); }
-html.sc-js .sc-team:not(.is-on) .sc-tick svg { stroke-dashoffset: 22; }
-
-.sc-lab { display: flex; flex-direction: column; }
-.sc-lab__track { --dot: 54px; --p: 1; position: relative; list-style: none; margin: .2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-/* the line runs from the first dot to the last behind them: a ghost, then the fill (--p goes 0 to 1) */
+/* the Lab's steps, inside the scene's sponsored events card: a line from the first dot to the last behind them, a
+   ghost and then the fill (--p, 0 to 1, moved stop to stop by ts mountTeam); the current stop pulses */
+.sc-lab__track { --dot: 30px; --p: 1; --sc-panel: #19181e; position: relative; list-style: none; margin: .45rem 0 .35rem; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .sc-lab__track::before, .sc-lab__track::after { content: ""; position: absolute; top: calc(var(--dot) / 2 - 1px); left: 10%; right: 10%; height: 2px; border-radius: 2px; }
 .sc-lab__track::before { background: rgba(255, 255, 255, .08); }
-.sc-lab__track::after { background: linear-gradient(90deg, rgba(255, 255, 255, .55), var(--c) 22%, #a855f7); box-shadow: 0 0 12px rgba(var(--c-rgb), .55); transform-origin: 0 50%; transform: scaleX(var(--p)); }
-.sc-lab__track li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .85rem; min-width: 0; text-align: center; }
-.sc-lab__dot { display: grid; place-items: center; width: var(--dot); height: var(--dot); border-radius: 50%; background: #18171d; color: var(--sc-ink-3); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .14), 0 0 0 7px var(--sc-panel); transition: background-color .5s, color .5s, box-shadow .5s, transform .5s cubic-bezier(.3, 1.4, .5, 1); }
-.sc-lab__dot svg { width: 23px; height: 23px; }
-.sc-lab__t { max-width: 8.5rem; font: 600 .98rem/1.25 var(--sc-display); letter-spacing: -.01em; color: var(--sc-ink-2); text-wrap: balance; transition: color .5s; }
-.sc-lab__track li.is-lit .sc-lab__dot { background: linear-gradient(rgba(var(--c-rgb), .14), rgba(var(--c-rgb), .14)), #18171d; color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c), 0 0 0 7px var(--sc-panel), 0 0 30px -4px rgba(var(--c-rgb), .85); }
+.sc-lab__track::after { background: linear-gradient(90deg, rgba(255, 255, 255, .55), var(--c) 22%, #a855f7); box-shadow: 0 0 10px rgba(var(--c-rgb), .55); transform-origin: 0 50%; transform: scaleX(var(--p)); transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
+.sc-lab__track li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .45rem; min-width: 0; text-align: center; }
+.sc-lab__dot { display: grid; place-items: center; width: var(--dot); height: var(--dot); border-radius: 50%; background: #18171d; color: var(--sc-ink-3); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .14), 0 0 0 5px var(--sc-panel); transition: background-color .5s, color .5s, box-shadow .5s, transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.sc-lab__dot { position: relative; }
+.sc-lab__dot svg { width: 15px; height: 15px; }
+.sc-lab__t { font: 600 .66rem/1.2 var(--sc-display); letter-spacing: 0; color: var(--sc-ink-3); text-wrap: balance; transition: color .5s; }
+.sc-lab__track li.is-now .sc-lab__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; animation: sc-now 1.7s ease-out infinite; }
+@keyframes sc-now { from { box-shadow: 0 0 0 0 rgba(var(--c-rgb), .6); } to { box-shadow: 0 0 0 10px rgba(var(--c-rgb), 0); } }
+/* the card's latest row: it comes in again each time the Lab moves on */
+.sc-feed__row.is-new { animation: sc-row .5s var(--sc-ease) both; }
+.sc-feed__row.is-new .sc-feed__ok { animation: sc-pop .45s cubic-bezier(.3, 1.4, .5, 1) .12s both; }
+.sc-lab__track li.is-lit .sc-lab__dot { background: linear-gradient(rgba(var(--c-rgb), .14), rgba(var(--c-rgb), .14)), #18171d; color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c), 0 0 0 5px var(--sc-panel), 0 0 22px -4px rgba(var(--c-rgb), .85); }
 .sc-lab__track li.is-lit .sc-lab__t { color: #fff; }
-.sc-lab__track li.is-hit .sc-lab__dot { transform: scale(1.1); }
+.sc-lab__track li.is-hit .sc-lab__dot { transform: scale(1.12); }
 /* the request is the chapter's own step: white, not the team's colour */
-.sc-lab__track li.sc-lab__you.is-lit .sc-lab__dot { background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)), #18171d; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .8), 0 0 0 7px var(--sc-panel), 0 0 26px -6px rgba(255, 255, 255, .6); }
-/* our team's bracket, under the four steps it runs (the centres of columns 2 and 5) */
-.sc-lab__team { position: relative; width: 60%; margin: 1.1rem 0 0 30%; padding-top: 1.05rem; text-align: center; font: 500 .92rem/1.4 var(--sc-body); color: var(--sc-ink-2); transition: opacity .6s var(--sc-ease); }
-.sc-lab__team::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 11px; border: 1.5px solid rgba(var(--c-rgb), .6); border-top: 0; border-radius: 0 0 12px 12px; transform-origin: 50% 0; transition: transform .7s var(--sc-ease); }
-html.sc-js .sc-team:not(.is-team) .sc-lab__team { opacity: 0; }
-html.sc-js .sc-team:not(.is-team) .sc-lab__team::before { transform: scaleX(.2); }
-.sc-lab__pay { display: flex; align-items: center; gap: 1.3rem; margin: auto 0 0; padding-top: 1.35rem; border-top: 1px solid var(--sc-line); transition: opacity .7s var(--sc-ease), transform .7s var(--sc-ease); }
-.sc-lab__team + .sc-lab__pay { margin-top: 1.5rem; }
-.sc-lab__pay b { flex: none; padding-right: .04em; font: 700 clamp(2.7rem, 4.3vw, 3.6rem)/.9 var(--sc-display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-.sc-lab__pay span { max-width: 30rem; font: 500 clamp(1rem, 1.3vw, 1.1rem)/1.4 var(--sc-display); letter-spacing: -.01em; color: var(--sc-ink); text-wrap: pretty; }
-html.sc-js .sc-team:not(.is-paid) .sc-lab__pay { opacity: 0; transform: translate3d(0, 10px, 0); }
+.sc-lab__track li.sc-lab__you.is-lit .sc-lab__dot { background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)), #18171d; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .8), 0 0 0 5px var(--sc-panel), 0 0 20px -6px rgba(255, 255, 255, .6); }
 
-/* 01 organize · how we do it, after the platform: a recent Lab on film (its silent loop until it's asked for),
+/* 01 organize · the ask: the $4,000 for each Lab a chapter hosts on the platform, and Start a Chapter */
+.sc-cash { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; margin-top: clamp(2.6rem, 5vw, 3.6rem); padding: clamp(1.4rem, 3vw, 2.1rem) clamp(1.4rem, 3.2vw, 2.4rem); border-radius: 24px; border: 1px solid rgba(var(--c-rgb), .3); background: radial-gradient(55% 160% at 0% 50%, rgba(var(--c-rgb), .13), transparent 70%), radial-gradient(45% 160% at 100% 50%, rgba(168, 85, 247, .13), transparent 70%), var(--sc-panel); box-shadow: 0 40px 90px -60px rgba(var(--c-rgb), .9), inset 0 1px 0 rgba(255, 255, 255, .05); }
+.sc-cash__pay { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.6rem); margin: 0; }
+.sc-cash__pay b { flex: none; padding-right: .04em; font: 700 clamp(3rem, 5.4vw, 4.4rem)/.9 var(--sc-display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.sc-cash__pay span { max-width: 31rem; font: 500 clamp(1.02rem, 1.35vw, 1.16rem)/1.4 var(--sc-display); letter-spacing: -.01em; color: var(--sc-ink); text-wrap: pretty; }
+.sc-go--cash { flex: none; }
+
+/* 01 organize · what's your experience: the question, then the film and the playbooks that answer it */
+.sc-exp { margin: clamp(4rem, 7vw, 5.5rem) 0 clamp(1.6rem, 3vw, 2.2rem); }
+
+/* the overview's lede link: Talk with us, on the closest topic */
+.sc-inline { color: var(--sc-ink); font-weight: 600; text-decoration: none; background: linear-gradient(90deg, #c084fc, #ec4899) 0 100% / 100% 1.5px no-repeat; padding-bottom: 1px; transition: color .3s, background-size .3s; }
+.sc-inline:hover, .sc-inline:focus-visible { color: #fff; background-size: 100% 2.5px; }
+.sc-inline:focus-visible { outline: 2px solid var(--sc-hi); outline-offset: 3px; border-radius: 3px; }
+
+/* 01 organize · what's your experience, answered: a recent Lab on film (its silent loop until it's asked for),
    beside the six playbooks */
-.sc-how { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.5fr); gap: clamp(.9rem, 1.6vw, 1.2rem); margin-top: clamp(3.75rem, 6.5vw, 5.25rem); }
+.sc-how { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.5fr); gap: clamp(.9rem, 1.6vw, 1.2rem); }
 .sc-recent { position: relative; isolation: isolate; overflow: hidden; display: block; min-height: 320px; padding: 0; border: 1px solid rgba(var(--c-rgb), .22); border-radius: 22px; background: #0b0b0d; color: #fff; text-align: left; font: inherit; cursor: pointer; transition: border-color .35s; }
 .sc-recent video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--sc-ease); }
 /* dark enough under the caption that the footage's screens and whiteboard never read through the words */
@@ -357,8 +334,8 @@ html.sc-js .sc-co:not(.is-on) .sc-co__q { opacity: .25; transform: translate3d(1
 .sc-out { margin-top: clamp(4rem, 7.5vw, 6rem); }
 
 /* 01 organize · the platform, as one assembled scene: attendance, the chapter site, sponsored events, the money */
-.sc-desk { --k: 1; position: relative; height: calc(610px * var(--k)); }
-.sc-desk__stage { position: absolute; left: 0; top: 0; width: 1180px; height: 610px; transform: scale(var(--k)); transform-origin: 0 0; }
+.sc-desk { --k: 1; position: relative; height: calc(640px * var(--k)); }
+.sc-desk__stage { position: absolute; left: 0; top: 0; width: 1180px; height: 640px; transform: scale(var(--k)); transform-origin: 0 0; }
 @media (max-width: 1227px) { .sc-desk { --k: .86; } }
 @media (max-width: 1120px) { .sc-desk { --k: .78; } }
 @media (max-width: 1000px) { .sc-desk { --k: .72; } }
@@ -374,13 +351,17 @@ html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 0; transform: translate(var
 @keyframes sc-float { from { translate: 0 0; } to { translate: 0 -10px; } }
 /* three columns that never cover each other's content: the QR poster tucked over the site's left edge,
    the site in the middle, sponsored events and the money stacked on the right */
-.sc-piece--site { --r: 0deg; --fy: 80px; left: 18.5%; top: 7%; width: 46%; z-index: 1; }
-.sc-piece--qr { --r: -7deg; --fx: -90px; --fy: 30px; --fr: -20deg; --fl: 6.5s; left: 1.5%; top: 17%; width: 214px; z-index: 3; }
-.sc-piece--req { --r: 2deg; --fx: 90px; --fy: -30px; --fr: 10deg; --fl: 7.5s; right: 0; top: 0; width: 33.5%; z-index: 2; }
-.sc-piece--fund { --r: -1.5deg; --fx: 80px; --fy: 70px; --fr: -8deg; --fl: 9s; right: 1.5%; bottom: 2%; width: 33.5%; z-index: 3; }
-/* each piece's name: the page's own label (a short rule and mono caps), not a chip */
-.sc-piece__tag { display: flex; align-items: center; gap: .55rem; margin: 0 0 .7rem; font: 600 .68rem/1 var(--sc-mono); letter-spacing: .16em; text-transform: uppercase; color: #f4f4f6; white-space: nowrap; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
-.sc-piece__tag::before { content: ""; width: 1.2rem; height: 1.5px; border-radius: 2px; background: var(--c, var(--sc-hi)); }
+.sc-piece--site { --r: 0deg; --fy: 80px; left: 18.5%; top: 4%; width: 46%; z-index: 1; }
+.sc-piece--qr { --r: -7deg; --fx: -90px; --fy: 30px; --fr: -20deg; --fl: 6.5s; left: 1.5%; top: 14%; width: 214px; z-index: 3; }
+.sc-piece--req { --r: 1.5deg; --fx: 90px; --fy: -30px; --fr: 10deg; --fl: 7.5s; right: 0; top: 0; width: 33.5%; z-index: 2; }
+.sc-piece--fund { --r: -1.5deg; --fx: 80px; --fy: 70px; --fr: -8deg; --fl: 9s; right: 1.5%; bottom: 0; width: 33.5%; z-index: 3; }
+/* each piece says what it is and what it does for you, so the scene is the whole statement: a bold name on a short
+   rule in the part's colour, and one plain line under it. A tilted piece's words stay level. */
+.sc-piece__tag { display: grid; gap: .32rem; margin: 0 0 .8rem; max-width: 24rem; text-shadow: 0 1px 12px rgba(0, 0, 0, .9); }
+.sc-piece__tag b { display: flex; align-items: center; gap: .6rem; font: 600 1.02rem/1.15 var(--sc-display); letter-spacing: -.012em; color: #fff; white-space: nowrap; }
+.sc-piece__tag b::before { content: ""; flex: none; width: 1.15rem; height: 2px; border-radius: 2px; background: var(--c, var(--sc-hi)); box-shadow: 0 0 8px rgba(var(--c-rgb), .8); }
+.sc-piece__tag span { padding-left: 1.75rem; font: 400 .86rem/1.4 var(--sc-body); color: var(--sc-ink-2); text-wrap: pretty; }
+.sc-piece--qr .sc-piece__tag { transform: rotate(7deg); transform-origin: 0 100%; margin-bottom: 1.1rem; }
 .sc-piece__body { position: relative; border-radius: .9rem; }
 .sc-desk .site-mock { box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(var(--sc-rgb), .25); }
 .sc-desk .site-mock__body { background: radial-gradient(ellipse 80% 50% at 20% 10%, rgba(var(--sc-rgb), .25), transparent 60%), #0a0a0c; }
@@ -519,8 +500,8 @@ html.sc-js .sc-close__media video:not(.is-ready) { opacity: 0; }
 
 /* ================================================== RESPONSIVE */
 @media (max-width: 1100px) {
-  .sc-team { grid-template-columns: minmax(0, 1fr); }
-  .sc-onb__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* the three small tiles in a row, the Lab's under them across the width */
+  .sc-cash { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 900px) {
   /* stacked, the playbooks' label needs clear air under the film so it reads as their head, not its caption */
@@ -558,24 +539,18 @@ html.sc-js .sc-close__media video:not(.is-ready) { opacity: 0; }
   .sc-tour { position: relative; left: auto; bottom: auto; order: 5; }
   .sc-desk__glow { inset: 0 -1.5rem; }
 }
-/* the Lab track turns to read top to bottom: the line runs down the dots, the bracket down their right */
+/* phones: the tiles stack; the Lab's steps stay a row, a little smaller */
 @media (max-width: 700px) {
-  .sc-onb__list { grid-template-columns: minmax(0, 1fr); }
-  .sc-lab__track { --dot: 46px; grid-template-columns: minmax(0, 1fr); row-gap: .85rem; }
-  .sc-lab__track::before, .sc-lab__track::after { top: calc(var(--dot) / 2); bottom: calc(var(--dot) / 2); left: calc(var(--dot) / 2 - 1px); right: auto; width: 2px; height: auto; }
-  .sc-lab__track::after { background: linear-gradient(180deg, rgba(255, 255, 255, .55), var(--c) 22%, #a855f7); transform-origin: 50% 0; transform: scaleY(var(--p)); }
-  .sc-lab__track li { flex-direction: row; gap: 1rem; text-align: left; }
-  .sc-lab__dot { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .14), 0 0 0 5px var(--sc-panel); }
-  .sc-lab__dot svg { width: 21px; height: 21px; }
-  .sc-lab__t { max-width: none; }
-  /* our team's bracket runs down the right of its four steps, and its words hang under it */
-  .sc-lab__track li:not(.sc-lab__you)::after { content: ""; position: absolute; right: 0; top: -.43rem; bottom: -.43rem; width: 11px; border-right: 1.5px solid rgba(var(--c-rgb), .6); transition: opacity .6s var(--sc-ease); }
-  .sc-lab__track li:nth-child(2)::after { top: 6px; border-top: 1.5px solid rgba(var(--c-rgb), .6); border-top-right-radius: 11px; }
-  .sc-lab__track li:last-child::after { bottom: 6px; border-bottom: 1.5px solid rgba(var(--c-rgb), .6); border-bottom-right-radius: 11px; }
-  html.sc-js .sc-team:not(.is-team) .sc-lab__track li::after { opacity: 0; }
-  .sc-lab__team { width: auto; max-width: 15rem; margin: .8rem 0 0 auto; padding: 0; text-align: right; }
-  .sc-lab__team::before { display: none; }
-  .sc-lab__pay { flex-direction: column; align-items: flex-start; gap: .7rem; }
+  .sc-lab__track { --dot: 32px; margin-top: 1rem; }
+  .sc-lab__dot svg { width: 15px; height: 15px; }
+  .sc-lab__t { font-size: .72rem; }
+  .sc-cash__pay { flex-direction: column; align-items: flex-start; gap: .7rem; }
+  .sc-go--cash { align-self: stretch; justify-content: space-between; }
+  .sc-tab__node { width: 32px; height: 32px; font-size: .66rem; }
+  .sc-tab__t { font-size: 1.18rem; }
+  /* the jump to the other part keeps its number and arrow, not its name */
+  .sc-tab__to { padding: .45rem .55rem; gap: .35rem; font-size: 0; }
+  .sc-tab__to-n { font-size: .66rem; }
   .sc-recent { aspect-ratio: 4 / 3.4; }
   .sc-recent__cap { right: 5.6rem; }
   /* the hero copy spans the whole width here, so the footage sits under all of it: an even, darker veil
@@ -594,15 +569,6 @@ html.sc-js .sc-close__media video:not(.is-ready) { opacity: 0; }
   .sc-door { aspect-ratio: 16 / 7.5; }
 }
 @media (max-width: 600px) {
-  /* the bar keeps its two columns (the cards above stack, but 01 still reads before 02): smaller names,
-     and the other part's arrow tucks into its corner */
-  .sc-div { gap: .7rem; }
-  .sc-div__part { min-height: 92px; padding: .85rem .9rem; border-radius: 16px; }
-  .sc-div__t { font-size: clamp(1.12rem, 5vw, 1.3rem); line-height: 1.05; }
-  .sc-div__t .sc-num { margin-bottom: .55rem; gap: .5rem; font-size: .64rem; }
-  .sc-div__t .sc-num::before { width: 1.2rem; }
-  .sc-div__go { position: absolute; top: .65rem; right: .65rem; width: 1.9rem; height: 1.9rem; }
-  .sc-div__go svg { width: 14px; height: 14px; }
   .sc-arm__go { width: 2.3rem; height: 2.3rem; }
   .sc-arm__list li { gap: .85rem; padding: .85rem 0; }
   .sc-arm__i { width: 40px; height: 40px; border-radius: 12px; }
@@ -637,24 +603,18 @@ html.sc-js .sc-close__media video:not(.is-ready) { opacity: 0; }
   .sc-pin.is-on .sc-pin__halo { animation: none; }
   .sc-desk.is-in .sc-piece { animation: none; }
   html.sc-js .sc-desk:not(.is-in) .sc-piece { opacity: 1; transform: rotate(var(--r, 0deg)); }
-  .sc-piece, .sc-go, .sc-go::before, .sc-talk__ic, .sc-book, .sc-book img, .sc-door, .sc-door__media, .sc-door__go, .sc-door__bar, .sc-hub__mark, .sc-arm, .sc-arm__list li, .sc-tick, .sc-tick svg, .sc-lab__dot, .sc-lab__t, .sc-lab__team, .sc-lab__team::before, .sc-lab__pay, .sc-recent video, .sc-recent__ring, .sc-co__q, .sc-co__logos li { transition: none; }
+  .sc-piece, .sc-go, .sc-go::before, .sc-talk__ic, .sc-book, .sc-book img, .sc-door, .sc-door__media, .sc-door__go, .sc-door__bar, .sc-hub__mark, .sc-arm, .sc-arm__list li, .sc-lab__dot, .sc-lab__t, .sc-tab, .sc-tab__node::before, .sc-tab__to, .sc-recent video, .sc-recent__ring, .sc-co__q, .sc-co__logos li { transition: none; }
   .sc-go:hover .sc-go__ic svg, .sc-go:focus-visible .sc-go__ic svg, .sc-go:active .sc-go__ic svg { animation: none; }
   .sc-door:hover, .sc-door:focus-visible, .sc-book:hover, .sc-book:focus-visible { transform: none; }
   .sc-recent:hover video, .sc-recent:focus-visible video { transform: none; }
   html.sc-js .sc-netw:not(.is-on) .sc-arm__list li { opacity: 1; transform: none; }
-  html.sc-js .sc-team:not(.is-on) .sc-tick { transform: none; background: var(--c); box-shadow: none; }
-  html.sc-js .sc-team:not(.is-on) .sc-tick svg { stroke-dashoffset: 0; }
-  html.sc-js .sc-team:not(.is-team) .sc-lab__team { opacity: 1; }
-  html.sc-js .sc-team:not(.is-team) .sc-lab__team::before { transform: none; }
-  html.sc-js .sc-team:not(.is-team) .sc-lab__track li::after { opacity: 1; }
-  html.sc-js .sc-team:not(.is-paid) .sc-lab__pay { opacity: 1; transform: none; }
   .mockwrap.in :is(.sc-feed__row, .sc-fund__row, .sc-feed__ok, .sc-fund__st), .mockwrap.in .sc-site__bars i, .sc-att.is-tick .sc-att__ok { animation: none; }
   html.sc-js .sc-co:not(.is-on) .sc-co__q { opacity: 1; transform: none; }
   html.sc-js .sc-co:not(.is-on) .sc-co__head { opacity: 1; }
-  html.js-rv .sc-div:not(.in) .sc-div__bar { transform: none; }
-  .sc-div__bar, .sc-div__media, .sc-div__go, .sc-arm__go, a.sc-div__part, .sc-num, .sc-num::before { transition: none; }
-  a.sc-div__part:hover .sc-div__media, a.sc-div__part:focus-visible .sc-div__media { transform: none; }
+  .sc-arm__go, .sc-num, .sc-num::before { transition: none; }
   .sc-arm__go:hover, .sc-arm__go:focus-visible { transform: none; }
+  .sc-lab__track::after { transition: none; }
+  .sc-lab__track li.is-now .sc-lab__dot::after, .sc-feed__row.is-new, .sc-feed__row.is-new .sc-feed__ok { animation: none; }
 }
 
 /* the desk pieces already float on their own layer; a second will-change layer per mock (fx.css) only costs memory */

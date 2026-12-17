@@ -381,14 +381,16 @@ test("A4: the Companies page no longer ends on Bring a problem / Pick how long s
 
 test("A5: every $4,000 on the site says the decided words, and none ties it to a $5,000 prize pool", () => {
   const decided = /\$4,000 to your chapter for every Innovation Lab it hosts by 2028, while it runs its events on ALL/;
+  // R1 (Ben, Dec 16): the Schools page's call to action already says the new rule; wave B brings the rest to it
+  const r1 = /\$4,000 to your chapter for every Innovation Lab it hosts by 2028, once it has been active on ALL for 4 months\./;
   assert.match(words(read("site/students.html")), decided, "students page");
-  assert.match(words(read("site/schools.html")), decided, "schools page, the Lab band");
+  assert.match(words(section(read("site/schools.html"), "organize")), r1, "schools page, the call to action under the platform");
   assert.match(words(read("site/schools.html")), /\$4,000 for every Innovation Lab your chapter hosts by 2028 while it runs its events on ALL/, "schools page, the short list");
   for (const page of pages) {
     const text = words(read(`site/${page}`));
     for (const m of text.matchAll(/\$4,000[^.]{0,160}/g)) {
       assert.match(m[0], /by 2028/, `${page}: "${m[0]}" says by 2028`);
-      assert.match(m[0], /runs its events on ALL/, `${page}: "${m[0]}" says while it runs its events on ALL`);
+      assert.match(m[0], /runs its events on ALL|active on ALL for 4 months/, `${page}: "${m[0]}" says what the chapter must do on ALL`);
       assert.doesNotMatch(m[0], /prize pool/, `${page}: "${m[0]}" no longer mentions a prize pool`);
     }
   }
@@ -573,4 +575,74 @@ test("S4: every Start a Chapter on the site goes straight to the dashboard's sig
   // the old page keeps working at its address (redirects and old links)
   assert.ok(has("site/start-a-chapter.html"));
   assert.match(read("site/toolkit.html"), /url=\.\/start-a-chapter\.html/);
+});
+
+test("S6: the Schools overview invites schools that already run hands-on projects to connect, on the Talk page's chapter topic", () => {
+  const why = section(read("site/schools.html"), "why");
+  assert.match(words(why), /If your school already does hands-on projects with companies, we'd love to connect about how ALL AI Network's platform can help run and scale those projects\./);
+  assert.match(why, /<a class="sc-inline" href="\.\/talk\.html\?topic=chapter">connect<\/a>/, "connect opens the booking page on Start or run a chapter");
+  assert.doesNotMatch(words(why), /consulting for companies|ALL becomes the backend/);
+  // the topic exists and has a scheduler
+  assert.match(read("site/ts/talk.ts"), /\n  chapter: "all-ai-network\/[a-z-]+",/);
+});
+
+test("S8: each principle has one card, and its section opens on a slim tab wired to that card, never a second copy of it", () => {
+  const html = read("site/schools.html");
+  assert.equal((section(html, "why").match(/<article class="sc-arm"/g) ?? []).length, 2, "the overview's two cards");
+  for (const [id, n, name, other, clip] of [["organize", "01", "Organize events", "#connections", "lab-room"], ["connections", "02", "Connect students", "#organize", "lab-demos"]]) {
+    const part = section(html, id);
+    assert.match(part, new RegExp(`<div class="sc-tab" data-sc-tab>\\s*<div class="sc-in sc-tab__in">\\s*<span class="sc-tab__node" aria-hidden="true">${n}</span>\\s*<h2 class="sc-tab__t" id="[^"]+">${name}</h2>`), `#${id} opens on its tab`);
+    assert.match(part, new RegExp(`<a class="sc-tab__to" href="${other}">`), `#${id}'s tab jumps to the other part`);
+    assert.doesNotMatch(part, new RegExp(`sc-div|clips/${clip}\\.`), `#${id} repeats neither its card nor the card's footage`);
+    assert.equal((part.match(new RegExp(name, "g")) ?? []).length, 1, `#${id} names its principle once`);
+  }
+  const css = read("site/aud-schools.css");
+  assert.doesNotMatch(css, /\.sc-div/, "the repeated-card bar's styles are gone");
+  assert.match(css, /\.sc-tab \{ position: sticky; top: var\(--nav-height, 56px\);/, "the tab holds under the header while its part is read");
+  const ts = read("site/ts/aud-schools.ts");
+  assert.match(ts, /sc-wire--feed/, "the first card's wire carries on down into its section's tab");
+  assert.match(ts, /\n  mountTabs\(\);/, "the tabs' line follows the reading");
+});
+
+test("S9: Organize events is one statement (the platform with what our team does), then the $4,000 and Start a Chapter, then What's your experience?", () => {
+  const org = section(read("site/schools.html"), "organize");
+  const at = (needle) => { const i = org.indexOf(needle); assert.ok(i >= 0, `#organize has ${needle}`); return i; };
+  // one statement: the scene's pieces each say what the platform does and what our team does with you
+  const tags = [...org.matchAll(/<figcaption class="sc-piece__tag"><b>([^<]+)<\/b><span>([^<]+)<\/span><\/figcaption>/g)].map((m) => `${m[1]}: ${m[2].replace(/&nbsp;/g, " ")}`);
+  assert.deepEqual(tags, [
+    "Track attendance: Members scan in at the door.",
+    "Your chapter site: Events and RSVPs, always up to date.",
+    "Sponsored events and Labs: We connect you with sponsors and run them with you, at no cost.",
+    "Manage funding: Gifts, reimbursements and prizes in one place. We take $0.",
+  ]);
+  // how easy a Lab is: the sponsored events card runs one from the request to the day
+  const steps = [...org.matchAll(/<span class="sc-lab__t">([^<]+)<\/span>/g)].map((m) => m[1]);
+  assert.deepEqual(steps, ["You request it", "Sponsors", "Problem statement", "Prizes", "Lab day"]);
+  assert.ok(at("data-sc-track") > at('class="sc-piece sc-piece--req"') && at("data-sc-track") < at('class="sc-piece sc-piece--fund"'), "the Lab's steps are inside the sponsored events card");
+  assert.doesNotMatch(org, /sc-helps|sc-onb|sc-team__k|sc-sub\b/, "no separate list of features or of what we help with");
+  // then the ask, then the experience
+  assert.ok(at("data-sc-desk") < at("data-sc-cash") && at("data-sc-cash") < at("sc-exp"), "statement, then the $4,000, then the experience");
+  const cash = /<div class="sc-cash rv" data-sc-cash>[\s\S]*?<\/div>/.exec(org)[0];
+  assert.match(cash, /href="https:\/\/dashboard\.all-ai-network\.org\/sign-up\?role=officer"[^>]*><span class="sc-go__t">Start a Chapter</);
+  assert.match(words(org), /What's your experience\? Watch a Lab, read the playbooks\./);
+  assert.ok(at("sc-exp") < at('class="sc-recent') && at('class="sc-recent') < at("sc-books"), "answered by the Lab film and the playbooks");
+  // the Lab loops only while on screen and holds still under reduced motion
+  const ts = read("site/ts/aud-schools.ts");
+  assert.match(ts, /if \(REDUCED \|\| !\("IntersectionObserver" in window\)\) \{ show\(1, false\); return; \}/);
+  assert.match(read("site/aud-schools.css"), /\.sc-lab__track li\.is-now \.sc-lab__dot::after, \.sc-feed__row\.is-new, \.sc-feed__row\.is-new \.sc-feed__ok \{ animation: none; \}/);
+});
+
+test("S10: the Schools map heads with the About page's chapter count and and growing, both in neon", () => {
+  const html = read("site/schools.html");
+  const spread = section(html, "spreading");
+  const n = /<b data-live="chapters">(\d+)<\/b>/.exec(read("site/about.html"))?.[1];
+  assert.ok(n, "the About page states the count");
+  // three chapters are outside the US (Athens, Madrid, Edmonton), so the line doesn't put them all in it
+  assert.match(spread, new RegExp(`<h2 class="sc-h2 sc-spread__h"><span class="sc-grad" data-sc-chapters>${n}</span> Chapters across the US and beyond, <em>and&nbsp;growing\\.</em></h2>`));
+  assert.doesNotMatch(words(spread), /from UC Berkeley to NC State/i);
+  // live: the same number the About page shows, the dashboard's chapters_active
+  const ts = read("site/ts/aud-schools.ts");
+  assert.match(ts, /const n = data\.stats\?\.chapters_active;/);
+  assert.match(ts, /querySelectorAll<HTMLElement>\("\[data-sc-chapters\]"\)/);
+  assert.match(read("site/ts/about-page.ts"), /d\.stats\?\.chapters_active/);
 });

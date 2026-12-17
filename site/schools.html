@@ -91,13 +91,13 @@
   <!-- ═══════════ OVERVIEW · WHY AN ALL CHAPTER: our network, and the two things it does for a chapter (organize
        events, connect students), each over real Lab footage. ts mountNetwork draws the two wires from the network
        down into the cards and brings their rows in. Each card carries its number and a jump to its own section
-       below, and those sections open on the same two cards as a bar (.sc-div), the current one lit. ═══════════ -->
+       below, and each section opens on its tab: the same number and name in a slim row, never a second card. ═══════════ -->
   <section class="sc-sec sc-why" id="why" aria-labelledby="sc-why-h">
     <div class="sc-in">
       <div class="sc-head rv">
         <p class="sc-eye">Why an ALL Chapter?</p>
         <h2 class="sc-h2" id="sc-why-h">Run Real AI Projects <em>on Your Campus</em></h2>
-        <p class="sc-lede">If your club already does consulting for companies or runs research groups, it keeps its name and its projects. ALL becomes the backend: the dashboard, sponsors, funding and&nbsp;compute.</p>
+        <p class="sc-lede">If your school already does hands-on projects with companies, we&rsquo;d love to <a class="sc-inline" href="./talk.html?topic=chapter">connect</a> about how ALL AI Network&rsquo;s platform can help run and scale those&nbsp;projects.</p>
       </div>
 
       <div class="sc-netw" data-sc-net>
@@ -138,64 +138,33 @@
     </div>
   </section>
 
-  <!-- ═══════════ 01 · ORGANIZE EVENTS (the first card's cyan): what our team does with a chapter (onboarding, then
-       sponsored events and the $4,000), the platform it all runs on (one assembled scene: attendance, the chapter
-       site, sponsored events, the money), then how we do it (a recent Lab on film and the six playbooks).
-       ts mountTeam ticks the onboarding list and runs the Lab track once when it scrolls in; mountDesk assembles
-       the scene. The data in the mocks is made up and names no one. ═══════════ -->
+  <!-- ═══════════ 01 · ORGANIZE EVENTS (the first card's cyan). The part opens on its tab (.sc-tab), not a second copy
+       of the card: the overview card's wire comes down into the tab's node, and the tab sticks under the header while
+       the part is on screen, its line filling as you read and its far end jumping to the other part. Then one
+       statement: the platform (one assembled scene: attendance, the chapter site, sponsored events, the money) and,
+       under it, what our team helps with (funding, sponsors, sponsored events, and an Innovation Lab from the request
+       to the day). Then the ask: the $4,000, with Start a Chapter. Then "What is your experience?": a recent Lab on
+       film and the six playbooks. ts mountTabs, mountDesk and mountTeam run them; the data in the mocks is made up and
+       names no one. ═══════════ -->
   <section class="sc-sec sc-band sc-part sc-org" id="organize" style="--c:#22d3ee;--c-rgb:34,211,238" aria-labelledby="sc-org-h">
+    <div class="sc-tab" data-sc-tab>
+      <div class="sc-in sc-tab__in">
+        <span class="sc-tab__node" aria-hidden="true">01</span>
+        <h2 class="sc-tab__t" id="sc-org-h">Organize events</h2>
+        <span class="sc-tab__line" aria-hidden="true"><i></i></span>
+        <a class="sc-tab__to" href="#connections"><span class="sc-sr">Next: </span><span class="sc-tab__to-n" aria-hidden="true">02</span>Connect students<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
+      </div>
+    </div>
     <div class="sc-in">
-      <div class="sc-div rv">
-        <div class="sc-div__part is-on" style="--a:#22d3ee;--a-rgb:34,211,238">
-          <video class="sc-div__media" data-loop muted loop playsinline preload="none" poster="./public/clips/lab-room.jpg" aria-hidden="true"><source src="./public/clips/lab-room.mp4" type="video/mp4" /></video>
-          <span class="sc-div__shade" aria-hidden="true"></span>
-          <h2 class="sc-div__t" id="sc-org-h"><span class="sc-num" aria-hidden="true">01</span>Organize events</h2>
-          <span class="sc-div__bar" aria-hidden="true"></span>
-        </div>
-        <a class="sc-div__part" href="#connections" style="--a:#ec4899;--a-rgb:236,72,153" aria-label="Next: Connect students">
-          <img class="sc-div__media" src="./public/clips/lab-demos.jpg" alt="" loading="lazy" />
-          <span class="sc-div__shade" aria-hidden="true"></span>
-          <span class="sc-div__t"><span class="sc-num" aria-hidden="true">02</span>Connect students</span>
-          <span class="sc-div__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
-        </a>
-      </div>
-
       <div class="sc-head rv">
-        <h3 class="sc-h2 sc-h2--band">We help you start your chapter <em>and run sponsored events.</em></h3>
+        <h3 class="sc-h2 sc-h2--band">Everything your chapter runs, <em>on one free platform.</em></h3>
       </div>
 
-      <div class="sc-team" data-sc-team>
-        <div class="sc-onb">
-          <p class="sc-team__k"><b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4"/><path d="M5 4.5h11.5l-2.2 4 2.2 4H5"/></svg></b>Onboarding</p>
-          <ul class="sc-onb__list">
-            <li style="--i:0"><span class="sc-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg></span>Your chapter site</li>
-            <li style="--i:1"><span class="sc-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg></span>Your member roster</li>
-            <li style="--i:2"><span class="sc-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg></span>Your first event</li>
-          </ul>
-        </div>
-        <div class="sc-lab">
-          <p class="sc-team__k"><b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m12 11.8 1.1 2.2 2.4.35-1.75 1.7.42 2.4L12 17.3l-2.17 1.15.42-2.4-1.75-1.7 2.4-.35Z"/></svg></b>Sponsored events</p>
-          <ol class="sc-lab__track">
-            <li class="sc-lab__you" style="--i:0"><span class="sc-lab__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.5 3.5 10 14"/><path d="M20.5 3.5 14 20.5l-4-6.5-6.5-4Z"/></svg></span><span class="sc-lab__t">You request a Lab</span></li>
-            <li style="--i:1"><span class="sc-lab__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 20.5h18"/><path d="M5.5 20.5V4.5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16"/><path d="M14.5 9.5h3a1 1 0 0 1 1 1v10"/><path d="M8.5 7.5h3M8.5 11h3M8.5 14.5h3"/></svg></span><span class="sc-lab__t">Sponsors</span></li>
-            <li style="--i:2"><span class="sc-lab__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><span class="sc-lab__t">Problem statement</span></li>
-            <li style="--i:3"><span class="sc-lab__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0Z"/><path d="M7.5 6.5H5a2.5 2.5 0 0 0 2.8 3.4M16.5 6.5H19a2.5 2.5 0 0 1-2.8 3.4"/><path d="M12 14v3.5M8.5 20.5h7M9.8 20.5c0-1.7 1-3 2.2-3s2.2 1.3 2.2 3"/></svg></span><span class="sc-lab__t">Prizes</span></li>
-            <li style="--i:4"><span class="sc-lab__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3.5" width="18" height="12" rx="1.5"/><path d="M12 15.5v3M8 21l4-2.5 4 2.5"/></svg></span><span class="sc-lab__t">Lab day</span></li>
-          </ol>
-          <p class="sc-lab__team"><span>Our team runs these with you, at no cost to your chapter</span></p>
-          <p class="sc-lab__pay"><b class="sc-grad" data-sc-n="4000">$4,000</b><span>to your chapter for every Innovation&nbsp;Lab it hosts by 2028, while it runs its events on&nbsp;ALL</span></p>
-        </div>
-      </div>
-
-      <div class="sc-sub rv">
-        <p class="sc-eye sc-eye--band">The platform</p>
-        <h3 class="sc-h3">We have everything you need <em>to run a chapter for free.</em></h3>
-      </div>
       <div class="sc-desk" data-sc-desk>
         <div class="sc-desk__glow" aria-hidden="true"></div>
         <div class="sc-desk__stage">
         <figure class="sc-piece sc-piece--qr" style="--d:0">
-          <figcaption class="sc-piece__tag">Track attendance</figcaption>
+          <figcaption class="sc-piece__tag"><b>Track attendance</b><span>Members scan in at the&nbsp;door.</span></figcaption>
           <div class="sc-piece__body mockwrap" data-tilt="6">
             <div class="qr-mock" aria-hidden="true">
               <div class="qr-mock__poster">
@@ -208,7 +177,7 @@
           </div>
         </figure>
         <figure class="sc-piece sc-piece--site" style="--d:1">
-          <figcaption class="sc-piece__tag">Your chapter site</figcaption>
+          <figcaption class="sc-piece__tag"><b>Your chapter site</b><span>Events and RSVPs, always up to&nbsp;date.</span></figcaption>
           <div class="sc-piece__body mockwrap" data-tilt="4">
             <div class="site-mock" aria-hidden="true">
               <div class="site-mock__chrome"><span class="site-mock__chrome-dot"></span><span class="site-mock__chrome-dot"></span><span class="site-mock__chrome-dot"></span><code class="site-mock__chrome-url">yourschool.all-ai-network.org</code></div>
@@ -234,19 +203,24 @@
             </div>
           </div>
         </figure>
-        <figure class="sc-piece sc-piece--req" style="--d:2">
-          <figcaption class="sc-piece__tag">Run sponsored events</figcaption>
+        <figure class="sc-piece sc-piece--req" style="--d:2" data-sc-team>
+          <figcaption class="sc-piece__tag"><b>Sponsored events and Labs</b><span>We connect you with sponsors and run them with you, at no&nbsp;cost.</span></figcaption>
           <div class="sc-piece__body mockwrap" data-tilt="5">
             <div class="hub-mock sc-feed" aria-hidden="true">
               <div class="hub-mock__head sc-feed__head"><span>Spring Innovation Lab</span><small>$5,000 prize pool</small></div>
-              <div class="sc-feed__row" style="--i:0"><span class="sc-feed__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="sc-feed__t">You requested a Lab</span><span class="sc-feed__when">Jan 12</span></div>
-              <div class="sc-feed__row" style="--i:1"><span class="sc-feed__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="sc-feed__t">The ALL team is setting it up</span><span class="sc-feed__when">Jan 13</span></div>
-              <div class="sc-feed__row sc-feed__row--new" style="--i:2"><span class="sc-feed__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="sc-feed__t">Sponsor confirmed</span><span class="sc-feed__when">Jan 28</span></div>
+              <ol class="sc-lab__track" data-sc-track>
+                <li class="sc-lab__you" style="--i:0" data-row="You requested a Lab" data-when="Jan 12"><span class="sc-lab__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.5 3.5 10 14"/><path d="M20.5 3.5 14 20.5l-4-6.5-6.5-4Z"/></svg></span><span class="sc-lab__t">You request it</span></li>
+                <li style="--i:1" data-row="Sponsor confirmed" data-when="Jan 28"><span class="sc-lab__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 20.5h18"/><path d="M5.5 20.5V4.5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16"/><path d="M14.5 9.5h3a1 1 0 0 1 1 1v10"/><path d="M8.5 7.5h3M8.5 11h3M8.5 14.5h3"/></svg></span><span class="sc-lab__t">Sponsors</span></li>
+                <li style="--i:2" data-row="Problem statement ready" data-when="Feb 9"><span class="sc-lab__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><span class="sc-lab__t">Problem statement</span></li>
+                <li style="--i:3" data-row="Prizes set" data-when="Feb 16"><span class="sc-lab__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0Z"/><path d="M7.5 6.5H5a2.5 2.5 0 0 0 2.8 3.4M16.5 6.5H19a2.5 2.5 0 0 1-2.8 3.4"/><path d="M12 14v3.5M8.5 20.5h7M9.8 20.5c0-1.7 1-3 2.2-3s2.2 1.3 2.2 3"/></svg></span><span class="sc-lab__t">Prizes</span></li>
+                <li style="--i:4" data-row="Lab day: teams present" data-when="Mar 6"><span class="sc-lab__dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3.5" width="18" height="12" rx="1.5"/><path d="M12 15.5v3M8 21l4-2.5 4 2.5"/></svg></span><span class="sc-lab__t">Lab day</span></li>
+              </ol>
+              <div class="sc-feed__row sc-feed__row--new" style="--i:0" data-sc-row><span class="sc-feed__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="sc-feed__t" data-sc-row-t>Sponsor confirmed</span><span class="sc-feed__when" data-sc-row-w>Jan 28</span></div>
             </div>
           </div>
         </figure>
         <figure class="sc-piece sc-piece--fund" style="--d:3">
-          <figcaption class="sc-piece__tag">Manage funding</figcaption>
+          <figcaption class="sc-piece__tag"><b>Manage funding</b><span>Gifts, reimbursements and prizes in one place. We take&nbsp;$0.</span></figcaption>
           <div class="sc-piece__body mockwrap" data-tilt="5">
             <div class="hub-mock sc-fund" aria-hidden="true">
               <div class="hub-mock__head sc-fund__head"><span>Chapter funds</span><b>$3,214</b></div>
@@ -263,6 +237,18 @@
         </div>
       </div>
 
+      <!-- the ask, under the statement: the $4,000 a chapter gets for each Lab it hosts on the platform, in the words
+           of the rule Ben set on Dec 16 (R1: active on ALL for 4 months). Wave B brings the dashboard's rule and the
+           site's other mentions of the $4,000 to the same words. -->
+      <div class="sc-cash rv" data-sc-cash>
+        <p class="sc-cash__pay"><b class="sc-grad" data-sc-n="4000">$4,000</b><span>to your chapter for every Innovation&nbsp;Lab it hosts by 2028, once it has been active on ALL for 4&nbsp;months.</span></p>
+        <a class="sc-go sc-go--cash" href="https://dashboard.all-ai-network.org/sign-up?role=officer" rel="noopener"><span class="sc-go__t">Start a Chapter</span><span class="sc-go__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><use href="#sc-hammer"/></svg></span></a>
+      </div>
+
+      <!-- what is your experience? Answered by a recent Lab on film and the six playbooks we run them by -->
+      <div class="sc-head sc-exp rv">
+        <h3 class="sc-h2 sc-h2--band">What&rsquo;s your experience? <em>Watch a Lab, read the&nbsp;playbooks.</em></h3>
+      </div>
       <div class="sc-how">
         <button type="button" class="sc-recent rv" data-film-open data-src="./public/film/physical-ai-lab.mp4" data-poster="./public/film/physical-ai-lab.jpg" data-title="Physical AI for the Factory Floor: the fall 2026 Innovation Lab" aria-label="See a recent Lab: watch the film of the fall 2026 Physical AI Innovation Lab, 2 minutes 16 seconds">
           <video data-loop muted loop playsinline preload="metadata" poster="./public/clips/lab-build.jpg" aria-hidden="true"><source src="./public/clips/lab-build.mp4" type="video/mp4" /></video>
@@ -291,22 +277,15 @@
   <!-- ═══════════ 02 · CONNECT STUDENTS (the second card's pink): the companies that hire, the arrow from Direct
        Supply to what its director said and the 70%, then the shared outcomes card. ═══════════ -->
   <section class="sc-sec sc-band sc-part sc-con" id="connections" style="--c:#ec4899;--c-rgb:236,72,153" aria-labelledby="sc-con-h">
-    <div class="sc-in">
-      <div class="sc-div rv">
-        <a class="sc-div__part" href="#organize" style="--a:#22d3ee;--a-rgb:34,211,238" aria-label="Back to Organize events">
-          <img class="sc-div__media" src="./public/clips/lab-room.jpg" alt="" loading="lazy" />
-          <span class="sc-div__shade" aria-hidden="true"></span>
-          <span class="sc-div__t"><span class="sc-num" aria-hidden="true">01</span>Organize events</span>
-          <span class="sc-div__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></span>
-        </a>
-        <div class="sc-div__part is-on" style="--a:#ec4899;--a-rgb:236,72,153">
-          <video class="sc-div__media" data-loop muted loop playsinline preload="none" poster="./public/clips/lab-demos.jpg" aria-hidden="true"><source src="./public/clips/lab-demos.mp4" type="video/mp4" /></video>
-          <span class="sc-div__shade" aria-hidden="true"></span>
-          <h2 class="sc-div__t" id="sc-con-h"><span class="sc-num" aria-hidden="true">02</span>Connect students</h2>
-          <span class="sc-div__bar" aria-hidden="true"></span>
-        </div>
+    <div class="sc-tab" data-sc-tab>
+      <div class="sc-in sc-tab__in">
+        <span class="sc-tab__node" aria-hidden="true">02</span>
+        <h2 class="sc-tab__t" id="sc-con-h">Connect students</h2>
+        <span class="sc-tab__line" aria-hidden="true"><i></i></span>
+        <a class="sc-tab__to" href="#organize"><span class="sc-sr">Back to: </span><span class="sc-tab__to-n" aria-hidden="true">01</span>Organize events<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></a>
       </div>
-
+    </div>
+    <div class="sc-in">
       <div class="sc-head rv">
         <h3 class="sc-h2 sc-h2--band">Have students work directly <em>with the companies that hire.</em></h3>
       </div>
@@ -363,7 +342,10 @@
       <div class="sc-head sc-head--split rv">
         <div>
           <p class="sc-eye">Already spreading</p>
-          <h2 class="sc-h2">Chapters from UC&nbsp;Berkeley <em>to NC&nbsp;State.</em></h2>
+          <!-- the count is the About page's: the dashboard's live chapters_active, with the count of 2026-12-13 until
+               it answers (ts/aud-schools.ts). Three of today's chapters are outside the US (Athens, Madrid,
+               Edmonton), so the line says "and beyond" rather than putting all of them in the US. -->
+          <h2 class="sc-h2 sc-spread__h"><span class="sc-grad" data-sc-chapters>13</span> Chapters across the US and beyond, <em>and&nbsp;growing.</em></h2>
         </div>
         <div>
           <p class="sc-lede">Each one gets the same playbooks and dashboard you&rsquo;d start with.</p>

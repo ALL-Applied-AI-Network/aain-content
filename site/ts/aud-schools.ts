@@ -7,14 +7,16 @@
  *   • the hero headline, arriving a word at a time (the neon line's words each carry their slice of the gradient)
  *   • the overview, why an ALL chapter: our network's mark, a wire from it down into each of its two cards
  *     (01 organize events, 02 connect students), whose rows come in as the wire lands; the $4,000 counts up
- *   • 01 organize: the onboarding list ticks, then the Lab track fills stop by stop, our team's bracket appears
- *     under the four steps it runs, and the $4,000 lands; then the platform, a dashboard scene assembling
- *     itself when it scrolls in, scaled as one piece on narrower screens, whose attendance count goes up by one
- *     each time the QR's scan line passes
+ *   • each part's tab (01 organize, 02 connect): it holds under the header while its part is read, its line
+ *     filling as it goes (the card's wire comes down into its node; CSS)
+ *   • 01 organize: the platform, a dashboard scene assembling itself when it scrolls in, scaled as one piece on
+ *     narrower screens, each piece named with what it does and what our team does with you: the attendance count
+ *     goes up by one each time the QR's scan line passes, and the sponsored events card runs a Lab from the
+ *     request to the day on a loop; then the $4,000 counts up
  *   • 02 connect: an arrow from Direct Supply's logo to what its Applied AI Director said, in the part's
  *     colour, and the 70%
- *   (each part opens on a bar that repeats the two cards; its reveal and its draw-in are CSS on page.ts's .in)
- *   • the map: live chapters from the dashboard's public endpoint, each wired back to the founding chapter
+ *   • the map: live chapters from the dashboard's public endpoint, each wired back to the founding chapter, and
+ *     the section's chapter count from the same feed (the About page's number)
  *   • the close: the hero's Lab footage again, held to its audience shots (one file, looped by hand)
  *
  * Every piece shows its end state under prefers-reduced-motion, and the page reads in full without JS.
@@ -116,7 +118,9 @@ function mountNetwork(): void {
   if (!net || !svg || !hub || arms.length !== 2) return;
   const HUB = "#a855f7";
   const colors = arms.map((a) => a.style.getPropertyValue("--a").trim() || HUB);
-  let on = false;
+  const tab = document.querySelector<HTMLElement>("#organize [data-sc-tab]");
+  const node = tab?.querySelector<HTMLElement>(".sc-tab__node") ?? null;
+  let on = false, fed = false;
 
   const build = () => {
     const N = net.getBoundingClientRect();
@@ -143,11 +147,26 @@ function mountNetwork(): void {
       sock(ex, ey, colors[k]);
     });
     sock(sx, sy, HUB);
-    svg.innerHTML = `<defs>${defs}</defs><g>${ghosts}</g><g>${wires}</g><g>${socks}</g>`;
+    // side by side, the first card's wire carries on out of its foot and down into the node of its section's tab
+    // (01 organize opens right under the overview), so the card and its section read as one line
+    let feed = "";
+    tab?.classList.toggle("has-wire", !stacked && !!node);
+    if (!stacked && node) {
+      const T = rel(node), x0 = A[0].cx, y0 = A[0].b, x1 = T.cx, y1 = T.t;
+      if (y1 > y0 + 24) {
+        const ym = y0 + Math.min(40, (y1 - y0) / 2), dir = Math.sign(x1 - x0) || 1, r = Math.min(16, (ym - y0) - 1, (y1 - ym) - 1, Math.abs(x1 - x0) / 2);
+        const d = Math.abs(x1 - x0) < 2 ? `M ${f1(x0)} ${f1(y0)} L ${f1(x1)} ${f1(y1)}`
+          : `M ${f1(x0)} ${f1(y0)} L ${f1(x0)} ${f1(ym - r)} Q ${f1(x0)} ${f1(ym)} ${f1(x0 + dir * r)} ${f1(ym)} L ${f1(x1 - dir * r)} ${f1(ym)} Q ${f1(x1)} ${f1(ym)} ${f1(x1)} ${f1(ym + r)} L ${f1(x1)} ${f1(y1)}`;
+        feed = `<path class="sc-wire--ghost" d="${d}"/><path class="sc-wire sc-wire--feed" d="${d}" stroke="${colors[0]}"/>`;
+        socks += `<circle class="sc-sock sc-sock--feed" cx="${f1(x0)}" cy="${f1(y0)}" r="4.5" style="color:${colors[0]};stroke:${colors[0]}"/>`;
+      }
+    }
+    svg.innerHTML = `<defs>${defs}</defs><g>${ghosts}</g><g>${wires}</g><g>${feed}</g><g>${socks}</g>`;
     svg.querySelectorAll<SVGPathElement>(".sc-wire").forEach((p) => {
       const L = p.getTotalLength();
       p.style.strokeDasharray = `${L} ${L + 1}`;
-      p.style.strokeDashoffset = on || REDUCED ? "0" : `${L}`;
+      const drawn = p.classList.contains("sc-wire--feed") ? fed : on;
+      p.style.strokeDashoffset = drawn || REDUCED ? "0" : `${L}`;
     });
   };
 
@@ -164,70 +183,105 @@ function mountNetwork(): void {
     net.querySelectorAll<HTMLElement>("[data-sc-n]").forEach((el) => window.setTimeout(() => countUp(el, 1100), REDUCED ? 0 : 720));
   };
 
+  // the feed into the tab draws as the tab comes on screen
+  const feedIn = () => {
+    if (fed) return;
+    fed = true;
+    svg.querySelectorAll<SVGPathElement>(".sc-wire--feed").forEach((p) => {
+      p.style.transition = REDUCED ? "none" : "stroke-dashoffset .9s cubic-bezier(.6,0,.2,1)";
+      p.style.strokeDashoffset = "0";
+    });
+  };
+
   build();
   if (typeof ResizeObserver === "function") new ResizeObserver(() => build()).observe(net);
   else addEventListener("resize", build);
   document.fonts?.ready.then(build);
-  if (REDUCED || !("IntersectionObserver" in window)) { go(); return; }
+  if (REDUCED || !("IntersectionObserver" in window)) { go(); feedIn(); return; }
+  if (node) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); feedIn(); } }, { threshold: 1, rootMargin: "0px 0px -12% 0px" }).observe(node);
   net.querySelectorAll<HTMLElement>("[data-sc-n]").forEach(prime);
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); build(); go(); } }, { threshold: .3 });
   io.observe(net);
 }
 
-/* ───────────────────────────── 01 organize: onboarding, then a Lab from the request to the day ───────────────────────────── */
-/** The onboarding ticks land (CSS, on .is-on), then the track's line travels stop to stop, easing into each one
- *  and lighting it; our team's bracket shows as the line reaches the first step the team runs (.is-team), and
- *  the $4,000 lands and counts once the line reaches the Lab day (.is-paid). */
+/* ───────────────────────────── the parts' tabs: where you are, and the way to the other part ───────────────────────────── */
+/** Each part (01 organize, 02 connect) opens on a tab that sticks under the header while its part is on screen.
+ *  Here: --p, how far through its part the reader is (its line fills), and .is-stuck while it holds (its frosted
+ *  backing). One passive scroll listener, its work done once per frame. Reduced motion changes nothing here: the
+ *  line simply follows the scroll. */
+function mountTabs(): void {
+  const tabs = Array.from(document.querySelectorAll<HTMLElement>("[data-sc-tab]"));
+  if (!tabs.length) return;
+  const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-height")) || 56;
+  let raf = 0;
+  const frame = () => {
+    raf = 0;
+    const top = navH(), vh = innerHeight;
+    for (const tab of tabs) {
+      const part = tab.parentElement;
+      if (!part) continue;
+      const r = part.getBoundingClientRect(), t = tab.getBoundingClientRect();
+      // through the part: 0 as it reaches the header, 1 as its foot reaches the bottom of the window
+      const p = clamp((top - r.top) / Math.max(1, r.height - (vh - top)));
+      tab.style.setProperty("--p", p.toFixed(4));
+      tab.classList.toggle("is-stuck", t.top <= top + .5 && r.top < top - 1 && r.bottom > t.bottom + 1);
+    }
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", kick, { passive: true });
+  kick();
+}
+
+/* ───────────────────────────── 01 organize: an Innovation Lab, from the request to the day ───────────────────────────── */
+/** The sponsored events card in the scene runs a Lab on a loop while it's on screen: the line travels stop to stop
+ *  (request, sponsors, problem statement, prizes, Lab day), each stop lights as it's reached and pulses while it's
+ *  the current one, and the card's latest row says what just happened (the stop's data-row and data-when). After the
+ *  Lab day it rests, then starts again from the request. Off screen or in a hidden tab it waits where it is.
+ *  Reduced motion (or no IntersectionObserver): it holds on Sponsor confirmed, the first two stops lit. */
 function mountTeam(): void {
   const team = document.querySelector<HTMLElement>("[data-sc-team]");
-  const track = team?.querySelector<HTMLElement>(".sc-lab__track");
+  const track = team?.querySelector<HTMLElement>("[data-sc-track]");
+  const row = team?.querySelector<HTMLElement>("[data-sc-row]");
+  const rowT = row?.querySelector<HTMLElement>("[data-sc-row-t]");
+  const rowW = row?.querySelector<HTMLElement>("[data-sc-row-w]");
   if (!team || !track) return;
   const stops = Array.from(track.querySelectorAll<HTMLElement>(":scope > li"));
-  const pay = team.querySelector<HTMLElement>(".sc-lab__pay [data-sc-n]");
-  let done = false;
-  const all = () => {
-    done = true;
-    team.classList.add("is-on", "is-team", "is-paid");
-    track.style.setProperty("--p", "1");
-    stops.forEach((s) => s.classList.add("is-lit"));
-  };
-  if (REDUCED || !("IntersectionObserver" in window)) { all(); return; }
-  track.style.setProperty("--p", "0");
-  const light = (k: number) => {
+  const legs = Math.max(1, stops.length - 1);
+  const show = (k: number, fresh: boolean) => {
+    stops.forEach((s, i) => { s.classList.toggle("is-lit", i <= k); s.classList.toggle("is-now", i === k); });
+    track.style.setProperty("--p", String(Math.max(0, k) / legs));
     const s = stops[k];
-    if (!s || s.classList.contains("is-lit")) return;
-    s.classList.add("is-lit", "is-hit");
-    window.setTimeout(() => s.classList.remove("is-hit"), 300);
-    if (k === 1) team.classList.add("is-team");
+    if (!row || !rowT || !rowW || !s) return;
+    rowT.textContent = s.dataset.row ?? "";
+    rowW.textContent = s.dataset.when ?? "";
+    if (fresh) { row.classList.remove("is-new"); void row.offsetWidth; row.classList.add("is-new"); }
   };
-  const run = () => {
-    team.classList.add("is-on");
-    const START = 1050, LEG = 560, legs = stops.length - 1;
-    const ease = (t: number) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const t0 = performance.now() + START;
-    window.setTimeout(() => light(0), START - 120);
-    const tick = (now: number) => {
-      if (done) return;
-      const e = now - t0;
-      if (e >= 0) {
-        const leg = Math.min(legs - 1, Math.floor(e / LEG)), f = clamp((e - leg * LEG) / LEG);
-        const p = clamp((leg + ease(f)) / legs);
-        track.style.setProperty("--p", p.toFixed(4));
-        for (let k = 1; k <= legs; k++) if (p >= k / legs - .002) light(k);
-        if (p >= 1) {
-          done = true;
-          window.setTimeout(() => { team.classList.add("is-paid"); if (pay) countUp(pay, 1100); }, 220);
-          return;
-        }
-      }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+  if (REDUCED || !("IntersectionObserver" in window)) { show(1, false); return; }
+  const HOLD = 1700, REST = 3200;
+  let k = -1, timer = 0, seen = false;
+  const step = () => {
+    timer = 0;
+    if (!seen || document.hidden) return;
+    k = k >= stops.length - 1 ? 0 : k + 1;
+    show(k, true);
+    timer = window.setTimeout(step, k === stops.length - 1 ? REST : HOLD);
   };
-  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: .35 });
-  io.observe(team);
-  // a tab hidden mid-run would stall rAF and leave the line half drawn: just finish
-  document.addEventListener("visibilitychange", () => { if (document.hidden && team.classList.contains("is-on") && !done) all(); });
+  const wake = () => { if (!timer && seen && !document.hidden) timer = window.setTimeout(step, k < 0 ? 450 : 600); };
+  // before it first plays: the line at the start, nothing lit
+  track.style.setProperty("--p", "0");
+  new IntersectionObserver((es) => { seen = es.some((e) => e.isIntersecting); if (seen) wake(); }, { threshold: .5 }).observe(track);
+  document.addEventListener("visibilitychange", wake);
+}
+
+/** The ask under the statement: its $4,000 counts up once, as it scrolls in. */
+function mountCash(): void {
+  const cash = document.querySelector<HTMLElement>("[data-sc-cash]");
+  const n = cash?.querySelector<HTMLElement>("[data-sc-n]");
+  if (!cash || !n || REDUCED || !("IntersectionObserver" in window)) return;
+  prime(n);
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); window.setTimeout(() => countUp(n, 1100), 250); } }, { threshold: .6 });
+  io.observe(cash);
 }
 
 /* ───────────────────────────── 02 connect: Direct Supply, and what its director said ───────────────────────────── */
@@ -366,8 +420,11 @@ async function liveSchools(): Promise<string[]> {
     const res = await fetch("https://dashboard.all-ai-network.org/api/public/network-stats", { headers: { Accept: "application/json" }, signal: ctl.signal });
     window.clearTimeout(t);
     if (!res.ok) throw new Error(String(res.status));
-    const data = await res.json() as { chapters?: Array<{ university?: string; name?: string }> };
+    const data = await res.json() as { stats?: { chapters_active?: number }; chapters?: Array<{ university?: string; name?: string }> };
     const list = (data.chapters ?? []).map((c) => `${c.university ?? ""} ${c.name ?? ""}`.trim()).filter(Boolean);
+    // the section's count is the About page's (about-page.ts): chapters_active, used only alongside a real list
+    const n = data.stats?.chapters_active;
+    if (list.length && typeof n === "number" && n > 0) document.querySelectorAll<HTMLElement>("[data-sc-chapters]").forEach((el) => { el.textContent = String(n); });
     return list.length ? list : FALLBACK;
   } catch { return FALLBACK; }
 }
@@ -525,7 +582,9 @@ document.addEventListener("DOMContentLoaded", () => {
   mountFilmButtons();
   mountImpactStats();
   mountNetwork();
+  mountTabs();
   mountTeam();
+  mountCash();
   mountCompanies();
   mountDesk();
   void mountMap();
