@@ -302,11 +302,12 @@
 .su-ways { scroll-margin-top: var(--nav-height, 56px); }
 .su-ways__wrap { position: relative; margin-top: clamp(2.2rem, 4vw, 3rem); padding-top: 3rem; }
 html.js-rv .su-ways__wrap.rv { opacity: 1; transform: none; }
-.su-ways__grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: end; height: clamp(430px, 34vw, 490px); margin: 0; padding: 0; list-style: none; }
+.su-ways__grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; align-items: end; height: clamp(440px, 35vw, 500px); margin: 0; padding: 0; list-style: none; }
 .su-step { position: relative; display: flex; height: 100%; }
-.su-step:nth-child(1) { height: 70%; }
-.su-step:nth-child(2) { height: 80%; }
-.su-step:nth-child(3) { height: 90%; }
+.su-step:nth-child(1) { height: 64%; }
+.su-step:nth-child(2) { height: 73%; }
+.su-step:nth-child(3) { height: 82%; }
+.su-step:nth-child(4) { height: 91%; }
 .su-step__lbl {
   position: absolute; left: 0; bottom: calc(100% + 1.75rem); white-space: nowrap;
   font: 500 .7rem/1 var(--su-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--su-ink-3);
@@ -331,8 +332,8 @@ html.js-rv .su-ways__wrap.rv { opacity: 1; transform: none; }
 .su-way:hover .su-way__media { transform: scale(1.05); filter: saturate(1.05); }
 .su-way__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10, 10, 12, .97) 0%, rgba(10, 10, 12, .86) 40%, rgba(10, 10, 12, .05) 72%); }
 .su-step--big .su-way__shade { background: linear-gradient(0deg, rgba(20, 12, 2, .97) 0%, rgba(24, 14, 2, .84) 38%, rgba(10, 10, 12, .05) 68%); }
-.su-way__body { position: static; padding: 1.4rem 1.35rem 1.45rem; }
-.su-way__t { margin: 0 0 .45rem; font: 600 1.32rem/1.12 var(--su-display); letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.su-way__body { position: static; padding: 1.25rem 1.15rem 1.3rem; }
+.su-way__t { margin: 0 0 .45rem; font: 600 1.22rem/1.12 var(--su-display); letter-spacing: -.02em; color: #fff; text-wrap: balance; }
 .su-way__d { margin: 0; font: 400 .92rem/1.45 var(--su-body); color: #c9c9d1; text-wrap: pretty; }
 .su-way__go, .su-way__go:hover, .su-way__go:focus-visible {
   display: inline-flex; align-items: center; gap: .55rem; margin-top: 1rem;
@@ -347,6 +348,20 @@ html.js-rv .su-ways__wrap.rv { opacity: 1; transform: none; }
 .su-way__go:focus-visible { outline: none; }
 .su-way:has(.su-way__go:focus-visible) { outline: 2px solid var(--su-gold); outline-offset: 3px; }
 
+/* back us financially: the four tier crystals stand where the other cards have footage, two by two, lowest first,
+   on the night of the tiers band they lead into */
+.su-way__tiers {
+  position: absolute; inset: 1px 1px auto; z-index: -2; height: 62%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; justify-items: center; gap: .1rem .2rem; padding: 1.1rem .7rem 0;
+  border-radius: 19px 19px 0 0; background: radial-gradient(70% 60% at 50% 40%, rgba(168, 85, 247, .2), transparent 70%), radial-gradient(60% 50% at 50% 100%, rgba(var(--su-amber-rgb), .14), transparent 70%), #121116;
+}
+.su-way__tiers img { display: block; width: 100%; max-width: 104px; height: auto; aspect-ratio: 200 / 176; object-fit: cover; object-position: 50% 100%; transition: transform .8s var(--su-ease); }
+.su-way:hover .su-way__tiers img { transform: translateY(-3px); }
+.su-way:hover .su-way__tiers img:nth-child(2) { transition-delay: .05s; }
+.su-way:hover .su-way__tiers img:nth-child(3) { transition-delay: .1s; }
+.su-way:hover .su-way__tiers img:nth-child(4) { transition-delay: .15s; }
+.su-step--fund .su-way__shade { background: linear-gradient(0deg, rgba(20, 12, 2, .97) 0%, rgba(24, 14, 2, .86) 34%, rgba(18, 17, 22, 0) 46%); }
+@media (prefers-reduced-motion: reduce) { .su-way__tiers img { transition: none; } .su-way:hover .su-way__tiers img { transform: none; } }
+
 /* the track: a stepped line along the card tops, drawn by ts/aud-support.ts from the real card positions */
 .su-track { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .su-track__line { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
@@ -358,6 +373,7 @@ html.js-rv .su-ways__wrap.rv.in .su-step { opacity: 1; translate: 0 0; }
 html.js-rv .su-ways__wrap.rv.in .su-step:nth-child(2) { transition-delay: .12s; }
 html.js-rv .su-ways__wrap.rv.in .su-step:nth-child(3) { transition-delay: .24s; }
 html.js-rv .su-ways__wrap.rv.in .su-step:nth-child(4) { transition-delay: .36s; }
+html.js-rv .su-ways__wrap.rv.in .su-step:nth-child(5) { transition-delay: .48s; }
 html.js-rv .su-ways__wrap.rv .su-track__line { stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s var(--su-swing) .45s; }
 html.js-rv .su-ways__wrap.rv.in .su-track__line { stroke-dashoffset: 0; }
 html.js-rv .su-ways__wrap.rv .su-track__head { opacity: 0; transition: opacity .3s 1.85s; }
@@ -369,7 +385,8 @@ html.js-rv .su-ways__wrap.rv.in .su-step--big .su-step__lbl { transition-delay: 
 .su-ways__wrap.in .su-step:nth-child(1) .su-step__node { transition-delay: .6s; }
 .su-ways__wrap.in .su-step:nth-child(2) .su-step__node { transition-delay: .95s; }
 .su-ways__wrap.in .su-step:nth-child(3) .su-step__node { transition-delay: 1.3s; }
-.su-ways__wrap.in .su-step:nth-child(4) .su-step__node { transition-delay: 1.7s; }
+.su-ways__wrap.in .su-step:nth-child(4) .su-step__node { transition-delay: 1.5s; }
+.su-ways__wrap.in .su-step:nth-child(5) .su-step__node { transition-delay: 1.8s; }
 html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transform 60ms linear, box-shadow .32s ease; }
 @media (prefers-reduced-motion: reduce) {
   html.js-rv .su-ways__wrap.rv .su-step, html.js-rv .su-ways__wrap.rv .su-track__line, html.js-rv .su-ways__wrap.rv .su-track__head,
@@ -378,20 +395,23 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
   .su-step__node { transition: none; }
 }
 
-/* narrower laptops: still four steps, tighter copy */
+/* narrower laptops: still five steps, tighter copy */
 @media (max-width: 1120px) {
-  .su-ways__grid { gap: .8rem; }
-  .su-way__body { padding: 1.15rem 1.05rem 1.2rem; }
-  .su-way__t { font-size: 1.16rem; }
-  .su-way__d { font-size: .9rem; line-height: 1.42; }
+  .su-ways__grid { gap: .7rem; }
+  .su-way__body { padding: 1.05rem .95rem 1.1rem; }
+  .su-way__t { font-size: 1.08rem; }
+  .su-way__d { font-size: .86rem; line-height: 1.4; }
 }
-/* tablets: two across in a snake (row two runs right to left), so the line turns down the right edge and
-   comes back along the second row to the biggest step; equal heights, the line carries the climb */
+/* tablets: two across in a snake (row two runs right to left), so the line turns down the right edge, comes back
+   along the second row, turns down the left edge and runs along the biggest step, which takes the whole third row
+   (its crystals in a line); equal heights, the line carries the climb */
 @media (max-width: 899px) {
   .su-ways__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3.6rem; height: auto; align-items: stretch; }
   .su-step, .su-step:nth-child(n) { height: auto; aspect-ratio: 4 / 3.6; }
   .su-step:nth-child(3) { grid-column: 2; grid-row: 2; }
   .su-step:nth-child(4) { grid-column: 1; grid-row: 2; }
+  .su-step:nth-child(5) { grid-column: 1 / -1; grid-row: 3; aspect-ratio: 16 / 8; }
+  .su-step--fund .su-way__tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); height: 64%; padding-top: 1.4rem; }
   .su-step__lbl--end { left: 0; right: auto; }
   .su-way__t { font-size: 1.28rem; }
   .su-way__d { font-size: .92rem; }
@@ -400,8 +420,10 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
 @media (max-width: 560px) {
   .su-ways__wrap { padding: 1.9rem 0 0 1.6rem; }
   .su-ways__grid { grid-template-columns: 1fr; gap: .9rem; }
-  .su-step:nth-child(3), .su-step:nth-child(4) { grid-column: auto; grid-row: auto; }
+  .su-step:nth-child(3), .su-step:nth-child(4), .su-step:nth-child(5) { grid-column: auto; grid-row: auto; }
   .su-step, .su-step:nth-child(n) { aspect-ratio: 1 / 1.02; }
+  .su-step--fund .su-way__tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); height: 50%; padding: .9rem .6rem 0; }
+  .su-step--fund { aspect-ratio: 1 / .86; }
   .su-way__shade { background: linear-gradient(0deg, rgba(10, 10, 12, .97) 0%, rgba(10, 10, 12, .88) 46%, rgba(10, 10, 12, .1) 78%); }
   .su-step--big .su-way__shade { background: linear-gradient(0deg, rgba(20, 12, 2, .97) 0%, rgba(24, 14, 2, .88) 48%, rgba(10, 10, 12, .1) 80%); }
   .su-track, .su-step__node { display: block; }
@@ -464,22 +486,79 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
   .su-hero__t { font-size: clamp(2.35rem, 10.6vw, 2.9rem); line-height: 1.02; }
 }
 
-/* ── 2b · compute providers (#compute): the dashboard Compute tab's invite, moved here. A card in the brand's neon
-   (compute is the one card on this page that isn't amber): the words and the button on the left, the path a
-   listing takes on the right, its three numbers on one line that lights as the card comes in. ── */
+/* ── 2b · compute providers (#compute): one picture (S13). A card in the brand's neon (compute is the one card on
+   this page that isn't amber): the words, then the flow from a provider's technology through ALL's infrastructure to
+   student teams, then the student terms and the button. ts/aud-support.ts mountFlow draws the wires between the
+   boxes and runs light along them while the card is on screen; the team a light reaches glows. ── */
 .su-cx { padding-bottom: clamp(2rem, 4vw, 3rem); }
 .su-cx__card {
   --cx: #22d3ee; --cx-rgb: 34, 211, 238;
-  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: center;
+  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.25rem, 2.6vw, 2rem);
   padding: clamp(1.5rem, 3.5vw, 2.75rem); border-radius: 24px; border: 1px solid rgba(var(--cx-rgb), .26);
   background: radial-gradient(110% 90% at 100% 0%, rgba(168, 85, 247, .14), transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(var(--cx-rgb), .1), transparent 60%), rgba(255, 255, 255, .025);
   box-shadow: 0 40px 90px -50px rgba(var(--cx-rgb), .5);
 }
 .su-cx__card .su-eyebrow { color: var(--cx); }
-/* both cards sit in half the width, so their headings run a size smaller than the page's */
+.su-cx__txt .su-lede { margin-top: .9rem; max-width: 40rem; }
+/* the state card sits in half the width, so its heading runs a size smaller than the page's; compute matches it */
 .su-cx__h, .su-gov__h { font-size: clamp(1.85rem, 3vw, 2.6rem); }
 .su-cx__h em { display: block; font-style: normal; background: var(--su-neon); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .06em; }
-.su-cx__go { margin-top: 1.75rem; display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+
+/* the flow: three columns, the wires behind them */
+.su-flow { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2.5rem, 6.5vw, 5.75rem); align-items: center; margin: 0; padding: 2.1rem 0 .25rem; }
+.su-flow__wires { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.su-flow__col { display: grid; gap: .65rem; min-width: 0; }
+/* the three columns' names share one line along the top, whatever each column's height */
+.su-flow__k { position: absolute; top: 0; margin: 0; font: 600 .68rem/1 var(--su-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--su-ink-3); }
+.su-flow__ic { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 10px; color: var(--cx); background: rgba(var(--cx-rgb), .12); box-shadow: inset 0 0 0 1px rgba(var(--cx-rgb), .35); }
+.su-flow__ic svg { width: 1.2rem; height: 1.2rem; }
+.su-flow__chip, .su-flow__team {
+  display: flex; align-items: center; gap: .75rem; padding: .7rem .9rem .7rem .7rem; border-radius: 14px;
+  border: 1px solid var(--su-line); background: rgba(12, 12, 16, .78); font: 600 1rem/1.2 var(--su-display); letter-spacing: -.01em; color: var(--su-ink);
+}
+.su-flow__chip b, .su-flow__team b { font-weight: 600; min-width: 0; }
+/* ALL's infrastructure: the Available Compute list a chapter's dashboard shows, with the provider's listings in it */
+.su-flow__hub {
+  position: relative; display: grid; gap: .55rem; padding: 1rem; border-radius: 18px; background: #15141a;
+  box-shadow: inset 0 0 0 1px rgba(var(--cx-rgb), .35), 0 0 0 6px rgba(var(--cx-rgb), .05), 0 30px 70px -30px rgba(168, 85, 247, .55);
+}
+.su-flow__hub-head { display: flex; align-items: center; gap: .7rem; padding: 0 .1rem .4rem; }
+.su-flow__hub-head img { width: 28px; height: 28px; }
+.su-flow__hub-head span { display: grid; gap: .2rem; font: 600 1.06rem/1.15 var(--su-display); letter-spacing: -.01em; color: #fff; }
+.su-flow__hub-head small { font: 500 .66rem/1.2 var(--su-mono); letter-spacing: .08em; color: var(--su-ink-3); }
+.su-flow__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7rem; padding: .55rem .6rem .55rem .55rem; border-radius: 12px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .06); }
+.su-flow__row .su-flow__ic { width: 1.9rem; height: 1.9rem; border-radius: 8px; }
+.su-flow__row .su-flow__ic svg { width: 1.05rem; height: 1.05rem; }
+.su-flow__row b { font: 600 .92rem/1.2 var(--su-display); color: var(--su-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the badges a listing carries: Listed (quiet) at once, then Reviewed (lit) once ALL has checked it. The first
+   listing turns from one to the other and back while the picture runs. */
+.su-flow__tag { position: relative; display: inline-grid; font: 600 .6rem/1 var(--su-mono); letter-spacing: .12em; text-transform: uppercase; }
+.su-flow__tag i { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: .28rem; padding: .3rem .5rem; border-radius: 999px; font-style: normal; white-space: nowrap; }
+.su-flow__tag-a { border: 1px solid rgba(255, 255, 255, .18); color: var(--su-ink-2); }
+.su-flow__tag-b { border: 1px solid rgba(52, 211, 153, .5); background: rgba(52, 211, 153, .12); color: #6ee7b7; opacity: 0; }
+.su-flow__tag-b svg { width: .75rem; height: .75rem; }
+.su-flow.is-on .su-flow__tag--flip .su-flow__tag-a { animation: su-tag-a 6.4s ease-in-out infinite; }
+.su-flow.is-on .su-flow__tag--flip .su-flow__tag-b { animation: su-tag-b 6.4s ease-in-out infinite; }
+@keyframes su-tag-a { 0%, 38% { opacity: 1; } 46%, 92% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes su-tag-b { 0%, 38% { opacity: 0; transform: scale(.8); } 46%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+/* the teams, each in its own neon; a team glows as the light reaches it */
+.su-flow__team .su-flow__ic { color: var(--t); background: color-mix(in srgb, var(--t) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 40%, transparent); }
+.su-flow__team { transition: border-color .4s; }
+.su-flow.is-on .su-flow__team { animation: su-team 3.2s ease-out infinite; animation-delay: calc(var(--k, 0) * 1.07s + 1.6s); }
+.su-flow__team:nth-child(2) { --k: 0; } .su-flow__team:nth-child(3) { --k: 1; } .su-flow__team:nth-child(4) { --k: 2; }
+@keyframes su-team { 0%, 100% { border-color: var(--su-line); box-shadow: none; } 8% { border-color: color-mix(in srgb, var(--t) 70%, transparent); box-shadow: 0 0 26px -6px color-mix(in srgb, var(--t) 80%, transparent); } 40% { border-color: var(--su-line); box-shadow: none; } }
+/* the wires: a quiet line, and a short light that runs along it (pathLength 1) */
+.su-flow__wire { fill: none; stroke: rgba(255, 255, 255, .14); stroke-width: 1.5; stroke-linecap: round; }
+.su-flow__run { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: .1 1.2; stroke-dashoffset: .1; opacity: 0; filter: drop-shadow(0 0 5px currentColor); }
+.su-flow.is-on .su-flow__run { opacity: 1; animation: su-run 3.2s cubic-bezier(.45, 0, .35, 1) infinite; animation-delay: var(--d, 0s); }
+@keyframes su-run { 0% { stroke-dashoffset: .1; } 50%, 100% { stroke-dashoffset: -1; } }
+
+.su-cx__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem 2.5rem; padding-top: clamp(1.1rem, 2vw, 1.5rem); border-top: 1px solid var(--su-line); }
+.su-cx__terms { display: flex; align-items: flex-start; gap: .75rem; flex: 1 1 26rem; max-width: 40rem; margin: 0; font: 400 .95rem/1.5 var(--su-body); color: var(--su-ink-2); text-wrap: pretty; }
+.su-cx__terms b { font-weight: 600; color: var(--su-ink); }
+.su-cx__terms-ic { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 10px; color: #6ee7b7; background: rgba(52, 211, 153, .1); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .35); }
+.su-cx__terms-ic svg { width: 1.15rem; height: 1.15rem; }
+.su-cx__go { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; flex: 0 1 22rem; }
 .su-cx__btn {
   display: inline-flex; align-items: center; height: 52px; padding: 0 1.5rem; border-radius: 999px; text-decoration: none;
   font: 600 1.02rem/1 var(--su-display); color: #0b0b0d; background: linear-gradient(115deg, #22d3ee, #67e8f9 55%, #c4b5fd);
@@ -489,33 +568,34 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
 .su-cx__btn:hover, .su-cx__btn:focus-visible { color: #0b0b0d; transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -16px rgba(var(--cx-rgb), 1); }
 .su-cx__btn:hover span, .su-cx__btn:focus-visible span { transform: translateX(3px); }
 .su-cx__btn:focus-visible { outline: 2px solid var(--cx); outline-offset: 4px; }
-.su-cx__note { margin: 0; max-width: 30rem; font: 400 .92rem/1.5 var(--su-body); color: var(--su-ink-3); text-wrap: pretty; }
+.su-cx__note { margin: 0; max-width: 24rem; font: 400 .86rem/1.5 var(--su-body); color: var(--su-ink-3); text-wrap: pretty; }
 
-.su-cx__steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
-/* the line through the three numbers */
-.su-cx__steps::before { content: ""; position: absolute; left: calc(.9rem + 1.35rem - 1px); top: 1.6rem; bottom: 1.6rem; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--cx), #a855f7 55%, #ec4899); opacity: .55; transform-origin: top; transition: transform 1.1s var(--su-ease) .15s; }
-html.js-rv .su-cx__card:not(.in) .su-cx__steps::before { transform: scaleY(0); }
-.su-cx__st {
-  position: relative; display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); column-gap: 1rem; row-gap: .3rem; align-items: start;
-  padding: 1rem 1.1rem 1.05rem .9rem; border-radius: 16px; border: 1px solid var(--su-line); background: rgba(12, 12, 16, .55);
-  transition: opacity .6s var(--su-ease), transform .6s var(--su-ease), border-color .3s; transition-delay: calc(var(--i) * 120ms + 150ms);
+/* tablets and phones: the three stack, joined by a short wire down the middle with a light running down it */
+@media (max-width: 900px) {
+  .su-flow { grid-template-columns: minmax(0, 1fr); gap: 3.1rem; max-width: 30rem; padding-top: .5rem; }
+  .su-flow__wires { display: none; }
+  .su-flow__col { position: relative; }
+  .su-flow__k { position: static; margin-bottom: .2rem; }
+  .su-flow__row b { white-space: normal; }
+  .su-flow__col + .su-flow__col::before {
+    content: ""; position: absolute; left: 1.8rem; top: -2.85rem; height: 2.6rem; width: 2px; border-radius: 2px;
+    background: linear-gradient(180deg, rgba(var(--cx-rgb), .9), rgba(168, 85, 247, .9)) 0 0 / 100% 0 no-repeat, rgba(255, 255, 255, .14);
+  }
+  .su-flow.is-on .su-flow__col + .su-flow__col::before { animation: su-drop 2.4s cubic-bezier(.45, 0, .35, 1) infinite; }
+  .su-flow.is-on .su-flow__col--teams::before { animation-delay: .9s; }
+  @keyframes su-drop { 0% { background-position: 0 0; background-size: 100% 0; } 45% { background-position: 0 0; background-size: 100% 100%; } 90%, 100% { background-position: 0 100%; background-size: 100% 0; } }
+  .su-cx__go { flex-basis: 100%; }
 }
-html.js-rv .su-cx__card:not(.in) .su-cx__st { opacity: 0; transform: translateX(18px); }
-.su-cx__st:hover { border-color: rgba(var(--cx-rgb), .4); transition-delay: 0s; }
-.su-cx__n {
-  grid-row: 1 / span 2; position: relative; z-index: 1; display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 12px;
-  font: 700 1.15rem/1 var(--su-display); color: #0b0b0d; background: var(--cx); box-shadow: 0 0 24px rgba(var(--cx-rgb), .45);
+@media (prefers-reduced-motion: reduce) {
+  .su-cx__btn, .su-cx__btn span { transition: none; } .su-cx__btn:hover { transform: none; }
+  .su-flow.is-on .su-flow__run, .su-flow.is-on .su-flow__team, .su-flow.is-on .su-flow__col + .su-flow__col::before,
+  .su-flow.is-on .su-flow__tag--flip .su-flow__tag-a, .su-flow.is-on .su-flow__tag--flip .su-flow__tag-b { animation: none; }
+  .su-flow__run { opacity: 0; }
+  /* the first listing shows its Reviewed badge, the second Listed: both states, still */
+  .su-flow__tag--flip .su-flow__tag-a { opacity: 0; }
+  .su-flow__tag--flip .su-flow__tag-b { opacity: 1; }
+  .su-flow__col + .su-flow__col::before { background-size: 100% 100%, auto; }
 }
-.su-cx__st:nth-child(2) .su-cx__n { background: #a855f7; color: #fff; box-shadow: 0 0 24px rgba(168, 85, 247, .45); }
-.su-cx__st:nth-child(3) .su-cx__n { background: #ec4899; color: #fff; box-shadow: 0 0 24px rgba(236, 72, 153, .45); }
-.su-cx__t { margin: .15rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; font: 600 1.08rem/1.25 var(--su-display); letter-spacing: -.01em; color: var(--su-ink); }
-.su-cx__d { margin: 0; font: 400 .93rem/1.5 var(--su-body); color: var(--su-ink-2); text-wrap: pretty; }
-/* the badges a listing card carries: Listed (quiet), then Reviewed (lit) */
-.su-cx__tag { display: inline-flex; align-items: center; gap: .3rem; padding: .28rem .55rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .16); font: 600 .62rem/1 var(--su-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--su-ink-2); }
-.su-cx__tag svg { width: .8rem; height: .8rem; }
-.su-cx__tag--ok { border-color: rgba(52, 211, 153, .5); background: rgba(52, 211, 153, .12); color: #6ee7b7; }
-@media (max-width: 900px) { .su-cx__card { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .su-cx__btn, .su-cx__btn span, .su-cx__st, .su-cx__steps::before { transition: none; } .su-cx__btn:hover { transform: none; } }
 
 /* ── 2c · state leaders (#government): a section of this page (Ben, Dec 15), not a door to another one. First line
    white, the rest in the page's amber, like the hero's "build with AI." What collaborating looks like sits in its

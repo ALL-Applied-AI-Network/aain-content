@@ -215,10 +215,11 @@ function mountKpis(): void {
 }
 
 /* ─────────────── ways to help: a stepped line along the card tops ───────────────
-   Wide screens: the line runs along the tops of the four cards, stepping up in each gap, through a node on each
-   card, and ends in an arrow past the biggest step. Tablets (two across, row two laid out right to left): it runs
-   along the first row, turns down the right edge and comes back along the second row to the biggest step.
-   Phones: it runs down the left edge of the stack. Redrawn from the real card positions whenever the layout moves. */
+   Wide screens: the line runs along the tops of the five cards, stepping up in each gap, through a node on each
+   card, and ends in an arrow past the biggest step. Tablets (two across, row two laid out right to left, the biggest
+   step across the whole third row): it runs along each row in turn, turning down the right edge, then the left,
+   like a snake, and ends past the biggest step. Phones: it runs down the left edge of the stack. Redrawn from the
+   real card positions whenever the layout moves. */
 function mountTrack(): void {
   const wrap = document.querySelector<HTMLElement>("[data-su-ways]");
   const svg = wrap?.querySelector<SVGSVGElement>(".su-track");
@@ -236,20 +237,34 @@ function mountTrack(): void {
     const S = steps.map((s) => { const l = ol.offsetLeft + s.offsetLeft, t = ol.offsetTop + s.offsetTop; return { l, r: l + s.offsetWidth, t, b: t + s.offsetHeight }; });
     const N = nodes.map((n, i) => ({ cx: S[i].l + n!.offsetLeft, cy: S[i].t + n!.offsetTop }));
     const box = { width: wrap.offsetWidth, height: wrap.offsetHeight };
-    // one column: every node shares an x. Two across: the second card sits beside the first, the third below
+    // one column: every node shares an x. Rows: the cards in order, a new row wherever a card starts below the
+    // bottom of the one before it (on the stair each card starts higher than the last, so it is all one row)
     const vertical = N.every((p) => Math.abs(p.cx - N[0].cx) < 4);
-    const snake = !vertical && N.length === 4 && N[2].cy - N[1].cy > 40;
+    const rows: number[][] = [];
+    N.forEach((p, i) => { const last = rows[rows.length - 1]; if (last && S[i].t < S[i - 1].b) last.push(i); else rows.push([i]); });
+    const snake = !vertical && rows.length > 1;
     svg.setAttribute("viewBox", `0 0 ${f(box.width)} ${f(box.height)}`);
     const stop0 = grad.querySelector("stop");
     stop0?.setAttribute("stop-opacity", snake ? ".45" : ".25");
     let d: string, tip: [number, number], dir: [number, number];
     if (snake) {
-      // row one left to right, down the right edge, row two right to left (its cards sit in reverse)
-      const r = 10, ya = N[0].cy, yb = N[2].cy;
-      const x0 = Math.min(S[0].l, S[3].l) + 2, xR = Math.max(S[1].r, S[2].r) + 12, xEnd = Math.min(S[0].l, S[3].l) - 2;
-      d = `M${f(x0)} ${f(ya)} H${f(xR - r)} Q${f(xR)} ${f(ya)} ${f(xR)} ${f(ya + r)} V${f(yb - r)} Q${f(xR)} ${f(yb)} ${f(xR - r)} ${f(yb)} H${f(xEnd)}`;
-      tip = [xEnd - 9, yb]; dir = [-1, 0];
-      grad.setAttribute("x1", "0"); grad.setAttribute("x2", "0"); grad.setAttribute("y1", f(ya)); grad.setAttribute("y2", f(yb));
+      // each row in turn, alternating direction, joined down the right edge, then the left, and so on
+      const r = 10;
+      const xL = Math.min(...S.map((b) => b.l)) - 12, xR = Math.max(...S.map((b) => b.r)) + 12;
+      const ys = rows.map((row) => N[row[0]].cy);
+      d = `M${f(S[0].l + 2)} ${f(ys[0])}`;
+      rows.forEach((row, k) => {
+        const right = k % 2 === 0;
+        if (k === rows.length - 1) {
+          const end = right ? S[row[row.length - 1]].r + 2 : S[row[row.length - 1]].l - 2;
+          d += ` H${f(end)}`;
+          tip = [end + (right ? 9 : -9), ys[k]]; dir = [right ? 1 : -1, 0];
+          return;
+        }
+        const x = right ? xR : xL, s = right ? -1 : 1;
+        d += ` H${f(x + s * r)} Q${f(x)} ${f(ys[k])} ${f(x)} ${f(ys[k] + r)} V${f(ys[k + 1] - r)} Q${f(x)} ${f(ys[k + 1])} ${f(x + s * r)} ${f(ys[k + 1])}`;
+      });
+      grad.setAttribute("x1", "0"); grad.setAttribute("x2", "0"); grad.setAttribute("y1", f(ys[0])); grad.setAttribute("y2", f(ys[ys.length - 1]));
     } else if (vertical) {
       const x = N[0].cx, y0 = N[0].cy - 20, y1 = S[S.length - 1].b + 8;
       d = `M${f(x)} ${f(y0)} V${f(y1)}`;
@@ -270,7 +285,7 @@ function mountTrack(): void {
     }
     line.setAttribute("d", d);
     // a small solid arrowhead at the end of the line
-    const [tx, ty] = tip, [dx, dy] = dir, L = 9, W = 5;
+    const [tx, ty] = tip!, [dx, dy] = dir!, L = 9, W = 5;
     const bx = tx - dx * L, by = ty - dy * L;
     head.setAttribute("d", `M${f(tx)} ${f(ty)} L${f(bx - dy * W)} ${f(by + dx * W)} L${f(bx + dy * W)} ${f(by - dx * W)} Z`);
   };
@@ -278,6 +293,50 @@ function mountTrack(): void {
   if ("ResizeObserver" in window) new ResizeObserver(() => draw()).observe(wrap);
   else addEventListener("resize", draw);
   void document.fonts?.ready.then(draw);
+}
+
+/* ─────────────── compute providers: technology → ALL's infrastructure → student teams ───────────────
+   Wide screens: a wire from each of the provider's chips into the left of ALL's Available Compute list, and one from
+   its right out to each team, curved, drawn from the boxes' real places. A short light runs along each wire in turn
+   (CSS, on .is-on) and the team it reaches glows; the delays here line each light up with its team's glow. Stacked
+   (tablets and phones) the wires are CSS, down the middle. Everything runs only while the card is on screen, and
+   holds still under reduced motion. */
+function mountFlow(): void {
+  const flow = document.querySelector<HTMLElement>("[data-su-flow]");
+  const svg = flow?.querySelector<SVGSVGElement>(".su-flow__wires");
+  const hub = flow?.querySelector<HTMLElement>("[data-su-hub]");
+  if (!flow || !svg || !hub) return;
+  const from = Array.from(flow.querySelectorAll<HTMLElement>("[data-su-from]"));
+  const to = Array.from(flow.querySelectorAll<HTMLElement>("[data-su-to]"));
+  const f = (n: number) => n.toFixed(1);
+  const curve = (x0: number, y0: number, x1: number, y1: number) => { const k = (x1 - x0) * .5; return `M${f(x0)} ${f(y0)} C${f(x0 + k)} ${f(y0)} ${f(x1 - k)} ${f(y1)} ${f(x1)} ${f(y1)}`; };
+  const draw = () => {
+    if (getComputedStyle(svg).display === "none") return;
+    const F = flow.getBoundingClientRect(), H = hub.getBoundingClientRect();
+    const rel = (r: DOMRect) => ({ l: r.left - F.left, r: r.right - F.left, cy: r.top - F.top + r.height / 2 });
+    const h = rel(H);
+    svg.setAttribute("viewBox", `0 0 ${f(F.width)} ${f(F.height)}`);
+    let out = "";
+    from.forEach((el, i) => {
+      const a = rel(el.getBoundingClientRect()), y = h.cy + (i - (from.length - 1) / 2) * 14;
+      const d = curve(a.r, a.cy, h.l, y);
+      out += `<path class="su-flow__wire" d="${d}"/><path class="su-flow__run" d="${d}" pathLength="1" style="color:#22d3ee;stroke:#67e8f9;--d:${(i * 1.6).toFixed(2)}s"/>`;
+    });
+    to.forEach((el, k) => {
+      const b = rel(el.getBoundingClientRect()), c = el.style.getPropertyValue("--t").trim() || "#a855f7";
+      const d = curve(h.r, h.cy + (k - (to.length - 1) / 2) * 12, b.l, b.cy);
+      // the light reaches team k as its glow (aud-support.css su-team, 1.6s + k × 1.07s) peaks
+      out += `<path class="su-flow__wire" d="${d}"/><path class="su-flow__run" d="${d}" pathLength="1" style="color:${c};stroke:${c};--d:${(k * 1.07 + .26).toFixed(2)}s"/>`;
+    });
+    svg.innerHTML = out;
+  };
+  draw();
+  if ("ResizeObserver" in window) new ResizeObserver(() => draw()).observe(flow);
+  else addEventListener("resize", draw);
+  void document.fonts?.ready.then(draw);
+  if (REDUCED) return;
+  if (!("IntersectionObserver" in window)) { flow.classList.add("is-on"); return; }
+  new IntersectionObserver((es) => { flow.classList.toggle("is-on", es.some((e) => e.isIntersecting)); }, { threshold: .2 }).observe(flow);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -289,5 +348,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const hired = document.querySelector<HTMLElement>("[data-hired]");
   if (hired) mountHired(hired, REDUCED);
   mountTrack();
+  mountFlow();
   mountLoops();
 });

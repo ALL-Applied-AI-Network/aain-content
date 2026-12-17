@@ -274,30 +274,36 @@ test("A2: working with a state is a section of the Supporters page, and nothing 
   assert.ok(has("site/states.html"), "states.html itself stays live");
 });
 
-test("A3: compute providers get a section above the states section, starting from the dashboard's words", () => {
+test("A3, S13: compute providers get a picture, technology to ALL's infrastructure to student teams, above the states section", () => {
   const html = read("site/supporters.html");
   const cx = section(html, "compute");
   assert.ok(cx, "the Supporters page has a #compute section");
   assert.ok(html.indexOf('id="compute"') < html.indexOf('id="government"'), "compute comes before the states section");
   const text = words(cx);
-  // the dashboard's "Your Compute Could Be the Next One Here." pointed at the list under it; this page has no list,
-  // so the words name the real place a listing shows: the Available Compute list in each chapter's dashboard
-  assert.match(text, /List Your Compute Where Student Teams Pick It\./);
-  assert.doesNotMatch(text, /Next One Here/, "no \"here\" pointing at a list this page doesn't have");
-  assert.match(text, /pick their compute from the Available Compute list in their chapter dashboard/);
-  const steps = [...cx.matchAll(/<p class="su-cx__t">([^<]+)/g)].map((m) => m[1].trim());
-  assert.deepEqual(steps, ["Agree to the Basics", "Go Live as Listed", "Earn Reviewed"]);
-  const says = [...cx.matchAll(/<p class="su-cx__d">([^<]+)<\/p>/g)].map((m) => m[1].replace(/&rsquo;/g, "'"));
-  // the basics a provider agrees to are all the ones the dashboard's admin holds a listing to (a surprise charge,
-  // marketing without opt-in or training on prompts gets it pulled), said short but in full
-  assert.equal(says[0], "Free for students, no card, no surprise charges, no training on their prompts, no marketing without opt-in.");
-  for (const basic of [/free for students/i, /no card/, /no surprise charges/, /no training on their prompts/, /no marketing without opt-in/]) {
-    assert.match(says[0], basic, `Agree to the Basics names ${basic}`);
-  }
-  assert.equal(says[1], "Live right away, marked as not yet reviewed by ALL.");
-  assert.doesNotMatch(text, /Same order, same card/, "no dashboard-internal wording");
+  assert.match(text, /Provide Your Technology\. We Have the Infrastructure\./);
+  // the picture: three columns, each in a few words
+  const flow = /<figure class="su-flow" data-su-flow[\s\S]*?<\/figure>/.exec(cx)?.[0] ?? "";
+  assert.ok(flow, "the flow picture");
+  const cols = [...flow.matchAll(/<div class="su-flow__col su-flow__col--([a-z]+)"[^>]*>\s*<p class="su-flow__k">([^<]+)<\/p>/g)].map((m) => `${m[1]}: ${m[2].replace(/&rsquo;/g, "'")}`);
+  assert.deepEqual(cols, ["you: Your technology", "all: ALL's infrastructure", "teams: Student teams"]);
+  assert.deepEqual([...flow.matchAll(/data-su-from><span class="su-flow__ic">[\s\S]*?<\/span><b>([^<]+)<\/b>/g)].map((m) => m[1]), ["Cloud compute", "AI models"]);
+  assert.match(flow, /Available Compute<small>in every chapter&rsquo;s dashboard<\/small>/, "ALL's infrastructure is the list in every chapter's dashboard");
+  assert.match(flow, /<i class="su-flow__tag-a">Listed<\/i><i class="su-flow__tag-b">[\s\S]*?Reviewed<\/i>/, "a listing shows Listed, then Reviewed");
+  assert.equal((flow.match(/data-su-to /g) ?? []).length, 3, "three teams on real problems");
+  assert.match(flow, /<figure class="su-flow" data-su-flow aria-label="Your cloud compute and AI models go into ALL&rsquo;s infrastructure/, "the picture says itself to a screen reader");
+  // little text: the section is the picture plus one line of words, the terms, the button and its note
+  assert.ok(text.split(" ").length < 140, `the section stays short (${text.split(" ").length} words)`);
+  assert.doesNotMatch(cx, /su-cx__steps|su-cx__st\b/, "no numbered list of steps any more");
+  // the student terms a listing is held to, intact, in one short line
+  const terms = words(/<p class="su-cx__terms">[\s\S]*?<\/p>/.exec(cx)?.[0] ?? "");
+  assert.equal(terms, "Student terms: free for students, no card, no surprise charges, no training on their prompts, no marketing without opt-in.");
   assert.match(text, /Listing opens once our provider data agreement is ready\. Tell us now and we'll write when it is\./);
   assert.match(cx, /href="\.\/talk\.html\?topic=compute"/, "its call to action opens the Talk page on the compute topic");
+  // motion: light along the wires only while on screen, nothing moving under reduced motion
+  const ts = read("site/ts/aud-support.ts");
+  assert.match(ts, /flow\.classList\.toggle\("is-on", es\.some\(\(e\) => e\.isIntersecting\)\)/);
+  assert.match(ts, /if \(REDUCED\) return;/);
+  assert.match(read("site/aud-support.css"), /\.su-flow\.is-on \.su-flow__run, \.su-flow\.is-on \.su-flow__team, [^{]+\{ animation: none; \}/);
 });
 
 test("A2, A3: the Talk page has the states and compute topics those buttons open", async () => {
@@ -639,4 +645,30 @@ test("S10: the Schools map heads with the About page's chapter count and and gro
   assert.match(ts, /const n = data\.stats\?\.chapters_active;/);
   assert.match(ts, /querySelectorAll<HTMLElement>\("\[data-sc-chapters\]"\)/);
   assert.match(read("site/ts/about-page.ts"), /d\.stats\?\.chapters_active/);
+});
+
+test("S12: Pick the help that fits you gains a fifth way, Back us financially, which leads into the tiers right under it", () => {
+  const html = read("site/supporters.html");
+  const help = section(html, "help");
+  const ways = [...help.matchAll(/<h3 class="su-way__t">([^<]+)<\/h3>/g)].map((m) => m[1]);
+  assert.deepEqual(ways, ["Make an introduction", "Speak at an event", "Sponsor a Lab", "Bring ALL to a new region", "Back us financially"]);
+  const fund = /<li class="su-step su-step--big su-step--fund">[\s\S]*?<\/li>/.exec(help)?.[0] ?? "";
+  assert.match(fund, /<a class="su-way__go" href="#tiers">Pick a tier/, "it leads to the tiers");
+  assert.match(fund, /The biggest step/, "the stair's end");
+  assert.equal((help.match(/su-step--big/g) ?? []).length, 1, "one biggest step");
+  assert.equal((fund.match(/public\/brand\/tier-(member|network|national|title)\.svg/g) ?? []).length, 4, "its picture is the four crystals");
+  assert.match(read("site/aud-support.css"), /\.su-ways__grid \{[^}]*grid-template-columns: repeat\(5, minmax\(0, 1fr\)\);/, "five steps across");
+  // the tiers: the home page's band, right after the stair
+  const tiers = section(html, "tiers");
+  assert.ok(tiers, "the Supporters page has a #tiers section");
+  const at = (id) => html.indexOf(`id="${id}"`);
+  assert.ok(at("help") < at("tiers") && at("tiers") < at("compute"), "right under Pick the help that fits you");
+  const home = section(read("site/index.html"), "partners");
+  const cards = (h) => [...h.matchAll(/<li class="hp-tier[\s\S]*?<\/li>/g)].map((m) => m[0]);
+  assert.deepEqual(cards(tiers), cards(home), "the same four cards as the home page, each linking to the portal with its tier picked");
+  for (const k of TIER_KEYS) assert.match(tiers, new RegExp(`href="https://sponsors\\.all-ai-network\\.org/guest/sponsorship\\?tier=${k}#partner"`));
+  assert.match(words(tiers), /^Interested in Supporting\? Pick the Tier That's Right for You Members Network Partners National Partners Title Partners Become a Partner$/);
+  assert.match(html, /<link rel="stylesheet" href="\.\/home-partners\.css" \/>/);
+  // the stair's line reaches the fifth step on every layout (rows of any length, then a snake on tablets)
+  assert.match(read("site/ts/aud-support.ts"), /const snake = !vertical && rows\.length > 1;/);
 });

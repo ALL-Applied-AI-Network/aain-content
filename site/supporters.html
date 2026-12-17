@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="./fx.css" />
   <link rel="stylesheet" href="./vision.css" />
   <link rel="stylesheet" href="./impact-stats.css" />
+  <link rel="stylesheet" href="./home-partners.css" />
   <link rel="stylesheet" href="./aud-support.css" />
 </head>
 <body class="v-page su-page">
@@ -171,8 +172,9 @@
   </section>
 
   <!-- ═══════════ 2 · WAYS TO HELP: photo cards on a stair, smallest step to biggest ═══════════
-       The hero's Build the Future with Us lands here. Every card opens the Talk with us page (talk.html) on its own
-       topic, where a visitor sends a note to ALL's inbox and picks a time to talk. -->
+       The hero's Build the Future with Us lands here. The first four open the Talk with us page (talk.html) on their
+       own topic, where a visitor picks a time to talk or sends a note. The fifth, Back Us Financially, leads into the
+       partner tiers right under the stair (#tiers). -->
   <section class="su-sec su-ways" id="help" aria-labelledby="su-ways-h">
     <div class="su-in">
       <div class="su-head su-head--split rv">
@@ -224,8 +226,7 @@
             </div>
           </div>
         </li>
-        <li class="su-step su-step--big">
-          <span class="su-step__lbl su-step__lbl--end" aria-hidden="true">The biggest step</span>
+        <li class="su-step">
           <span class="su-step__node" aria-hidden="true"></span>
           <div class="su-way" data-tilt="4">
             <video class="su-way__media" data-loop muted loop playsinline preload="metadata" poster="./public/clips/lab-room.jpg" style="object-position:40% 50%" aria-hidden="true"><source src="./public/clips/lab-room.mp4" type="video/mp4" /></video>
@@ -237,46 +238,106 @@
             </div>
           </div>
         </li>
+        <!-- the fifth (Ben, Dec 16): back us financially. Its picture is the four tier crystals, and it leads into the
+             tiers right under this section -->
+        <li class="su-step su-step--big su-step--fund">
+          <span class="su-step__lbl su-step__lbl--end" aria-hidden="true">The biggest step</span>
+          <span class="su-step__node" aria-hidden="true"></span>
+          <div class="su-way" data-tilt="4">
+            <span class="su-way__tiers" aria-hidden="true"><img src="./public/brand/tier-member.svg" alt="" width="200" height="230" loading="lazy" decoding="async" /><img src="./public/brand/tier-network.svg" alt="" width="200" height="230" loading="lazy" decoding="async" /><img src="./public/brand/tier-national.svg" alt="" width="200" height="230" loading="lazy" decoding="async" /><img src="./public/brand/tier-title.svg" alt="" width="200" height="230" loading="lazy" decoding="async" /></span>
+            <span class="su-way__shade" aria-hidden="true"></span>
+            <div class="su-way__body">
+              <h3 class="su-way__t">Back us financially</h3>
+              <p class="su-way__d">Become a partner for the school year. Pick your tier just below.</p>
+              <a class="su-way__go" href="#tiers">Pick a tier<span aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span></a>
+            </div>
+          </div>
+        </li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════ 2b · COMPUTE PROVIDERS: a provider who wants its compute listed for chapter teams starts here, not on
-       the dashboard (students never list compute; Ben, Dec 15). The words start from the dashboard Compute tab's
-       invite, but this page has no list under them, so the heading and the lede name the real place a listing shows:
-       the Available Compute list in each chapter's dashboard. Listing opens once the provider data agreement is
-       ready, so the button opens the Talk page on its compute topic. The three steps are the path a listing takes;
-       steps 2 and 3 carry the badges a listing card shows. ═══════════ -->
+  <!-- ═══════════ 2a · THE PARTNER TIERS: where Back Us Financially leads. The home page's band (home-partners.css),
+       the same four tiers lowest first in the round 7 crystals, each card opening the sponsor portal's page with its
+       tier picked (?tier=...#partner). ═══════════ -->
+  <section class="v-sec hp su-tiers" id="tiers" aria-labelledby="su-tiers-h">
+    <div class="v-in">
+      <div class="hp__head rv">
+        <h2 class="v-h2" id="su-tiers-h">Interested in Supporting? <span class="hp__l2 v-grad">Pick the Tier That&rsquo;s Right for&nbsp;You</span></h2>
+      </div>
+      <ol class="hp__tiers rv-group" aria-label="Partner Program tiers, lowest tier first">
+        <li class="hp-tier hp-tier--member" style="--t:#22d3ee;--t-rgb:34, 211, 238">
+          <span class="hp-tier__glow" aria-hidden="true"></span>
+          <img class="hp-tier__cube" src="./public/brand/tier-member.svg" alt="" width="200" height="230" loading="lazy" decoding="async" />
+          <h3 class="hp-tier__name"><a class="hp-tier__a" href="https://sponsors.all-ai-network.org/guest/sponsorship?tier=member#partner" rel="noopener">Members</a></h3>
+        </li>
+        <li class="hp-tier hp-tier--network" style="--t:#a855f7;--t-rgb:168, 85, 247">
+          <span class="hp-tier__glow" aria-hidden="true"></span>
+          <img class="hp-tier__cube" src="./public/brand/tier-network.svg" alt="" width="200" height="230" loading="lazy" decoding="async" />
+          <h3 class="hp-tier__name"><a class="hp-tier__a" href="https://sponsors.all-ai-network.org/guest/sponsorship?tier=network#partner" rel="noopener">Network Partners</a></h3>
+        </li>
+        <li class="hp-tier hp-tier--national" style="--t:#ec4899;--t-rgb:236, 72, 153">
+          <span class="hp-tier__glow" aria-hidden="true"></span>
+          <img class="hp-tier__cube" src="./public/brand/tier-national.svg" alt="" width="200" height="230" loading="lazy" decoding="async" />
+          <h3 class="hp-tier__name"><a class="hp-tier__a" href="https://sponsors.all-ai-network.org/guest/sponsorship?tier=national#partner" rel="noopener">National Partners</a></h3>
+        </li>
+        <li class="hp-tier hp-tier--title" style="--t:#c084fc;--t-rgb:192, 132, 252">
+          <span class="hp-tier__glow" aria-hidden="true"></span>
+          <img class="hp-tier__cube" src="./public/brand/tier-title.svg" alt="" width="200" height="230" loading="lazy" decoding="async" />
+          <h3 class="hp-tier__name"><a class="hp-tier__a" href="https://sponsors.all-ai-network.org/guest/sponsorship?tier=title#partner" rel="noopener">Title Partners</a></h3>
+        </li>
+      </ol>
+      <div class="hp__go rv">
+        <a class="hp-btn" href="https://sponsors.all-ai-network.org/guest/sponsorship" rel="noopener"><span>Become a Partner</span><span class="hp-btn__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 2b · COMPUTE PROVIDERS (S13, Ben Dec 16): one picture instead of a block of words. A provider's
+       technology (cloud compute, AI models) goes into ALL's infrastructure (the Available Compute list in every
+       chapter's dashboard, where a listing shows as Listed at once and Reviewed once we've checked it), and out to
+       student teams working on real problems (three of the projects in this page's own reel). Light runs along the
+       wires while the picture is on screen (ts/aud-support.ts mountFlow draws them from the boxes' real places). The
+       student terms a listing is held to stay in one short line under it. Listing opens once the provider data
+       agreement is ready, so the button opens the Talk page on its compute topic. ═══════════ -->
   <section class="su-sec su-cx" id="compute" aria-labelledby="su-cx-h">
     <div class="su-in">
       <div class="su-cx__card rv">
         <div class="su-cx__txt">
           <p class="su-eyebrow">For compute providers</p>
-          <h2 class="su-h2 su-cx__h" id="su-cx-h">List Your Compute <em>Where Student Teams Pick It.</em></h2>
-          <p class="su-lede">Student teams build real projects at ALL&rsquo;s judged events, and they pick their compute from the Available Compute list in their chapter dashboard. Once listing opens, agree to the basics and you&rsquo;re on it: no sales process, no wait on us.</p>
+          <h2 class="su-h2 su-cx__h" id="su-cx-h">Provide Your Technology. <em>We Have the Infrastructure.</em></h2>
+          <p class="su-lede">Cloud compute or AI models, in the hands of student teams solving real problems.</p>
+        </div>
+        <figure class="su-flow" data-su-flow aria-label="Your cloud compute and AI models go into ALL&rsquo;s infrastructure, the Available Compute list in every chapter&rsquo;s dashboard, and from there to student teams solving real problems.">
+          <svg class="su-flow__wires" aria-hidden="true" focusable="false"></svg>
+          <div class="su-flow__col su-flow__col--you" aria-hidden="true">
+            <p class="su-flow__k">Your technology</p>
+            <div class="su-flow__chip" data-su-from><span class="su-flow__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="1.8" /><rect x="9.6" y="9.6" width="4.8" height="4.8" rx=".6" /><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" /></svg></span><b>Cloud compute</b></div>
+            <div class="su-flow__chip" data-su-from><span class="su-flow__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.2 13.9 9l5.9 1.9-5.9 1.9L12 18.7l-1.9-5.9-5.9-1.9L10.1 9Z" /><path d="M18.6 3.4v3.2M17 5h3.2M5.4 16.6v3M3.9 18.1h3" /></svg></span><b>AI models</b></div>
+          </div>
+          <div class="su-flow__col su-flow__col--all" aria-hidden="true">
+            <p class="su-flow__k">ALL&rsquo;s infrastructure</p>
+            <div class="su-flow__hub" data-su-hub>
+              <div class="su-flow__hub-head"><img src="./public/all-logo-transparent.png" alt="" width="28" height="28" /><span>Available Compute<small>in every chapter&rsquo;s dashboard</small></span></div>
+              <div class="su-flow__row"><span class="su-flow__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="1.8" /><rect x="9.6" y="9.6" width="4.8" height="4.8" rx=".6" /><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" /></svg></span><b>Your GPU hours</b><span class="su-flow__tag su-flow__tag--flip" data-su-tag><i class="su-flow__tag-a">Listed</i><i class="su-flow__tag-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reviewed</i></span></div>
+              <div class="su-flow__row"><span class="su-flow__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.2 13.9 9l5.9 1.9-5.9 1.9L12 18.7l-1.9-5.9-5.9-1.9L10.1 9Z" /><path d="M18.6 3.4v3.2M17 5h3.2M5.4 16.6v3M3.9 18.1h3" /></svg></span><b>Your model API</b><span class="su-flow__tag"><i class="su-flow__tag-a">Listed</i></span></div>
+            </div>
+          </div>
+          <div class="su-flow__col su-flow__col--teams" aria-hidden="true">
+            <p class="su-flow__k">Student teams</p>
+            <div class="su-flow__team" data-su-to style="--t:#22d3ee"><span class="su-flow__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.8 12s3.4-6.2 9.2-6.2 9.2 6.2 9.2 6.2-3.4 6.2-9.2 6.2S2.8 12 2.8 12Z" /><circle cx="12" cy="12" r="2.8" /></svg></span><b>Vision on a factory line</b></div>
+            <div class="su-flow__team" data-su-to style="--t:#a855f7"><span class="su-flow__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h16" /><path d="M6.5 16.5 10 12l3 2.6 4.5-6.1" /><path d="M14.6 8.5h2.9v2.9" /></svg></span><b>Forecasting food prices</b></div>
+            <div class="su-flow__team" data-su-to style="--t:#ec4899"><span class="su-flow__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.4" cy="10.4" r="6.6" /><path d="m15.2 15.2 5.3 5.3" /><circle cx="8.6" cy="9.3" r="1.5" /><circle cx="12.3" cy="11.9" r="1.1" /></svg></span><b>Reading biopsy images</b></div>
+          </div>
+        </figure>
+        <div class="su-cx__foot">
+          <p class="su-cx__terms"><span class="su-cx__terms-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3.2 19 6v5.2c0 4.4-3 7.9-7 9.6-4-1.7-7-5.2-7-9.6V6Z" /><path d="m8.8 12 2.2 2.2 4.2-4.4" /></svg></span><span><b>Student terms:</b> free for students, no card, no surprise charges, no training on their prompts, no marketing without opt-in.</span></p>
           <div class="su-cx__go">
             <a class="su-cx__btn" href="./talk.html?topic=compute">Tell Us You Want to List<span aria-hidden="true"> &rarr;</span></a>
             <p class="su-cx__note">Listing opens once our provider data agreement is ready. Tell us now and we&rsquo;ll write when it is.</p>
           </div>
         </div>
-        <ol class="su-cx__steps" aria-label="How a listing works">
-          <li class="su-cx__st" style="--i:0">
-            <span class="su-cx__n" aria-hidden="true">1</span>
-            <p class="su-cx__t">Agree to the Basics</p>
-            <p class="su-cx__d">Free for students, no card, no surprise charges, no training on their prompts, no marketing without opt-in.</p>
-          </li>
-          <li class="su-cx__st" style="--i:1">
-            <span class="su-cx__n" aria-hidden="true">2</span>
-            <p class="su-cx__t">Go Live as Listed <span class="su-cx__tag">Listed</span></p>
-            <p class="su-cx__d">Live right away, marked as not yet reviewed by ALL.</p>
-          </li>
-          <li class="su-cx__st" style="--i:2">
-            <span class="su-cx__n" aria-hidden="true">3</span>
-            <p class="su-cx__t">Earn Reviewed <span class="su-cx__tag su-cx__tag--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reviewed</span></p>
-            <p class="su-cx__d">We look at it, say what we checked and when, and redo it every year. Nobody can buy it.</p>
-          </li>
-        </ol>
       </div>
     </div>
   </section>
