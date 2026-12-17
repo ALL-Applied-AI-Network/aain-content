@@ -380,17 +380,15 @@ test("A4: the Companies page no longer ends on Bring a problem / Pick how long s
 /* ───────────────────────────── A5 · the $4,000 ───────────────────────────── */
 
 test("A5: every $4,000 on the site says the decided words, and none ties it to a $5,000 prize pool", () => {
-  const decided = /\$4,000 to your chapter for every Innovation Lab it hosts by 2028, while it runs its events on ALL/;
-  // R1 (Ben, Dec 16): the Schools page's call to action already says the new rule; wave B brings the rest to it
-  const r1 = /\$4,000 to your chapter for every Innovation Lab it hosts by 2028, once it has been active on ALL for 4 months\./;
+  const decided = /\$4,000 to your chapter for every Innovation Lab it hosts by 2028, once it has been active on ALL for 4 months/;
   assert.match(words(read("site/students.html")), decided, "students page");
-  assert.match(words(section(read("site/schools.html"), "organize")), r1, "schools page, the call to action under the platform");
-  assert.match(words(read("site/schools.html")), /\$4,000 for every Innovation Lab your chapter hosts by 2028 while it runs its events on ALL/, "schools page, the short list");
+  assert.match(words(section(read("site/schools.html"), "organize")), decided, "schools page, the call to action under the platform");
+  assert.match(words(read("site/schools.html")), /\$4,000 for every Innovation Lab your chapter hosts by 2028 once it has been active on ALL for 4 months/, "schools page, the short list");
   for (const page of pages) {
     const text = words(read(`site/${page}`));
     for (const m of text.matchAll(/\$4,000[^.]{0,160}/g)) {
       assert.match(m[0], /by 2028/, `${page}: "${m[0]}" says by 2028`);
-      assert.match(m[0], /runs its events on ALL|active on ALL for 4 months/, `${page}: "${m[0]}" says what the chapter must do on ALL`);
+      assert.match(m[0], /active on ALL for 4 months/, `${page}: "${m[0]}" says what the chapter must do on ALL`);
       assert.doesNotMatch(m[0], /prize pool/, `${page}: "${m[0]}" no longer mentions a prize pool`);
     }
   }
@@ -575,6 +573,18 @@ test("S4: every Start a Chapter on the site goes straight to the dashboard's sig
   // the old page keeps working at its address (redirects and old links)
   assert.ok(has("site/start-a-chapter.html"));
   assert.match(read("site/toolkit.html"), /url=\.\/start-a-chapter\.html/);
+});
+
+test("S5: the Students profile fills in on a loop, LinkedIn and GitHub connecting, and stays wired to the companies", () => {
+  const html = read("site/students.html");
+  assert.match(words(html), /ALL AI Network watches your progress to help you get hired\./, "the heading");
+  const at = [...html.matchAll(/data-st-at="(\d+)"/g)].map((m) => Number(m[1]));
+  const last = Math.max(...at);
+  for (let n = 1; n <= last; n++) assert.ok(at.includes(n), `something happens at step ${n}`);
+  assert.match(html, /st-link--li" data-st-at/); assert.match(html, /st-link--gh" data-st-at/);
+  const ts = read("site/ts/aud-students.ts");
+  assert.match(ts, /\[data-st-prof\][\s\S]*function initProfile/, "the lines to the companies start at the same card");
+  assert.match(ts, /if \(!stage \|\| !card \|\| !IO \|\| REDUCED\) return;/, "reduced motion keeps the finished card");
 });
 
 test("S6: the Schools overview invites schools that already run hands-on projects to connect, on the Talk page's chapter topic", () => {

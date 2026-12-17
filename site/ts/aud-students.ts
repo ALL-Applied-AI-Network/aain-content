@@ -1413,12 +1413,69 @@ function initCash(): void {
   if ("ResizeObserver" in window) new ResizeObserver(build).observe(card);
 }
 
-/* ── the profile: its feed fills in once the stage is on screen ── */
+/* ── the profile: while the stage is on screen it fills in on a loop. Seven things happen (data-st-at 1 to 7: events,
+      LinkedIn, GitHub, a Lab project, an award); each turns on whatever carries its number, the ring and the percentage
+      climb, and the line down the record reaches the newest entry. Full, it glows and holds, then clears and starts
+      over. Off screen or in a hidden tab it waits where it is. No observer or reduced motion: the finished card. ── */
 function initProfile(): void {
   const stage = document.querySelector<HTMLElement>(".st-walk__stage");
-  if (!stage) return;
-  if (!IO || REDUCED) { stage.classList.add("is-run"); return; }
-  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); stage.classList.add("is-run"); } }, { threshold: 0.45 }).observe(stage);
+  const card = stage?.querySelector<HTMLElement>("[data-st-prof]");
+  if (!stage || !card || !IO || REDUCED) return;
+  const steps = Array.from(card.querySelectorAll<HTMLElement>("[data-st-at]"));
+  const feed = card.querySelector<HTMLElement>(".st-prof__feed");
+  const ring = card.querySelector<HTMLElement>(".st-prof__av");
+  const num = card.querySelector<HTMLElement>("[data-st-pct]");
+  const word = card.querySelector<HTMLElement>("[data-st-pct-l]");
+  if (!steps.length || !feed || !ring || !num || !word) return;
+  const at = (el: HTMLElement) => Number(el.dataset.stAt);
+  const entries = Array.from(feed.querySelectorAll<HTMLElement>("li")).map(at);
+  const LAST = Math.max(...steps.map(at));
+  const START = 10, GAP = 1050, HOLD = 4200, CLEAR = 650;
+  let step = 0, shown = START, timer = 0, raf = 0, visible = false;
+
+  const count = (to: number) => {
+    cancelAnimationFrame(raf);
+    const from = shown, t0 = performance.now();
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - t0) / 700);
+      shown = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      num.textContent = `${shown}%`;
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  };
+  const draw = () => {
+    const full = step >= LAST;
+    const pct = Math.round(START + ((100 - START) * step) / LAST);
+    steps.forEach((el) => el.classList.toggle("is-on", at(el) <= step));
+    const done = entries.filter((n) => n <= step).length;
+    feed.style.setProperty("--fp", String(entries.length > 1 ? Math.max(0, (done - 1) / (entries.length - 1)) : done));
+    ring.style.setProperty("--pct", String(pct));
+    card.classList.toggle("is-full", full);
+    word.textContent = full ? "Great profile" : "Profile";
+    count(pct);
+  };
+  const next = () => {
+    timer = 0;
+    if (!visible || document.hidden) return;
+    if (step >= LAST) {
+      stage.classList.add("is-reset");
+      step = 0;
+      draw();
+      timer = window.setTimeout(() => { stage.classList.remove("is-reset"); next(); }, CLEAR);
+      return;
+    }
+    step += 1;
+    draw();
+    timer = window.setTimeout(next, step >= LAST ? HOLD : GAP);
+  };
+  const wake = () => { if (visible && !document.hidden && !timer) timer = window.setTimeout(next, 450); };
+  const rest = () => { window.clearTimeout(timer); timer = 0; stage.classList.remove("is-reset"); };
+
+  stage.classList.add("is-live");
+  draw();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); else rest(); }, { threshold: 0.35 }).observe(stage);
+  document.addEventListener("visibilitychange", () => (document.hidden ? rest() : wake()));
 }
 
 document.addEventListener("DOMContentLoaded", () => {
