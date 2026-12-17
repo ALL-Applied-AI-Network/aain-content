@@ -1,16 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ALL chapter">
-<defs>
-<linearGradient id="aain-chapter-g" gradientUnits="userSpaceOnUse" x1="12" y1="10" x2="52" y2="54"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.35" stop-color="#3b82f6"/><stop offset="0.68" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
-<radialGradient id="aain-chapter-core" gradientUnits="userSpaceOnUse" cx="30.5" cy="30.5" r="7.4"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#fdf4ff"/><stop offset="1" stop-color="#f0abfc"/></radialGradient>
-<radialGradient id="aain-chapter-halo" gradientUnits="userSpaceOnUse" cx="32" cy="32" r="17.76"><stop offset="0" stop-color="#f0abfc" stop-opacity="0.55"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
-</defs>
-<g>
-<circle cx="32" cy="32" r="17.76" fill="url(#aain-chapter-halo)"/>
-<path d="M32 32L46.94,16.53M32 32L46.94,47.47M32 32L10.5,32" stroke="url(#aain-chapter-g)" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
-<path d="M46.94,16.53A21.5 21.5 0 1 0 46.94,47.47" fill="none" stroke="url(#aain-chapter-g)" stroke-width="7" stroke-linecap="round"/>
-<circle cx="46.94" cy="16.53" r="6.2" fill="url(#aain-chapter-g)" stroke="#0b0b12" stroke-width="2.6"/>
-<circle cx="46.94" cy="47.47" r="6.2" fill="url(#aain-chapter-g)" stroke="#0b0b12" stroke-width="2.6"/>
-<circle cx="10.5" cy="32" r="6.2" fill="url(#aain-chapter-g)" stroke="#0b0b12" stroke-width="2.6"/>
-<circle cx="32" cy="32" r="7.4" fill="url(#aain-chapter-core)" stroke="#0b0b12" stroke-width="2.2"/>
+<defs><linearGradient id="aain-chapter-neon" gradientUnits="userSpaceOnUse" x1="28.2" y1="9.3" x2="56.2" y2="28.8"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.35" stop-color="#3b82f6"/><stop offset="0.68" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient><linearGradient id="aain-chapter-fold" gradientUnits="userSpaceOnUse" x1="28.2" y1="0" x2="56.2" y2="0"><stop offset="0" stop-color="#000000" stop-opacity="0.18"/><stop offset="0.14" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="0.48" stop-color="#000000" stop-opacity="0.12"/><stop offset="0.66" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="0.84" stop-color="#000000" stop-opacity="0.08"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/></linearGradient><linearGradient id="aain-chapter-pole" gradientUnits="userSpaceOnUse" x1="25.5" y1="0" x2="28.5" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#e9e5ff"/><stop offset="1" stop-color="#a5a3c8"/></linearGradient><linearGradient id="aain-chapter-slabTop" gradientUnits="userSpaceOnUse" x1="7.95" y1="47" x2="46.05" y2="47"><stop offset="0" stop-color="#1a1d3a"/><stop offset="0.5" stop-color="#272046"/><stop offset="1" stop-color="#2a1530"/></linearGradient><linearGradient id="aain-chapter-slabL" gradientUnits="userSpaceOnUse" x1="7.95" y1="47" x2="27" y2="61.2"><stop offset="0" stop-color="#141428"/><stop offset="1" stop-color="#0b0b16"/></linearGradient><linearGradient id="aain-chapter-slabR" gradientUnits="userSpaceOnUse" x1="27" y1="61.2" x2="46.05" y2="47"><stop offset="0" stop-color="#120e1e"/><stop offset="1" stop-color="#0a0812"/></linearGradient><linearGradient id="aain-chapter-rim" gradientUnits="userSpaceOnUse" x1="7.95" y1="47" x2="46.05" y2="47"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.35" stop-color="#3b82f6"/><stop offset="0.68" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient><radialGradient id="aain-chapter-ripple" gradientUnits="userSpaceOnUse" cx="27" cy="47" r="11" gradientTransform="translate(27 47) scale(1 0.577) translate(-27 -47)"><stop offset="0" stop-color="#f0abfc" stop-opacity="0.75"/><stop offset="0.45" stop-color="#a855f7" stop-opacity="0.35"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient><filter id="aain-chapter-glow" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="b"/><feComponentTransfer in="b" result="b"><feFuncA type="linear" slope="0.55"/></feComponentTransfer><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g transform="translate(-2.1 -3.97) scale(1.1)">
+<polygon points="8.64,48.2 26.31,58.4 26.31,60.8 8.64,50.6" fill="url(#aain-chapter-slabL)"/>
+<polygon points="45.36,48.2 27.69,58.4 27.69,60.8 45.36,50.6" fill="url(#aain-chapter-slabR)"/>
+<polygon points="27,36.8 44.67,47 27,57.2 9.33,47" fill="url(#aain-chapter-slabTop)"/>
+<polygon points="27,36.8 44.67,47 27,57.2 9.33,47" fill="none" stroke="url(#aain-chapter-rim)" stroke-width="1" stroke-linejoin="round"/>
+<path d="M8.64,50.6L26.31,60.8L27.69,60.8L45.36,50.6" fill="none" stroke="url(#aain-chapter-rim)" stroke-opacity=".5" stroke-width=".7" stroke-linejoin="round"/>
+<ellipse cx="27" cy="47" rx="11" ry="6.35" fill="url(#aain-chapter-ripple)"/>
+<ellipse cx="27" cy="47" rx="7.2" ry="4.16" fill="none" stroke="#f0abfc" stroke-opacity=".7" stroke-width=".7"/>
+<rect x="25.5" y="7.5" width="3" height="39.5" rx="1.5" fill="url(#aain-chapter-pole)" stroke="#0b0b12" stroke-opacity=".55" stroke-width=".5"/>
+<circle cx="27" cy="6.9" r="2.7" fill="#ffffff" filter="url(#aain-chapter-glow)"/>
+<g filter="url(#aain-chapter-glow)"><path d="M28.2 9.3C35.2 7.5 42.2 11.1 49.2 8.94S54.8 7.68 56.2 8.22L51.2 18.33L56.2 27.72C50.6 26.82 45 29.88 39.4 29.34S31 27.9 28.2 28.8Z" fill="url(#aain-chapter-neon)"/></g>
+<path d="M28.2 9.3C35.2 7.5 42.2 11.1 49.2 8.94S54.8 7.68 56.2 8.22L51.2 18.33L56.2 27.72C50.6 26.82 45 29.88 39.4 29.34S31 27.9 28.2 28.8Z" fill="url(#aain-chapter-fold)"/>
+<path d="M28.2 9.3C35.2 7.5 42.2 11.1 49.2 8.94S54.8 7.68 56.2 8.22L51.2 18.33L56.2 27.72C50.6 26.82 45 29.88 39.4 29.34S31 27.9 28.2 28.8Z" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width=".6" stroke-linejoin="round"/>
 </g>
 </svg>
