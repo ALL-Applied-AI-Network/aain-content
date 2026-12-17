@@ -265,16 +265,40 @@ html.js-rv .st-step--cash:has(> .st-node.is-on) .st-cash__line { stroke-dashoffs
 }
 .st-walk__cap { position: absolute; left: 1.2rem; top: 1.1rem; font: 500 .68rem/1.3 "JetBrains Mono", monospace; letter-spacing: .06em; color: rgba(244,244,246,.75); padding: .35rem .55rem; border-radius: 6px; background: rgba(10,10,12,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .st-prof { position: relative; width: min(100%, 460px); padding: 1.25rem 1.3rem 1.3rem; border-radius: 18px; background: rgba(18,18,22,.84); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 40px 80px rgba(0,0,0,.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-.st-prof__head { display: grid; grid-template-columns: 46px 1fr auto; gap: .85rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,.08); }
-.st-prof__av { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #a855f7); color: #0b0b0e; font: 700 1.2rem/1 "Space Grotesk", system-ui, sans-serif; box-shadow: 0 0 0 3px rgba(34,211,238,.18); }
+.st-prof__head { display: grid; grid-template-columns: 54px 1fr auto; gap: .85rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+/* the picture, with a ring round it that fills as the profile does (--pct, 0 to 100, set by ts initProfile) */
+.st-prof__av { position: relative; display: grid; place-items: center; width: 54px; height: 54px; --pct: 100; }
+.st-prof__av > span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #a855f7); color: #0b0b0e; font: 700 1.15rem/1 "Space Grotesk", system-ui, sans-serif; }
+.st-prof__ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.st-prof__ring circle { fill: none; stroke: rgba(255,255,255,.1); stroke-width: 3; }
+.st-prof__ring .st-prof__ring-on { stroke: #22d3ee; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: calc(100 - var(--pct)); filter: drop-shadow(0 0 4px rgba(34,211,238,.8)); transition: stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1), stroke .5s; }
+.st-prof.is-full .st-prof__ring-on { stroke: #a855f7; filter: drop-shadow(0 0 6px rgba(168,85,247,.9)); }
 .st-prof__who b { display: block; font: 600 1.08rem/1.2 "Space Grotesk", system-ui, sans-serif; color: var(--st-ink); }
 .st-prof__who span { display: block; margin-top: .2rem; font: 500 .72rem/1.3 "JetBrains Mono", monospace; color: rgba(244,244,246,.55); }
-.st-prof__term { font: 600 .64rem/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #86efac; padding: .3rem .5rem; border-radius: 5px; background: rgba(34,197,94,.1); box-shadow: inset 0 0 0 1px rgba(34,197,94,.3); }
-.st-prof__feed { position: relative; list-style: none; margin: 1.1rem 0 0; padding: 0 0 0 1.35rem; display: flex; flex-direction: column; gap: .85rem; }
-/* the semester line draws down the left edge; each entry lands as it passes */
-.st-prof__feed::before { content: ""; position: absolute; left: .32rem; top: .55rem; bottom: .55rem; width: 2px; border-radius: 2px; background: linear-gradient(180deg, #22d3ee, #a855f7 70%, #f59e0b); transform-origin: 50% 0; }
-.st-prof__feed li { position: relative; display: grid; grid-template-columns: 3.1rem auto minmax(0, 1fr); gap: .65rem; align-items: center; font: 400 .9rem/1.35 "Work Sans", system-ui, sans-serif; color: rgba(244,244,246,.86); }
-.st-prof__feed li::before { content: ""; position: absolute; left: calc(-1.35rem + .32rem - 4px); top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #18181c; box-shadow: inset 0 0 0 2px var(--st-cyan); }
+.st-prof__pct { display: grid; justify-items: end; gap: .25rem; }
+.st-prof__pct b { font: 700 1.3rem/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; }
+.st-prof__pct small { font: 600 .6rem/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: rgba(244,244,246,.5); white-space: nowrap; transition: color .4s; }
+.st-prof.is-full .st-prof__pct small { color: #86efac; }
+/* LinkedIn and GitHub: dashed and waiting to be connected, then solid in their own colour with a tick */
+.st-prof__links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.st-link { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .6rem .35rem .35rem; border-radius: 10px; border: 1px dashed rgba(255,255,255,.22); background: rgba(255,255,255,.02); transition: border-color .45s, background-color .45s, box-shadow .45s; }
+.st-link__ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.08); color: rgba(244,244,246,.55); transition: background-color .45s, color .45s; }
+.st-link__ic svg { width: 15px; height: 15px; }
+.st-link__t { font: 600 .84rem/1 "Space Grotesk", system-ui, sans-serif; color: var(--st-ink); }
+.st-link__st { display: inline-grid; font: 600 .6rem/1 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+.st-link__st i { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .25rem; font-style: normal; transition: opacity .35s, transform .35s; }
+.st-link__off { color: rgba(244,244,246,.5); opacity: 0; }
+.st-link__on { color: #86efac; }
+.st-link__ok { width: 11px; height: 11px; }
+.st-link--li { --b: #0a66c2; } .st-link--gh { --b: #e6edf3; }
+.st-link.is-on, html:not(.js-rv) .st-link { border-style: solid; border-color: color-mix(in srgb, var(--b) 55%, transparent); background: color-mix(in srgb, var(--b) 9%, transparent); }
+.st-link.is-on .st-link__ic, html:not(.js-rv) .st-link .st-link__ic { background: var(--b); color: #fff; }
+.st-link--gh.is-on .st-link__ic, html:not(.js-rv) .st-link--gh .st-link__ic { background: #24292e; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.st-prof__feed { position: relative; list-style: none; margin: 1.1rem 0 0; padding: 0 0 0 1.35rem; display: flex; flex-direction: column; gap: .85rem; --fp: 1; }
+/* the record's line, from the first entry to the last, drawn as far as the profile has got (--fp) */
+.st-prof__feed::before { content: ""; position: absolute; left: .32rem; top: .55rem; bottom: .55rem; width: 2px; border-radius: 2px; background: linear-gradient(180deg, #22d3ee, #a855f7 70%, #f59e0b); transform-origin: 50% 0; transform: scaleY(var(--fp)); transition: transform .8s cubic-bezier(.45,0,.3,1); }
+.st-prof__feed li { position: relative; display: grid; grid-template-columns: 3.1rem auto minmax(0, 1fr); gap: .65rem; align-items: center; font: 400 .9rem/1.35 "Work Sans", system-ui, sans-serif; color: rgba(244,244,246,.86); transition: opacity .5s ease, transform .55s cubic-bezier(.2,.8,.2,1); }
+.st-prof__feed li::before { content: ""; position: absolute; left: calc(-1.35rem + .32rem - 4px); top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--st-cyan); box-shadow: 0 0 10px rgba(34,211,238,.8); transition: background-color .3s ease, box-shadow .3s ease; }
 .st-prof__when { font: 500 .7rem/1 "JetBrains Mono", monospace; color: rgba(244,244,246,.5); }
 .st-prof__what { text-wrap: pretty; }
 .st-pill { font: 600 .6rem/1 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; padding: .28rem .42rem; border-radius: 4px; }
@@ -283,20 +307,20 @@ html.js-rv .st-step--cash:has(> .st-node.is-on) .st-cash__line { stroke-dashoffs
 .st-pill--project { color: #d8b4fe; background: rgba(168,85,247,.12); box-shadow: inset 0 0 0 1px rgba(168,85,247,.38); }
 .st-pill--award { color: #fcd34d; background: rgba(245,158,11,.12); box-shadow: inset 0 0 0 1px rgba(245,158,11,.38); }
 .st-prof__skills { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.08); }
-.st-prof__skills span { font: 500 .72rem/1 "JetBrains Mono", monospace; color: rgba(244,244,246,.72); padding: .35rem .55rem; border-radius: 5px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
-/* hidden state only once the script has said it will run the fill (html.js-rv) */
-html.js-rv .st-walk__stage .st-prof__feed::before { transform: scaleY(0); transition: transform 2.3s cubic-bezier(.45,0,.3,1) .25s; }
-html.js-rv .st-walk__stage .st-prof__feed li { opacity: 0; transform: translateX(-12px); transition: opacity .5s ease, transform .55s cubic-bezier(.2,.8,.2,1); transition-delay: calc(.4s + var(--i) * .44s); }
-html.js-rv .st-walk__stage .st-prof__feed li::before { transition: background-color .3s ease, box-shadow .3s ease; transition-delay: calc(.4s + var(--i) * .44s); }
-html.js-rv .st-walk__stage .st-prof__skills span { opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
-html.js-rv .st-walk__stage .st-prof__skills span:nth-child(1) { transition-delay: 2.7s; } html.js-rv .st-walk__stage .st-prof__skills span:nth-child(2) { transition-delay: 2.82s; } html.js-rv .st-walk__stage .st-prof__skills span:nth-child(3) { transition-delay: 2.94s; }
-html .st-walk__stage.is-run .st-prof__feed::before { transform: none; }
-html .st-walk__stage.is-run .st-prof__feed li { opacity: 1; transform: none; }
-html .st-walk__stage.is-run .st-prof__feed li::before { background: var(--st-cyan); box-shadow: 0 0 10px rgba(34,211,238,.8); }
-html .st-walk__stage.is-run .st-prof__skills span { opacity: 1; transform: none; }
-/* once the semester is in, the card lights */
-.st-prof::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1px rgba(34,211,238,.6), 0 0 50px rgba(34,211,238,.3); opacity: 0; transition: opacity 1s ease 3s; }
-.st-walk__stage.is-run .st-prof::before { opacity: 1; }
+.st-prof__skills span { font: 500 .72rem/1 "JetBrains Mono", monospace; color: rgba(244,244,246,.72); padding: .35rem .55rem; border-radius: 5px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); transition: opacity .45s ease, transform .45s ease; }
+/* while the loop runs (.is-live, ts initProfile), whatever hasn't happened yet waits: entries and skills hidden in
+   their places (so the card never changes size and the lines under it stay put), a link waiting to be connected.
+   Without JS or under reduced motion there's no .is-live: the finished profile, still. */
+.st-walk__stage.is-live .st-prof__feed li:not(.is-on) { opacity: 0; transform: translateX(-12px); }
+.st-walk__stage.is-live .st-prof__feed li:not(.is-on)::before { background: #18181c; box-shadow: inset 0 0 0 2px var(--st-cyan); }
+.st-walk__stage.is-live .st-prof__skills span:not(.is-on) { opacity: 0; transform: translateY(6px); }
+.st-walk__stage.is-live .st-link:not(.is-on) .st-link__off { opacity: 1; }
+.st-walk__stage.is-live .st-link:not(.is-on) .st-link__on { opacity: 0; transform: translateY(4px); }
+/* the whole profile resets between loops: a quick fade of what it had gathered */
+.st-walk__stage.is-reset .st-prof__feed li, .st-walk__stage.is-reset .st-prof__skills span { transition-duration: .3s; }
+/* once it's full: the card's edge glows */
+.st-prof::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1px rgba(34,211,238,.6), 0 0 50px rgba(34,211,238,.3); opacity: 0; transition: opacity 1s ease; }
+.st-prof.is-full::before, .st-walk__stage:not(.is-live) .st-prof::before { opacity: 1; }
 .st-tree { display: inline-flex; align-items: center; gap: .65rem; margin-top: 1.9rem; padding: .45rem 1rem .45rem .45rem; border-radius: 999px; background: rgba(34,211,238,.05); box-shadow: inset 0 0 0 1px rgba(34,211,238,.25); font: 400 .95rem/1.2 "Work Sans", system-ui, sans-serif; color: rgba(244,244,246,.78); text-decoration: none; transition: box-shadow .25s, background-color .25s; }
 .st-tree b { font-weight: 600; color: var(--st-cyan); }
 .st-tree__t { text-align: left; }
