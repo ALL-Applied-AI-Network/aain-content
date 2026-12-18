@@ -419,17 +419,6 @@ const PORTAL = "https://sponsors.all-ai-network.org/guest/sponsorship";
 const pickerCards = (band) => [...band.matchAll(/<button type="button" role="radio" aria-checked="(true|false)" tabindex="(?:0|-1)" class="tp-tier" data-tier="([a-z]+)"><img class="tp-tier__gem" src="\.\/public\/brand\/tier-([a-z]+)\.svg" alt="" width="120" height="120"[^>]*\/><span class="tp-tier__name">([^<]+)<\/span><span class="tp-tier__price">([^<]+)(?:<small> ([^<]+)<\/small>)?<\/span><span class="tp-tier__labs">([^<]+)<\/span><\/button>/g)];
 /** The picker itself, from its first line to the band's links under it. */
 const pickerOf = (band) => band.slice(band.indexOf('<div class="tp rv" data-tier-picker'), band.indexOf('<div class="hp__go rv">'));
-/** A PNG's chunks, by type. */
-function pngChunks(buf) {
-  const out = {};
-  for (let at = 8; at < buf.length;) {
-    const len = buf.readUInt32BE(at), type = buf.subarray(at + 4, at + 8).toString();
-    (out[type] ??= []).push(buf.subarray(at + 8, at + 8 + len));
-    at += 12 + len;
-  }
-  return out;
-}
-
 test("S1, Dec 17: the landing page's supporter tiers are one picker after the support ask, Free first, in the five gems", () => {
   const html = read("site/index.html");
   const band = section(html, "partners");
@@ -448,31 +437,33 @@ test("S1, Dec 17: the landing page's supporter tiers are one picker after the su
   assert.match(read("site/ts/home.ts"), /mountTierPickers\(\);/, "the home page mounts the picker");
 });
 
-test("Dec 17: the tier gems: sides growing with the tier, each tier's colour, the same white ALL logo in every one", () => {
-  const logos = [];
+test("Dec 18: the tier plates: silver, gold, amethyst, emerald, diamond, sides growing with the tier, the same white ALL logo in vector in every one", () => {
+  const logos = [], places = [];
   for (const k of TIER_KEYS) {
     const svg = read(`public/brand/tier-${k}.svg`);
     assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 120 120"/, `tier-${k}.svg: the shared box`);
     assert.doesNotMatch(svg, /<script|href="http|xlink:href/, `tier-${k}.svg runs nothing and fetches nothing`);
-    assert.doesNotMatch(svg, /animation|<filter|stdDeviation/, `tier-${k}.svg: still, with no glow`);
-    const rims = [...svg.matchAll(/<polygon points="([^"]+)" fill="(?:#0b0b10|none)"/g)].map((m) => m[1].trim().split(/\s+/).length);
-    assert.ok(rims.length >= 2 && rims.every((n) => n === SIDES[k]), `tier-${k}.svg: ${SIDES[k]} sides`);
-    const img = /<image class="aain-gem-[a-z]+-logo" [^>]*href="data:image\/png;base64,([A-Za-z0-9+/=]+)"\/>/.exec(svg);
-    assert.ok(img, `tier-${k}.svg carries the logo`);
-    logos.push(img[1]);
+    assert.doesNotMatch(svg, /animation|<animate|<filter|stdDeviation/, `tier-${k}.svg: still, with no glow`);
+    assert.doesNotMatch(svg, /<image|data:/, `tier-${k}.svg: pure vector, crisp at any size`);
+    assert.ok(svg.length < 60 * 1024, `tier-${k}.svg: under 60 KB`);
+    const top = new RegExp(`<polygon class="aain-gem-${k}-top" points="([^"]+)"`).exec(svg);
+    assert.ok(top && top[1].trim().split(/\s+/).length === SIDES[k], `tier-${k}.svg: ${SIDES[k]} sides`);
+    const logo = new RegExp(`<path id="aain-gem-${k}-mark" fill-rule="evenodd" d="([^"]+)"/>`).exec(svg);
+    assert.ok(logo, `tier-${k}.svg carries the logo as a path`);
+    assert.match(svg, new RegExp(`<use href="#aain-gem-${k}-mark" fill="url\\(#aain-gem-${k}-white\\)"/>`), `tier-${k}.svg: the logo drawn in white`);
+    logos.push(logo[1]);
+    places.push(new RegExp(`<g class="aain-gem-${k}-logo" transform="([^"]+)">`).exec(svg)?.[1]);
   }
-  assert.ok(logos.every((b) => b === logos[0]), "the same logo in every gem");
-  // the logo file in white: the proportions of public/all-logo-transparent.png, and every colour you can see is white
-  const png = Buffer.from(logos[0], "base64");
-  const src = readFileSync(join(root, "public/all-logo-transparent.png"));
-  assert.ok(Math.abs(png.readUInt32BE(16) / png.readUInt32BE(20) - src.readUInt32BE(16) / src.readUInt32BE(20)) < 0.01, "the logo file's proportions");
-  const c = pngChunks(png);
-  const pal = c.PLTE[0], alpha = c.tRNS[0];
-  for (let i = 0; i < pal.length / 3; i++) {
-    if ((i < alpha.length ? alpha[i] : 255) === 0) continue;
-    assert.deepEqual([pal[i * 3], pal[i * 3 + 1], pal[i * 3 + 2]], [255, 255, 255], "white");
+  assert.ok(logos.every((d) => d === logos[0]), "the same logo in every plate");
+  assert.ok(places[0] && places.every((t) => t === places[0]), "at the same size in the same place");
+  // the accents match the materials
+  const css = read("site/home-partners.css");
+  for (const [k, hex] of [["free", "#c4cad2"], ["member", "#dcb35c"], ["network", "#a77ee0"], ["national", "#3dbb85"], ["title", "#e4ecf5"]]) {
+    assert.match(css, new RegExp(`\\.tp\\[data-tier="${k}"\\], \\.tp-tier\\[data-tier="${k}"\\] \\{ --t: ${hex};`), `${k}: ${hex}`);
   }
-  // the gems are the only tier art left: no page draws the round 7 crystals' box any more
+  const tierRules = css.split("\n").filter((l) => /data-tier=|^\.tp \{/.test(l)).join("\n");
+  for (const old of ["#34d399", "#22d3ee", "#a855f7", "#ec4899", "#e7e5f4"]) assert.ok(!tierRules.includes(old), `no old tier colour ${old} on a tier`);
+  // the plates are the only tier art: no page draws the round 7 crystals' box any more
   for (const page of ["index.html", "supporters.html"]) assert.doesNotMatch(read(`site/${page}`), /tier-[a-z]+\.svg" alt="" width="200" height="230"/, `${page}: no crystals`);
 });
 
