@@ -295,38 +295,34 @@ function mountTrack(): void {
   void document.fonts?.ready.then(draw);
 }
 
-/* ─────────────── compute providers: technology → ALL's infrastructure → student teams ───────────────
-   Wide screens: a wire from each of the provider's chips into the left of ALL's Available Compute list, and one from
-   its right out to each team, curved, drawn from the boxes' real places. A short light runs along each wire in turn
-   (CSS, on .is-on) and the team it reaches glows; the delays here line each light up with its team's glow. Stacked
-   (tablets and phones) the wires are CSS, down the middle. Everything runs only while the card is on screen, and
-   holds still under reduced motion. */
+/* ─────────────── compute providers: cloud compute and AI models → the network of ALL chapters ───────────────
+   Wide screens: a wire from each kind of compute into the left edge of the ALL logo at the network's middle, curved,
+   drawn from the boxes' real places, with a small head at the logo. A short light runs along each wire in turn (CSS,
+   on .is-on; one every 2 s). Stacked (tablets and phones) the wire is CSS, down the left. Everything runs only while
+   the card is on screen, and holds still under reduced motion. */
 function mountFlow(): void {
   const flow = document.querySelector<HTMLElement>("[data-su-flow]");
   const svg = flow?.querySelector<SVGSVGElement>(".su-flow__wires");
   const hub = flow?.querySelector<HTMLElement>("[data-su-hub]");
   if (!flow || !svg || !hub) return;
   const from = Array.from(flow.querySelectorAll<HTMLElement>("[data-su-from]"));
-  const to = Array.from(flow.querySelectorAll<HTMLElement>("[data-su-to]"));
   const f = (n: number) => n.toFixed(1);
   const curve = (x0: number, y0: number, x1: number, y1: number) => { const k = (x1 - x0) * .5; return `M${f(x0)} ${f(y0)} C${f(x0 + k)} ${f(y0)} ${f(x1 - k)} ${f(y1)} ${f(x1)} ${f(y1)}`; };
   const draw = () => {
     if (getComputedStyle(svg).display === "none") return;
     const F = flow.getBoundingClientRect(), H = hub.getBoundingClientRect();
+    if (!H.width) return;
     const rel = (r: DOMRect) => ({ l: r.left - F.left, r: r.right - F.left, cy: r.top - F.top + r.height / 2 });
     const h = rel(H);
     svg.setAttribute("viewBox", `0 0 ${f(F.width)} ${f(F.height)}`);
+    // the wires stop just short of the logo's edge (its outline starts a few pixels in from the image's box)
+    const xEnd = h.l + H.width * .02 - 6, L = 7, W = 4;
     let out = "";
     from.forEach((el, i) => {
       const a = rel(el.getBoundingClientRect()), y = h.cy + (i - (from.length - 1) / 2) * 14;
-      const d = curve(a.r, a.cy, h.l, y);
-      out += `<path class="su-flow__wire" d="${d}"/><path class="su-flow__run" d="${d}" pathLength="1" style="color:#22d3ee;stroke:#67e8f9;--d:${(i * 1.6).toFixed(2)}s"/>`;
-    });
-    to.forEach((el, k) => {
-      const b = rel(el.getBoundingClientRect()), c = el.style.getPropertyValue("--t").trim() || "#a855f7";
-      const d = curve(h.r, h.cy + (k - (to.length - 1) / 2) * 12, b.l, b.cy);
-      // the light reaches team k as its glow (aud-support.css su-team, 1.6s + k × 1.07s) peaks
-      out += `<path class="su-flow__wire" d="${d}"/><path class="su-flow__run" d="${d}" pathLength="1" style="color:${c};stroke:${c};--d:${(k * 1.07 + .26).toFixed(2)}s"/>`;
+      const d = curve(a.r, a.cy, xEnd - L, y);
+      out += `<path class="su-flow__wire" d="${d} H${f(xEnd)}"/><path class="su-flow__head" d="M${f(xEnd)} ${f(y)} L${f(xEnd - L)} ${f(y - W)} L${f(xEnd - L)} ${f(y + W)} Z"/>`;
+      out += `<path class="su-flow__run" d="${d}" pathLength="1" style="stroke:#67e8f9;--d:${(i * 2).toFixed(2)}s"/>`;
     });
     svg.innerHTML = out;
   };
@@ -334,6 +330,7 @@ function mountFlow(): void {
   if ("ResizeObserver" in window) new ResizeObserver(() => draw()).observe(flow);
   else addEventListener("resize", draw);
   void document.fonts?.ready.then(draw);
+  hub.addEventListener("load", draw);
   if (REDUCED) return;
   if (!("IntersectionObserver" in window)) { flow.classList.add("is-on"); return; }
   new IntersectionObserver((es) => { flow.classList.toggle("is-on", es.some((e) => e.isIntersecting)); }, { threshold: .2 }).observe(flow);

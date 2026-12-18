@@ -276,36 +276,44 @@ test("A2: working with a state is a section of the Supporters page, and nothing 
   assert.ok(has("site/states.html"), "states.html itself stays live");
 });
 
-test("A3, S13: compute providers get a picture, technology to ALL's infrastructure to student teams, above the states section", () => {
+test("A3, S13: compute providers get one simple picture, the two kinds of compute pointing to the network of ALL chapters, above the states section", () => {
   const html = read("site/supporters.html");
   const cx = section(html, "compute");
   assert.ok(cx, "the Supporters page has a #compute section");
   assert.ok(html.indexOf('id="compute"') < html.indexOf('id="government"'), "compute comes before the states section");
   const text = words(cx);
   assert.match(text, /Provide Your Technology\. We Have the Infrastructure\./);
-  // the picture: three columns, each in a few words
+  // the picture (Ben, Dec 17): two kinds of compute on one side, the network of ALL chapters on the other
   const flow = /<figure class="su-flow" data-su-flow[\s\S]*?<\/figure>/.exec(cx)?.[0] ?? "";
   assert.ok(flow, "the flow picture");
-  const cols = [...flow.matchAll(/<div class="su-flow__col su-flow__col--([a-z]+)"[^>]*>\s*<p class="su-flow__k">([^<]+)<\/p>/g)].map((m) => `${m[1]}: ${m[2].replace(/&rsquo;/g, "'")}`);
-  assert.deepEqual(cols, ["you: Your technology", "all: ALL's infrastructure", "teams: Student teams"]);
+  const cols = [...flow.matchAll(/<div class="su-flow__col su-flow__col--([a-z]+)"[^>]*>\s*<p class="su-flow__k">([^<]+)<\/p>/g)].map((m) => `${m[1]}: ${m[2]}`);
+  assert.deepEqual(cols, ["you: Your technology", "net: ALL chapters"]);
   assert.deepEqual([...flow.matchAll(/data-su-from><span class="su-flow__ic">[\s\S]*?<\/span><b>([^<]+)<\/b>/g)].map((m) => m[1]), ["Cloud compute", "AI models"]);
-  assert.match(flow, /Available Compute<small>in every chapter&rsquo;s dashboard<\/small>/, "ALL's infrastructure is the list in every chapter's dashboard");
-  assert.match(flow, /<i class="su-flow__tag-a">Listed<\/i><i class="su-flow__tag-b">[\s\S]*?Reviewed<\/i>/, "a listing shows Listed, then Reviewed");
-  assert.equal((flow.match(/data-su-to /g) ?? []).length, 3, "three teams on real problems");
-  assert.match(flow, /<figure class="su-flow" data-su-flow aria-label="Your cloud compute and AI models go into ALL&rsquo;s infrastructure/, "the picture says itself to a screen reader");
-  // little text: the section is the picture plus one line of words, the terms, the button and its note
-  assert.ok(text.split(" ").length < 140, `the section stays short (${text.split(" ").length} words)`);
+  // the network: the ALL logo from its file in the middle (the wires end on it), chapters around it
+  const net = /<div class="su-net">[\s\S]*?<\/div>/.exec(flow)?.[0] ?? "";
+  assert.match(net, /<img class="su-net__logo" src="\.\/public\/all-logo-transparent\.png" alt="" width="449" height="387"[^>]*data-su-hub \/>/, "the ALL logo is the file, not a drawing");
+  assert.ok(has("public/all-logo-transparent.png"));
+  assert.ok((net.match(/<circle class="su-net__node/g) ?? []).length >= 8, "chapters around the logo");
+  assert.match(flow, /<figure class="su-flow" data-su-flow aria-label="Your cloud compute and AI models go to the network of ALL chapters\.">/, "the picture says itself to a screen reader");
+  // what Ben asked to drop: the Available Compute card, its badges, the student-team tiles, the lede and the note
+  assert.doesNotMatch(cx, /Available Compute|Your GPU hours|Your model API|Listed|Reviewed|data-su-to|su-flow__team|su-flow__hub|Student teams/);
+  assert.doesNotMatch(cx, /su-lede|su-cx__note|in the hands of student teams/);
   assert.doesNotMatch(cx, /su-cx__steps|su-cx__st\b/, "no numbered list of steps any more");
+  // little text: the heading, the two chips, the two names, the terms and the button
+  assert.ok(text.split(" ").length < 60, `the section stays short (${text.split(" ").length} words)`);
   // the student terms a listing is held to, intact, in one short line
   const terms = words(/<p class="su-cx__terms">[\s\S]*?<\/p>/.exec(cx)?.[0] ?? "");
   assert.equal(terms, "Student terms: free for students, no card, no surprise charges, no training on their prompts, no marketing without opt-in.");
-  assert.match(text, /Listing opens once our provider data agreement is ready\. Tell us now and we'll write when it is\./);
-  assert.match(cx, /href="\.\/talk\.html\?topic=compute"/, "its call to action opens the Talk page on the compute topic");
-  // motion: light along the wires only while on screen, nothing moving under reduced motion
+  assert.match(cx, /<a class="su-cx__btn" href="\.\/talk\.html\?topic=compute">Tell Us You Want to List<span aria-hidden="true"> &rarr;<\/span><\/a>/, "its call to action opens the Talk page on the compute topic");
+  // the note left the section; the Talk page it opens still says when listing opens
+  assert.match(read("site/ts/talk.ts"), /compute: \{\n\s+intent: "other",\n\s+lede: "Listing opens once our provider data agreement is ready\. Tell us now and we’ll write when it is\.",/);
+  // motion, calm: one light along each wire in turn, only while on screen, nothing moving under reduced motion
   const ts = read("site/ts/aud-support.ts");
   assert.match(ts, /flow\.classList\.toggle\("is-on", es\.some\(\(e\) => e\.isIntersecting\)\)/);
   assert.match(ts, /if \(REDUCED\) return;/);
-  assert.match(read("site/aud-support.css"), /\.su-flow\.is-on \.su-flow__run, \.su-flow\.is-on \.su-flow__team, [^{]+\{ animation: none; \}/);
+  const css = read("site/aud-support.css");
+  assert.match(css, /\.su-flow\.is-on \.su-flow__run, \.su-flow\.is-on \.su-flow__col \+ \.su-flow__col::before \{ animation: none; \}/);
+  assert.doesNotMatch(css, /@keyframes su-(team|tag-a|tag-b)\b/, "no glowing teams or flipping badges left");
 });
 
 test("A2, A3: the Talk page has the states and compute topics those buttons open", async () => {

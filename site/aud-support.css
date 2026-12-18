@@ -492,10 +492,11 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
   .su-hero__t { font-size: clamp(2.35rem, 10.6vw, 2.9rem); line-height: 1.02; }
 }
 
-/* ── 2b · compute providers (#compute): one picture (S13). A card in the brand's neon (compute is the one card on
-   this page that isn't amber): the words, then the flow from a provider's technology through ALL's infrastructure to
-   student teams, then the student terms and the button. ts/aud-support.ts mountFlow draws the wires between the
-   boxes and runs light along them while the card is on screen; the team a light reaches glows. ── */
+/* ── 2b · compute providers (#compute): one simple picture (Ben, Dec 17). A card in the brand's neon (compute is the
+   one card on this page that isn't amber): the heading, then the two kinds of compute a provider can offer pointing
+   into the network of ALL chapters (the ALL logo with chapters around it), then the student terms and the button.
+   ts/aud-support.ts mountFlow draws a wire from each kind into the logo and runs a light along it, one at a time,
+   while the card is on screen. ── */
 .su-cx { padding-bottom: clamp(2rem, 4vw, 3rem); }
 .su-cx__card {
   --cx: #22d3ee; --cx-rgb: 34, 211, 238;
@@ -505,58 +506,38 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
   box-shadow: 0 40px 90px -50px rgba(var(--cx-rgb), .5);
 }
 .su-cx__card .su-eyebrow { color: var(--cx); }
-.su-cx__txt .su-lede { margin-top: .9rem; max-width: 40rem; }
 /* the state card sits in half the width, so its heading runs a size smaller than the page's; compute matches it */
 .su-cx__h, .su-gov__h { font-size: clamp(1.85rem, 3vw, 2.6rem); }
 .su-cx__h em { display: block; font-style: normal; background: var(--su-neon); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .06em; }
 
-/* the flow: three columns, the wires behind them */
-.su-flow { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2.5rem, 6.5vw, 5.75rem); align-items: center; margin: 0; padding: 2.1rem 0 .25rem; }
+/* the picture: the two kinds of compute on the left, the network on the right, centred in the card with room for the
+   wires between. Each column's name sits on its top line; the chips sit level with the network's middle. */
+.su-flow { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 24rem); justify-content: center; column-gap: clamp(3.5rem, 11vw, 10rem); margin: 0; padding: .5rem 0 .25rem; }
 .su-flow__wires { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.su-flow__col { display: grid; gap: .65rem; min-width: 0; }
-/* the three columns' names share one line along the top, whatever each column's height */
-.su-flow__k { position: absolute; top: 0; margin: 0; font: 600 .68rem/1 var(--su-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--su-ink-3); }
+.su-flow__col { display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
+.su-flow__k { margin: 0; font: 600 .68rem/1 var(--su-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--su-ink-3); }
+.su-flow__col--net .su-flow__k { text-align: center; }
+.su-flow__chips { display: grid; gap: .75rem; margin-block: auto; }
 .su-flow__ic { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 10px; color: var(--cx); background: rgba(var(--cx-rgb), .12); box-shadow: inset 0 0 0 1px rgba(var(--cx-rgb), .35); }
 .su-flow__ic svg { width: 1.2rem; height: 1.2rem; }
-.su-flow__chip, .su-flow__team {
+.su-flow__chip {
   display: flex; align-items: center; gap: .75rem; padding: .7rem .9rem .7rem .7rem; border-radius: 14px;
   border: 1px solid var(--su-line); background: rgba(12, 12, 16, .78); font: 600 1rem/1.2 var(--su-display); letter-spacing: -.01em; color: var(--su-ink);
 }
-.su-flow__chip b, .su-flow__team b { font-weight: 600; min-width: 0; }
-/* ALL's infrastructure: the Available Compute list a chapter's dashboard shows, with the provider's listings in it */
-.su-flow__hub {
-  position: relative; display: grid; gap: .55rem; padding: 1rem; border-radius: 18px; background: #15141a;
-  box-shadow: inset 0 0 0 1px rgba(var(--cx-rgb), .35), 0 0 0 6px rgba(var(--cx-rgb), .05), 0 30px 70px -30px rgba(168, 85, 247, .55);
-}
-.su-flow__hub-head { display: flex; align-items: center; gap: .7rem; padding: 0 .1rem .4rem; }
-.su-flow__hub-head img { width: 28px; height: 28px; }
-.su-flow__hub-head span { display: grid; gap: .2rem; font: 600 1.06rem/1.15 var(--su-display); letter-spacing: -.01em; color: #fff; }
-.su-flow__hub-head small { font: 500 .66rem/1.2 var(--su-mono); letter-spacing: .08em; color: var(--su-ink-3); }
-.su-flow__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7rem; padding: .55rem .6rem .55rem .55rem; border-radius: 12px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .06); }
-.su-flow__row .su-flow__ic { width: 1.9rem; height: 1.9rem; border-radius: 8px; }
-.su-flow__row .su-flow__ic svg { width: 1.05rem; height: 1.05rem; }
-.su-flow__row b { font: 600 .92rem/1.2 var(--su-display); color: var(--su-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* the badges a listing carries: Listed (quiet) at once, then Reviewed (lit) once ALL has checked it. The first
-   listing turns from one to the other and back while the picture runs. */
-.su-flow__tag { position: relative; display: inline-grid; font: 600 .6rem/1 var(--su-mono); letter-spacing: .12em; text-transform: uppercase; }
-.su-flow__tag i { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: .28rem; padding: .3rem .5rem; border-radius: 999px; font-style: normal; white-space: nowrap; }
-.su-flow__tag-a { border: 1px solid rgba(255, 255, 255, .18); color: var(--su-ink-2); }
-.su-flow__tag-b { border: 1px solid rgba(52, 211, 153, .5); background: rgba(52, 211, 153, .12); color: #6ee7b7; opacity: 0; }
-.su-flow__tag-b svg { width: .75rem; height: .75rem; }
-.su-flow.is-on .su-flow__tag--flip .su-flow__tag-a { animation: su-tag-a 6.4s ease-in-out infinite; }
-.su-flow.is-on .su-flow__tag--flip .su-flow__tag-b { animation: su-tag-b 6.4s ease-in-out infinite; }
-@keyframes su-tag-a { 0%, 38% { opacity: 1; } 46%, 92% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes su-tag-b { 0%, 38% { opacity: 0; transform: scale(.8); } 46%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-/* the teams, each in its own neon; a team glows as the light reaches it */
-.su-flow__team .su-flow__ic { color: var(--t); background: color-mix(in srgb, var(--t) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 40%, transparent); }
-.su-flow__team { transition: border-color .4s; }
-.su-flow.is-on .su-flow__team { animation: su-team 3.2s ease-out infinite; animation-delay: calc(var(--k, 0) * 1.07s + 1.6s); }
-.su-flow__team:nth-child(2) { --k: 0; } .su-flow__team:nth-child(3) { --k: 1; } .su-flow__team:nth-child(4) { --k: 2; }
-@keyframes su-team { 0%, 100% { border-color: var(--su-line); box-shadow: none; } 8% { border-color: color-mix(in srgb, var(--t) 70%, transparent); box-shadow: 0 0 26px -6px color-mix(in srgb, var(--t) 80%, transparent); } 40% { border-color: var(--su-line); box-shadow: none; } }
-/* the wires: a quiet line, and a short light that runs along it (pathLength 1) */
-.su-flow__wire { fill: none; stroke: rgba(255, 255, 255, .14); stroke-width: 1.5; stroke-linecap: round; }
-.su-flow__run { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: .1 1.2; stroke-dashoffset: .1; opacity: 0; filter: drop-shadow(0 0 5px currentColor); }
-.su-flow.is-on .su-flow__run { opacity: 1; animation: su-run 3.2s cubic-bezier(.45, 0, .35, 1) infinite; animation-delay: var(--d, 0s); }
+.su-flow__chip b { font-weight: 600; min-width: 0; }
+/* the network: the ALL logo (the file) in the middle, chapters around it on spokes, in the logo's own neon */
+.su-net { position: relative; width: 100%; aspect-ratio: 1; }
+.su-net__map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.su-net__link { fill: none; stroke: rgba(255, 255, 255, .13); stroke-width: 1.2; stroke-linejoin: round; }
+.su-net__spoke { fill: none; stroke: url(#su-net-g); stroke-opacity: .45; stroke-width: 1.4; stroke-linecap: round; }
+.su-net__node { fill: url(#su-net-g); }
+.su-net__node--ring { fill: #141319; stroke: url(#su-net-g); stroke-width: 2.6; }
+.su-net__logo { position: absolute; left: 50%; top: 50%; width: 36%; height: auto; transform: translate(-50%, -50%); }
+/* the wires: a quiet line with a small head at the logo, and a short light that runs along it (pathLength 1) */
+.su-flow__wire { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 1.5; stroke-linecap: round; }
+.su-flow__head { fill: rgba(255, 255, 255, .3); }
+.su-flow__run { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: .1 1.2; stroke-dashoffset: .1; opacity: 0; }
+.su-flow.is-on .su-flow__run { opacity: 1; animation: su-run 4s cubic-bezier(.45, 0, .35, 1) infinite; animation-delay: var(--d, 0s); }
 @keyframes su-run { 0% { stroke-dashoffset: .1; } 50%, 100% { stroke-dashoffset: -1; } }
 
 .su-cx__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem 2.5rem; padding-top: clamp(1.1rem, 2vw, 1.5rem); border-top: 1px solid var(--su-line); }
@@ -564,7 +545,6 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
 .su-cx__terms b { font-weight: 600; color: var(--su-ink); }
 .su-cx__terms-ic { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 10px; color: #6ee7b7; background: rgba(52, 211, 153, .1); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .35); }
 .su-cx__terms-ic svg { width: 1.15rem; height: 1.15rem; }
-.su-cx__go { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; flex: 0 1 22rem; }
 .su-cx__btn {
   display: inline-flex; align-items: center; height: 52px; padding: 0 1.5rem; border-radius: 999px; text-decoration: none;
   font: 600 1.02rem/1 var(--su-display); color: #0b0b0d; background: linear-gradient(115deg, #22d3ee, #67e8f9 55%, #c4b5fd);
@@ -574,32 +554,24 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
 .su-cx__btn:hover, .su-cx__btn:focus-visible { color: #0b0b0d; transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 26px 60px -16px rgba(var(--cx-rgb), 1); }
 .su-cx__btn:hover span, .su-cx__btn:focus-visible span { transform: translateX(3px); }
 .su-cx__btn:focus-visible { outline: 2px solid var(--cx); outline-offset: 4px; }
-.su-cx__note { margin: 0; max-width: 24rem; font: 400 .86rem/1.5 var(--su-body); color: var(--su-ink-3); text-wrap: pretty; }
 
-/* tablets and phones: the three stack, joined by a short wire down the middle with a light running down it */
+/* tablets and phones: the two stack, joined by a short wire down the left with a light running down it */
 @media (max-width: 900px) {
-  .su-flow { grid-template-columns: minmax(0, 1fr); gap: 3.1rem; max-width: 30rem; padding-top: .5rem; }
+  .su-flow { grid-template-columns: minmax(0, 1fr); justify-content: stretch; row-gap: 3.1rem; max-width: 22rem; padding-top: 0; }
   .su-flow__wires { display: none; }
   .su-flow__col { position: relative; }
-  .su-flow__k { position: static; margin-bottom: .2rem; }
-  .su-flow__row b { white-space: normal; }
+  .su-flow__col--net .su-flow__k { text-align: left; }
   .su-flow__col + .su-flow__col::before {
     content: ""; position: absolute; left: 1.8rem; top: -2.85rem; height: 2.6rem; width: 2px; border-radius: 2px;
     background: linear-gradient(180deg, rgba(var(--cx-rgb), .9), rgba(168, 85, 247, .9)) 0 0 / 100% 0 no-repeat, rgba(255, 255, 255, .14);
   }
-  .su-flow.is-on .su-flow__col + .su-flow__col::before { animation: su-drop 2.4s cubic-bezier(.45, 0, .35, 1) infinite; }
-  .su-flow.is-on .su-flow__col--teams::before { animation-delay: .9s; }
+  .su-flow.is-on .su-flow__col + .su-flow__col::before { animation: su-drop 3s cubic-bezier(.45, 0, .35, 1) infinite; }
   @keyframes su-drop { 0% { background-position: 0 0; background-size: 100% 0; } 45% { background-position: 0 0; background-size: 100% 100%; } 90%, 100% { background-position: 0 100%; background-size: 100% 0; } }
-  .su-cx__go { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .su-cx__btn, .su-cx__btn span { transition: none; } .su-cx__btn:hover { transform: none; }
-  .su-flow.is-on .su-flow__run, .su-flow.is-on .su-flow__team, .su-flow.is-on .su-flow__col + .su-flow__col::before,
-  .su-flow.is-on .su-flow__tag--flip .su-flow__tag-a, .su-flow.is-on .su-flow__tag--flip .su-flow__tag-b { animation: none; }
+  .su-flow.is-on .su-flow__run, .su-flow.is-on .su-flow__col + .su-flow__col::before { animation: none; }
   .su-flow__run { opacity: 0; }
-  /* the first listing shows its Reviewed badge, the second Listed: both states, still */
-  .su-flow__tag--flip .su-flow__tag-a { opacity: 0; }
-  .su-flow__tag--flip .su-flow__tag-b { opacity: 1; }
   .su-flow__col + .su-flow__col::before { background-size: 100% 100%, auto; }
 }
 
@@ -637,11 +609,8 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
   position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem .85rem; font: 500 .72rem/1.35 var(--su-mono); letter-spacing: .04em; color: #e9e9ee;
   background: linear-gradient(0deg, rgba(10, 10, 12, .9), rgba(10, 10, 12, 0));
 }
-/* phones: both cards' steps and buttons a size smaller; what collaborating looks like takes the full width */
+/* phones: both cards' buttons a size smaller; what collaborating looks like takes the full width */
 @media (max-width: 480px) {
-  .su-cx__st { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .85rem; padding: .9rem .9rem .95rem .75rem; }
-  .su-cx__n { width: 2.2rem; height: 2.2rem; border-radius: 10px; font-size: 1rem; }
-  .su-cx__steps::before { left: calc(.75rem + 1.1rem - 1px); }
   .su-cx__btn, .su-gov__go { height: 50px; padding: 0 1.15rem; font-size: .95rem; white-space: nowrap; }
   .su-gov__how { grid-template-columns: minmax(0, 1fr); padding: .95rem 1rem; }
   .su-gov__how-ic { display: none; }
