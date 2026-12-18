@@ -381,19 +381,21 @@ test("A4: the Companies page no longer ends on Bring a problem / Pick how long s
 
 /* ───────────────────────────── A5 · the $2,000 ───────────────────────────── */
 
-test("A5: every $2,000 on the site says the decided words, and none ties it to a $5,000 prize pool (Ben, Dec 17: $2,000, was $4,000)", () => {
-  const decided = /\$2,000 to your chapter for every Innovation Lab it hosts with ALL by 2028, once it has been active on ALL for 4 months/;
+test("A5: every $2,000 on the site says the decided words: a semester with a Lab with ALL, paid at the start of the next while the chapter stays active, through 2028 (Ben, Dec 17: no 4-month wait, never per Lab)", () => {
+  const decided = /\$2,000 to your chapter each semester it runs an Innovation Lab with ALL and stays active, paid at the start of the next, through 2028/;
   assert.match(words(read("site/students.html")), decided, "students page");
   assert.match(words(section(read("site/schools.html"), "organize")), decided, "schools page, the call to action under the platform");
-  assert.match(words(read("site/schools.html")), /\$2,000 for every Innovation Lab your chapter hosts with ALL by 2028 once it has been active on ALL for 4 months/, "schools page, the short list");
+  assert.match(words(read("site/schools.html")), /\$2,000 for every semester your chapter runs an Innovation Lab with ALL paid at the start of the next semester if it stays active, through 2028/, "schools page, the short list");
   for (const page of pages) {
     const text = words(read(`site/${page}`));
+    assert.doesNotMatch(text, /active on ALL for 4 months|4 months on ALL|hosts with ALL by 2028/, `${page}: the 4-month wait and the per-Lab wording are gone`);
     for (const m of text.matchAll(/\$2,000[^.]{0,160}/g)) {
       // a career fair's booth cost ($2,000–$10,000, companies.html) is not the chapter's Lab money
       if (!/Innovation Lab/.test(m[0])) continue;
-      assert.match(m[0], /by 2028/, `${page}: "${m[0]}" says by 2028`);
-      assert.match(m[0], /active on ALL for 4 months/, `${page}: "${m[0]}" says what the chapter must do on ALL`);
-      assert.doesNotMatch(m[0], /prize pool/, `${page}: "${m[0]}" no longer mentions a prize pool`);
+      assert.match(m[0], /semester/, `${page}: "${m[0]}" is paid by the semester`);
+      assert.match(m[0], /stays active/, `${page}: "${m[0]}" says the chapter must stay active`);
+      assert.match(m[0], /through 2028/, `${page}: "${m[0]}" says through 2028`);
+      assert.doesNotMatch(m[0], /per Lab|every Innovation Lab|each Lab|prize pool|\bfee/i, `${page}: "${m[0]}" is never per Lab, names no fee or prize pool`);
     }
   }
 });
@@ -740,13 +742,14 @@ test("Sponsors on every event (Ben, Dec 17): no page or playbook names the retir
   const schools = read("site/schools.html");
   assert.equal((schools.match(/data-sc-n="2000">\$2,000</g) ?? []).length, 2, "both of the schools page's figures count up to 2,000");
   assert.doesNotMatch(schools, /data-sc-n="4000"/);
-  // where a playbook names the money, it says the decided words too
+  // where a playbook names the money, it says the decided rule too: a semester with a Lab with ALL's team, paid at the
+  // start of the next while the chapter stays active, one a semester, through 2028; never per Lab, no 4-month wait
   for (const f of books) {
-    for (const m of read(f).replace(/\s+/g, " ").matchAll(/\$2,000[^.]{0,160}/g)) {
-      assert.match(m[0], /by 2028/, `${f}: "${m[0]}" says by 2028`);
-      assert.match(m[0], /active on ALL for 4 months/, `${f}: "${m[0]}" says what the chapter must do on ALL`);
-    }
+    const text = read(f).replace(/\s+/g, " ");
+    assert.doesNotMatch(text, /active on ALL for 4 months|4 months|four months|per Lab\b/i, `${f}: no 4-month wait, never per Lab`);
+    for (const m of text.matchAll(/\$2,000[^.]{0,160}/g)) assert.doesNotMatch(m[0], /every Innovation Lab|each Lab|\bfee/i, `${f}: "${m[0]}" is never per Lab`);
   }
+  assert.match(read("playbooks/innovation-labs/index.md").replace(/\s+/g, " "), /\*\*Your chapter's \$2,000\.\*\* Each semester your chapter organizes an Innovation Lab with ALL's team and stays active, it gets \$2,000 at the start of the next one, through 2028\. That's one \$2,000 a semester, however many Labs\. Active means 10 members who took part in an event this school year and an event on the calendar, even a draft, so put one on the calendar in the new semester's first four weeks\./);
   assert.match(read("playbooks/innovation-labs/index.md"), /\*\*Organize This With ALL's Team\*\* has ALL's team find the sponsor, write the problem statements with you and work out the funding\./);
   assert.match(read("playbooks/speaker-series/index.md"), /\*\*Add a Sponsor\*\* in the event's \*\*Sponsors\*\* section searches the companies on ALL/, "a speaker comes from the network's companies, with no request to ALL");
   // start a chapter: the kit's third tab is the event's Sponsors section, and the network card says so
