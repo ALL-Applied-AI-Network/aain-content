@@ -81,6 +81,7 @@
 .tp__cap[hidden] { display: none; }
 .tp__up { padding: 0; border: 0; background: none; cursor: pointer; font: 600 .86rem/1.4 var(--v-body); color: var(--v-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .35); }
 .tp__up:hover, .tp__up:focus-visible { text-decoration-color: currentColor; }
+.tp__up:focus-visible { outline: 2px solid var(--t); outline-offset: 3px; border-radius: 4px; }
 .tp__sum { margin: 0; display: grid; gap: .35rem; }
 .tp__price { font: 700 clamp(2rem, 3.4vw, 2.5rem)/1 var(--v-display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: #fff; }
 .tp__per { font: 500 .86rem/1.35 var(--v-body); color: var(--v-ink-3); }
