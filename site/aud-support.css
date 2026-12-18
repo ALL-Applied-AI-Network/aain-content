@@ -354,17 +354,18 @@ html.js-rv .su-ways__wrap.rv { opacity: 1; transform: none; }
 .su-way__go:focus-visible { outline: none; }
 .su-way:has(.su-way__go:focus-visible) { outline: 2px solid var(--su-gold); outline-offset: 3px; }
 
-/* back us financially: the four tier crystals stand where the other cards have footage, two by two, lowest first,
+/* back us financially: the five tier gems sit where the other cards have footage, three over two, lowest first,
    on the night of the tiers band they lead into */
 .su-way__tiers {
-  position: absolute; inset: 1px 1px auto; z-index: -2; height: 62%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; justify-items: center; gap: .1rem .2rem; padding: 1.1rem .7rem 0;
+  position: absolute; inset: 1px 1px auto; z-index: -2; height: 62%; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .45rem .4rem; padding: 1.1rem .7rem 0;
   border-radius: 19px 19px 0 0; background: radial-gradient(70% 60% at 50% 40%, rgba(168, 85, 247, .2), transparent 70%), radial-gradient(60% 50% at 50% 100%, rgba(var(--su-amber-rgb), .14), transparent 70%), #121116;
 }
-.su-way__tiers img { display: block; width: 100%; max-width: 104px; height: auto; aspect-ratio: 200 / 176; object-fit: cover; object-position: 50% 100%; transition: transform .8s var(--su-ease); }
+.su-way__tiers img { display: block; flex: none; width: 29%; max-width: 76px; height: auto; aspect-ratio: 1; transition: transform .8s var(--su-ease); }
 .su-way:hover .su-way__tiers img { transform: translateY(-3px); }
 .su-way:hover .su-way__tiers img:nth-child(2) { transition-delay: .05s; }
 .su-way:hover .su-way__tiers img:nth-child(3) { transition-delay: .1s; }
 .su-way:hover .su-way__tiers img:nth-child(4) { transition-delay: .15s; }
+.su-way:hover .su-way__tiers img:nth-child(5) { transition-delay: .2s; }
 .su-step--fund .su-way__shade { background: linear-gradient(0deg, rgba(20, 12, 2, .97) 0%, rgba(24, 14, 2, .86) 34%, rgba(18, 17, 22, 0) 46%); }
 @media (prefers-reduced-motion: reduce) { .su-way__tiers img { transition: none; } .su-way:hover .su-way__tiers img { transform: none; } }
 
@@ -410,14 +411,15 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
 }
 /* tablets: two across in a snake (row two runs right to left), so the line turns down the right edge, comes back
    along the second row, turns down the left edge and runs along the biggest step, which takes the whole third row
-   (its crystals in a line); equal heights, the line carries the climb */
+   (its gems in a line); equal heights, the line carries the climb */
 @media (max-width: 899px) {
   .su-ways__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3.6rem; height: auto; align-items: stretch; }
   .su-step, .su-step:nth-child(n) { height: auto; aspect-ratio: 4 / 3.6; }
   .su-step:nth-child(3) { grid-column: 2; grid-row: 2; }
   .su-step:nth-child(4) { grid-column: 1; grid-row: 2; }
   .su-step:nth-child(5) { grid-column: 1 / -1; grid-row: 3; aspect-ratio: 16 / 8; }
-  .su-step--fund .su-way__tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); height: 64%; padding-top: 1.4rem; }
+  .su-step--fund .su-way__tiers { flex-wrap: nowrap; height: 64%; padding-top: 1.4rem; }
+  .su-step--fund .su-way__tiers img { width: 17%; }
   .su-step__lbl--end { left: 0; right: auto; }
   .su-way__t { font-size: 1.28rem; }
   .su-way__d { font-size: .92rem; }
@@ -428,7 +430,8 @@ html.js-rv .su-ways__grid > .su-step > .su-way.is-tilting { transition: transfor
   .su-ways__grid { grid-template-columns: 1fr; gap: .9rem; }
   .su-step:nth-child(3), .su-step:nth-child(4), .su-step:nth-child(5) { grid-column: auto; grid-row: auto; }
   .su-step, .su-step:nth-child(n) { aspect-ratio: 1 / 1.02; }
-  .su-step--fund .su-way__tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); height: 50%; padding: .9rem .6rem 0; }
+  .su-step--fund .su-way__tiers { flex-wrap: nowrap; height: 50%; padding: .9rem .6rem 0; }
+  .su-step--fund .su-way__tiers img { width: 17%; }
   .su-step--fund { aspect-ratio: 1 / .86; }
   .su-way__shade { background: linear-gradient(0deg, rgba(10, 10, 12, .97) 0%, rgba(10, 10, 12, .88) 46%, rgba(10, 10, 12, .1) 78%); }
   .su-step--big .su-way__shade { background: linear-gradient(0deg, rgba(20, 12, 2, .97) 0%, rgba(24, 14, 2, .88) 48%, rgba(10, 10, 12, .1) 80%); }
