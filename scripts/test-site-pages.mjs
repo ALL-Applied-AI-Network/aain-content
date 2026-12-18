@@ -777,7 +777,7 @@ test("Terms 5.1 and 6.1 follow the event's Sponsors section (built from collater
 });
 
 test("Find your chapter (Ben, Dec 17): each row shows the chapter's own logo and brand colour from the feed, and today's look without them", async () => {
-  const { brandColour, brandStyle, markHtml, logoOf, contrast, parseHex, dropLogo, GROUND, MIN_CONTRAST } = await import(pathToFileURL(join(site, "ts/chapter-brand.ts")).href);
+  const { brandColour, brandStyle, markHtml, logoOf, contrast, parseHex, dropLogo, GROUND, MIN_CONTRAST, SETTINGS_DEFAULTS } = await import(pathToFileURL(join(site, "ts/chapter-brand.ts")).href);
   // the feed before the dashboard deploys has no logo_url or theme colours; null means the same: initials, the cyan
   for (const bare of [{ name: "MSOE AI Club" }, { name: "MSOE AI Club", logo_url: null, theme_primary: null, theme_accent: null }]) {
     assert.equal(brandStyle(bare), "");
@@ -807,6 +807,16 @@ test("Find your chapter (Ben, Dec 17): each row shows the chapter's own logo and
   assert.equal(brandColour("#000000", "#ffc72c").hex, "#ffc72c");
   assert.equal(brandColour("#000000", "#ffffff"), null, "no colour left: the row keeps the cyan");
   assert.equal(brandColour("navy", "#12345"), null);
+  // a near-black slate is a black, not a blue to lift (HSL alone calls #111827 a colour)
+  for (const slate of ["#111827", "#1f2937", "#0b1220", "#0a0000", "#fefce8"]) assert.equal(brandColour(slate, null), null, slate);
+  assert.equal(brandColour("#111827", "#ffc72c").hex, "#ffc72c");
+  // a chapter that never picked its colours still holds the dashboard's two defaults: that is no colour, so the cyan
+  assert.deepEqual(SETTINGS_DEFAULTS, { primary: "#4f8fea", accent: "#a855f7" });
+  assert.equal(brandStyle({ name: "x", theme_primary: "#4f8fea", theme_accent: "#a855f7" }), "");
+  assert.equal(brandStyle({ name: "x", theme_primary: "#4F8FEA", theme_accent: "#a855f7ff" }), "", "in any case, with or without alpha");
+  assert.equal(brandColour("#4f8fea", "#ffc72c").hex, "#ffc72c", "a chapter that only changed its accent gets its accent");
+  assert.equal(brandColour("#ffc72c", "#a855f7").hex, "#ffc72c");
+  assert.equal(brandColour("#333333", "#a855f7"), null, "a grey primary and the default accent: no colour of its own");
   // whatever sits on a fill of the colour (the initials, lit) reads on it
   for (const c of ["#002855", "#ffc72c", "#c5050c", "#7a0019", "#22d3ee", "#ec4899"]) {
     const b = brandColour(c, null);
@@ -836,6 +846,7 @@ test("Find your chapter (Ben, Dec 17): each row shows the chapter's own logo and
   const rows = css.split("\n").filter((l) => /^\.st-ch[\s.:-]/.test(l) && !/st-ch__(join|acct|none|facts|more|name|sub|n\b|txt|pick)/.test(l)).join("\n");
   assert.doesNotMatch(rows, /rgba\(34,211,238/, "the row's edge, tint and tile follow --ch");
   assert.doesNotMatch(rows, /\.st-ch__mk[^{]*\{[^}]*0 0 18px/, "no glow bleeding off the tile");
+  assert.match(css, /\.st-ch\.is-sel \{ [^}]*box-shadow: inset 0 0 0 1px rgba\(var\(--ch-rgb\),\.6\); \}/, "the open row's edge is crisp, no glow onto the row under it");
   // nothing on the page stops an image from another host loading (the site sets no Content-Security-Policy; if one
   // is ever added, its img-src must let the logos in)
   for (const page of ["students.html"]) {

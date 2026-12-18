@@ -5,11 +5,14 @@
  * https address or null), theme_primary and theme_accent (hex or null). A chapter without them, and every chapter
  * until the feed carries them, keeps the list's look from before: its initials in the tile and the network's cyan.
  *
+ * Every chapter's site settings start with the dashboard's own two colours (SETTINGS_DEFAULTS); a chapter that never
+ * picked its own still has them, so they count as no colour at all and the row keeps the cyan.
+ *
  * The colour guard: officers pick their colours for their own site, often a dark school navy or maroon that would
- * vanish on this page's dark ground. A grey, black or white can't carry an accent, so it is skipped for the chapter's
- * other colour. A colour that is too dark is lifted (same hue, lighter) until it stands 4.5:1 off the tile's ground,
- * so the ring, the tint and the row's edge stay visible; and whatever sits on a fill of it (the initials, on hover)
- * takes the ink that reads best on it.
+ * vanish on this page's dark ground. A grey, black or white (or a near-black slate) can't carry an accent, so it is
+ * skipped for the chapter's other colour. A colour that is too dark is lifted (same hue, lighter) until it stands
+ * 4.5:1 off the tile's ground, so the ring, the tint and the row's edge stay visible; and whatever sits on a fill of
+ * it (the initials, on hover) takes the ink that reads best on it.
  */
 
 export type Brandable = { name: string; logo_url?: string | null; theme_primary?: string | null; theme_accent?: string | null };
@@ -21,6 +24,13 @@ export const GROUND = "#16161b";
 export const MIN_CONTRAST = 4.5;
 /** the logo's box in the list, in CSS pixels (the tile; phones draw it a little smaller) */
 export const LOGO_SIZE = 44;
+/**
+ * the colours a chapter's site settings hold until its officers change them (the dashboard's chapter_hub_configs
+ * column defaults, DEFAULT_PRIMARY and DEFAULT_ACCENT in its src/lib/hub-config.ts): the dashboard's, not the chapter's
+ */
+export const SETTINGS_DEFAULTS = { primary: "#4f8fea", accent: "#a855f7" } as const;
+/** below this spread between a colour's strongest and weakest channel (0 to 1) it reads as grey, black or white */
+const MIN_CHROMA = 0.12;
 
 type RGB = [number, number, number];
 
@@ -71,7 +81,11 @@ function fromHsl([h, s, l]: [number, number, number]): RGB {
  */
 export function brandColour(primary?: string | null, accent?: string | null): BrandColour | null {
   const ground = parseHex(GROUND) as RGB;
-  const usable = [primary, accent].map(parseHex).filter((c): c is RGB => !!c && toHsl(c)[1] >= 0.22);
+  const same = (c: RGB | null, d: string) => !!c && hex(c) === d;
+  const own = [parseHex(primary), parseHex(accent)].map((c, i) => (same(c, i ? SETTINGS_DEFAULTS.accent : SETTINGS_DEFAULTS.primary) ? null : c));
+  // HSL saturation alone calls a near-black slate (#111827) a colour, so the spread between channels is checked too
+  const chroma = (c: RGB) => (Math.max(...c) - Math.min(...c)) / 255;
+  const usable = own.filter((c): c is RGB => !!c && chroma(c) >= MIN_CHROMA && toHsl(c)[1] >= 0.22);
   const pick = usable.find((c) => contrast(c, ground) >= MIN_CONTRAST) ?? usable[0];
   if (!pick) return null;
   // lifted in whole steps of the colour as it will be written (rounded to #rrggbb), so rounding can't undo the guard
