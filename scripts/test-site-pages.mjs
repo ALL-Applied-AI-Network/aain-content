@@ -746,10 +746,11 @@ test("Sponsors on every event (Ben, Dec 17): no page or playbook names the retir
   // start of the next while the chapter stays active, one a semester, through 2028; never per Lab, no 4-month wait
   for (const f of books) {
     const text = read(f).replace(/\s+/g, " ");
-    assert.doesNotMatch(text, /active on ALL for 4 months|4 months|four months|per Lab\b/i, `${f}: no 4-month wait, never per Lab`);
-    for (const m of text.matchAll(/\$2,000[^.]{0,160}/g)) assert.doesNotMatch(m[0], /every Innovation Lab|each Lab|\bfee/i, `${f}: "${m[0]}" is never per Lab`);
+    // the old rule's wording only: a playbook may still say "four months" or "per Lab" about something else
+    assert.doesNotMatch(text, /active (on ALL )?for (4|four) months|(4|four) months on ALL|once it has been active/i, `${f}: no 4-month wait`);
+    for (const m of text.matchAll(/\$2,000[^.]{0,160}/g)) assert.doesNotMatch(m[0], /per Lab|every Innovation Lab|each Lab|\bfee/i, `${f}: "${m[0]}" is never per Lab`);
   }
-  assert.match(read("playbooks/innovation-labs/index.md").replace(/\s+/g, " "), /\*\*Your chapter's \$2,000\.\*\* Each semester your chapter organizes an Innovation Lab with ALL's team and stays active, it gets \$2,000 at the start of the next one, through 2028\. That's one \$2,000 a semester, however many Labs\. Active means 10 members who took part in an event this school year and an event on the calendar, even a draft, so put one on the calendar in the new semester's first four weeks\./);
+  assert.match(read("playbooks/innovation-labs/index.md").replace(/\s+/g, " "), /\*\*Your chapter's \$2,000\.\*\* Each semester your chapter organizes an Innovation Lab with ALL's team and stays active, it gets \$2,000 at the start of the next one, through 2028\. That's one \$2,000 a semester, however many Labs\. Active means 10 members who took part in an event this school year and an upcoming event on the calendar, even a draft\. When the next semester starts, your members carry over, so in its first four weeks the chapter only needs an upcoming event on the calendar\./, "the start check: members carry over, and an upcoming event in the new semester's first four weeks is enough");
   assert.match(read("playbooks/innovation-labs/index.md"), /\*\*Organize This With ALL's Team\*\* has ALL's team find the sponsor, write the problem statements with you and work out the funding\./);
   assert.match(read("playbooks/speaker-series/index.md"), /\*\*Add a Sponsor\*\* in the event's \*\*Sponsors\*\* section searches the companies on ALL/, "a speaker comes from the network's companies, with no request to ALL");
   // start a chapter: the kit's third tab is the event's Sponsors section, and the network card says so

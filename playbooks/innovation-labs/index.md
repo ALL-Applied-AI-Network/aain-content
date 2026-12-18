@@ -33,7 +33,7 @@ The founding chapter has also run Labs with Xorbix (Fall 2025) and with Persiste
 
 **Ask for a mentor.** A sponsor engineer with weekly office hours is what makes it a Lab and not a long hackathon.
 
-**Your chapter's $2,000.** Each semester your chapter organizes an Innovation Lab with ALL's team and stays active, it gets $2,000 at the start of the next one, through 2028. That's one $2,000 a semester, however many Labs. Active means 10 members who took part in an event this school year and an event on the calendar, even a draft, so put one on the calendar in the new semester's first four weeks.
+**Your chapter's $2,000.** Each semester your chapter organizes an Innovation Lab with ALL's team and stays active, it gets $2,000 at the start of the next one, through 2028. That's one $2,000 a semester, however many Labs. Active means 10 members who took part in an event this school year and an upcoming event on the calendar, even a draft. When the next semester starts, your members carry over, so in its first four weeks the chapter only needs an upcoming event on the calendar.
 
 **In the dashboard:** in the Lab's **Sponsors** section, **Add a Sponsor** picks a company on ALL or one you name. **Organize This With ALL's Team** has ALL's team find the sponsor, write the problem statements with you and work out the funding. **Sponsors → Companies → Find More Companies** shows companies near your school and where your school's alumni work, and checks a list you paste, such as a career-fair list; **Request an Intro from ALL** has ALL's team reach out for you. It opens once your chapter is verified (US chapters only).
 
