@@ -418,16 +418,24 @@ html.js-rv .st-step--cash:has(> .st-node.is-on) .st-cash__line { stroke-dashoffs
 .st-fc__q input::placeholder { color: rgba(244,244,246,.45); }
 .st-fc__q input::-webkit-search-cancel-button { display: none; }
 .st-fc__count { flex: none; font: 500 .7rem/1 "JetBrains Mono", monospace; letter-spacing: .05em; color: rgba(244,244,246,.48); }
-/* the list: one row per chapter */
+/* the list: one row per chapter. --ch is the chapter's brand colour where its site settings have one (set on the row
+   by ts/chapter-brand.ts, lifted to stand 4.5:1 off the tile's ground, with --ch-ink for what sits on a fill of it);
+   without one the row keeps the network's cyan. */
 .st-fc__list { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
-.st-ch { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: 16px; background: rgba(255,255,255,.022); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transition: background-color .3s ease, box-shadow .3s ease; }
+.st-ch { --ch: #22d3ee; --ch-rgb: 34,211,238; --ch-ink: #04161b; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: 16px; background: rgba(255,255,255,.022); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transition: background-color .3s ease, box-shadow .3s ease; }
 .st-ch[hidden] { display: none; }
-.st-ch:hover, .st-ch.is-hot { background: rgba(34,211,238,.045); box-shadow: inset 0 0 0 1px rgba(34,211,238,.32); }
-.st-ch.is-sel { background: linear-gradient(180deg, rgba(34,211,238,.085), rgba(34,211,238,.02)); box-shadow: inset 0 0 0 1px rgba(34,211,238,.6), 0 18px 40px -26px rgba(34,211,238,.55); }
+.st-ch:hover, .st-ch.is-hot { background: rgba(var(--ch-rgb),.045); box-shadow: inset 0 0 0 1px rgba(var(--ch-rgb),.32); }
+.st-ch--brand:hover, .st-ch--brand.is-hot { background: rgba(var(--ch-rgb),.06); box-shadow: inset 0 0 0 1px rgba(var(--ch-rgb),.55); }
+.st-ch.is-sel { background: linear-gradient(180deg, rgba(var(--ch-rgb),.085), rgba(var(--ch-rgb),.02)); box-shadow: inset 0 0 0 1px rgba(var(--ch-rgb),.6), 0 18px 40px -26px rgba(var(--ch-rgb),.55); }
 .st-ch__pick { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: .95rem; align-items: center; width: 100%; min-width: 0; padding: .75rem .6rem .75rem .75rem; border: 0; border-radius: 16px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .st-ch__pick:focus-visible { outline: 2px solid var(--st-cyan); outline-offset: 2px; }
-.st-ch__mk { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #16161b; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); font: 600 .64rem/1 "JetBrains Mono", monospace; letter-spacing: .02em; color: rgba(244,244,246,.8); transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
-.st-ch.is-hot .st-ch__mk, .st-ch.is-sel .st-ch__mk, .st-ch:hover .st-ch__mk { background: var(--st-cyan); color: #04161b; box-shadow: 0 0 18px rgba(34,211,238,.45); }
+.st-ch__mk { display: grid; place-items: center; width: 44px; height: 44px; overflow: hidden; border-radius: 12px; background: #16161b; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); font: 600 .64rem/1 "JetBrains Mono", monospace; letter-spacing: .02em; color: rgba(244,244,246,.8); transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
+.st-ch--brand .st-ch__mk { background: color-mix(in srgb, var(--ch) 12%, #16161b); box-shadow: inset 0 0 0 1px rgba(var(--ch-rgb),.55); }
+.st-ch.is-hot .st-ch__mk, .st-ch.is-sel .st-ch__mk, .st-ch:hover .st-ch__mk { background: var(--ch); color: var(--ch-ink); box-shadow: inset 0 0 0 1px var(--ch); }
+/* the chapter's own logo fills its tile (contained, never cropped); lit, the tile keeps the logo and its ring brightens */
+.st-ch__mk--logo { padding: 4px; }
+.st-ch__logo { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+.st-ch.is-hot .st-ch__mk--logo, .st-ch.is-sel .st-ch__mk--logo, .st-ch:hover .st-ch__mk--logo { background: color-mix(in srgb, var(--ch) 18%, #16161b); box-shadow: inset 0 0 0 2px var(--ch); }
 .st-ch__txt { min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
 .st-ch__name { font: 600 1.06rem/1.2 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.012em; color: var(--st-ink); }
 .st-ch__sub { font: 400 .86rem/1.4 "Work Sans", system-ui, sans-serif; color: var(--st-ink-2); text-wrap: pretty; }

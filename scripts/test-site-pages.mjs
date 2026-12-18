@@ -775,3 +775,71 @@ test("Terms 5.1 and 6.1 follow the event's Sponsors section (built from collater
   assert.doesNotMatch(terms, /asking ALL for a sponsor|judges, speakers and mentors/);
   assert.match(terms, /Version 2026-12-17/, "the version line stays");
 });
+
+test("Find your chapter (Ben, Dec 17): each row shows the chapter's own logo and brand colour from the feed, and today's look without them", async () => {
+  const { brandColour, brandStyle, markHtml, logoOf, contrast, parseHex, dropLogo, GROUND, MIN_CONTRAST } = await import(pathToFileURL(join(site, "ts/chapter-brand.ts")).href);
+  // the feed before the dashboard deploys has no logo_url or theme colours; null means the same: initials, the cyan
+  for (const bare of [{ name: "MSOE AI Club" }, { name: "MSOE AI Club", logo_url: null, theme_primary: null, theme_accent: null }]) {
+    assert.equal(brandStyle(bare), "");
+    assert.equal(markHtml(bare, "MSOE"), '<span class="st-ch__mk" aria-hidden="true">MSOE</span>');
+  }
+  // a logo: a fixed box, lazy, named for the chapter; the tile keeps the initials for a logo that fails to load
+  const tile = markHtml({ name: "ROAR & Co", logo_url: " https://abc.supabase.co/storage/v1/object/public/hub-assets/roar.png " }, "ROAR");
+  assert.equal(tile, '<span class="st-ch__mk st-ch__mk--logo" aria-hidden="true" data-mk="ROAR"><img class="st-ch__logo" src="https://abc.supabase.co/storage/v1/object/public/hub-assets/roar.png" alt="ROAR &amp; Co" width="44" height="44" loading="lazy" decoding="async" /></span>');
+  // only a well-formed https address is drawn
+  for (const bad of ["http://example.org/a.png", "javascript:alert(1)", "/hub/logo.png", "data:image/png;base64,AAAA", "   ", 42]) assert.equal(logoOf({ name: "x", logo_url: bad }), null, String(bad));
+  assert.doesNotMatch(markHtml({ name: "x", logo_url: 'https://a.org/x.png" onerror="alert(1)' }, "X"), /" onerror=/, "a quote in the address can't leave the attribute");
+  // colours: a brand colour that already stands off the dark ground is kept as it is (alpha dropped)
+  const ground = parseHex(GROUND);
+  assert.equal(brandColour("#ffc72c", null).hex, "#ffc72c");
+  assert.equal(brandColour("#ffc72c80", null).hex, "#ffc72c");
+  assert.equal(brandStyle({ name: "x", theme_primary: "#ffc72c" }), "--ch:#ffc72c;--ch-rgb:255, 199, 44;--ch-ink:#0b0b0d");
+  // a dark one (a school navy, a maroon) is lifted, same hue, until it stands 4.5:1 off the ground
+  for (const [dark, channel] of [["#002855", 2], ["#7a0019", 0], ["#0000ff", 2], ["#c5050c", 0]]) {
+    const b = brandColour(dark, null);
+    assert.notEqual(b.hex, dark, `${dark} is lifted`);
+    assert.ok(contrast(parseHex(b.hex), ground) >= MIN_CONTRAST, `${dark} → ${b.hex} stands ${MIN_CONTRAST}:1 off the ground`);
+    const rgb = parseHex(b.hex);
+    assert.equal(rgb.indexOf(Math.max(...rgb)), channel, `${dark} → ${b.hex} keeps its hue`);
+  }
+  // a colour already visible wins over one that has to be lifted; a grey, black or white is skipped for the other one
+  assert.equal(brandColour("#002855", "#ffc72c").hex, "#ffc72c");
+  assert.equal(brandColour("#000000", "#ffc72c").hex, "#ffc72c");
+  assert.equal(brandColour("#000000", "#ffffff"), null, "no colour left: the row keeps the cyan");
+  assert.equal(brandColour("navy", "#12345"), null);
+  // whatever sits on a fill of the colour (the initials, lit) reads on it
+  for (const c of ["#002855", "#ffc72c", "#c5050c", "#7a0019", "#22d3ee", "#ec4899"]) {
+    const b = brandColour(c, null);
+    assert.ok(contrast(parseHex(b.ink), parseHex(b.hex)) >= 4.5, `${b.ink} on ${b.hex}`);
+  }
+  // a logo that fails to load gives its tile back to the initials
+  const doc = new MiniDocument();
+  const mk = doc.createElement("span");
+  mk.className = "st-ch__mk st-ch__mk--logo";
+  mk.dataset.mk = "ROAR";
+  const img = doc.createElement("img");
+  img.className = "st-ch__logo";
+  mk.append(img);
+  dropLogo(img);
+  assert.equal(mk.textContent, "ROAR");
+  assert.ok(!mk.classList.contains("st-ch__mk--logo") && !mk.contains(img));
+  // the list draws each row through them and catches a logo's error on the way down
+  const ts = read("site/ts/aud-students.ts");
+  assert.match(ts, /import \{ brandStyle, dropLogo, markHtml \} from "\.\/chapter-brand";/);
+  assert.match(ts, /logo_url\?: string \| null; theme_primary\?: string \| null; theme_accent\?: string \| null;/);
+  assert.match(ts, /<li class="st-ch\$\{brand \? " st-ch--brand" : ""\}" data-slug="\$\{esc\(c\.slug\)\}" data-q="\$\{esc\(q\)\}"\$\{brand \? ` style="\$\{brand\}"` : ""\}>/);
+  assert.match(ts, /\$\{markHtml\(c, markOf\(c\.name\)\)\}/);
+  assert.match(ts, /list\.addEventListener\("error", [^\n]*dropLogo\(t\); \}, true\);/);
+  // the CSS: the network's cyan by default, the brand colour through --ch, and no glow off the tile
+  const css = read("site/aud-students.css");
+  assert.match(css, /\.st-ch \{ --ch: #22d3ee; --ch-rgb: 34,211,238; --ch-ink: #04161b;/);
+  const rows = css.split("\n").filter((l) => /^\.st-ch[\s.:-]/.test(l) && !/st-ch__(join|acct|none|facts|more|name|sub|n\b|txt|pick)/.test(l)).join("\n");
+  assert.doesNotMatch(rows, /rgba\(34,211,238/, "the row's edge, tint and tile follow --ch");
+  assert.doesNotMatch(rows, /\.st-ch__mk[^{]*\{[^}]*0 0 18px/, "no glow bleeding off the tile");
+  // nothing on the page stops an image from another host loading (the site sets no Content-Security-Policy; if one
+  // is ever added, its img-src must let the logos in)
+  for (const page of ["students.html"]) {
+    const csp = /<meta http-equiv="Content-Security-Policy" content="([^"]*)"/i.exec(read(`site/${page}`))?.[1];
+    if (csp) assert.match(csp, /img-src[^;]*(https:|dashboard\.all-ai-network\.org)/, `${page}: img-src lets chapter logos in`);
+  }
+});

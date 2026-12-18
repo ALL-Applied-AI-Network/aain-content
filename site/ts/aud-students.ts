@@ -21,6 +21,7 @@ import { mountHired } from "./hired";
 import { mountLoops, mountFilmButtons } from "./film-loop";
 import { mountImpactStats } from "./impact-stats";
 import { START_A_CHAPTER } from "./start-chapter";
+import { brandStyle, dropLogo, markHtml } from "./chapter-brand";
 import type { GeoPermissibleObjects } from "d3";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -843,11 +844,18 @@ function initAim(): void {
 /* ── Find your chapter: every chapter on ALL (the dashboard's public feed, network-stats) on a dotted globe beside a
       list you can search. The list shows each chapter's name, school, town and members, with a Join button to its
       own site (where its sign-up form and invites are); opening a row adds when it was founded, its events in the
-      last 90 days and the free account. Hovering a row (or opening it, or tapping its pin) turns the globe to it.
+      last 90 days and the free account. Each row carries the chapter's own logo and brand colour when its site
+      settings have them (ts/chapter-brand.ts), and its initials in the network's cyan when they don't.
+      Hovering a row (or opening it, or tapping its pin) turns the globe to it.
       The globe turns slowly on its own, and a drag turns it by hand. Until the live feed answers, and if it never
       does, the page shows the feed as it was on 2026-12-13. Reduced motion: no turning on its own, no glints; it
       still turns straight to a chapter you pick. ── */
-type Chapter = { slug: string; name: string; university: string; city?: string | null; state?: string | null; stateName?: string | null; stateId?: string | null; founded?: string | null; url?: string | null; members_count: number; events_90d?: number };
+type Chapter = {
+  slug: string; name: string; university: string; city?: string | null; state?: string | null; stateName?: string | null; stateId?: string | null;
+  founded?: string | null; url?: string | null; members_count: number; events_90d?: number;
+  /** from the chapter's site settings (the feed carries them from Dec 2026; absent before) */
+  logo_url?: string | null; theme_primary?: string | null; theme_accent?: string | null;
+};
 type Feed = { stats?: { chapters_active?: number; members_total?: number }; chapters?: Chapter[] };
 const FEED = "https://dashboard.all-ai-network.org/api/public/network-stats";
 const SIGN_UP = "https://dashboard.all-ai-network.org/sign-up";
@@ -1304,9 +1312,10 @@ function initChapters(): void {
         c.founded && !NO_FOUNDED.has(c.slug) ? `<div><dt>Founded</dt><dd>${esc(c.founded)}</dd></div>` : "",
         (c.events_90d ?? 0) > 0 ? `<div><dt>Events, last 90 days</dt><dd>${c.events_90d}</dd></div>` : "",
       ].join("");
-      return `<li class="st-ch" data-slug="${esc(c.slug)}" data-q="${esc(q)}">
+      const brand = brandStyle(c);
+      return `<li class="st-ch${brand ? " st-ch--brand" : ""}" data-slug="${esc(c.slug)}" data-q="${esc(q)}"${brand ? ` style="${brand}"` : ""}>
         <button type="button" class="st-ch__pick" aria-expanded="false" aria-controls="st-ch-more-${i}">
-          <span class="st-ch__mk" aria-hidden="true">${esc(markOf(c.name))}</span>
+          ${markHtml(c, markOf(c.name))}
           <span class="st-ch__txt"><b class="st-ch__name">${esc(c.name)}</b><span class="st-ch__sub">${esc(uni)}${place ? ` &middot; ${esc(place)}` : ""}</span></span>
           <span class="st-ch__n">${c.members_count > 0 ? `<b>${fmt.format(c.members_count)}</b>members` : "Setting up"}</span>
         </button>
@@ -1353,6 +1362,9 @@ function initChapters(): void {
     }
     if (e.key === "Escape") { input.value = ""; filter(); }
   });
+
+  // a logo that fails to load gives its tile back to the chapter's initials (error doesn't bubble: caught on the way down)
+  list.addEventListener("error", (e) => { const t = e.target; if (t instanceof HTMLImageElement && t.classList.contains("st-ch__logo")) dropLogo(t); }, true);
 
   // a row: hovering (or focusing) it turns the globe to it; pressing it opens its details and keeps it there
   list.addEventListener("pointerover", (e) => {
