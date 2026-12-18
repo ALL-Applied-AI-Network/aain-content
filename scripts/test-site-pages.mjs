@@ -459,7 +459,9 @@ test("Dec 18: the tier plates: silver, gold, amethyst, emerald, diamond, sides g
   // the accents match the materials
   const css = read("site/home-partners.css");
   for (const [k, hex] of [["free", "#c4cad2"], ["member", "#dcb35c"], ["network", "#a77ee0"], ["national", "#3dbb85"], ["title", "#e4ecf5"]]) {
-    assert.match(css, new RegExp(`\\.tp\\[data-tier="${k}"\\], \\.tp-tier\\[data-tier="${k}"\\] \\{ --t: ${hex};`), `${k}: ${hex}`);
+    // --t-rgb is the same colour as --t (the washes and edges use it), so the two can't drift apart
+    const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ");
+    assert.match(css, new RegExp(`\\.tp\\[data-tier="${k}"\\], \\.tp-tier\\[data-tier="${k}"\\] \\{ --t: ${hex}; --t-rgb: ${rgb}; \\}`), `${k}: ${hex} (${rgb})`);
   }
   const tierRules = css.split("\n").filter((l) => /data-tier=|^\.tp \{/.test(l)).join("\n");
   for (const old of ["#34d399", "#22d3ee", "#a855f7", "#ec4899", "#e7e5f4"]) assert.ok(!tierRules.includes(old), `no old tier colour ${old} on a tier`);

@@ -29,7 +29,7 @@
 .tp[data-tier="member"], .tp-tier[data-tier="member"] { --t: #dcb35c; --t-rgb: 220, 179, 92; }
 .tp[data-tier="network"], .tp-tier[data-tier="network"] { --t: #a77ee0; --t-rgb: 167, 126, 224; }
 .tp[data-tier="national"], .tp-tier[data-tier="national"] { --t: #3dbb85; --t-rgb: 61, 187, 133; }
-.tp[data-tier="title"], .tp-tier[data-tier="title"] { --t: #e4ecf5; --t-rgb: 214, 228, 242; }
+.tp[data-tier="title"], .tp-tier[data-tier="title"] { --t: #e4ecf5; --t-rgb: 228, 236, 245; }
 
 /* the five tiers, lowest on the left; a card is a radio (ts/tier-picker.ts) */
 .tp__tiers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.5rem, 1.2vw, 1rem); }
