@@ -13,6 +13,7 @@ import { escapeHtml } from "./main";
 import { PLAYBOOKS, getPlaybook, type PlaybookMeta } from "./playbook-metadata";
 import { drawFigures, tone } from "./playbook-figures";
 import { mountLoops, playInPlace } from "./film-loop";
+import { dressRequest, openFoldFor, renderRequestActions, requestFor } from "./playbook-request";
 
 // ---------------------------------------------------------------------------
 // Pretty names for sections
@@ -97,6 +98,7 @@ function renderStoryHeader(meta: PlaybookMeta): string {
         <div class="pbh__words">
           <h1 class="pbh__t">${escapeHtml(meta.headline ?? meta.title)}</h1>
           <p class="pbh__sub">${escapeHtml(meta.tagline)}</p>
+          ${renderRequestActions(meta.slug)}
         </div>
         ${film}
       </div>
@@ -468,6 +470,7 @@ async function init(): Promise<void> {
     contentEl.style.setProperty("--pb-accent", meta.accent);
     dressPlaybook(contentEl);
     drawFigures(contentEl, meta);
+    if (requestFor(meta.slug)) dressRequest(contentEl, meta);
     numberJumps(contentEl);
     const nav = document.getElementById("playbook-nav");
     if (nav) nav.innerHTML = renderNext(section);
@@ -484,6 +487,7 @@ async function init(): Promise<void> {
     const id = decodeURIComponent(window.location.hash.slice(1));
     const target = document.getElementById(id);
     if (target) {
+      openFoldFor(target);
       // Defer one frame so layout is stable, then smooth-scroll with nav offset.
       requestAnimationFrame(() => {
         const navHeight = 72;

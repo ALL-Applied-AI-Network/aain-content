@@ -49,6 +49,14 @@ A numbered checklist or a short table.
 - **No em dashes.** No "proven", "seamless" or "powerful", and no "verified" as a claim about people or records (the dashboard's **Verified Chapter** is a name; use it). Never print a chapter count.
 - **Don't confess for others.** Say what we'd do differently about our own work, never imply a partner or a sponsor mishandled anything.
 
+## The request on Innovation Labs and Hackathons
+
+On the website, the first `:::steps` block in chapter one of these two becomes a practice request (`site/ts/playbook-request.ts`): New Event's questions, the request card, then the event page's stages. Nothing in it is sent.
+
+- **Keep that `:::steps` block first in the chapter.** Everywhere else, the dashboard included, it reads as a numbered list, so it has to stand on its own.
+- **Its words are the dashboard's.** When New Event's questions, the two cards or the stages change, change `playbook-request.ts` too.
+- **Sections it folds, and the stories it moves to the end**, are listed by heading in the same file.
+
 ## What the dashboard depends on
 
 The dashboard's Getting Started reader parses these files live from all-ai-network.org. Its pictures are keyed to chapter headings and stand on phrases the files say. Changing either breaks the reader.
