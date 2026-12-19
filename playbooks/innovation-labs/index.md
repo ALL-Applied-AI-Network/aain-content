@@ -14,13 +14,27 @@ The founding chapter has also run Labs with Xorbix (Fall 2025) and with Persiste
 
 ## Start here
 
-1. Lead with the problem their team actually has, and settle NDA and IP in the first meeting. Students don't sign NDAs.
+1. Send ALL's team one request from New Event. It's free, and they find the sponsor and its problem with you.
 2. Four to eight weeks from the week 5 kick-off, teams of six to nine across years, and a sponsor engineer every week.
 3. Close the loop: code to the sponsor within two weeks, a letter for every finisher, and an email 30 days later about the next one.
 
 ## Pitch a sponsor
 
-**Lead with the problem their team actually has, not the charity. Then settle IP before students see the brief.**
+**Send ALL's team one request, free, and they find the sponsor and its problem with you. Have a sponsor already? Run the Lab yourself with the same tools.**
+
+:::steps[One request, five small steps]
+1. **Start it.** **Events → New Event → Innovation Lab** asks roughly when, where and about how many students.
+2. **Pick With ALL's Team.** It's free. They identify the sponsor and a themed problem, negotiate the prize pool with you, and work with you at every stage.
+3. **Name any sponsors in mind.** ALL's team reaches out to them first. Leave it empty and they find them.
+4. **Send.** It opens the event page, a draft your chapter and ALL's team both edit.
+5. **Meet once.** The organizer meeting settles the dates, sponsors, size, rooms and funding.
+:::
+
+**Your chapter's $2,000.** Each semester in 2027 that your chapter organizes an Innovation Lab with ALL's team and stays active, it gets $2,000 at the start of the next one. That's one $2,000 a semester, however many Labs. Active means 10 members who took part in an event this school year and an upcoming event on the calendar, even a draft. When the next semester starts, your members carry over, so in its first four weeks the chapter only needs an upcoming event on the calendar.
+
+### Bringing your own sponsor
+
+Pick **On Your Own** in New Event. Lead with the problem their team actually has, not the charity, and settle IP before students see the brief.
 
 :::steps[Three meetings, then the kick-off]
 1. **First meeting (30–45 min).** Learn what they want from students: hires, visibility, a problem solved. Offer pathways, not a price. Have the NDA conversation in meeting 1, every time.
@@ -33,15 +47,11 @@ The founding chapter has also run Labs with Xorbix (Fall 2025) and with Persiste
 
 **Ask for a mentor.** A sponsor engineer with weekly office hours is what makes it a Lab and not a long hackathon.
 
-**Your chapter's $2,000.** Each semester in 2027 that your chapter organizes an Innovation Lab with ALL's team and stays active, it gets $2,000 at the start of the next one. That's one $2,000 a semester, however many Labs. Active means 10 members who took part in an event this school year and an upcoming event on the calendar, even a draft. When the next semester starts, your members carry over, so in its first four weeks the chapter only needs an upcoming event on the calendar.
-
-**In the dashboard:** in the Lab's **Sponsors** section, **Add a Sponsor** picks a company on ALL or one you name. **Organize This With ALL's Team** has ALL's team find the sponsor, write the problem statements with you and work out the funding. **Sponsors → Companies → Find More Companies** shows companies near your school and where your school's alumni work, and checks a list you paste, such as a career-fair list; **Request an Intro from ALL** has ALL's team reach out for you. It opens once your chapter is verified (US chapters only).
-
-[Show me, 0:11](https://all-ai-network.org/public/film/how/labs-pitch.mp4)
+**In the dashboard:** changed your mind? In the Lab's **Sponsors** section, **Organize This With ALL's Team** has ALL's team find the sponsor, write the problem statements with you and work out the funding. **Add a Sponsor** picks a company on ALL or one you name. **Sponsors → Companies → Find More Companies** shows companies near your school and where your school's alumni work, and checks a list you paste, such as a career-fair list; **Request an Intro from ALL** has ALL's team reach out for you. It opens once your chapter is verified (US chapters only).
 
 ### Example problem statements
 
-Teams get the brief at the kick-off. Write it with the sponsor in the third meeting. A good one has six parts.
+Teams get the brief at the kick-off. Write it with the sponsor, and with ALL's team if you sent the request. A good one has six parts.
 
 1. **A real problem.** From the sponsor's industry, in plain English.
 2. **A concrete deliverable.** What teams hand in, and when.
@@ -107,7 +117,7 @@ Eight weeks is the default, and New Event also offers six or four. A shorter Lab
 
 **In the dashboard:**
 
-1. **Events → New Event → Innovation Lab** asks a few questions: when, where, whose problem, teams, sign-up, stages and submissions.
+1. The event page keeps one checklist, from the request to the final event. Anyone with edit access ticks a stage, ALL's team included.
 2. On the event, **Stages** gives the kick-off, the mid-point and the showcase each a date and their own QR.
 3. **Project Work** opens with the run sheet: Sign-Up, Teams (**Import Teams** takes a CSV), GitHub (a repo per team), Deliverables (a one-pager or progress update with a due date and reminders) and Finished projects.
 4. If the event has a survey, its answers sit in the event's **Surveys** block, with a button that emails everyone who hasn't replied.

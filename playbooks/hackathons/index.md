@@ -11,13 +11,25 @@ The third, in 2025, built AI tools for the Milwaukee Domes Alliance: over 50 stu
 
 ## Start here
 
-1. Lock one nonprofit partner ten weeks out and write a single challenge statement with them. It's final by week minus six.
+1. Send ALL's team one request from New Event, free, or lock one nonprofit partner yourself ten weeks out. The problem is final by week minus six.
 2. Announce it on the first slide of the semester, though registration opens at week minus four. A new chapter runs a hackathon or an Innovation Lab first, not both.
 3. Prize money never passes through a chapter account or a Venmo: the Foundation or your university pays it out. Sort that before you announce a figure.
 
 ## Plan it
 
-**Ten weeks out. The nonprofit locks first, then the problem, then the room and the food.**
+**Send ALL's team one request, free, and they find the sponsor and its problem with you. Or run it yourself with a nonprofit, as we do. Either way, give it ten weeks.**
+
+:::steps[One request, five small steps]
+1. **Start it.** **Events → New Event → Hackathon** asks roughly when, where and about how many students.
+2. **Pick With ALL's Team.** It's free. They identify the sponsor and a themed problem, negotiate the prizes with you, and work with you at every stage.
+3. **Name any sponsors in mind.** ALL's team reaches out to them first. Leave it empty and they find them. Building for a nonprofit? Say so under Anything Else.
+4. **Send.** It opens the event page, a draft your chapter and ALL's team both edit.
+5. **Meet once.** The organizer meeting settles the dates, sponsors, size, rooms and funding.
+:::
+
+### The ten-week countdown
+
+The order the founding chapter follows for Hacksgiving: the nonprofit locks first, then the problem, then the room and the food.
 
 | Weeks out | Milestone |
 |---|---|
@@ -37,9 +49,7 @@ The third, in 2025, built AI tools for the Milwaukee Domes Alliance: over 50 stu
 
 **No partner this semester?** ALL AI Network runs a network-wide event each semester, so your members still have something real to join.
 
-**In the dashboard:** **Events → New Event → Hackathon** sets it up as a project event with a run sheet: Sign-Up, Teams, GitHub, Deliverables, Finished projects. Its **Sponsors** section adds sponsors: pick a company on ALL and ALL's team introduces you, or add one you know. **Organize This With ALL's Team** has ALL's team find the sponsor, write the problem statement with you and work out the funding.
-
-[Show me, 0:13](https://all-ai-network.org/public/film/how/hack-new.mp4)
+**In the dashboard:** either way you get a run sheet: Sign-Up, Teams, GitHub, Deliverables, Finished projects. The **Sponsors** section adds sponsors: pick a company on ALL and ALL's team introduces you, or add one you know. Started on your own? **Organize This With ALL's Team** has ALL's team find the sponsor, write the problem statement with you and work out the funding.
 
 ## Run it
 

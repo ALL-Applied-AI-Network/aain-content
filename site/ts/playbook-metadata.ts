@@ -244,13 +244,13 @@ export const PLAYBOOKS: PlaybookMeta[] = [
       { value: "Newer students", label: "welcome" },
     ],
     keys: [
-      "Lead with the problem their team actually has, and settle NDA and IP in the first meeting. Students don't sign NDAs.",
+      "Send ALL's team one request from New Event. It's free, and they find the sponsor and its problem with you.",
       "Four to eight weeks from the week 5 kick-off, teams of six to nine across years, and a sponsor engineer every week.",
       "Close the loop: code to the sponsor within two weeks, a letter for every finisher, and an email 30 days later about the next one.",
     ],
-    minutes: 7,
+    minutes: 8,
     actions: [
-      { label: "Pitch a Sponsor", sub: "Three meetings", anchor: "#pitch-a-sponsor" },
+      { label: "Pitch a Sponsor", sub: "One request, or your own", anchor: "#pitch-a-sponsor" },
       { label: "Run the Lab", sub: "Four to eight weeks", anchor: "#run-the-lab" },
       { label: "Showcase and Handoff", sub: "Judge and deliver", anchor: "#showcase-and-handoff" },
     ],
@@ -283,13 +283,13 @@ export const PLAYBOOKS: PlaybookMeta[] = [
       { value: "10 weeks", label: "of planning" },
     ],
     keys: [
-      "Lock one nonprofit partner ten weeks out and write a single challenge statement with them. It's final by week minus six.",
+      "Send ALL's team one request from New Event, free, or lock one nonprofit partner yourself ten weeks out. The problem is final by week minus six.",
       "Announce it on the first slide of the semester, though registration opens at week minus four. A new chapter runs a hackathon or an Innovation Lab first, not both.",
       "Prize money never passes through a chapter account or a Venmo: the Foundation or your university pays it out. Sort that before you announce a figure.",
     ],
     minutes: 4,
     actions: [
-      { label: "Plan It", sub: "Ten-week countdown", anchor: "#plan-it" },
+      { label: "Plan It", sub: "One request, or ten weeks", anchor: "#plan-it" },
       { label: "Run It", sub: "48 hours on the clock", anchor: "#run-it" },
       { label: "Wrap It", sub: "Handoff and payout", anchor: "#wrap-it" },
     ],
