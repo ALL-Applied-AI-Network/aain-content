@@ -279,10 +279,10 @@
   </section>
 
   <!-- ═══════════ PARTNERS: the supporter tiers under the support ask, as one picker (Ben, Dec 17; ts/tier-picker.ts):
-       Free at $0, then Member, Network Partner, National Partner and Title Partner, lowest on the left, each a plate of its
-       material (silver, gold, amethyst, emerald, diamond) whose sides grow with the tier (4, 6, 8, 10, 12) with the ALL
-       logo in white inside (public/brand/tier-*.svg,
-       the sponsor portal's tier art too). Under them, the Labs: the number starts at the tier's own Labs and moves
+       Free at $0, then Member, Network Partner, National Partner and Title Partner, lowest on the left, each marked by a
+       cube with one more dimension than the tier before (a square, a cube, a tesseract, a 5-cube, a 6-cube, in silver,
+       gold, amethyst, emerald and diamond; public/brand/tier-*.svg, the sponsor portal's tier art too; the picked one turns
+       once, ts/tier-turn.ts). Under them, the Labs: the number starts at the tier's own Labs and moves
        $10,000 a Lab, with the total and one button beside it that opens the sponsor portal's page with the same pick
        (?tier=...&add=...). The site has no record of which companies hold which tier, so it names none. The Supporters
        page carries the same band under Back Us Financially. ═══════════ -->
@@ -291,8 +291,8 @@
       <div class="hp__head rv">
         <h2 class="v-h2" id="hp-h">Interested in Supporting? <span class="hp__l2 v-grad">Pick the Tier That&rsquo;s Right for&nbsp;You</span></h2>
       </div>
-      <!-- the picker (ts/tier-picker.ts): the five tiers lowest first, each a plate of its material with one more pair
-           of sides per tier and the ALL logo in white inside (public/brand/tier-*.svg, the sponsor portal's files), then the
+      <!-- the picker (ts/tier-picker.ts): the five tiers lowest first, each marked by a cube with one more dimension
+           than the tier before (public/brand/tier-*.svg, the sponsor portal's files; ts/tier-turn.ts), then the
            Labs under them with the total and one button beside the number. Picking a tier puts the Labs back to its own;
            the button opens the sponsor portal's Support ALL page with the same pick. Prices are the portal's. -->
       <div class="tp rv" data-tier-picker data-tier="member">

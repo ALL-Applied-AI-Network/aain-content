@@ -2,10 +2,10 @@
    home-partners.css: the supporter tiers band (#partners) on the home page,
    under "Where it's going" and its support ask, and on the Supporters page
    under Back Us Financially (#tiers). One picker (ts/tier-picker.ts): the
-   five tiers, Free first, each a plate of its material whose sides grow with
-   the tier (public/brand/tier-*.svg, the sponsor portal's files, the ALL logo
-   in white inside every one), then the Labs number with the total and the one
-   button beside it. The cards stay quiet so the plates carry the tier: a
+   five tiers, Free first, each marked by a cube with one more dimension than
+   the tier before (public/brand/tier-*.svg, the sponsor portal's files: a
+   square, a cube, a tesseract, a 5-cube, a 6-cube), then the Labs number with
+   the total and the one button beside it. The cards stay quiet so the cubes carry the tier: a
    hairline in the tier's colour, the picked one washed in it, nothing
    glowing past its own edge. The button is the band's one glow. No sponsor
    names: the site has no record of who holds which tier.
@@ -21,7 +21,7 @@
 .hp__l2 { display: block; padding-bottom: .06em; }
 
 /* ── the picker ─────────────────────────────────────────────────────────── */
-/* the tiers' accents are their plates' materials (the sponsor portal's sponsorship.module.css):
+/* the tiers' accents are their cubes' colours (the sponsor portal's sponsorship.module.css):
    Free silver, Member gold, Network Partner amethyst, National Partner emerald, Title Partner diamond
    (a cool white) */
 .tp { --t: #dcb35c; --t-rgb: 220, 179, 92; display: grid; gap: clamp(1rem, 2vw, 1.4rem); }

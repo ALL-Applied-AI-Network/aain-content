@@ -438,25 +438,29 @@ test("S1, Dec 17: the landing page's supporter tiers are one picker after the su
   assert.match(read("site/ts/home.ts"), /mountTierPickers\(\);/, "the home page mounts the picker");
 });
 
-test("Dec 18: the tier plates: silver, gold, amethyst, emerald, diamond, sides growing with the tier, the same white ALL logo in vector in every one", () => {
-  const logos = [], places = [];
+test("Dec 18: the tier cubes: each tier a cube with one more dimension than the one below, drawn from the portal's one source, and the picked one turns once", async () => {
+  // a square, a cube, a tesseract, a 5-cube, a 6-cube: their outlines have 4, 6, 8, 10 and 12 sides, and a cube in d dimensions has d·2^(d-1) edges
+  const DIMS = { free: 2, member: 3, network: 4, national: 5, title: 6 };
+  const cube = await import(pathToFileURL(join(site, "ts/tier-cube.ts")).href);
+  assert.deepEqual([...cube.CUBE_KEYS], TIER_KEYS, "the five tiers, Free first");
   for (const k of TIER_KEYS) {
     const svg = read(`public/brand/tier-${k}.svg`);
-    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 120 120"/, `tier-${k}.svg: the shared box`);
+    assert.equal(svg, cube.cubeSvg(k), `tier-${k}.svg is what tier-cube.ts draws (the portal's scripts/build-tier-marks.cjs writes both)`);
+    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 120 120" role="img" aria-label="[^"]+">/, `tier-${k}.svg: the shared box`);
     assert.doesNotMatch(svg, /<script|href="http|xlink:href/, `tier-${k}.svg runs nothing and fetches nothing`);
-    assert.doesNotMatch(svg, /animation|<animate|<filter|stdDeviation/, `tier-${k}.svg: still, with no glow`);
+    assert.doesNotMatch(svg, /animation|<animate|<filter|stdDeviation/, `tier-${k}.svg: still in the file (the turn is the page's), with no filter glow`);
     assert.doesNotMatch(svg, /<image|data:/, `tier-${k}.svg: pure vector, crisp at any size`);
     assert.ok(svg.length < 60 * 1024, `tier-${k}.svg: under 60 KB`);
-    const top = new RegExp(`<polygon class="aain-gem-${k}-top" points="([^"]+)"`).exec(svg);
-    assert.ok(top && top[1].trim().split(/\s+/).length === SIDES[k], `tier-${k}.svg: ${SIDES[k]} sides`);
-    const logo = new RegExp(`<path id="aain-gem-${k}-mark" fill-rule="evenodd" d="([^"]+)"/>`).exec(svg);
-    assert.ok(logo, `tier-${k}.svg carries the logo as a path`);
-    assert.match(svg, new RegExp(`<use href="#aain-gem-${k}-mark" fill="url\\(#aain-gem-${k}-white\\)"/>`), `tier-${k}.svg: the logo drawn in white`);
-    logos.push(logo[1]);
-    places.push(new RegExp(`<g class="aain-gem-${k}-logo" transform="([^"]+)">`).exec(svg)?.[1]);
+    const outline = /<polygon points="([^"]+)"/.exec(svg);
+    assert.ok(outline && outline[1].trim().split(/\s+/).length === SIDES[k], `tier-${k}.svg: an outline of ${SIDES[k]} sides`);
+    const d = DIMS[k];
+    assert.equal((svg.match(/<line [^>]*stroke-opacity/g) ?? []).length, d * 2 ** (d - 1), `tier-${k}.svg: all ${d * 2 ** (d - 1)} edges of a ${d}-cube`);
   }
-  assert.ok(logos.every((d) => d === logos[0]), "the same logo in every plate");
-  assert.ok(places[0] && places.every((t) => t === places[0]), "at the same size in the same place");
+  // the turn: both pages mount it after the picker, and it holds still under reduced motion
+  for (const f of ["home.ts", "aud-support.ts"]) assert.match(read(`site/ts/${f}`), /mountTierPickers\(\);\n\s*mountTierTurns\(\);/, `${f}: the turn mounts with the picker`);
+  const turn = read("site/ts/tier-turn.ts");
+  assert.match(turn, /prefers-reduced-motion: reduce/, "still under reduced motion");
+  assert.match(turn, /from "\.\/tier-cube"/, "drawn by the same source as the files");
   // the accents match the materials
   const css = read("site/home-partners.css");
   for (const [k, hex] of [["free", "#c4cad2"], ["member", "#dcb35c"], ["network", "#a77ee0"], ["national", "#3dbb85"], ["title", "#e4ecf5"]]) {
@@ -466,7 +470,7 @@ test("Dec 18: the tier plates: silver, gold, amethyst, emerald, diamond, sides g
   }
   const tierRules = css.split("\n").filter((l) => /data-tier=|^\.tp \{/.test(l)).join("\n");
   for (const old of ["#34d399", "#22d3ee", "#a855f7", "#ec4899", "#e7e5f4"]) assert.ok(!tierRules.includes(old), `no old tier colour ${old} on a tier`);
-  // the plates are the only tier art: no page draws the round 7 crystals' box any more
+  // the cubes are the only tier art: no page draws the round 7 crystals' box any more
   for (const page of ["index.html", "supporters.html"]) assert.doesNotMatch(read(`site/${page}`), /tier-[a-z]+\.svg" alt="" width="200" height="230"/, `${page}: no crystals`);
 });
 

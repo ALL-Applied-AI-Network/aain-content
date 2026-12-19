@@ -21,6 +21,7 @@ import { mountLoops } from "./film-loop";
 import { mountHired } from "./hired";
 import { mountImpactStats } from "./impact-stats";
 import { mountTierPickers } from "./tier-picker";
+import { mountTierTurns } from "./tier-turn";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FEED = "https://dashboard.all-ai-network.org/api/public/network-stats";
@@ -350,4 +351,5 @@ document.addEventListener("DOMContentLoaded", () => {
   mountFlow();
   mountLoops();
   mountTierPickers();
+  mountTierTurns();
 });

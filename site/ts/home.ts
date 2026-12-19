@@ -16,6 +16,7 @@ import { mountGoing } from "./home-going";
 import { mountImpactStats } from "./impact-stats";
 import { mountShareAll } from "./share-all";
 import { mountTierPickers } from "./tier-picker";
+import { mountTierTurns } from "./tier-turn";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -459,6 +460,7 @@ document.addEventListener("DOMContentLoaded", () => {
   mountHeroWords();
   mountShareAll();
   mountTierPickers();
+  mountTierTurns();
   mountFilmButtons();
   mountFx();
 });

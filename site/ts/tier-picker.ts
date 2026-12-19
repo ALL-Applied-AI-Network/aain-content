@@ -3,9 +3,10 @@
  * modal like this cause you should have a $0 tier and show you can edit the lab number with each tier").
  *
  * The home page's band (#partners) and the Supporters page's (#tiers) carry the same markup: the five
- * tiers lowest first, each a plate of its material (public/brand/tier-*.svg, the sponsor portal's files:
- * silver, gold, amethyst, emerald and diamond, one more pair of sides per tier, the ALL logo in white in
- * every one; the accents in home-partners.css match them), then a Labs number under them
+ * tiers lowest first, each marked by a cube with one more dimension than the tier before (public/brand/tier-*.svg,
+ * the sponsor portal's files: a square, a cube, a tesseract, a 5-cube and a 6-cube in silver, gold, amethyst,
+ * emerald and diamond; the accents in home-partners.css match them; tier-turn.ts turns the picked one), then a
+ * Labs number under them
  * with the total and one button beside it. Picking a tier puts the number back to that tier's own Labs
  * (Free: none); − and + move it, $10,000 a Lab, never below the tier's own and never past what the tier
  * holds (Free and Member 3, Network Partner 9). The button opens the sponsor portal's Support ALL page
