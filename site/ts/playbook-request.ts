@@ -10,10 +10,11 @@
  * list and the link. A new film needs its step times here (KINDS[slug].at).
  *
  * It also keeps these two playbooks short: each chapter shows its photo, timeline and numbers,
- * the rest waits behind "The Details", the example briefs are tabs, and the founding chapter's own stories close the page.
+ * then the questions chapters ask (playbook-ask.ts), the full text in one fold, and the founding chapter's own stories.
  */
 
 import { HIRED } from "./hired";
+import { buildAsks } from "./playbook-ask";
 import type { PlaybookMeta } from "./playbook-metadata";
 
 const NEW_EVENT_URL = "https://dashboard.all-ai-network.org/events/new";
@@ -29,10 +30,12 @@ interface RequestKind {
   /** Where a reader running it alone goes next, on this page. */
   ownHref: string;
   ownLink: string;
-  /** Heading ids that wait behind a tap, with the line that says what's inside. */
-  folds: Record<string, string>;
-  /** Per chapter: what waits under its timeline and numbers, behind "The Details". */
-  details: Record<string, string>;
+  /** Sections that are only in "All of It, in Writing": the questions answer them with drawings. */
+  written: string[];
+  /** Chapters that show their photo, timeline and numbers here, and the rest in writing. */
+  chapters: string[];
+  /** Real footage over a chapter's photo, by heading id: the fall 2026 Lab, and the hackathon with Discovery World. */
+  clips: Record<string, string>;
   /** The heading over the founding chapter's stories, at the end of the page. */
   storiesTitle: string;
   talk: string;
@@ -42,32 +45,24 @@ const KINDS: Record<string, RequestKind> = {
   "innovation-labs": {
     label: "Innovation Lab",
     article: "an Innovation Lab",
-    at: [0, 6.3, 9.6, 13.4, 16.4, 20.9, 29.1, 32.8],
-    ownHref: "#bringing-your-own-sponsor",
+    at: [0, 6.3, 9.6, 13.4, 16.4, 21, 31.3, 35],
+    ownHref: "#ask-own",
     ownLink: "Bring your own sponsor",
-    folds: {
-      "bringing-your-own-sponsor": "Three meetings, the NDA talk, and where to find companies",
-      "example-problem-statements": "What a good brief has, and three real ones",
-    },
-    details: {
-      "run-the-lab": "Teams, the mentor, and the dashboard steps",
-      "showcase-and-handoff": "Judges, prizes and certificates",
-    },
+    written: ["bringing-your-own-sponsor", "example-problem-statements"],
+    chapters: ["run-the-lab", "showcase-and-handoff"],
+    clips: { "run-the-lab": "lab-build", "showcase-and-handoff": "lab-demos" },
     storiesTitle: "Labs We've Run",
     talk: "./talk.html?topic=chapter",
   },
   hackathons: {
     label: "Hackathon",
     article: "a hackathon",
-    at: [0, 6, 9.4, 13.3, 16.2, 20.8, 28.8, 32.5],
+    at: [0, 6, 9.4, 13.3, 16.2, 20.8, 31.1, 34.8],
     ownHref: "#the-ten-week-countdown",
     ownLink: "The ten-week countdown",
-    folds: {},
-    details: {
-      "plan-it": "A good problem, teams, sign-ups and the dashboard steps",
-      "run-it": "Kickoff, shifts, food and check-in",
-      "wrap-it": "The close-out list, and paying winners",
-    },
+    written: [],
+    chapters: ["plan-it", "run-it", "wrap-it"],
+    clips: { "run-it": "atrium", "wrap-it": "students-explain" },
     storiesTitle: "Hackathons We've Run",
     talk: "./talk.html?topic=chapter",
   },
@@ -125,15 +120,16 @@ interface Company { name: string; file?: string; w?: number; h?: number; size?: 
 const LAB_SPONSORS = ["NASA", "Rockwell Automation", "NVIDIA", "OpenAI", "Databricks", "Persistent Systems", "Xorbix Technologies", "Brady", "Juno"];
 /**
  * Who each hackathon built for: partners with the problem, not sponsors (the prize money came from
- * elsewhere). 2023, 2024, 2025, Hack 4 Health in January 2026, and 2026. A partner with no logo file
- * of its own shows as its name; never draw one.
+ * elsewhere). 2023, 2024, 2025, Hack 4 Health in January 2026, and 2026. Each logo is the partner's own
+ * file: Next Step's from the clinic's referral form (marquette.edu/psychology), ComForce's from
+ * comforcemilwaukee.com, both only trimmed. One without a file shows as its name; never draw one.
  */
 const HACKATHON_PARTNERS: Company[] = [
   { name: "Discovery World", file: "./public/logos/partners/discovery-world.svg", w: 277, h: 293, size: 48, mono: true },
   { name: "Milwaukee Domes Alliance", file: "./public/logos/partners/milwaukee-domes.png", w: 500, h: 500, size: 48, kind: "tile" },
   hired("Medical College of Wisconsin"),
-  { name: "Next Step Clinic" },
-  { name: "ComForce MKE" },
+  { name: "Next Step Clinic", file: "./public/logos/partners/next-step-clinic.png", w: 540, h: 316, size: 48, kind: "tile" },
+  { name: "ComForce MKE", file: "./public/logos/partners/comforce-mke.png", w: 920, h: 209, size: 40, mono: true },
 ];
 /** Members were hired at these (hired.ts says where each one comes from). */
 const HIRED_AT = ["NASA", "SpaceX", "Google", "Apple"];
@@ -268,91 +264,27 @@ function buildRequest(kind: RequestKind, src: string, runtime: string): HTMLElem
 
 /* ── The rest of the page, made shorter ────────────────────────────────── */
 
-/** Open the fold an anchor sits in, so a link into it lands on something. */
+/** Open the fold or the question an anchor sits in, so a link into it lands on something. */
 export function openFoldFor(target: Element): void {
   const fold = target.closest("details");
   if (fold) fold.open = true;
+  if (target.matches(".ask__q[aria-expanded=false]")) (target as HTMLButtonElement).click();
 }
 
-/** A section behind its own heading. The heading keeps its id, so links still land. */
-function foldSection(h3: HTMLElement, line: string): HTMLDetailsElement {
+/** Everything the page shows as a drawing, in the playbook's own words. Headings keep their ids, so links still land. */
+function writtenFold(parts: Element[]): HTMLDetailsElement {
   const fold = document.createElement("details");
   fold.className = "rqf";
-  const sum = document.createElement("summary");
-  const body = document.createElement("div");
-  body.className = "rqf__body";
-  h3.before(fold);
-  let n = fold.nextElementSibling;
-  while (n && !(n !== h3 && /^H[23]$/.test(n.tagName))) {
-    const after = n.nextElementSibling;
-    if (n !== h3) body.appendChild(n);
-    n = after;
-  }
-  const words = document.createElement("span");
-  words.className = "rqf__w";
-  const small = document.createElement("small");
-  small.textContent = line;
-  words.append(h3, small);
-  const mark = document.createElement("span");
-  mark.className = "rqf__mark";
-  mark.innerHTML = CHEVRON;
-  sum.append(words, mark);
-  fold.append(sum, body);
+  fold.innerHTML = `<summary><h3 id="in-writing">All of It, in Writing</h3><span class="rqf__mark">${CHEVRON}</span></summary><div class="rqf__body"></div>`;
+  fold.querySelector(".rqf__body")!.append(...parts);
   return fold;
 }
 
-/** Cards that each carry their own title, in a row: one at a time, as tabs. */
-function tabBriefs(body: HTMLElement): void {
-  const heads = Array.from(body.children).filter((c) => c.matches(".pbf--cards") && c.querySelector(".pbf__cap"));
-  if (heads.length < 2) return;
-  const wrap = document.createElement("div");
-  wrap.className = "rqt";
-  const list = document.createElement("div");
-  list.className = "rqt__tabs";
-  list.setAttribute("role", "tablist");
-  list.setAttribute("aria-label", "Example briefs");
-  heads[0].before(wrap);
-  wrap.appendChild(list);
-  const tabs: HTMLButtonElement[] = [];
-  const panels: HTMLElement[] = [];
-  const pick = (i: number): void =>
-    tabs.forEach((t, k) => {
-      t.setAttribute("aria-selected", String(k === i));
-      t.tabIndex = k === i ? 0 : -1;
-      panels[k].hidden = k !== i;
-    });
-  heads.forEach((head, i) => {
-    const panel = document.createElement("div");
-    panel.id = `brief-${i + 1}`;
-    panel.setAttribute("role", "tabpanel");
-    const tab = document.createElement("button");
-    tab.type = "button";
-    tab.id = `brief-tab-${i + 1}`;
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", panel.id);
-    panel.setAttribute("aria-labelledby", tab.id);
-    tab.textContent = (head.querySelector(".pbf__cap")?.textContent ?? "").split(",")[0];
-    let n: Element | null = head;
-    while (n && n !== heads[i + 1]) {
-      const after: Element | null = n.nextElementSibling;
-      panel.appendChild(n);
-      n = after;
-    }
-    tab.addEventListener("click", () => pick(i));
-    tab.addEventListener("keydown", (e) => {
-      const to = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
-      if (to === null) return;
-      e.preventDefault();
-      const k = (to + tabs.length) % tabs.length;
-      pick(k);
-      tabs[k].focus();
-    });
-    tabs.push(tab);
-    panels.push(panel);
-    list.appendChild(tab);
-    wrap.appendChild(panel);
-  });
-  pick(0);
+/** A heading and everything under it, up to the next one. */
+function sectionOf(h3: HTMLElement): Element[] {
+  const parts: Element[] = [h3];
+  for (let n = h3.nextElementSibling; n && !/^H[23]$/.test(n.tagName); n = n.nextElementSibling) parts.push(n);
+  return parts;
 }
 
 /** "Your chapter's $2,000": the amount large, its first sentence, and the rule a tap away. */
@@ -386,28 +318,27 @@ function moveStories(root: HTMLElement, title: string): void {
   root.append(h2, ...before);
 }
 
-/** What a chapter shows at a glance. Everything else in it waits in one fold. */
-const AT_A_GLANCE = "h3, .pbf--timeline, .pbf--numbers, .pbf--split, .pbf--steps, .pbf-photo, .rq, .rqm, .rqf, .pbr-lead";
+/** What a chapter shows at a glance. Everything else in it is in writing, at the end. */
+const AT_A_GLANCE = "h3, .pbf--timeline, .pbf--numbers, .pbf--split, .pbf--steps, .pbf-photo, .rq, .rqm, .pbr-lead";
 
-/** Each chapter: its photo carries the heading, then the drawn parts, then "The Details". */
-function shortenChapters(root: HTMLElement, details: Record<string, string>): void {
-  for (const [id, line] of Object.entries(details)) {
+/** Each chapter: its photo carries the heading, then the drawn parts. Gives back the rest. */
+function shortenChapters(root: HTMLElement, chapters: string[]): Element[] {
+  const written: Element[] = [];
+  for (const id of chapters) {
     const h2 = root.querySelector<HTMLElement>(`h2[id="${id}"]`);
     if (!h2) continue;
     const rest: Element[] = [];
     let photo: Element | null = null;
-    let last: Element = h2;
     for (let n = h2.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) {
       if (n.matches(".pbf-photo")) photo ??= n;
       if (!n.matches(AT_A_GLANCE)) rest.push(n);
-      last = n;
     }
     if (rest.length) {
       const h3 = document.createElement("h3");
       h3.id = `${id}-details`;
-      h3.textContent = "The Details";
-      last.after(h3, ...rest);
-      foldSection(h3, line);
+      h3.textContent = h2.textContent;
+      rest.forEach((n) => n.remove());
+      written.push(h3, ...rest);
     }
     if (photo) {
       const lead = h2.nextElementSibling?.matches(".pbr-lead") ? h2.nextElementSibling : null;
@@ -418,6 +349,63 @@ function shortenChapters(root: HTMLElement, details: Record<string, string>): vo
       top.append(photo, h2);
       if (lead) top.append(lead);
     }
+  }
+  return written;
+}
+
+/** "$5K", "40%", "30 min": the number climbs to itself. Text with no number, or a pair of them, stays put. */
+function countUp(el: HTMLElement): void {
+  const full = el.textContent ?? "";
+  const parts = full.match(/^(\D*)(\d+)(\D*)$/);
+  if (!parts) return;
+  const to = +parts[2];
+  const from = performance.now();
+  const tick = (now: number): void => {
+    const k = Math.min(1, (now - from) / 900);
+    el.textContent = k === 1 ? full : `${parts[1]}${Math.round(to * (1 - (1 - k) ** 3))}${parts[3]}`;
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/**
+ * Motion: each figure plays once as it comes into view (the styles key on .is-live), and the chapter
+ * photos become footage. Reduced motion gets the finished drawings and the photos.
+ */
+function bringToLife(root: HTMLElement, clips: Record<string, string>): void {
+  if (REDUCED || typeof IntersectionObserver !== "function") return;
+  root.classList.add("rq-moves");
+  const once = new IntersectionObserver(
+    (seen) =>
+      seen.forEach((e) => {
+        if (!e.isIntersecting) return;
+        once.unobserve(e.target);
+        e.target.classList.add("is-live");
+        e.target.querySelectorAll<HTMLElement>(".pbf-num__v, .pbf-split__v").forEach(countUp);
+      }),
+    { threshold: 0.3 },
+  );
+  root.querySelectorAll(":scope > .pbf, .ask, .rqm").forEach((f) => once.observe(f));
+
+  const playing = new IntersectionObserver((seen) =>
+    seen.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) void v.play().catch(() => {});
+      else v.pause();
+    }),
+  );
+  for (const [id, clip] of Object.entries(clips)) {
+    const photo = root.querySelector<HTMLElement>(`.rqx:has([id="${id}"]) .pbf-photo`);
+    if (!photo) continue;
+    const v = document.createElement("video");
+    v.muted = v.loop = v.playsInline = true;
+    v.preload = "none";
+    v.setAttribute("aria-hidden", "true");
+    v.src = `./public/clips/${clip}.mp4`;
+    // The photo stays underneath until there's a frame to show.
+    v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
+    photo.append(v);
+    playing.observe(v);
   }
 }
 
@@ -436,12 +424,15 @@ export function dressRequest(root: HTMLElement, meta: PlaybookMeta): void {
   }
   root.querySelector(".pbf-help")?.remove(); // the chapters are short enough to be their own summary
   drawMoney(root);
-  moveStories(root, kind.storiesTitle);
-  for (const [id, line] of Object.entries(kind.folds)) {
+  const written = kind.written.flatMap((id) => {
     const h3 = root.querySelector<HTMLElement>(`h3[id="${id}"]`);
-    if (h3) tabBriefs(foldSection(h3, line).querySelector<HTMLElement>(".rqf__body")!);
-  }
-  shortenChapters(root, kind.details);
+    return h3 ? sectionOf(h3) : [];
+  });
+  written.forEach((n) => n.remove());
+  written.push(...shortenChapters(root, kind.chapters));
+  root.append(...buildAsks(meta.slug), writtenFold(written));
+  moveStories(root, kind.storiesTitle);
+  bringToLife(root, kind.clips);
   document.addEventListener("click", (e) => {
     const href = (e.target as Element | null)?.closest?.("a[href^='#']")?.getAttribute("href");
     const target = href && href.length > 1 ? document.getElementById(decodeURIComponent(href.slice(1))) : null;

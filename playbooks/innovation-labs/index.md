@@ -26,7 +26,7 @@ A company brings a real problem. Student teams build a working prototype in four
 5. **Meet once.** The organizer meeting settles the dates, sponsors, size, rooms and funding.
 :::
 
-[Show me, 0:41](https://all-ai-network.org/public/film/how/labs-request.mp4)
+[Show me, 0:44](https://all-ai-network.org/public/film/how/labs-request.mp4)
 
 **Your chapter's $2,000.** Each semester in 2027 that your chapter organizes an Innovation Lab with ALL's team and stays active, it gets $2,000 at the start of the next one. That's one $2,000 a semester, however many Labs. Active means 10 members who took part in an event this school year and an upcoming event on the calendar, even a draft. When the next semester starts, your members carry over, so in its first four weeks the chapter only needs an upcoming event on the calendar.
 
@@ -36,14 +36,14 @@ Pick **On Your Own** in New Event. Lead with the problem their team actually has
 
 :::steps[Three meetings, then the kick-off]
 1. **First meeting (30–45 min).** Learn what they want from students: hires, visibility, a problem solved. Offer pathways, not a price. Have the NDA conversation in meeting 1, every time.
-2. **Second meeting (30 min).** Agree the pathway and the budget. $5K is our default prize pool for a Lab.
+2. **Second meeting (30 min).** Agree the pathway and the budget. $5K is our default prize pool for a Lab. Ask for food at the kick-off and the finals too.
 3. **Third meeting (45 min).** Write the brief together: the data, the metric, and what a win looks like.
 4. **Agreement, then kick-off.** Promotion starts four weeks out.
 :::
 
 **Students don't sign NDAs.** A required signature lowers sign-ups. Agree up front what data the sponsor shares, who owns what, and whether code can be public afterward. The first Lab lost two weeks in legal back-and-forth by leaving this until September.
 
-**Ask for a mentor.** A sponsor engineer with weekly office hours is what makes it a Lab and not a long hackathon.
+**Ask for a mentor.** A sponsor engineer with weekly office hours is what makes it a Lab and not a long hackathon. It's one to two hours a week.
 
 **In the dashboard:** changed your mind? In the Lab's **Sponsors** section, **Organize This With ALL's Team** has ALL's team find the sponsor, write the problem statements with you and work out the funding. **Add a Sponsor** picks a company on ALL or one you name. **Sponsors → Companies → Find More Companies** shows companies near your school and where your school's alumni work, and checks a list you paste, such as a career-fair list; **Request an Intro from ALL** has ALL's team reach out for you. It opens once your chapter is verified (US chapters only).
 
@@ -105,9 +105,9 @@ Prizes were $8,000 in cash plus NVIDIA hardware, across overall winner, runner-u
 | 8 (Showcase) | Demos, judging, results |
 
 :::cards[What makes it work]
-- **The length.** Labs are 4- to 8-week industry-sponsored competitions, eight by default, from the week 5 kick-off. A shorter one keeps the same beats, closer together.
+- **The length.** Labs are 4- to 8-week industry-sponsored competitions, eight by default, from the week 5 kick-off. A shorter one keeps the same beats, closer together. Steer around your school's exam weeks.
 - **The pitch to students.** A company's name on their project, teammates a few years ahead of them, and a portfolio piece before Christmas break. No experience needed.
-- **Team composition (6–9 members).** One or two experienced ML students per team, the rest learning. Mix years, and schools if you can.
+- **Team composition (6–9 members).** One or two experienced ML students per team, the rest learning. Ask everyone to rate their skill at sign-up, so you know who they are. Mix years, and schools if you can.
 - **The brief.** The problem in plain English, why the sponsor cares, the data, the baseline, the metric, the constraints. [Three real ones](#example-problem-statements).
 - **The mentor.** Holds weekly office hours, answers async, and never writes the code.
 - **A quiet team gets a nudge.** No commits in a week, and an officer messages the team lead.

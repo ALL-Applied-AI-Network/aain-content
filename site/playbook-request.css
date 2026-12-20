@@ -1,7 +1,7 @@
 /* ========================================================================
    One request (ts/playbook-request.ts), on the Innovation Labs and
    Hackathons playbooks: the film of New Event with a button per step. The kits' look: dark cards and one line that
-   runs blue to violet to pink. Also the folds, brief tabs and money card.
+   runs blue to violet to pink. Also the written fold and money card.
    ======================================================================== */
 .rqh { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin-top: 1.5rem; }
 
@@ -76,26 +76,18 @@
 .rqm summary:focus-visible { outline: 2px solid #c084fc; outline-offset: 3px; border-radius: 4px; }
 @media (min-width: 640px) { .rqm { grid-template-columns: auto minmax(0, 1fr); } }
 
-/* ── Reference sections, folded ── */
+/* ── The full text, folded ── */
 .rqf { margin: 0 0 0.9rem; border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 14px; background: #15151b; }
 .rqf > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.05rem 1.3rem; border-radius: 14px; cursor: pointer; list-style: none; }
 .rqf > summary::-webkit-details-marker { display: none; }
 .rqf > summary:hover { background: rgba(255, 255, 255, 0.03); }
 .rqf > summary:focus-visible { outline: 2px solid #c084fc; outline-offset: 2px; }
 .playbook-content.pbr .rqf > summary h3 { margin: 0; font: 600 1.12rem/1.3 var(--font-display); color: #fff; scroll-margin-top: 6rem; }
-.rqf__w small { display: block; margin-top: 0.15rem; font-size: 0.92rem; line-height: 1.45; color: var(--text-secondary); }
 .rqf__mark { flex: none; width: 1.4rem; height: 1.4rem; color: #c4b5fd; transition: transform 0.25s; }
 .rqf[open] .rqf__mark { transform: rotate(180deg); }
 .rqf__body { padding: 0.3rem 1.3rem 1.3rem; }
 .playbook-content.pbr .rqf .pbf--wide { width: auto; margin-left: 0; }
 .rqf__body > :last-child { margin-bottom: 0 !important; }
-
-.rqt { margin-top: 1.2rem; }
-.rqt__tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.rqt__tabs button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; background: none; color: var(--text-secondary); font: 500 0.92rem/1.2 var(--font-display); cursor: pointer; }
-.rqt__tabs button:hover { color: #fff; }
-.rqt__tabs button[aria-selected="true"] { border-color: #a855f7; background: rgba(168, 85, 247, 0.22); color: #fff; }
-.rqt__tabs button:focus-visible { outline: 2px solid #c084fc; outline-offset: 3px; }
 
 .playbook-content.pbr h2.rq-stories { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 
@@ -126,6 +118,32 @@
   .rqc li { zoom: 0.8; }
 }
 .playbook-content.pbr:has(.rq) > .pbf--stories .pbf__cap { display: none; }
+
+/* ── Motion: bringToLife() sets .rq-moves, then .is-live as each figure comes into view ── */
+.rqx .pbf-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s; }
+.rqx .pbf-photo video.is-on { opacity: 1; }
+.rq-moves .rqx .pbf-photo img { animation: rq-drift 18s ease-in-out infinite alternate; }
+@keyframes rq-drift { to { transform: scale(1.12); } }
+
+/* The bars and the track, big enough to read from across a room */
+.playbook-content.pbr:has(.rq) > .pbf--split .pbf-split__seg::before { height: 2rem; border-radius: 7px; transform-origin: left; }
+.playbook-content.pbr:has(.rq) > .pbf--timeline .pbf-tl__dot { z-index: 1; }
+.rq-moves > .pbf--split:not(.is-live) .pbf-split__seg::before { transform: scaleX(0); }
+.rq-moves > .pbf--split .pbf-split__seg::before { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rq-moves > .pbf--split .pbf-split__seg:nth-child(2)::before { transition-delay: 0.25s; }
+.rq-moves > .pbf--split .pbf-split__seg:nth-child(n + 3)::before { transition-delay: 0.5s; }
+
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li { transition: opacity 0.5s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--k, 0) * 0.22s); }
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li:nth-child(2) { --k: 1; }
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li:nth-child(3) { --k: 2; }
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li:nth-child(4) { --k: 3; }
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li:nth-child(5) { --k: 4; }
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li:nth-child(6) { --k: 5; }
+.rq-moves > :is(.pbf--timeline, .pbf--steps):not(.is-live) li { opacity: 0; transform: translateY(1rem); }
+.rq-moves > .is-live :is(.pbf-tl__dot, .pbf-step__n) { animation: rq-light 3.6s calc(1.2s + var(--k, 0) * 0.5s) infinite; }
+@keyframes rq-light { 0%, 22%, 100% { box-shadow: 0 0 0 0 transparent; } 8% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--c) 35%, transparent); } }
+.rq-moves > .rqm.is-live .rqm__v { animation: rq-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes rq-pop { from { transform: scale(0.6); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .rq *, .rqf__mark { transition: none !important; }

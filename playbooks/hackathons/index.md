@@ -26,7 +26,7 @@ One nonprofit's real problem, 48 hours, and code they can keep.
 5. **Meet once.** The organizer meeting settles the dates, sponsors, size, rooms and funding.
 :::
 
-[Show me, 0:41](https://all-ai-network.org/public/film/how/hack-request.mp4)
+[Show me, 0:44](https://all-ai-network.org/public/film/how/hack-request.mp4)
 
 ### The ten-week countdown
 

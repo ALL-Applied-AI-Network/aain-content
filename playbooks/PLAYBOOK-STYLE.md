@@ -57,7 +57,9 @@ On the website, the first `:::steps` block in chapter one of these two, with the
 - **Keep that `:::steps` block and its link first in the chapter.** Everywhere else, the dashboard included, they read as a numbered list and a link, so they have to stand on their own.
 - **When New Event changes, film it again** and put the new step times in `playbook-request.ts`. The stages' words there are the dashboard's too.
 - **Company names stay true.** The header's rows are Lab sponsors, the partners hackathons built for (not sponsors), and places members were hired. A company nobody has worked with only appears in the film as a chapter's wish, under Any Sponsors in Mind?
-- **Sections it folds, and the stories it moves to the end**, are listed by heading in the same file.
+- **Chapters Always Ask** (`site/ts/playbook-ask.ts`) answers the questions chapters bring to calls, one drawing each. A new question needs a picture and about 20 words, and every fact in it has to be in the playbook too.
+- **Everything moves once, as it comes into view**: timelines, bars, numbers, the drawings. Chapter photos play real footage of that kind of event. All of it stands finished and still for reduced motion.
+- **The long sections sit in one fold, All of It, in Writing.** Which ones, and the stories moved to the end, are listed by heading in `playbook-request.ts`.
 
 ## What the dashboard depends on
 
