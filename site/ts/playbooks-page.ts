@@ -42,7 +42,7 @@ function renderCard(p: PlaybookMeta): string {
       <p class="pbc__tagline">${esc(p.tagline)}</p>
       <dl class="pbc__facts">${facts}</dl>
       <div class="pbc__jumps" aria-label="Jump to a chapter of ${esc(p.title)}">${jumps}</div>
-      ${requestFor(p.slug) ? `<a class="pbc__req" href="${href(p.slug, "#try-the-request")}"><b>One request, free</b>ALL's team finds the sponsor with you. Try it &rarr;</a>` : ""}
+      ${requestFor(p.slug) ? `<a class="pbc__req" href="${href(p.slug, "#see-the-request")}"><b>One request, free</b>ALL's team finds the sponsor with you. Watch it &rarr;</a>` : ""}
       <span class="pbc__open" aria-hidden="true">Read the Playbook &rarr;</span>
     </article>`;
 }

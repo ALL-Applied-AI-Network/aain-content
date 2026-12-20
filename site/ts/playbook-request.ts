@@ -2,37 +2,32 @@
  * playbook-request.ts — how an Innovation Lab or a hackathon starts now: one request.
  *
  * A chapter makes one in New Event, picks With ALL's Team, and sends a single request. This
- * draws that as something to try: the same questions, the request card, then the stages on
- * the event page it opens. It is a practice copy. Nothing typed here is sent or stored.
+ * shows that as a film of the real dashboard (a demo chapter, a real cursor making every click,
+ * like the "Show me" clips), with a button per step that jumps the film to it. Under it, the
+ * stages on the event page the request opens.
  *
- * The words are the dashboard's own (network-api src/lib/project-planning.ts PROJECT_TYPES and
- * LAB_STAGES, src/lib/event-setup.ts STEP_LABELS). When those change, change them here.
+ * The film comes from the markdown: the "[Show me, 0:37](…/film/how/x.mp4)" line right after the
+ * first :::steps block in chapter one. Anyone reading the markdown elsewhere gets the numbered
+ * list and the link. A new film needs its step times here (KINDS[slug].at).
  *
- * The markdown stays the source for anyone reading it elsewhere: its first :::steps block in
- * chapter one is the same flow as a numbered list, and this takes that block's place.
+ * The stages' words are the dashboard's own (network-api src/lib/project-planning.ts LAB_STAGES).
  *
  * It also tidies these two playbooks: reference sections fold, the example briefs are tabs,
  * and the founding chapter's own stories close the page.
  */
 
-import { escapeHtml } from "./main";
 import type { PlaybookMeta } from "./playbook-metadata";
 
 const NEW_EVENT_URL = "https://dashboard.all-ai-network.org/events/new";
 const START_CHAPTER_URL = "https://dashboard.all-ai-network.org/sign-up?role=officer";
-const TRY_ID = "try-the-request";
+const FILM_ID = "see-the-request";
 
 interface RequestKind {
   label: string;
   /** "an Innovation Lab": how a sentence names one. */
   article: string;
-  /** The request card's title. */
-  cardTitle: string;
-  months: string[];
-  lengths: string[];
-  headcount: number;
-  allBullets: string[];
-  ownBullets: string[];
+  /** When each of STEPS starts in the film, in seconds. */
+  at: number[];
   /** Where a reader running it alone goes next, on this page. */
   ownHref: string;
   ownLink: string;
@@ -47,14 +42,9 @@ const KINDS: Record<string, RequestKind> = {
   "innovation-labs": {
     label: "Innovation Lab",
     article: "an Innovation Lab",
-    cardTitle: "ALL Helps Make Your Lab Happen",
-    months: ["September", "October", "January", "February"],
-    lengths: ["8 Weeks", "6 Weeks", "4 Weeks"],
-    headcount: 40,
-    allBullets: ["Identify sponsor(s) and themed problem", "Working with you at every planning and management stage", "Negotiate prize pool and other resources with you"],
-    ownBullets: ["Find your own sponsor", "Event and rubric set up on your own", "Funding negotiation on your own"],
+    at: [0, 6, 9, 12.5, 15.2, 19.7, 25.1, 28.7],
     ownHref: "#bringing-your-own-sponsor",
-    ownLink: "How to Bring Your Own Sponsor",
+    ownLink: "How to bring your own sponsor",
     folds: {
       "bringing-your-own-sponsor": "Three meetings, the NDA talk, and where to find companies",
       "example-problem-statements": "What a good brief has, and three real ones",
@@ -65,19 +55,26 @@ const KINDS: Record<string, RequestKind> = {
   hackathons: {
     label: "Hackathon",
     article: "a hackathon",
-    cardTitle: "ALL Helps Make Your Hackathon Happen",
-    months: ["October", "November", "February", "March"],
-    lengths: ["A Weekend", "2 Days", "3 Days", "4 Days"],
-    headcount: 60,
-    allBullets: ["Identify sponsor(s) and themed problem", "Working with you at every planning and management stage", "Negotiate prizes and other resources with you"],
-    ownBullets: ["Find your own sponsor", "Event and rubric set up on your own", "Prize negotiation on your own"],
+    at: [0, 5.7, 8.9, 12.3, 15, 19.5, 24.9, 28.4],
     ownHref: "#the-ten-week-countdown",
-    ownLink: "The Ten-Week Countdown",
+    ownLink: "The ten-week countdown",
     folds: {},
     storiesTitle: "Hackathons We've Run",
     talk: "./talk.html?topic=chapter",
   },
 };
+
+/** The film's steps: the button, and the line under the film while it plays. */
+const STEPS: Array<[name: string, line: string]> = [
+  ["Start", "Events, then New Event, then the kind you're making."],
+  ["When", "A month is enough. The organizer meeting sets the real dates."],
+  ["Where", "In person, virtual or hybrid. Your best guess at the room is fine."],
+  ["Students", "About how many. Not Sure Yet works too."],
+  ["ALL's Help", "Pick With ALL's Team. It's free, and they work with you at every stage."],
+  ["Sponsors", "Name one and ALL's team reaches out to them first. Leave it empty and they find them."],
+  ["Send", "Check the card and send. That's the whole request."],
+  ["Event Page", "A draft your chapter and ALL's team both edit. Next is one organizer meeting."],
+];
 
 export function requestFor(slug: string): RequestKind | undefined {
   return KINDS[slug];
@@ -89,21 +86,17 @@ interface Stage {
   short: string;
   label: string;
   hint: string;
-  ownHint?: string;
-  /** Only when ALL's team is on it. */
-  withAll?: boolean;
 }
 
 const STAGES: Array<{ group: string; stages: Stage[] }> = [
   {
     group: "Planning",
     stages: [
-      { short: "Request", label: "Request Sent", hint: "One request to the team at ALL. It ticks itself when it's sent.", withAll: true },
+      { short: "Request", label: "Request Sent", hint: "One request to the team at ALL. It ticks itself when it's sent." },
       {
         short: "Meeting",
         label: "Organizer Meeting",
         hint: "Everyone organizing the event meets once, ALL's team included, to settle the dates, sponsors, size, rooms and funding.",
-        ownHint: "Your organizers meet once to settle the dates, sponsors, size, rooms and funding.",
       },
       { short: "Sponsors", label: "Outreach to Sponsors", hint: "Reaching out to sponsors who want this event." },
     ],
@@ -131,324 +124,156 @@ const STAGES: Array<{ group: string; stages: Stage[] }> = [
 const svg = (d: string, w = 1.9): string =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
 const ARROW = svg(`<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>`, 2);
-const PEOPLE = svg(`<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M10.5 19a5.5 5.5 0 0 1 11 0"/>`);
-const PERSON = svg(`<circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/>`);
-const SEND = svg(`<path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>`);
 const CHECK = svg(`<path d="m5 12.5 4.5 4.5L19 7.5"/>`, 2.6);
+const PLAY = svg(`<path d="M8 5v14l11-7z" fill="currentColor"/>`);
+const PAUSE = svg(`<path d="M8 5v14M16 5v14"/>`, 3);
+const WIDE = svg(`<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>`);
 const CHEVRON = svg(`<path d="m6 9 6 6 6-6"/>`, 2);
-const PLAY_AGAIN = svg(`<path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.2-8.2L4 10"/>`);
 
 const goButton = (href: string, words: string): string =>
   `<a class="al-go" href="${href}" rel="noopener"><span class="al-go__t">${words}</span><span class="al-go__arr" aria-hidden="true">${ARROW}</span></a>`;
 
-/** Under the header's line: the request for real, and the practice one on this page. */
+/** Under the header's line: the request for real, and the film of it on this page. */
 export function renderRequestActions(slug: string): string {
   if (!requestFor(slug)) return "";
   return `
     <div class="rqh">
       ${goButton(NEW_EVENT_URL, "Start Your Request")}
-      <a class="al-more" href="#${TRY_ID}">Try It Here First${ARROW}</a>
+      <a class="al-more" href="#${FILM_ID}">Watch It First${ARROW}</a>
     </div>`;
 }
 
-/* ── The practice request ──────────────────────────────────────────────── */
+/* ── The film of a request ─────────────────────────────────────────────── */
 
-type StepId = "when" | "where" | "count" | "with" | "mind" | "send";
-const ORDER: StepId[] = ["when", "where", "count", "with", "mind", "send"];
-const RAIL: Record<StepId, string> = { when: "Roughly When", where: "Where", count: "Students", with: "ALL's Help", mind: "Sponsors in Mind", send: "Send" };
-const QUESTION: Record<Exclude<StepId, "send">, string> = {
-  when: "Roughly When?",
-  where: "Where?",
-  count: "About How Many Students?",
-  with: "Would You Like ALL's Professional Help for FREE?",
-  mind: "Any Sponsors in Mind?",
-};
-const PLACES = ["In Person", "Online", "Hybrid"];
+const REDUCED = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-interface State {
-  step: StepId | "sent" | "own";
-  month: string | null;
-  length: string;
-  place: string | null;
-  /** undefined: not answered. null: Not Sure Yet. */
-  count: number | null | undefined;
-  who: "all" | "own" | null;
-  /** undefined: not answered. "": nobody in mind. */
-  mind: string | undefined;
-}
-
-function buildRequest(kind: RequestKind): HTMLElement {
-  const fresh = (): State => ({ step: "when", month: null, length: kind.lengths[0], place: null, count: undefined, who: null, mind: undefined });
-  let s = fresh();
-  let draftCount = kind.headcount;
-
+function buildRequest(kind: RequestKind, src: string, runtime: string): HTMLElement {
   const box = document.createElement("section");
   box.className = "rq pbf--wide";
-  box.id = TRY_ID;
-  box.setAttribute("aria-label", `Try the request for ${kind.article}`);
+  box.id = FILM_ID;
+  box.setAttribute("aria-label", `How to request ${kind.article}, step by step`);
   box.innerHTML = `
     <header class="rq__bar">
       <p class="rq__name"><b>New Event</b><span>${kind.label}</span></p>
-      <p class="rq__note">Practice copy. Nothing is sent.</p>
+      <p class="rq__note">The real dashboard, start to finish${runtime ? ` in ${runtime}` : ""}. Silent.</p>
     </header>
-    <div class="rq__body">
-      <ol class="pbf-rq rq__rail"></ol>
-      <div class="rq__stage"></div>
+    <div class="rq__film">
+      <video muted playsinline loop preload="none" poster="${src.replace(/\.mp4$/i, ".jpg")}" src="${src}"
+        aria-label="A silent film of the dashboard: a cursor fills in New Event for ${kind.article}, picks With ALL's Team, sends the request, and lands on the event page"></video>
+      <div class="rq__ctl">
+        <button type="button" data-play></button>
+        <button type="button" data-wide aria-label="Full screen">${WIDE}</button>
+      </div>
     </div>
+    <ol class="pbf-rq rq__steps">${STEPS.map(([name], i) => `<li><button type="button"><i aria-hidden="true"></i><span aria-hidden="true">${i + 1}</span>${name}</button></li>`).join("")}</ol>
+    <p class="rq__line"></p>
     <div class="rq__after">
-      <p class="rq__after-t"></p>
+      <p class="rq__after-t">Then <b>one shared page</b>, ticked off by you and ALL's team</p>
       <div class="rq__track"></div>
       <p class="rq__hint" aria-live="polite"></p>
     </div>
     <footer class="rq__foot">
       ${goButton(NEW_EVENT_URL, "Start Your Request")}
-      <p>No chapter yet? <a href="${START_CHAPTER_URL}" rel="noopener">Start one</a>. Questions first? <a href="${kind.talk}">Talk with us</a>.</p>
+      <p>Running it yourself? Pick <b>On Your Own</b>: the same event page, free, and no request goes out. <a href="${kind.ownHref}">${kind.ownLink}</a>.<br />No chapter yet? <a href="${START_CHAPTER_URL}" rel="noopener">Start one</a>. Questions first? <a href="${kind.talk}">Talk with us</a>.</p>
     </footer>`;
   const q = <T extends HTMLElement>(sel: string): T => box.querySelector<T>(sel)!;
-  // The lists are classed pbf-: the article numbers and rules every other list.
-  const rail = q(".rq__rail");
-  const stage = q(".rq__stage");
+  const video = q<HTMLVideoElement>("video");
+  const playBtn = q<HTMLButtonElement>("[data-play]");
+  const steps = Array.from(box.querySelectorAll<HTMLButtonElement>(".rq__steps button"));
 
-  const whenLine = (): string => (s.month ? `${s.month}, ${s.length.toLowerCase()}` : "");
-  const countLine = (): string => (s.count === undefined ? "" : s.count === null ? "Not sure yet" : `About ${s.count}`);
-  const answer = (id: StepId): string => {
-    switch (id) {
-      case "when": return whenLine();
-      case "where": return s.place ?? "";
-      case "count": return countLine();
-      case "with": return s.who === "all" ? "With ALL's Team" : s.who === "own" ? "On Your Own" : "";
-      case "mind": return s.mind === undefined ? "" : s.mind || "ALL's team finds them";
-      case "send": return s.step === "sent" ? "Sent" : "";
-    }
+  /* Plays while it's on screen, until someone pauses it. Reduced motion: only when asked. */
+  let wanted = !REDUCED;
+  let onScreen = false;
+  const sync = (): void => {
+    if (wanted && onScreen && !document.hidden) void video.play().catch(() => {});
+    else video.pause();
   };
-
-  /** Move to a step. A person's own move takes focus to the new question. */
-  const go = (step: State["step"]): void => {
-    s.step = step;
-    paint();
-    stage.querySelector<HTMLElement>("[data-focus]")?.focus({ preventScroll: true });
+  const face = (): void => {
+    playBtn.innerHTML = video.paused ? PLAY : PAUSE;
+    playBtn.setAttribute("aria-label", video.paused ? "Play" : "Pause");
   };
+  const toggle = (): void => {
+    wanted = video.paused;
+    onScreen = true;
+    sync();
+  };
+  playBtn.addEventListener("click", toggle);
+  video.addEventListener("click", toggle);
+  video.addEventListener("play", face);
+  video.addEventListener("pause", face);
+  q("[data-wide]").addEventListener("click", () => {
+    // iPhones only take a video full screen through their own call.
+    const v = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+    if (v.requestFullscreen) void v.requestFullscreen().catch(() => {});
+    else v.webkitEnterFullscreen?.();
+  });
+  // Full screen gets the browser's own controls; on the page, the two buttons do.
+  document.addEventListener("fullscreenchange", () => { video.controls = document.fullscreenElement === video; });
+  video.addEventListener("error", () => { q(".rq__note").innerHTML = `The film didn't load. <a href="${src}" target="_blank" rel="noopener">Open it in a new tab</a>`; });
+  if (typeof IntersectionObserver === "function") {
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(video);
+    document.addEventListener("visibilitychange", sync);
+  }
 
-  function paintRail(): void {
-    rail.innerHTML = "";
-    const shown = s.who === "own" ? ORDER.slice(0, 4) : ORDER;
-    shown.forEach((id, i) => {
-      const li = document.createElement("li");
-      const said = answer(id);
-      const on = s.step === id || (s.step === "sent" && id === "send") || (s.step === "own" && id === "with");
-      li.className = `rq__rail-i${said ? " is-done" : ""}${on ? " is-on" : ""}`;
-      const b = document.createElement("button");
-      b.type = "button";
-      b.innerHTML = `<span class="rq__dot" aria-hidden="true">${said ? CHECK : i + 1}</span><span class="rq__rail-w"><b>${RAIL[id]}</b><small></small></span>`;
-      // A typed sponsor name lands here: text, never markup.
-      b.querySelector("small")!.textContent = said;
-      if (on) b.setAttribute("aria-current", "step");
-      b.addEventListener("click", () => go(id));
-      li.appendChild(b);
-      rail.appendChild(li);
+  let shown = -1;
+  const mark = (t: number): void => {
+    const now = Math.max(0, kind.at.filter((x) => x <= t + 0.05).length - 1);
+    const end = kind.at[now + 1] ?? (video.duration || kind.at[now] + 9);
+    steps[now].style.setProperty("--p", String(Math.min(1, Math.max(0, (t - kind.at[now]) / (end - kind.at[now])))));
+    if (now === shown) return;
+    shown = now;
+    steps.forEach((b, i) => {
+      b.classList.toggle("is-done", i < now);
+      if (i === now) b.setAttribute("aria-current", "step");
+      else b.removeAttribute("aria-current");
     });
-  }
-
-  const chips = (name: string, options: string[], on: string | null): string =>
-    `<div class="rq__chips" role="group" aria-label="${name}">${options
-      .map((o) => `<button type="button" class="rq__chip" data-${name.toLowerCase()}="${o}" aria-pressed="${o === on}">${o}</button>`)
-      .join("")}</div>`;
-  const next = (words: string, ready = true): string => `<button type="button" class="rq__go" data-next${ready ? "" : " disabled"}>${words}</button>`;
-  const onNext = (fn: () => void): void => stage.querySelector("[data-next]")?.addEventListener("click", fn);
-  const title = (text: string): string => `<h3 class="rq__q" tabindex="-1" data-focus>${escapeHtml(text)}</h3>`;
-  const bullets = (list: string[]): string => `<ul>${list.map((b) => `<li>${b}</li>`).join("")}</ul>`;
-
-  const PAINT: Record<State["step"], () => void> = {
-    when() {
-      stage.innerHTML = `${title(QUESTION.when)}
-        <p class="rq__sub">A month is enough. The organizer meeting sets the real dates.</p>
-        <span class="rq__lab">Kickoff</span>${chips("Month", kind.months, s.month)}
-        <span class="rq__lab">Runs for</span>${chips("Length", kind.lengths, s.length)}
-        <div class="rq__acts">${next("Continue", Boolean(s.month))}</div>`;
-      const press = (attr: "month" | "length"): void =>
-        stage.querySelectorAll<HTMLButtonElement>(`[data-${attr}]`).forEach((b) =>
-          b.addEventListener("click", () => {
-            s[attr] = b.dataset[attr]!;
-            stage.querySelectorAll(`[data-${attr}]`).forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
-            stage.querySelector<HTMLButtonElement>("[data-next]")!.disabled = !s.month;
-            paintRail();
-          }),
-        );
-      press("month");
-      press("length");
-      onNext(() => go("where"));
-    },
-    where() {
-      stage.innerHTML = `${title(QUESTION.where)}
-        <p class="rq__sub">The room can come later.</p>
-        ${chips("Place", PLACES, s.place)}`;
-      stage.querySelectorAll<HTMLButtonElement>("[data-place]").forEach((b) =>
-        b.addEventListener("click", () => {
-          s.place = b.dataset.place!;
-          go("count");
-        }),
-      );
-    },
-    count() {
-      stage.innerHTML = `${title(QUESTION.count)}
-        <p class="rq__sub">A guess is fine.</p>
-        <div class="rq__count">
-          <button type="button" data-by="-10" aria-label="10 fewer">&minus;</button>
-          <output aria-live="polite"><b>${draftCount}</b> students</output>
-          <button type="button" data-by="10" aria-label="10 more">+</button>
-        </div>
-        <div class="rq__acts">${next("Continue")}<button type="button" class="rq__ghost" data-unsure>Not Sure Yet</button></div>`;
-      stage.querySelectorAll<HTMLButtonElement>("[data-by]").forEach((b) =>
-        b.addEventListener("click", () => {
-          draftCount = Math.min(500, Math.max(10, draftCount + Number(b.dataset.by)));
-          stage.querySelector("output b")!.textContent = String(draftCount);
-        }),
-      );
-      onNext(() => {
-        s.count = draftCount;
-        go("with");
-      });
-      stage.querySelector("[data-unsure]")!.addEventListener("click", () => {
-        s.count = null;
-        go("with");
-      });
-    },
-    with() {
-      stage.innerHTML = `${title(QUESTION.with)}
-        <div class="rq__pick">
-          <button type="button" class="rq__card rq__card--all" data-who="all" aria-pressed="${s.who === "all"}">
-            <span class="rq__card-top"><i>${PEOPLE}</i><em>Recommended</em></span>
-            <b>With ALL's Team</b>${bullets(kind.allBullets)}
-          </button>
-          <button type="button" class="rq__card" data-who="own" aria-pressed="${s.who === "own"}">
-            <span class="rq__card-top"><i>${PERSON}</i></span>
-            <b>On Your Own</b>${bullets(kind.ownBullets)}
-          </button>
-        </div>`;
-      stage.querySelectorAll<HTMLButtonElement>("[data-who]").forEach((b) =>
-        b.addEventListener("click", () => {
-          s.who = b.dataset.who as "all" | "own";
-          go(s.who === "all" ? "mind" : "own");
-        }),
-      );
-    },
-    mind() {
-      stage.innerHTML = `${title(QUESTION.mind)}
-        <p class="rq__sub">A company, a lab, an alum's employer. ALL's team reaches out to them first. Leave it empty and ALL's team finds them.</p>
-        <input class="rq__in" type="text" maxlength="80" autocomplete="off" placeholder="Type a name, or several" aria-label="Sponsors in mind" />
-        <div class="rq__acts">${next("Continue Without Names")}</div>`;
-      const input = stage.querySelector<HTMLInputElement>(".rq__in")!;
-      const btn = stage.querySelector<HTMLButtonElement>("[data-next]")!;
-      const name = (): void => { btn.textContent = input.value.trim() ? "Continue" : "Continue Without Names"; };
-      input.value = s.mind ?? "";
-      name();
-      const save = (): void => {
-        s.mind = input.value.trim();
-        go("send");
-      };
-      input.addEventListener("input", name);
-      input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); save(); } });
-      onNext(save);
-    },
-    send() {
-      const rows: Array<[string, string, StepId]> = [
-        ["When", whenLine(), "when"],
-        ["Where", s.place ?? "", "where"],
-        ["Students", countLine(), "count"],
-        ["In Mind", answer("mind"), "mind"],
-      ];
-      stage.innerHTML = `
-        <div class="rq__ticket">
-          <div class="rq__ticket-h"><i>${PEOPLE}</i><h3 tabindex="-1" data-focus>${kind.cardTitle}</h3></div>
-          <dl>${rows.map(([k]) => `<div><dt>${k}</dt><dd></dd><button type="button" class="rq__change" aria-label="Change ${k.toLowerCase()}">Change</button></div>`).join("")}</dl>
-          <div class="rq__tear" aria-hidden="true"></div>
-          <button type="button" class="rq__go rq__go--send" data-next>${SEND}Send to ALL's Team</button>
-        </div>`;
-      stage.querySelectorAll("dl > div").forEach((row, i) => {
-        row.querySelector("dd")!.textContent = rows[i][1] || "Not set yet";
-        row.querySelector("button")!.addEventListener("click", () => go(rows[i][2]));
-      });
-      onNext(() => {
-        s.who = "all";
-        go("sent");
-      });
-    },
-    sent() {
-      stage.innerHTML = `
-        <div class="rq__done">
-          <span class="rq__done-i" aria-hidden="true">${CHECK}</span>
-          <h3 class="rq__q" tabindex="-1" data-focus>That's the Whole Request</h3>
-          <p>In the dashboard, Send opens your event page: a draft that your chapter and ALL's team both edit. Next is one organizer meeting.</p>
-          <div class="rq__acts"><button type="button" class="rq__ghost" data-again>${PLAY_AGAIN}Try It Again</button></div>
-        </div>`;
-      stage.querySelector("[data-again]")!.addEventListener("click", again);
-    },
-    own() {
-      stage.innerHTML = `
-        <div class="rq__done rq__done--own">
-          <span class="rq__done-i" aria-hidden="true">${PERSON}</span>
-          <h3 class="rq__q" tabindex="-1" data-focus>You're Running This One</h3>
-          <p>You get the same event page and tools, free, and no request goes out. Change your mind any time: the event's Sponsors section has Organize This With ALL's Team.</p>
-          <div class="rq__acts"><a class="rq__go" href="${kind.ownHref}">${kind.ownLink}</a><button type="button" class="rq__ghost" data-switch>Pick ALL's Team Instead</button></div>
-        </div>`;
-      stage.querySelector("[data-switch]")!.addEventListener("click", () => {
-        s.who = "all";
-        go("mind");
-      });
-    },
+    q(".rq__line").textContent = STEPS[now][1];
   };
-
-  function again(): void {
-    s = fresh();
-    draftCount = kind.headcount;
-    picked = null;
-    go("when");
-  }
+  video.addEventListener("timeupdate", () => { if (!video.seeking) mark(video.currentTime); });
+  steps.forEach((b, i) =>
+    b.addEventListener("click", () => {
+      const to = kind.at[i];
+      const jump = (): void => { video.currentTime = to; };
+      if (video.readyState) jump();
+      else {
+        video.addEventListener("loadedmetadata", jump, { once: true });
+        video.preload = "auto";
+      }
+      mark(to);
+      wanted = true;
+      onScreen = true;
+      sync();
+    }),
+  );
+  face();
+  mark(0);
 
   /* What follows: the event page's stages, each a tap from its one line. */
-  let picked: string | null = null;
-  function paintTrack(): void {
-    const own = s.who === "own";
-    q(".rq__after-t").innerHTML = own ? "Then <b>your event page</b>, one checklist to the final" : "Then <b>one shared page</b>, ticked off by you and ALL's team";
-    const track = q(".rq__track");
-    track.innerHTML = "";
-    const groups = STAGES.map((g) => ({ ...g, stages: g.stages.filter((x) => !own || !x.withAll) }));
-    const all = groups.flatMap((g) => g.stages);
-    const now = all.find((x) => x.short === picked) ?? all.find((x) => x.short === (s.step === "sent" || own ? "Meeting" : "Request"))!;
-    let i = 0;
-    groups.forEach((g) => {
-      const col = document.createElement("div");
-      col.className = "rq__grp";
-      col.style.setProperty("--n", String(g.stages.length));
-      col.innerHTML = `<span class="rq__grp-t">${g.group}</span><ol class="pbf-rq"></ol>`;
-      g.stages.forEach((x) => {
-        const done = x.short === "Request" && s.step === "sent";
-        const li = document.createElement("li");
-        li.style.setProperty("--i", String(i++));
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `rq__stop${done ? " is-done" : ""}`;
-        b.setAttribute("aria-pressed", String(x === now));
-        b.innerHTML = `<span aria-hidden="true">${done ? CHECK : ""}</span>${x.short}`;
-        b.addEventListener("click", () => {
-          picked = x.short;
-          paintTrack();
-          track.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
-        });
-        li.appendChild(b);
-        col.querySelector("ol")!.appendChild(li);
-      });
-      track.appendChild(col);
+  const track = q(".rq__track");
+  let i = 0;
+  STAGES.forEach((g) => {
+    const col = document.createElement("div");
+    col.className = "rq__grp";
+    col.style.setProperty("--n", String(g.stages.length));
+    col.innerHTML = `<span class="rq__grp-t">${g.group}</span><ol class="pbf-rq"></ol>`;
+    g.stages.forEach((x) => {
+      const li = document.createElement("li");
+      li.style.setProperty("--i", String(i++));
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "rq__stop";
+      b.innerHTML = `<span aria-hidden="true"></span>${x.short}`;
+      b.addEventListener("click", () => pick(b, x));
+      li.appendChild(b);
+      col.querySelector("ol")!.appendChild(li);
     });
-    q(".rq__hint").innerHTML = `<b>${now.label}.</b> ${(own && now.ownHint) || now.hint}`;
-  }
-
-  function paint(): void {
-    paintRail();
-    PAINT[s.step]();
-    paintTrack();
-  }
-  paint();
+    track.appendChild(col);
+  });
+  const pick = (b: Element, x: Stage): void => {
+    track.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    q(".rq__hint").innerHTML = `<b>${x.label}.</b> ${x.hint}`;
+  };
+  pick(track.querySelector("button")!, STAGES[0].stages[0]);
   return box;
 }
 
@@ -576,14 +401,21 @@ export function dressRequest(root: HTMLElement, meta: PlaybookMeta): void {
   const kind = requestFor(meta.slug);
   if (!kind) return;
   const steps = root.querySelector<HTMLElement>("h2.pbr-chapter ~ .pbf--steps");
-  steps?.replaceWith(buildRequest(kind));
+  // The film's link right after the steps; without one, the steps stay as they are.
+  const line = steps?.nextElementSibling;
+  const link = line?.matches("p") ? line.querySelector<HTMLAnchorElement>("a[href$='.mp4']") : null;
+  if (steps && line && link) {
+    // The site is all-ai-network.org, so its own files load from here (and from a dev server).
+    const src = link.getAttribute("href")!.replace(/^https:\/\/all-ai-network\.org\//, "./");
+    steps.replaceWith(buildRequest(kind, src, link.textContent?.match(/\d+:\d{2}/)?.[0] ?? ""));
+    line.remove();
+  }
   drawMoney(root);
   moveStories(root, kind.storiesTitle);
   for (const [id, line] of Object.entries(kind.folds)) {
     const h3 = root.querySelector<HTMLElement>(`h3[id="${id}"]`);
     if (h3) tabBriefs(foldSection(h3, line).querySelector<HTMLElement>(".rqf__body")!);
   }
-  // Delegated: the request's own link to a fold is painted later.
   document.addEventListener("click", (e) => {
     const href = (e.target as Element | null)?.closest?.("a[href^='#']")?.getAttribute("href");
     const target = href && href.length > 1 ? document.getElementById(decodeURIComponent(href.slice(1))) : null;

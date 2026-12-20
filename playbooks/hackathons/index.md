@@ -27,6 +27,8 @@ The third, in 2025, built AI tools for the Milwaukee Domes Alliance: over 50 stu
 5. **Meet once.** The organizer meeting settles the dates, sponsors, size, rooms and funding.
 :::
 
+[Show me, 0:37](https://all-ai-network.org/public/film/how/hack-request.mp4)
+
 ### The ten-week countdown
 
 The order the founding chapter follows for Hacksgiving: the nonprofit locks first, then the problem, then the room and the food.
