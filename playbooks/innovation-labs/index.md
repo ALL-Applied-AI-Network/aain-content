@@ -30,7 +30,7 @@ The founding chapter has also run Labs with Xorbix (Fall 2025) and with Persiste
 5. **Meet once.** The organizer meeting settles the dates, sponsors, size, rooms and funding.
 :::
 
-[Show me, 0:37](https://all-ai-network.org/public/film/how/labs-request.mp4)
+[Show me, 0:41](https://all-ai-network.org/public/film/how/labs-request.mp4)
 
 **Your chapter's $2,000.** Each semester in 2027 that your chapter organizes an Innovation Lab with ALL's team and stays active, it gets $2,000 at the start of the next one. That's one $2,000 a semester, however many Labs. Active means 10 members who took part in an event this school year and an upcoming event on the calendar, even a draft. When the next semester starts, your members carry over, so in its first four weeks the chapter only needs an upcoming event on the calendar.
 

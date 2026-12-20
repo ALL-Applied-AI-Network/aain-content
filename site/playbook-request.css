@@ -6,6 +6,15 @@
    ======================================================================== */
 .rqh { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin-top: 1.5rem; }
 
+/* ── The companies, under the header's film ── */
+.rqc { display: grid; gap: 1.4rem 2.5rem; margin: 2rem 0 2.2rem; }
+.rqc p { margin: 0 0 0.8rem; font-size: 0.95rem; line-height: 1.4; color: var(--text-secondary); }
+.rqc ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.7rem; margin: 0; padding: 0; list-style: none; }
+.rqc li { display: flex; align-items: center; min-height: 2.6rem; }
+.rqc img { display: block; width: auto; max-width: 100%; }
+.rqc .is-mono { filter: brightness(0) invert(1); }
+@media (min-width: 860px) { .rqc { grid-template-columns: 1.4fr 1fr; } .rqc ul { gap: 0.9rem 1.3rem; } .rqc__g + .rqc__g { padding-left: 2.5rem; border-left: 1px solid rgba(255, 255, 255, 0.1); } }
+
 .playbook-content.pbr .rq {
   --line: linear-gradient(90deg, #4eaaf1, #a855f7, #d64cb8);
   margin-top: 1.75rem; margin-bottom: 2.25rem;

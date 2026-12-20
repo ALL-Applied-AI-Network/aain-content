@@ -13,7 +13,7 @@ import { escapeHtml } from "./main";
 import { PLAYBOOKS, getPlaybook, type PlaybookMeta } from "./playbook-metadata";
 import { drawFigures, tone } from "./playbook-figures";
 import { mountLoops, playInPlace } from "./film-loop";
-import { dressRequest, openFoldFor, renderRequestActions, requestFor } from "./playbook-request";
+import { dressRequest, openFoldFor, renderCompanies, renderRequestActions, requestFor } from "./playbook-request";
 
 // ---------------------------------------------------------------------------
 // Pretty names for sections
@@ -102,6 +102,7 @@ function renderStoryHeader(meta: PlaybookMeta): string {
         </div>
         ${film}
       </div>
+      ${renderCompanies(meta.slug)}
       <div class="pbh__why">
         <span class="pbh__label">Why It's Worth Your Time</span>
         <div class="pbh__nums">${why}</div>

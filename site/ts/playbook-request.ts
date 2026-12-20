@@ -6,7 +6,7 @@
  * like the "Show me" clips), with a button per step that jumps the film to it. Under it, the
  * stages on the event page the request opens.
  *
- * The film comes from the markdown: the "[Show me, 0:37](…/film/how/x.mp4)" line right after the
+ * The film comes from the markdown: the "[Show me, 0:41](…/film/how/x.mp4)" line right after the
  * first :::steps block in chapter one. Anyone reading the markdown elsewhere gets the numbered
  * list and the link. A new film needs its step times here (KINDS[slug].at).
  *
@@ -16,6 +16,7 @@
  * and the founding chapter's own stories close the page.
  */
 
+import { HIRED } from "./hired";
 import type { PlaybookMeta } from "./playbook-metadata";
 
 const NEW_EVENT_URL = "https://dashboard.all-ai-network.org/events/new";
@@ -42,7 +43,7 @@ const KINDS: Record<string, RequestKind> = {
   "innovation-labs": {
     label: "Innovation Lab",
     article: "an Innovation Lab",
-    at: [0, 6, 9, 12.5, 15.2, 19.7, 25.1, 28.7],
+    at: [0, 6.3, 9.6, 13.4, 16.4, 20.9, 29.1, 32.8],
     ownHref: "#bringing-your-own-sponsor",
     ownLink: "How to bring your own sponsor",
     folds: {
@@ -55,7 +56,7 @@ const KINDS: Record<string, RequestKind> = {
   hackathons: {
     label: "Hackathon",
     article: "a hackathon",
-    at: [0, 5.7, 8.9, 12.3, 15, 19.5, 24.9, 28.4],
+    at: [0, 6, 9.4, 13.3, 16.2, 20.8, 28.8, 32.5],
     ownHref: "#the-ten-week-countdown",
     ownLink: "The ten-week countdown",
     folds: {},
@@ -140,6 +141,33 @@ export function renderRequestActions(slug: string): string {
     <div class="rqh">
       ${goButton(NEW_EVENT_URL, "Start Your Request")}
       <a class="al-more" href="#${FILM_ID}">Watch It First${ARROW}</a>
+    </div>`;
+}
+
+/* ── The companies ─────────────────────────────────────────────────────── */
+
+/** Only what's true of each name: these sponsored a Lab (the Labs playbook names all five)... */
+const LAB_SPONSORS = ["Rockwell Automation", "NVIDIA", "OpenAI", "Brady", "Juno"];
+/** ...and members were hired at these (hired.ts says where each one comes from). Neither list is the other. */
+const HIRED_AT = ["NASA", "SpaceX", "Google", "Apple"];
+
+/** In the header, under the film: who has backed a Lab, and where members went. */
+export function renderCompanies(slug: string): string {
+  if (!requestFor(slug)) return "";
+  const row = (title: string, names: string[]): string => `
+      <div class="rqc__g">
+        <p>${title}</p>
+        <ul>${names
+          .map((n) => HIRED.find((l) => l.name === n))
+          .map((l) => {
+            if (!l) return "";
+            const h = Math.round((l.size ?? 26) * 0.92);
+            return `<li><img src="${l.file}" alt="${l.name}" width="${Math.round((l.w / l.h) * h)}" height="${h}"${l.mono ? ' class="is-mono"' : ""} loading="lazy" decoding="async" /></li>`;
+          })
+          .join("")}</ul>
+      </div>`;
+  return `
+    <div class="rqc">${row("They've sponsored our Innovation Labs", LAB_SPONSORS)}${row("Our members have been hired at", HIRED_AT)}
     </div>`;
 }
 
