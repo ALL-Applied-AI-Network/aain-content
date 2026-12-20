@@ -118,11 +118,11 @@ export function renderRequestActions(slug: string): string {
 interface Company { name: string; file?: string; w?: number; h?: number; size?: number; mono?: boolean; kind?: string }
 
 /**
- * Only what's true of each name. These eight sponsored a Lab: Brady (fall 2024), Juno (spring 2025),
+ * Only what's true of each name. These nine sponsor or sponsored a Lab: Brady (fall 2024), Juno (spring 2025),
  * Xorbix (fall 2025), Persistent Systems with Databricks, then Rockwell Automation, NVIDIA and OpenAI
- * (fall 2026). about.html lists the same ones.
+ * (fall 2026), and NASA (spring 2027, signed: Adrian, 2026-12-20). about.html lists all but NASA.
  */
-const LAB_SPONSORS = ["Rockwell Automation", "NVIDIA", "OpenAI", "Databricks", "Persistent Systems", "Xorbix Technologies", "Brady", "Juno"];
+const LAB_SPONSORS = ["NASA", "Rockwell Automation", "NVIDIA", "OpenAI", "Databricks", "Persistent Systems", "Xorbix Technologies", "Brady", "Juno"];
 /**
  * Who each hackathon built for: partners with the problem, not sponsors (the prize money came from
  * elsewhere). 2023, 2024, 2025, Hack 4 Health in January 2026, and 2026. A partner with no logo file
