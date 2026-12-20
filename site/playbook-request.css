@@ -1,0 +1,150 @@
+/* ========================================================================
+   One request (ts/playbook-request.ts), on the Innovation Labs and
+   Hackathons playbooks: the film of New Event with a button per step. The kits' look: dark cards and one line that
+   runs blue to violet to pink. Also the written fold and money card.
+   ======================================================================== */
+.rqh { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin-top: 1.5rem; }
+
+/* ── The companies, under the header's film ── */
+.rqc { margin: 2rem 0 2.2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.rqc__g { display: grid; gap: 0.8rem 2rem; padding: 1.1rem 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.rqc p { margin: 0; font: 600 1.05rem/1.3 var(--font-display); color: #fff; }
+.rqc ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.7rem; margin: 0; padding: 0; list-style: none; }
+.rqc li { display: flex; align-items: center; min-height: 2.6rem; }
+.rqc img { display: block; width: auto; max-width: 100%; }
+.rqc .is-mono { filter: brightness(0) invert(1); }
+.rqc .is-tile { border-radius: 8px; }
+.rqc__name { font-family: var(--font-heading, inherit); font-size: 1.02rem; font-weight: 600; color: var(--text-primary, #fff); }
+@media (min-width: 860px) { .rqc__g { grid-template-columns: 10rem 1fr; align-items: center; } }
+
+.playbook-content.pbr .rq {
+  --line: linear-gradient(90deg, #4eaaf1, #a855f7, #d64cb8);
+  margin-top: 1.75rem; margin-bottom: 2.25rem;
+  scroll-margin-top: 5rem;
+  border: 1.5px solid transparent; border-radius: 18px;
+  background: linear-gradient(#131318, #131318) padding-box, var(--line) border-box;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.rq button { font-family: inherit; cursor: pointer; }
+.rq :is(button, a, input):focus-visible { outline: 2px solid #c084fc; outline-offset: 3px; }
+.playbook-content.pbr .rq :is(p, ul, ol, li, dl, dd) { margin: 0; padding: 0; }
+.playbook-content.pbr .rq :is(ul, ol) { list-style: none; }
+
+.rq__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 1rem; padding: 0.85rem 1.4rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.rq__name { display: flex; align-items: center; gap: 0.6rem; color: var(--text-primary) !important; }
+.rq__name b { font: 600 1rem/1.3 var(--font-display); }
+.rq__name span { padding: 0.12rem 0.6rem; border-radius: 999px; background: color-mix(in srgb, var(--pb-accent) 18%, transparent); color: var(--pb-accent); font-size: 0.78rem; font-weight: 500; }
+.rq__note { font-size: 0.82rem; line-height: 1.4 !important; color: var(--text-secondary); }
+
+/* ── The film, and a button per step ── */
+.rq__note a { color: #c4b5fd; }
+.rq__film { position: relative; background: #0b0b0d; }
+.rq__film video { display: block; width: 100%; aspect-ratio: 16 / 9; cursor: pointer; }
+.rq__ctl { position: absolute; right: 0.8rem; bottom: 0.8rem; display: flex; gap: 0.45rem; }
+.rq__ctl button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 50%; background: rgba(11, 11, 13, 0.82); color: #fff; transition: border-color 0.2s; }
+.rq__ctl button:hover { border-color: #c084fc; }
+.rq__ctl svg { width: 17px; height: 17px; }
+.rq__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem 0.4rem; padding: 0.8rem 1rem 0 !important; }
+.rq__steps button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; width: 100%; min-height: 3.3rem; padding: 0.6rem 0.1rem 0.3rem; border: 0; background: none; color: var(--text-secondary); font-size: 0.8rem; line-height: 1.25; }
+.rq__steps button span { font: 600 0.95rem/1.2 var(--font-display); }
+.rq__steps i { position: absolute; inset: 0 0 auto; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.rq__steps i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #4eaaf1, #a855f7); transform: scaleX(0); transform-origin: left; }
+.rq__steps .is-done i::after { transform: none; }
+.rq__steps [aria-current] i::after { transform: scaleX(var(--p, 0)); transition: transform 0.26s linear; }
+.rq__steps button:is(:hover, [aria-current]) { color: #fff; }
+.rq__line { min-height: 2.6em; padding: 0.55rem 1.2rem 1rem !important; font-size: 1rem; line-height: 1.5 !important; color: var(--text-primary); }
+
+.rq__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.6rem; padding: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.rq__foot p { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 1rem; }
+.playbook-content.pbr .rq a.al-go { color: #111113; text-decoration: none; }
+.playbook-content.pbr .rq a.al-go:is(:hover, :focus-visible) { color: #fff; }
+
+@container (min-width: 700px) {
+  .rq__steps { grid-template-columns: repeat(8, minmax(0, 1fr)); padding: 1rem 1.6rem 0 !important; }
+  .rq__steps button { font-size: 0.98rem; }
+  .rq__line { min-height: 0; padding: 0.7rem 1.6rem 1.2rem !important; }
+  .rq__foot { padding-inline: 1.6rem; }
+}
+
+/* ── The money, the rule a tap away ── */
+.rqm { display: grid; gap: 0.5rem 1.6rem; align-items: center; margin: 0 0 1.75rem; padding: 1.2rem 1.4rem; border-radius: 14px; background: #15151b; border: 1px solid rgba(255, 255, 255, 0.09); }
+.rqm__v { font: 700 2.6rem/1 var(--font-display); letter-spacing: -0.03em; background: linear-gradient(90deg, #4eaaf1, #a855f7 60%, #d64cb8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.playbook-content.pbr .rqm p { margin: 0; font-size: 0.98rem; line-height: 1.55; }
+.playbook-content.pbr .rqm > div > p { color: var(--text-primary); }
+.rqm summary { width: fit-content; margin-top: 0.45rem; padding: 0.3rem 0; cursor: pointer; font-size: 0.9rem; color: #c4b5fd; }
+.rqm summary:focus-visible { outline: 2px solid #c084fc; outline-offset: 3px; border-radius: 4px; }
+@media (min-width: 640px) { .rqm { grid-template-columns: auto minmax(0, 1fr); } }
+
+/* ── The full text, folded ── */
+.rqf { margin: 0 0 0.9rem; border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 14px; background: #15151b; }
+.rqf > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.05rem 1.3rem; border-radius: 14px; cursor: pointer; list-style: none; }
+.rqf > summary::-webkit-details-marker { display: none; }
+.rqf > summary:hover { background: rgba(255, 255, 255, 0.03); }
+.rqf > summary:focus-visible { outline: 2px solid #c084fc; outline-offset: 2px; }
+.playbook-content.pbr .rqf > summary h3 { margin: 0; font: 600 1.12rem/1.3 var(--font-display); color: #fff; scroll-margin-top: 6rem; }
+.rqf__mark { flex: none; width: 1.4rem; height: 1.4rem; color: #c4b5fd; transition: transform 0.25s; }
+.rqf[open] .rqf__mark { transform: rotate(180deg); }
+.rqf__body { padding: 0.3rem 1.3rem 1.3rem; }
+.playbook-content.pbr .rqf .pbf--wide { width: auto; margin-left: 0; }
+.rqf__body > :last-child { margin-bottom: 0 !important; }
+
+.playbook-content.pbr h2.rq-stories { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+/* ── Short pages: few words, none of them small ── */
+.pbh.is-short :is(.pbh__label, .pbh__src, .pbh__film figcaption) { display: none; }
+.pbh.is-short .pbh__num-l { font-size: 1.05rem; color: var(--text-primary); }
+.pbh.is-short .pbh__sub { font-size: 1.2rem; }
+
+.rqx { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 24rem; margin-top: 4rem; margin-bottom: 1.75rem; padding: 1.8rem; border-radius: 18px; overflow: hidden; }
+.playbook-content.pbr .rqx .pbf-photo { position: absolute; inset: 0; width: auto; margin: 0; aspect-ratio: auto; border-radius: 0; }
+.rqx .pbf-photo::after { inset: 20% 0 0; background: linear-gradient(180deg, transparent, rgba(8, 8, 12, 0.92) 85%); }
+.playbook-content.pbr .rqx :is(h2, p) { position: relative; z-index: 1; margin: 0; padding: 0; border: 0; color: #fff; }
+.playbook-content.pbr .rqx h2 { font-size: clamp(1.65rem, 4.5vw, 3rem); line-height: 1.15; }
+.playbook-content.pbr .rqx p { margin-top: 0.4rem; font-size: 1.15rem; }
+
+.playbook-content.pbr:has(.rq) > .pbf--timeline .pbf-tl__when { font-size: 0.95rem; letter-spacing: 0.02em; }
+.playbook-content.pbr:has(.rq) > :is(.pbf--timeline, .pbf--steps, .pbf--numbers, .pbf--stories) p { font-size: 1.05rem; line-height: 1.4; color: var(--text-primary); }
+.playbook-content.pbr:has(.rq) > :is(.pbf--split, .pbf--steps, .pbf--stories) .pbf__cap { font: 600 1.1rem/1.3 var(--font-display); letter-spacing: 0; text-transform: none; color: #fff; }
+/* The winners stand in the lower half of this one */
+.rqx:has(#showcase-and-handoff) .pbf-photo img { object-position: 50% 88%; }
+.playbook-content.pbr .rqx h2::before { font-size: 0.85rem; color: #fff; }
+.playbook-content.pbr:has(.rq) > .pbf--split li { font-size: 1rem; }
+.playbook-content.pbr:has(.rq) > .pbf--split li * { font-size: inherit; }
+.playbook-content.pbr:has(.rq) > .pbf--split li b, .playbook-content.pbr:has(.rq) > .pbf--split li strong { font-size: 1.3rem; }
+@media (max-width: 640px) {
+  .rqx { min-height: 17rem; margin-top: 2.5rem; padding: 1.2rem; }
+  .rqc ul { gap: 0.4rem 1.2rem; }
+  .rqc li { zoom: 0.8; }
+}
+.playbook-content.pbr:has(.rq) > .pbf--stories .pbf__cap { display: none; }
+
+/* ── Motion: bringToLife() sets .rq-moves, then .is-live as each figure comes into view ── */
+.rqx .pbf-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s; }
+.rqx .pbf-photo video.is-on { opacity: 1; }
+.rq-moves .rqx .pbf-photo img { animation: rq-drift 18s ease-in-out infinite alternate; }
+@keyframes rq-drift { to { transform: scale(1.12); } }
+
+/* The bars and the track, big enough to read from across a room */
+.playbook-content.pbr:has(.rq) > .pbf--split .pbf-split__seg::before { height: 2rem; border-radius: 7px; transform-origin: left; }
+.playbook-content.pbr:has(.rq) > .pbf--timeline .pbf-tl__dot { z-index: 1; }
+.rq-moves > .pbf--split:not(.is-live) .pbf-split__seg::before { transform: scaleX(0); }
+.rq-moves > .pbf--split .pbf-split__seg::before { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rq-moves > .pbf--split .pbf-split__seg:nth-child(2)::before { transition-delay: 0.25s; }
+.rq-moves > .pbf--split .pbf-split__seg:nth-child(n + 3)::before { transition-delay: 0.5s; }
+
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li { transition: opacity 0.5s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--k, 0) * 0.22s); }
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li:nth-child(2) { --k: 1; }
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li:nth-child(3) { --k: 2; }
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li:nth-child(4) { --k: 3; }
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li:nth-child(5) { --k: 4; }
+.rq-moves > :is(.pbf--timeline, .pbf--steps) li:nth-child(6) { --k: 5; }
+.rq-moves > :is(.pbf--timeline, .pbf--steps):not(.is-live) li { opacity: 0; transform: translateY(1rem); }
+.rq-moves > .is-live :is(.pbf-tl__dot, .pbf-step__n) { animation: rq-light 3.6s calc(1.2s + var(--k, 0) * 0.5s) infinite; }
+@keyframes rq-light { 0%, 22%, 100% { box-shadow: 0 0 0 0 transparent; } 8% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--c) 35%, transparent); } }
+.rq-moves > .rqm.is-live .rqm__v { animation: rq-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes rq-pop { from { transform: scale(0.6); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rq *, .rqf__mark { transition: none !important; }
+}

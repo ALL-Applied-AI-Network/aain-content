@@ -13,6 +13,7 @@ import { escapeHtml } from "./main";
 import { PLAYBOOKS, getPlaybook, type PlaybookMeta } from "./playbook-metadata";
 import { drawFigures, tone } from "./playbook-figures";
 import { mountLoops, playInPlace } from "./film-loop";
+import { dressRequest, openFoldFor, renderCompanies, renderRequestActions, requestFor } from "./playbook-request";
 
 // ---------------------------------------------------------------------------
 // Pretty names for sections
@@ -88,7 +89,7 @@ function renderStoryHeader(meta: PlaybookMeta): string {
     })
     .join("");
   return `
-    <section class="pbh" style="--pb-accent: ${meta.accent};">
+    <section class="pbh${requestFor(meta.slug) ? " is-short" : ""}" style="--pb-accent: ${meta.accent};">
       <div class="pbh__top">
         <span class="pbh__name"><span class="pbh__icon" aria-hidden="true">${meta.icon}</span>${escapeHtml(meta.title)}<em>Playbook &middot; ${escapeHtml(meta.track)}</em></span>
         <span class="pbh__meta">${CLOCK}${meta.minutes} min read${meta.film ? ` &middot; ${meta.film.runtime} film` : ""}</span>
@@ -97,18 +98,20 @@ function renderStoryHeader(meta: PlaybookMeta): string {
         <div class="pbh__words">
           <h1 class="pbh__t">${escapeHtml(meta.headline ?? meta.title)}</h1>
           <p class="pbh__sub">${escapeHtml(meta.tagline)}</p>
+          ${renderRequestActions(meta.slug)}
         </div>
         ${film}
       </div>
+      ${renderCompanies(meta.slug)}
       <div class="pbh__why">
         <span class="pbh__label">Why It's Worth Your Time</span>
         <div class="pbh__nums">${why}</div>
         <a class="pbh__src" href="./about.html#numbers">Where these numbers come from &rarr;</a>
       </div>
-      <section class="pbf-help pbh__band" id="start-here" aria-label="What you'll take away">
+      ${requestFor(meta.slug) ? "" : `<section class="pbf-help pbh__band" id="start-here" aria-label="What you'll take away">
         <div class="pbf-help__t"><span>What You'll Take Away</span><small>If you read nothing else</small></div>
         <ol class="pbf-help__steps">${keys}</ol>
-      </section>
+      </section>`}
     </section>
   `;
 }
@@ -468,6 +471,7 @@ async function init(): Promise<void> {
     contentEl.style.setProperty("--pb-accent", meta.accent);
     dressPlaybook(contentEl);
     drawFigures(contentEl, meta);
+    if (requestFor(meta.slug)) dressRequest(contentEl, meta);
     numberJumps(contentEl);
     const nav = document.getElementById("playbook-nav");
     if (nav) nav.innerHTML = renderNext(section);
@@ -484,6 +488,7 @@ async function init(): Promise<void> {
     const id = decodeURIComponent(window.location.hash.slice(1));
     const target = document.getElementById(id);
     if (target) {
+      openFoldFor(target);
       // Defer one frame so layout is stable, then smooth-scroll with nav offset.
       requestAnimationFrame(() => {
         const navHeight = 72;

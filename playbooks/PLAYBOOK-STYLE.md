@@ -49,6 +49,22 @@ A numbered checklist or a short table.
 - **No em dashes.** No "proven", "seamless" or "powerful", and no "verified" as a claim about people or records (the dashboard's **Verified Chapter** is a name; use it). Never print a chapter count.
 - **Don't confess for others.** Say what we'd do differently about our own work, never imply a partner or a sponsor mishandled anything.
 
+## The request on Innovation Labs and Hackathons
+
+On the website, the first `:::steps` block in chapter one of these two, with the **Show me** link right after it, becomes a film of the request with a button per step (`site/ts/playbook-request.ts`), then the event page's stages.
+
+- **The film is the real dashboard.** A cursor makes every click in New Event on a demo chapter, through Send, like every other "Show me" clip. Never a drawn copy of a screen.
+- **Keep that `:::steps` block and its link first in the chapter.** Everywhere else, the dashboard included, they read as a numbered list and a link, so they have to stand on their own.
+- **When New Event changes, film it again** and put the new step times in `playbook-request.ts`. The stages' words there are the dashboard's too.
+- **Company names stay true.** The header's rows are Lab sponsors, the partners hackathons built for (not sponsors), and places members were hired. A company nobody has worked with only appears in the film as a chapter's wish, under Any Sponsors in Mind?
+- **The page is one story, told in order** (`site/ts/playbook-story.ts`): the founding chapter walks a new one from the idea to the prizes. A question chapters bring to calls becomes a scene at the moment they'd hit it, a line or two and a drawing, never a list to click through. Every fact in a scene has to be in the playbook too.
+- **Scrolling plays it.** Timelines, bars and numbers draw once as they come into view, and the scenes follow the scroll. Chapter photos play real footage of that kind of event. All of it stands finished and still for reduced motion.
+- **The long sections sit in one fold, All of It, in Writing.** Which ones, and the stories moved to the end, are listed by heading in `playbook-request.ts`.
+
+## What stays with ALL's team
+
+These files and this repository are public. A playbook says what a chapter gets, what it does, and when to send ALL's team a request. It leaves out how ALL's team lands a company, what it charges, what the agreements say, and how a problem is scoped and scored with a sponsor.
+
 ## What the dashboard depends on
 
 The dashboard's Getting Started reader parses these files live from all-ai-network.org. Its pictures are keyed to chapter headings and stand on phrases the files say. Changing either breaks the reader.

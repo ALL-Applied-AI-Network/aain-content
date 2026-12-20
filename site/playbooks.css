@@ -522,6 +522,25 @@ html.js-rv .pbm__frame.in .pbm__blocktext { animation: pbm-pop 0.36s cubic-bezie
   outline: none;
 }
 
+/* Innovation Labs and Hackathons: the door to the film of the request, above the card's own link */
+.pbc__req {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin: 0 0 1.1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(#17171c, #17171c) padding-box, linear-gradient(90deg, #4eaaf1, #a855f7, #d64cb8) border-box;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.pbc__req b { display: block; font-family: var(--font-display); font-weight: 600; color: var(--text-primary); }
+.pbc__req:hover { color: var(--text-primary); }
+.pbc__req:focus-visible { outline: 2px solid #c084fc; outline-offset: 2px; }
+
 .pbc__open {
   margin-top: auto;
   font-size: 0.86rem;
