@@ -57,9 +57,13 @@ On the website, the first `:::steps` block in chapter one of these two, with the
 - **Keep that `:::steps` block and its link first in the chapter.** Everywhere else, the dashboard included, they read as a numbered list and a link, so they have to stand on their own.
 - **When New Event changes, film it again** and put the new step times in `playbook-request.ts`. The stages' words there are the dashboard's too.
 - **Company names stay true.** The header's rows are Lab sponsors, the partners hackathons built for (not sponsors), and places members were hired. A company nobody has worked with only appears in the film as a chapter's wish, under Any Sponsors in Mind?
-- **Chapters Always Ask** (`site/ts/playbook-ask.ts`) answers the questions chapters bring to calls, one drawing each. A new question needs a picture and about 20 words, and every fact in it has to be in the playbook too.
-- **Everything moves once, as it comes into view**: timelines, bars, numbers, the drawings. Chapter photos play real footage of that kind of event. All of it stands finished and still for reduced motion.
+- **The page is one story, told in order** (`site/ts/playbook-story.ts`): the founding chapter walks a new one from the idea to the prizes. A question chapters bring to calls becomes a scene at the moment they'd hit it, a line or two and a drawing, never a list to click through. Every fact in a scene has to be in the playbook too.
+- **Scrolling plays it.** Timelines, bars and numbers draw once as they come into view, and the scenes follow the scroll. Chapter photos play real footage of that kind of event. All of it stands finished and still for reduced motion.
 - **The long sections sit in one fold, All of It, in Writing.** Which ones, and the stories moved to the end, are listed by heading in `playbook-request.ts`.
+
+## What stays with ALL's team
+
+These files and this repository are public. A playbook says what a chapter gets, what it does, and when to send ALL's team a request. It leaves out how ALL's team lands a company, what it charges, what the agreements say, and how a problem is scoped and scored with a sponsor.
 
 ## What the dashboard depends on
 

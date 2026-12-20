@@ -9,13 +9,14 @@
  * first :::steps block in chapter one. Anyone reading the markdown elsewhere gets the numbered
  * list and the link. A new film needs its step times here (KINDS[slug].at).
  *
- * It also keeps these two playbooks short: each chapter shows its photo, timeline and numbers,
- * then the questions chapters ask (playbook-ask.ts), the full text in one fold, and the founding chapter's own stories.
+ * It also makes each of these two playbooks one story: its chapters' photos, timelines and numbers with
+ * the story's scenes between them (playbook-story.ts), then the full text in one fold, and the Labs or
+ * hackathons the founding chapter has run.
  */
 
 import { HIRED } from "./hired";
-import { buildAsks } from "./playbook-ask";
 import type { PlaybookMeta } from "./playbook-metadata";
+import { tellStory } from "./playbook-story";
 
 const NEW_EVENT_URL = "https://dashboard.all-ai-network.org/events/new";
 const START_CHAPTER_URL = "https://dashboard.all-ai-network.org/sign-up?role=officer";
@@ -30,10 +31,12 @@ interface RequestKind {
   /** Where a reader running it alone goes next, on this page. */
   ownHref: string;
   ownLink: string;
-  /** Sections that are only in "All of It, in Writing": the questions answer them with drawings. */
+  /** Sections that are only in "All of It, in Writing": the story covers them with drawings. */
   written: string[];
   /** Chapters that show their photo, timeline and numbers here, and the rest in writing. */
   chapters: string[];
+  /** Of those, the ones the story tells whole: their timeline and numbers go in writing too. */
+  told: string[];
   /** Real footage over a chapter's photo, by heading id: the fall 2026 Lab, and the hackathon with Discovery World. */
   clips: Record<string, string>;
   /** The heading over the founding chapter's stories, at the end of the page. */
@@ -46,10 +49,11 @@ const KINDS: Record<string, RequestKind> = {
     label: "Innovation Lab",
     article: "an Innovation Lab",
     at: [0, 6.3, 9.6, 13.4, 16.4, 21, 31.3, 35],
-    ownHref: "#ask-own",
+    ownHref: "#bringing-your-own-sponsor",
     ownLink: "Bring your own sponsor",
     written: ["bringing-your-own-sponsor", "example-problem-statements"],
     chapters: ["run-the-lab", "showcase-and-handoff"],
+    told: [],
     clips: { "run-the-lab": "lab-build", "showcase-and-handoff": "lab-demos" },
     storiesTitle: "Labs We've Run",
     talk: "./talk.html?topic=chapter",
@@ -62,6 +66,7 @@ const KINDS: Record<string, RequestKind> = {
     ownLink: "The ten-week countdown",
     written: [],
     chapters: ["plan-it", "run-it", "wrap-it"],
+    told: ["run-it"],
     clips: { "run-it": "atrium", "wrap-it": "students-explain" },
     storiesTitle: "Hackathons We've Run",
     talk: "./talk.html?topic=chapter",
@@ -264,11 +269,10 @@ function buildRequest(kind: RequestKind, src: string, runtime: string): HTMLElem
 
 /* ── The rest of the page, made shorter ────────────────────────────────── */
 
-/** Open the fold or the question an anchor sits in, so a link into it lands on something. */
+/** Open the fold an anchor sits in, so a link into it lands on something. */
 export function openFoldFor(target: Element): void {
   const fold = target.closest("details");
   if (fold) fold.open = true;
-  if (target.matches(".ask__q[aria-expanded=false]")) (target as HTMLButtonElement).click();
 }
 
 /** Everything the page shows as a drawing, in the playbook's own words. Headings keep their ids, so links still land. */
@@ -322,16 +326,17 @@ function moveStories(root: HTMLElement, title: string): void {
 const AT_A_GLANCE = "h3, .pbf--timeline, .pbf--numbers, .pbf--split, .pbf--steps, .pbf-photo, .rq, .rqm, .pbr-lead";
 
 /** Each chapter: its photo carries the heading, then the drawn parts. Gives back the rest. */
-function shortenChapters(root: HTMLElement, chapters: string[]): Element[] {
+function shortenChapters(root: HTMLElement, { chapters, told }: RequestKind): Element[] {
   const written: Element[] = [];
   for (const id of chapters) {
     const h2 = root.querySelector<HTMLElement>(`h2[id="${id}"]`);
     if (!h2) continue;
+    const shown = told.includes(id) ? ".pbf-photo, .pbr-lead" : AT_A_GLANCE;
     const rest: Element[] = [];
     let photo: Element | null = null;
     for (let n = h2.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) {
       if (n.matches(".pbf-photo")) photo ??= n;
-      if (!n.matches(AT_A_GLANCE)) rest.push(n);
+      if (!n.matches(shown)) rest.push(n);
     }
     if (rest.length) {
       const h3 = document.createElement("h3");
@@ -385,7 +390,7 @@ function bringToLife(root: HTMLElement, clips: Record<string, string>): void {
       }),
     { threshold: 0.3 },
   );
-  root.querySelectorAll(":scope > .pbf, .ask, .rqm").forEach((f) => once.observe(f));
+  root.querySelectorAll(":scope > .pbf, .rqm").forEach((f) => once.observe(f));
 
   const playing = new IntersectionObserver((seen) =>
     seen.forEach((e) => {
@@ -429,8 +434,9 @@ export function dressRequest(root: HTMLElement, meta: PlaybookMeta): void {
     return h3 ? sectionOf(h3) : [];
   });
   written.forEach((n) => n.remove());
-  written.push(...shortenChapters(root, kind.chapters));
-  root.append(...buildAsks(meta.slug), writtenFold(written));
+  written.push(...shortenChapters(root, kind));
+  tellStory(root, meta.slug, REDUCED);
+  root.append(writtenFold(written));
   moveStories(root, kind.storiesTitle);
   bringToLife(root, kind.clips);
   document.addEventListener("click", (e) => {

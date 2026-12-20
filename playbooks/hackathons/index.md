@@ -40,8 +40,8 @@ One nonprofit's real problem, 48 hours, and code they can keep.
 | -1 | Q&A for teams |
 
 :::cards[Settle these before registration opens]
-- **Running it yourself.** One nonprofit, one challenge statement, in person, and a real handoff. Two of the nonprofit's people commit at week 10: one explains the problem at kickoff, one judges. Draft the problem on a 45-minute call.
-- **The prize pool.** The founding chapter's $6K, split 3/2/1, comes from a faculty endowed chair. It's not a bar you have to clear.
+- **Running it yourself.** One nonprofit, one challenge statement, in person, and a real handoff. Two of the nonprofit's people commit at week 10: one explains the problem at kickoff, one judges. Draft the problem together.
+- **The prize pool.** The founding chapter's is $6K, split 3/2/1. It's not a bar you have to clear.
 - **A good problem.** Specific enough to build in 48 hours, open enough that several approaches can win.
 - **What registration asks.** School, year, a skill self-rating, dietary needs, and whether they have a team.
 - **Teams.** We cap teams at 7, minimum 2. Match solo registrants at kickoff by their rating, with an upperclassman on every team of first-timers.
@@ -102,7 +102,7 @@ One nonprofit's real problem, 48 hours, and code they can keep.
 - **Within 2 hours of demos ending.** Submit the winner list for payout. Give the top 3 teams the nonprofit's contact and a two-week clean-up timeline.
 - **Within 48 hours.** Thank every judge, sponsor and nonprofit leader, with photos and the attendance.
 - **Within 2 weeks.** Top-3 teams deliver cleaned-up code. Recommendation letters for the teams that delivered. A written 30-minute retro.
-- **Within 30 days.** Ask the nonprofit and sponsors about next year. Pitch your university's news office.
+- **Within 30 days.** Ask the nonprofit about next year, and tell ALL's team how it went so they can talk to the sponsors. Pitch your university's news office.
 :::
 
 **Prize money never passes through a chapter account.** Nor an officer's Venmo. Money the Foundation holds for your chapter is disbursed by the Foundation; money your university holds pays out through the university's own process.

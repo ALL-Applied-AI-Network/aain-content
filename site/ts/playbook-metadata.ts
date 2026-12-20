@@ -246,7 +246,7 @@ export const PLAYBOOKS: PlaybookMeta[] = [
     keys: [
       "Send ALL's team one request from New Event. It's free, and they find the sponsor and its problem with you.",
       "Four to eight weeks from the week 5 kick-off, teams of six to nine across years, and a sponsor engineer every week.",
-      "Close the loop: code to the sponsor within two weeks, a letter for every finisher, and an email 30 days later about the next one.",
+      "Close the loop: code to the sponsor within two weeks and a letter for every finisher. ALL's team talks to the sponsor about the next one.",
     ],
     minutes: 3,
     actions: [
@@ -260,7 +260,7 @@ export const PLAYBOOKS: PlaybookMeta[] = [
     why: [
       { value: "5–10", label: "students a sponsor usually hires" },
       { value: "400+", label: "signed up for one Lab" },
-      { value: "$5K", label: "default prize pool" },
+      { value: "$28K", label: "prize pool at the fall 2026 Lab" },
     ],
   },
   {

@@ -1,0 +1,216 @@
+/* ========================================================================
+   The story on the Innovation Labs and Hackathons playbooks
+   (ts/playbook-story.ts): a line or two, and a drawing that plays as you
+   scroll. With motion on a wide screen (.is-told) the drawings share one
+   pinned frame; otherwise each sits with its own words.
+   ======================================================================== */
+.tale {
+  --blue: #4eaaf1; --violet: #a855f7; --pink: #ec4899; --line: linear-gradient(100deg, var(--blue), var(--violet) 55%, var(--pink));
+  position: relative; display: grid; gap: 1.4rem; margin: 3rem 0; color: #d4d4dc;
+}
+/* The playbooks' own type and list styles stop here; every rule below carries the same prefix to win. */
+.playbook-content.pbr .tale :where(p, ul, li, figure, figcaption, h3, h4) { margin: 0; padding: 0; border: 0; list-style: none; color: inherit; }
+.playbook-content.pbr .tale ul[class], .playbook-content.pbr .tale ul { padding-left: 0; }
+.playbook-content.pbr .tale :where(b, h3, h4) { font-family: var(--font-display); font-weight: 600; color: #fff; }
+
+.playbook-content.pbr .tale__say h3 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; scroll-margin-top: 30vh; }
+.playbook-content.pbr .tale__say p { margin-top: 0.9rem; font-size: 1.2rem; line-height: 1.45; color: #d4d4dc; text-wrap: pretty; }
+.tale__show + .tale__say { margin-top: 2.5rem; }
+.tale__show { display: flex; flex-direction: column; justify-content: center; gap: 1.6rem; min-width: 0; padding: 1.6rem 1.2rem; border: 1.5px solid transparent; border-radius: 18px; background: radial-gradient(90% 70% at 85% 0, rgba(124, 58, 237, 0.2), transparent) padding-box, linear-gradient(#131318, #131318) padding-box, var(--line) border-box; }
+.tale-briefs, .playbook-content.pbr .tale__say p:has(.tale-turn) { display: grid; }
+.tale-turn { grid-area: 1 / 1; min-width: 0; }
+.tale-turn:not(.is-on) { visibility: hidden; }
+.playbook-content.pbr .tale-then { margin-top: 4.5rem; margin-bottom: 1.8rem; font: 600 clamp(1.5rem, 3vw, 2.2rem)/1.2 var(--font-display); letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+
+@media (min-width: 860px) {
+  .tale { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; row-gap: 2rem; }
+  .tale__say { grid-column: 1; grid-row: var(--row); align-self: center; }
+  .tale__show + .tale__say { margin-top: 0; }
+  .tale__show { grid-column: 2; grid-row: var(--row); min-height: 31rem; padding: 2rem 2.2rem; }
+
+  /* Pinned: the drawings stack in one frame, and the words scroll past it along a thread */
+  .tale.is-told { --frame: min(33rem, calc(100vh - 7.5rem)); row-gap: 0; }
+  .is-told > .tale__say { display: flex; flex-direction: column; justify-content: center; align-self: stretch; min-height: 70vh; padding-left: 1.8rem; transition: opacity 0.4s; }
+  .is-told > .tale__say:first-child, .is-told > .tale__say:nth-last-child(2) { min-height: var(--frame); }
+  .is-told > .tale__say:not(.is-now) { opacity: 0.3; }
+  .is-told > .tale__show { grid-row: 1 / -1; align-self: start; position: sticky; top: calc((100vh - var(--frame)) / 2 + 1.9rem); height: var(--frame); min-height: 0; transition: opacity 0.35s; }
+  .is-told > .tale__show:not(.is-now) { opacity: 0; pointer-events: none; }
+  .is-told::before, .is-told::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: 2px; background: #262631; }
+  .is-told::after { background: linear-gradient(var(--blue), var(--violet), var(--pink)); transform: scaleY(var(--told, 0)); transform-origin: top; }
+}
+
+/* ── Pictures in a row ── */
+.playbook-content.pbr .tale-flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2.2rem; }
+.playbook-content.pbr .tale-flow li { position: relative; display: grid; gap: 0.8rem; justify-items: center; align-content: start; text-align: center; }
+.playbook-content.pbr .tale-flow i { display: grid; place-items: center; width: 100%; max-width: 8.5rem; aspect-ratio: 1; border-radius: 20px; background: #1d1d27; color: #c9d8ff; }
+.playbook-content.pbr .tale-flow i svg { width: 52%; }
+.playbook-content.pbr .tale-flow b { font-size: 1.08rem; line-height: 1.25; }
+.playbook-content.pbr .tale-flow .is-lit i, .playbook-content.pbr .is-all .tale-flow i { background: var(--line); color: #fff; }
+.playbook-content.pbr .tale-flow li + li::after { content: ""; position: absolute; top: calc(min(100%, 8.5rem) / 2 - 2px); left: -1.75rem; width: 1.3rem; height: 4px; border-radius: 2px; background: var(--violet); }
+.playbook-content.pbr .tale-flow.is-and li::after { display: none; }
+
+/* ── Hackathon or Lab: eight weeks of days ── */
+.playbook-content.pbr .tale-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.playbook-content.pbr .tale-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; max-width: 17rem; margin-bottom: 1.1rem; }
+.playbook-content.pbr .tale-cal i { aspect-ratio: 1; border-radius: 5px; background: #262631; }
+.playbook-content.pbr .tale-cal .on { background: var(--pink); box-shadow: 0 0 14px rgba(236, 72, 153, 0.5); }
+.playbook-content.pbr .tale-two figure:last-child .on { background: var(--blue); box-shadow: none; }
+.playbook-content.pbr .tale-two figcaption { font-size: 1.05rem; line-height: 1.5; color: #d4d4dc; }
+.playbook-content.pbr .tale-two figcaption b { display: block; font-size: 1.3rem; }
+
+/* ── Problems ── */
+.playbook-content.pbr .tale-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.8rem; }
+.playbook-content.pbr .tale-who li { padding-bottom: 0.6rem; border-bottom: 3px solid transparent; opacity: 0.4; transition: opacity 0.3s, border-color 0.3s; }
+.playbook-content.pbr .tale-who .is-on { opacity: 1; border-color: var(--violet); }
+.playbook-content.pbr .tale img { display: block; width: auto; max-width: 9rem; height: 2.5rem; margin: 0; border-radius: 4px; object-fit: contain; }
+.playbook-content.pbr .tale .is-mono { filter: brightness(0) invert(1); border-radius: 0; }
+.playbook-content.pbr .tale-checks { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
+.playbook-content.pbr .tale-checks li { display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem; color: #fff; }
+.playbook-content.pbr .tale .tale-checks li::before { content: ""; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: #22c55e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23071' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 80% no-repeat; }
+.playbook-content.pbr .tale .tale-checks .is-no::before { background: #f43f5e linear-gradient(#fff, #fff) center / 55% 3px no-repeat; }
+
+/* ── Four things, and the podium ── */
+.playbook-content.pbr .tale-four { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.playbook-content.pbr .tale-four li { display: grid; justify-items: start; align-content: end; padding: 1.2rem; border-radius: 16px; background: #1d1d27; font-size: 1rem; color: #d4d4dc; }
+.playbook-content.pbr .tale-four li > i { width: 3.4rem; margin-bottom: 0.8rem; color: var(--blue); }
+.playbook-content.pbr .tale-four li:nth-child(3) > i { color: #c084fc; }
+.playbook-content.pbr .tale-four li:nth-child(4) > i { color: #f472b6; }
+.playbook-content.pbr .tale-four b { font-size: 1.25rem; line-height: 1.25; }
+.playbook-content.pbr .tale-podium { display: flex; align-items: flex-end; gap: 4px; height: 4.2rem; margin-bottom: 0.8rem; }
+.playbook-content.pbr .tale-podium i { display: grid; place-items: center; width: 2.9rem; height: 60%; border-radius: 6px 6px 0 0; background: #8b5cf6; color: #fff; font: 600 0.95rem/1 var(--font-display); transform-origin: bottom; }
+.playbook-content.pbr .tale-podium i:nth-child(2) { height: 100%; background: #facc15; color: #221a00; }
+.playbook-content.pbr .tale-podium i:nth-child(3) { height: 42%; background: #db2777; }
+
+/* ── The calendar, the room ── */
+.playbook-content.pbr .tale-big { font: 600 1.35rem/1.2 var(--font-display); color: #fff; }
+.playbook-content.pbr .tale-big b { font-size: 2.1rem; font-variant-numeric: tabular-nums; }
+
+.playbook-content.pbr .tale-term { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px; }
+.playbook-content.pbr .tale-term li { display: grid; place-items: center; height: 3.4rem; border-radius: 7px; background: #262631; color: #b4b4c0; font: 600 1rem/1 var(--font-display); transition: background 0.25s, color 0.25s; }
+.playbook-content.pbr .tale-term .is-on { background: #4c2a86; color: #fff; }
+.playbook-content.pbr .tale .is-a { background: var(--blue); color: #06182a; }
+.playbook-content.pbr .tale .is-b { background: #c084fc; color: #1d0836; }
+.playbook-content.pbr .tale .is-c { background: #f472b6; color: #33061c; }
+.playbook-content.pbr .tale-dates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+.playbook-content.pbr .tale-dates li { font-size: 1.05rem; color: #d4d4dc; }
+.playbook-content.pbr .tale-dates i { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.45rem; border-radius: 4px; }
+.playbook-content.pbr .tale-dates b { display: inline; }
+.playbook-content.pbr .tale-dates b::after { content: ""; display: block; }
+
+.playbook-content.pbr .tale-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 1.05rem; color: #fff; }
+.playbook-content.pbr .tale-key i:not(:first-child) { margin-left: 0.8rem; }
+
+.playbook-content.pbr .tale-term .is-past { background: #3a3a48; color: #fff; }
+.playbook-content.pbr .tale-dates li { transition: opacity 0.3s; }
+.is-told .tale-dates li:not(.is-due) { opacity: 0.35; }
+.tale-room { position: relative; width: 100%; aspect-ratio: 2 / 1.15; }
+.tale-room span { position: absolute; border: 5px solid transparent; border-radius: 20px; background: #20202b padding-box; }
+.playbook-content.pbr .tale-room i { position: absolute; left: var(--x); top: var(--y); width: 4.4%; aspect-ratio: 1; margin: -2.2% 0 0 -2.2%; border-radius: 50%; background: var(--blue); }
+.playbook-content.pbr .tale-key i { width: 1rem; height: 1rem; border-radius: 50%; background: var(--blue); }
+.playbook-content.pbr :is(.tale-room, .tale-key) .is-guide { background: #f472b6; box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.3); }
+
+/* ── Who owns the code ── */
+.playbook-content.pbr .tale-deal { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.4rem; align-items: center; }
+.playbook-content.pbr .tale-paper { position: relative; padding: 1.4rem; border-radius: 12px; background: #f4f4f8; color: #17171d; }
+.playbook-content.pbr .tale .tale-paper h4 { margin-bottom: 0.8rem; font-size: 1.15rem; color: #17171d; }
+.playbook-content.pbr .tale-paper li { display: flex; gap: 0.6rem; align-items: center; font-size: 1.05rem; line-height: 1.5; }
+.playbook-content.pbr .tale .tale-paper li::before { content: "✓"; color: #15803d; font-weight: 700; }
+.playbook-content.pbr .tale-paper.is-void { rotate: 3deg; background: #cfcfd8; }
+.playbook-content.pbr .tale-paper.is-void span { display: block; height: 7px; margin-top: 0.65rem; border-radius: 4px; background: #a5a5b2; }
+.playbook-content.pbr .tale-paper.is-void span:last-of-type { width: 60%; }
+.playbook-content.pbr .tale-paper.is-void b { position: absolute; inset: auto 0 1.1rem; width: fit-content; margin: auto; padding: 0.35rem 0.9rem; rotate: -11deg; border: 3px solid #be123c; border-radius: 8px; background: #fff1f3; color: #be123c; font-size: 1.35rem; }
+
+/* ── The money ── */
+.playbook-content.pbr .tale-no { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; padding-top: 1.3rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.playbook-content.pbr .tale-no li { display: flex; align-items: center; gap: 0.8rem; }
+.playbook-content.pbr .tale-no i { position: relative; width: 2.9rem; padding: 0.55rem; border-radius: 12px; background: #3b1220; color: #fda4af; }
+.playbook-content.pbr .tale-no i::after { content: ""; position: absolute; inset: 47% 4px auto; height: 4px; border-radius: 2px; background: #f43f5e; rotate: -45deg; }
+.playbook-content.pbr .tale-no svg { display: block; }
+.playbook-content.pbr .tale-cost { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.playbook-content.pbr .tale-cost p { display: grid; align-content: end; justify-items: start; gap: 0.2rem; padding: 1.2rem; border-radius: 16px; background: #1d1d27; font-size: 1rem; line-height: 1.4; color: #d4d4dc; }
+.playbook-content.pbr .tale-cost p > i { width: 3.6rem; margin-bottom: 0.5rem; color: var(--blue); }
+.playbook-content.pbr .tale-cost b { font-size: 1.6rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+
+/* ── The sign-up, the quiet team, the judges ── */
+.playbook-content.pbr .tale-form { width: min(100%, 25rem); padding: 1.4rem; border-radius: 20px; background: #f4f4f8; }
+.playbook-content.pbr .tale .tale-form h4 { margin-bottom: 0.9rem; font-size: 1.25rem; color: #6d28d9; }
+.playbook-content.pbr .tale-form ul { display: grid; gap: 0.5rem; }
+.playbook-content.pbr .tale-form li { gap: 0.5rem; display: flex; justify-content: space-between; align-items: center; min-height: 2.8rem; padding: 0 1rem; border-radius: 10px; background: #fff; border: 1.5px solid #d8d8e4; color: #17171d; font: 600 1.05rem/1.2 var(--font-display); }
+.playbook-content.pbr .tale-dots { display: flex; gap: 5px; }
+.playbook-content.pbr .tale-dots i { width: 1rem; height: 1rem; border-radius: 50%; background: #d8d8e4; }
+.playbook-content.pbr .tale-dots i:nth-child(-n + 2) { background: #8b5cf6; }
+.playbook-content.pbr .tale-yn { display: flex; gap: 0.4rem; }
+.playbook-content.pbr .tale-yn i { white-space: nowrap; padding: 0.35rem 0.7rem; border-radius: 999px; background: #ececf4; font-style: normal; font-size: 1rem; }
+.playbook-content.pbr .tale-yn i:last-child { background: #6d28d9; color: #fff; }
+
+.playbook-content.pbr .tale-quiet ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: end; height: 8rem; }
+.playbook-content.pbr .tale-quiet li { position: relative; height: 45%; border-radius: 6px; background: var(--blue); }
+.playbook-content.pbr .tale-quiet li:nth-child(even) { height: 70%; }
+.playbook-content.pbr .tale-quiet li.is-off { height: 8%; background: #4b4b5a; }
+.playbook-content.pbr .tale-quiet li.is-hi { height: 60%; background: var(--pink); }
+.playbook-content.pbr .tale-quiet li svg { position: absolute; bottom: calc(100% + 6px); left: 50%; width: 2.8rem; translate: -50%; color: #f9a8d4; }
+.playbook-content.pbr .tale-quiet p { display: grid; grid-template-columns: 4fr 4fr 4fr; gap: 6px; margin-top: 0.8rem; font: 600 1.05rem/1.3 var(--font-display); color: #fff; }
+.playbook-content.pbr .tale-bar { display: flex; gap: 5px; }
+.playbook-content.pbr .tale-bar span { flex: 3; display: grid; place-items: center; min-height: 3.2rem; padding: 0.4rem; border-radius: 9px; background: #1d4ed8; color: #fff; font: 600 1.05rem/1.15 var(--font-display); text-align: center; transform-origin: left; }
+.playbook-content.pbr .tale-bar span:nth-child(2) { flex: 2; background: #7c3aed; }
+.playbook-content.pbr .tale-bar.is-score span:nth-child(-n + 2) { flex: 2; }
+.playbook-content.pbr .tale-bar.is-score span:nth-child(3) { flex: 1; background: #be185d; }
+.playbook-content.pbr .tale-flow.is-and i { max-width: 6.5rem; }
+
+@media (max-width: 640px) {
+  /* One row from the start: a wrap as the logos load would move the page under a jump link */
+  .playbook-content.pbr .tale-who { flex-wrap: nowrap; gap: 1rem; min-height: 2.5rem; }
+  .playbook-content.pbr .tale .tale-who img { height: 1.65rem; }
+  .playbook-content.pbr .tale-flow { gap: 1.5rem; }
+  .playbook-content.pbr .tale-flow li + li::after { left: -1.2rem; width: 0.9rem; top: calc(50% - 1.6rem); }
+  .playbook-content.pbr .tale-two { gap: 1.1rem; }
+  .playbook-content.pbr .tale-cal { gap: 3px; }
+  .playbook-content.pbr .tale-cal i { border-radius: 3px; }
+  .playbook-content.pbr .tale-four li, .playbook-content.pbr .tale-cost p { padding: 0.9rem; }
+  .playbook-content.pbr .tale-podium i { width: 2.3rem; }
+  .playbook-content.pbr .tale-term { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .playbook-content.pbr .tale-term li { height: 2.5rem; }
+  .playbook-content.pbr .tale-deal { grid-template-columns: 1fr; }
+  .playbook-content.pbr .tale-paper.is-void { width: 12rem; margin: auto; }
+  .playbook-content.pbr .tale-cost { grid-template-columns: 1fr; }
+}
+
+/* ── Motion: each drawing plays as its scene comes in ── */
+@media (prefers-reduced-motion: no-preference) {
+  .tale__show.is-live :is(.tale-flow, .tale-four, .tale-form ul, .tale-checks, .tale-no) > li { animation: tale-up 0.5s calc(0.12s + var(--k, 0) * 0.16s) cubic-bezier(0.2, 1.3, 0.4, 1) backwards; }
+  .tale li:nth-child(2) { --k: 1; } .tale li:nth-child(3) { --k: 2; } .tale li:nth-child(4) { --k: 3; } .tale li:nth-child(5) { --k: 4; } .tale li:nth-child(6) { --k: 5; }
+  @keyframes tale-up { from { opacity: 0; transform: translateY(1.1rem); } }
+
+  /* Something keeps moving along the row */
+  .tale-flow li + li::after { background: linear-gradient(90deg, transparent, #fff, transparent) -1.3rem 0 / 1.3rem 100% no-repeat, var(--violet); animation: tale-run 2.4s calc(var(--k, 0) * 0.5s) linear infinite; }
+  @keyframes tale-run { 40%, 100% { background-position: 1.5rem 0, 0 0; } }
+  .tale-flow .is-lit i { animation: tale-glow 2.8s 0.8s ease-in-out infinite; }
+  @keyframes tale-glow { 50% { box-shadow: 0 0 36px rgba(168, 85, 247, 0.65); } }
+
+  .tale__show.is-live .tale-cal .on { animation: tale-day 0.35s calc(var(--i) * 28ms) cubic-bezier(0.2, 1.6, 0.4, 1) backwards; }
+  @keyframes tale-day { from { transform: scale(0.2); background: #262631; } }
+  .tale__show.is-live .tale-podium i { animation: tale-rise 0.6s 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+  .tale__show.is-live .tale-podium i:nth-child(2) { animation-delay: 1s; }
+  .tale__show.is-live .tale-podium i:nth-child(3) { animation-delay: 0.4s; }
+  .tale__show.is-live .tale-quiet li { animation: tale-rise 0.35s calc(var(--k2, 0) * 0.12s) backwards; transform-origin: bottom; }
+  .tale-quiet li:nth-child(n + 5) { --k2: 5; } .tale-quiet li:nth-child(n + 7) { --k2: 8; } .tale-quiet li:nth-child(n + 9) { --k2: 12; } .tale-quiet li:nth-child(n + 10) { --k2: 14; } .tale-quiet li:nth-child(n + 11) { --k2: 16; }
+  .tale-quiet .is-hi svg { animation: tale-wave 1.2s 1.8s ease-in-out infinite; }
+  @keyframes tale-rise { from { transform: scaleY(0); } }
+  @keyframes tale-wave { 50% { transform: translateY(-5px) rotate(-6deg); } }
+  .tale__show.is-live .tale-bar span { animation: tale-grow 0.5s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .tale__show.is-live .tale-bar span:nth-child(2) { animation-delay: 0.8s; }
+  .tale__show.is-live .tale-bar span:nth-child(3) { animation-delay: 1.1s; }
+  @keyframes tale-grow { from { transform: scaleX(0); } }
+  .tale__show.is-live .tale-paper.is-void b { animation: tale-stamp 0.35s 0.8s cubic-bezier(0.3, 0, 0.3, 1.3) backwards; }
+  @keyframes tale-stamp { from { opacity: 0; transform: scale(2.6); } }
+  .tale__show.is-live .tale-no i::after { animation: tale-grow 0.3s 1.1s backwards; }
+
+  /* They walk in from below, then find their team */
+  .playbook-content.pbr .is-told .tale-room i { left: var(--ax); top: var(--ay); opacity: 0; transform: translateY(3rem) scale(0.4); transition: left 0.9s cubic-bezier(0.5, 0, 0.1, 1), top 0.9s cubic-bezier(0.5, 0, 0.1, 1), opacity 0.3s, transform 0.5s cubic-bezier(0.2, 1.5, 0.4, 1); transition-delay: calc(var(--i) * 8ms), calc(var(--i) * 8ms), 0s, 0s; }
+  .playbook-content.pbr .is-told .tale-room i.is-in { opacity: 1; transform: none; }
+  .playbook-content.pbr .is-told .is-sorted .tale-room i { left: var(--x); top: var(--y); }
+  .is-told .tale-room span, .is-told .tale-big span { opacity: 0; transition: opacity 0.6s 0.35s; }
+  .is-told .is-sorted :is(.tale-room, .tale-big) span { opacity: 1; }
+  /* Nothing shows before its cue */
+  .is-told > .tale__show:not(.is-live) > * { opacity: 0; }
+}

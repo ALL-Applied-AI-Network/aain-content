@@ -12,7 +12,7 @@ A company brings a real problem. Student teams build a working prototype in four
 
 1. Send ALL's team one request from New Event. It's free, and they find the sponsor and its problem with you.
 2. Four to eight weeks from the week 5 kick-off, teams of six to nine across years, and a sponsor engineer every week.
-3. Close the loop: code to the sponsor within two weeks, a letter for every finisher, and an email 30 days later about the next one.
+3. Close the loop: code to the sponsor within two weeks and a letter for every finisher. ALL's team talks to the sponsor about the next one.
 
 ## Pitch a sponsor
 
@@ -32,62 +32,20 @@ A company brings a real problem. Student teams build a working prototype in four
 
 ### Bringing your own sponsor
 
-Pick **On Your Own** in New Event. Lead with the problem their team actually has, not the charity, and settle IP before students see the brief.
+Already know a company? Name it in the request, under **Any Sponsors in Mind?**, and ALL's team opens the conversation with you. **On Your Own** in New Event is for a sponsor that has already said yes.
 
-:::steps[Three meetings, then the kick-off]
-1. **First meeting (30–45 min).** Learn what they want from students: hires, visibility, a problem solved. Offer pathways, not a price. Have the NDA conversation in meeting 1, every time.
-2. **Second meeting (30 min).** Agree the pathway and the budget. $5K is our default prize pool for a Lab. Ask for food at the kick-off and the finals too.
-3. **Third meeting (45 min).** Write the brief together: the data, the metric, and what a win looks like.
-4. **Agreement, then kick-off.** Promotion starts four weeks out.
-:::
+**Students don't sign NDAs.** What data the sponsor shares, who owns what, and whether code can be public are agreed before students see the brief. ALL's team works that out with you and the sponsor.
 
-**Students don't sign NDAs.** A required signature lowers sign-ups. Agree up front what data the sponsor shares, who owns what, and whether code can be public afterward. The first Lab lost two weeks in legal back-and-forth by leaving this until September.
-
-**Ask for a mentor.** A sponsor engineer with weekly office hours is what makes it a Lab and not a long hackathon. It's one to two hours a week.
-
-**In the dashboard:** changed your mind? In the Lab's **Sponsors** section, **Organize This With ALL's Team** has ALL's team find the sponsor, write the problem statements with you and work out the funding. **Add a Sponsor** picks a company on ALL or one you name. **Sponsors → Companies → Find More Companies** shows companies near your school and where your school's alumni work, and checks a list you paste, such as a career-fair list; **Request an Intro from ALL** has ALL's team reach out for you. It opens once your chapter is verified (US chapters only).
+**In the dashboard:** changed your mind? In the Lab's **Sponsors** section, **Organize This With ALL's Team** has ALL's team find the sponsor, write the problem statements with you and work out the funding.
 
 ### Example problem statements
 
-Teams get the brief at the kick-off. Write it with the sponsor, and with ALL's team if you sent the request. A good one has six parts.
+Teams get the brief at the kick-off. ALL's team writes it with you and the sponsor. Three real ones, from two Labs and a [hackathon](https://all-ai-network.org/playbook.html?path=playbooks/hackathons/index.md).
 
-1. **A real problem.** From the sponsor's industry, in plain English.
-2. **A concrete deliverable.** What teams hand in, and when.
-3. **Data or a baseline.** Something that runs on day one, so week one builds on it.
-4. **A rubric.** Criteria and weights, shown at the kick-off.
-5. **Room for creativity.** A fixed core, with room to surprise the sponsor.
-6. **De-identified data for sensitive work.** Or synthetic, used with permission, so no one can be singled out.
-
-Three real briefs the founding chapter has used, from two Labs and a [hackathon](https://all-ai-network.org/playbook.html?path=playbooks/hackathons/index.md).
-
-:::cards[Brady Corporation, Fall 2024: Getting Creative with Liquids]
-- **The problem.** Predict the volume of liquid in a container from a single photo, plus at least one more attribute, like color or the container's size. Then apply it creatively to manufacturing efficiency, sustainability or safety.
-- **The baseline.** The founding chapter's YOLOv8 segmentation model, handed out at the kick-off after Brady presented the problem.
-- **What teams handed in.** A one-page checkpoint at the midpoint, then a 7-minute presentation and the judges' questions at finals.
-- **Who owned the code.** Students could sign a limited confidentiality agreement and co-own their code with Brady.
-:::
-
-:::split[How Brady scored it]
-- **40%** Technical implementation
-- **25%** Project management
-- **20%** Accuracy and precision
-- **15%** Innovation and creativity
-:::
-
-:::cards[Rockwell Automation and NVIDIA, Fall 2026: Physical AI for the Factory Floor]
-- **The problem.** Three challenges on a real high-mix, low-volume line at UW-Milwaukee's Connected Systems Institute: find missing or crooked caps, damaged vials and empty positions at final inspection; catch fill and color problems from carryover in fluid mixing; grasp and sort with a standalone robot arm.
-- **The data.** A dataset per challenge. Teams made training data in digital twins and were scored on real line data.
-- **What teams handed in.** A team plan and resource request in week one. At the end, a five-minute video, a one-page executive summary and links.
-- **How it was judged.** A grounded manufacturing problem, effectiveness and validation, physical operation and reliability, engineering practicality, value and generalizability, and broader impacts.
-:::
-
-Prizes were $8,000 in cash plus NVIDIA hardware, across overall winner, runner-up, finalist and poster awards.
-
-:::cards[ComForce MKE, Hacksgiving 2026]
-- **The problem.** Help Milwaukee's community violence prevention and crisis-response organizations turn fragmented information into coordinated action and measurable impact. Five areas: information sharing, referrals, impact measurement, community awareness and decision support, and training.
-- **The data.** Authorized, de-identified or synthetic only. Nothing may identify or predict individuals.
-- **What teams handed in.** A 4-minute presentation at the end of the weekend.
-- **How it was judged.** Community impact, practical implementation, accessibility and responsible technology.
+:::cards[What teams were asked to build]
+- **Brady Corporation, Fall 2024.** Predict the volume of liquid in a container from a single photo, then apply it creatively. Teams gave a 7-minute presentation at finals.
+- **Rockwell Automation and NVIDIA, Fall 2026.** Three challenges on a real factory line: spot damaged vials and bad caps, catch fill and color problems, and sort with a robot arm. Teams handed in a five-minute video.
+- **ComForce MKE, Hacksgiving 2026.** Help Milwaukee's community violence prevention organizations turn fragmented information into coordinated action, without identifying anyone. Teams gave a 4-minute presentation.
 :::
 
 ## Run the lab
@@ -108,7 +66,7 @@ Prizes were $8,000 in cash plus NVIDIA hardware, across overall winner, runner-u
 - **The length.** Labs are 4- to 8-week industry-sponsored competitions, eight by default, from the week 5 kick-off. A shorter one keeps the same beats, closer together. Steer around your school's exam weeks.
 - **The pitch to students.** A company's name on their project, teammates a few years ahead of them, and a portfolio piece before Christmas break. No experience needed.
 - **Team composition (6–9 members).** One or two experienced ML students per team, the rest learning. Ask everyone to rate their skill at sign-up, so you know who they are. Mix years, and schools if you can.
-- **The brief.** The problem in plain English, why the sponsor cares, the data, the baseline, the metric, the constraints. [Three real ones](#example-problem-statements).
+- **The brief.** Every team gets it at the kick-off. [Three real ones](#example-problem-statements).
 - **The mentor.** Holds weekly office hours, answers async, and never writes the code.
 - **A quiet team gets a nudge.** No commits in a week, and an officer messages the team lead.
 :::
@@ -156,7 +114,7 @@ Prizes were $8,000 in cash plus NVIDIA hardware, across overall winner, runner-u
 :::steps[After the showcase]
 1. **Code within 2 weeks.** From the top teams, with setup notes.
 2. **A letter for every finisher.** Every student who completed the Lab gets one.
-3. **30 days after showcase.** Ask the sponsor about another.
+3. **The next Lab.** Tell ALL's team how it went. They talk to the sponsor about another.
 :::
 
 **In the dashboard:** the **Final** row in Deliverables owns the submission link. Under **Members → Badges**, **New Certificate** makes one for finishers to add to LinkedIn.
