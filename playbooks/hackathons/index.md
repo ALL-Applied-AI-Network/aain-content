@@ -32,11 +32,11 @@ One nonprofit's real problem, 48 hours, and code they can keep.
 
 | Weeks out | Milestone |
 |---|---|
-| -10 | Lock the nonprofit |
+| -10 | Lock nonprofit partner |
 | -8 | Draft the problem together |
-| -6 | Problem, venue and judges set |
+| -6 | Problem statement finalized, venue and judges set |
 | -4 | Registration opens |
-| -2 | Food, A/V, judges briefed |
+| -2 | Food + catering locked, judges briefed |
 | -1 | Q&A for teams |
 
 :::cards[Settle these before registration opens]
@@ -54,7 +54,7 @@ One nonprofit's real problem, 48 hours, and code they can keep.
 
 ## Run it
 
-**Friday kickoff to Sunday demos.**
+**Friday night kickoff to Sunday demos.**
 
 ![Teams building through the weekend at Hacksgiving 2024](https://all-ai-network.org/public/playbooks/hackathons/building.jpg)
 
@@ -62,7 +62,7 @@ One nonprofit's real problem, 48 hours, and code they can keep.
 |---|---|
 | Friday, 7pm | The nonprofit explains the problem. Building starts. |
 | Saturday | Teams build. Officers and mentors check in. |
-| Sunday afternoon | 3-minute demos, 2 of questions, then results. |
+| Sunday afternoon | 3-minute demos, 2-minute Q&A, results. |
 
 :::numbers
 - **$15.** Food, per person a day.
@@ -79,7 +79,7 @@ One nonprofit's real problem, 48 hours, and code they can keep.
 :::cards[Through the weekend]
 - **Friday's kickoff.** 90 minutes at most: the nonprofit explains the problem, you walk through the repo, rules and judging, and solo registrants get matched.
 - **Saturday.** Officers in shifts. A team that hasn't pushed code in 4 hours gets a check-in. Mentors unblock thinking and never write the code.
-- **Food.** Dinner Friday, three meals Saturday, brunch Sunday, snacks throughout.
+- **Food rotation.** Dinner Friday, three meals Saturday, brunch Sunday, snacks throughout.
 - **The third judge.** A flexible seat: a professor, if they'd add something.
 :::
 
@@ -101,7 +101,7 @@ One nonprofit's real problem, 48 hours, and code they can keep.
 :::cards[The close-out list]
 - **Within 2 hours of demos ending.** Submit the winner list for payout. Give the top 3 teams the nonprofit's contact and a two-week clean-up timeline.
 - **Within 48 hours.** Thank every judge, sponsor and nonprofit leader, with photos and the attendance.
-- **Within 2 weeks.** The top 3 teams deliver cleaned-up code. Recommendation letters for the teams that delivered. A written 30-minute retro.
+- **Within 2 weeks.** Top-3 teams deliver cleaned-up code. Recommendation letters for the teams that delivered. A written 30-minute retro.
 - **Within 30 days.** Ask the nonprofit and sponsors about next year. Pitch your university's news office.
 :::
 

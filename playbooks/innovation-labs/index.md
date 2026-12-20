@@ -100,12 +100,12 @@ Prizes were $8,000 in cash plus NVIDIA hardware, across overall winner, runner-u
 |---|---|
 | 0 | Kick-off: teams, brief, baseline code |
 | 1–3 | First results, weekly office hours |
-| 4 | A 2-minute update from every team |
+| 4 | Mid-point check-in: 2 minutes a team |
 | 5–7 | Build and practice the demo |
 | 8 (Showcase) | Demos, judging, results |
 
 :::cards[What makes it work]
-- **The length.** Eight weeks is the default, from the week 5 kick-off. New Event also offers six or four: the same beats, closer together.
+- **The length.** Labs are 4- to 8-week industry-sponsored competitions, eight by default, from the week 5 kick-off. A shorter one keeps the same beats, closer together.
 - **The pitch to students.** A company's name on their project, teammates a few years ahead of them, and a portfolio piece before Christmas break. No experience needed.
 - **Team composition (6–9 members).** One or two experienced ML students per team, the rest learning. Mix years, and schools if you can.
 - **The brief.** The problem in plain English, why the sponsor cares, the data, the baseline, the metric, the constraints. [Three real ones](#example-problem-statements).
@@ -148,14 +148,14 @@ Prizes were $8,000 in cash plus NVIDIA hardware, across overall winner, runner-u
 
 :::cards[For the final day]
 - **The room.** Book it for the whole day. The questions after each demo matter most.
-- **The third judge.** A flexible seat: a professor, if they'd genuinely add something.
+- **The judges.** Three judges is the right number. The third is a flexible seat: a professor, if they'd genuinely add something.
 - **The code.** Cleaned up, with setup notes and what the team trained on.
 - **Prizes.** They never pass through a chapter account. They pay out like a hackathon's.
 :::
 
 :::steps[After the showcase]
 1. **Code within 2 weeks.** From the top teams, with setup notes.
-2. **A letter for every finisher.** Everyone who completes the Lab.
+2. **A letter for every finisher.** Every student who completed the Lab gets one.
 3. **30 days after showcase.** Ask the sponsor about another.
 :::
 
