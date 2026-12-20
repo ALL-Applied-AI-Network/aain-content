@@ -237,7 +237,7 @@ export const PLAYBOOKS: PlaybookMeta[] = [
     </svg>`,
     accent: "#a78bfa",
     track: "The Depth",
-    tagline: "A company brings a real problem, mixed teams build for four to eight weeks, and the company leaves with a working prototype. The easiest way into hands-on work.",
+    tagline: "A company brings a real problem. Student teams build a working prototype in four to eight weeks.",
     stats: [
       { value: "4 to 8", label: "weeks from the kick-off" },
       { value: "6 to 9", label: "students a team" },
@@ -248,7 +248,7 @@ export const PLAYBOOKS: PlaybookMeta[] = [
       "Four to eight weeks from the week 5 kick-off, teams of six to nine across years, and a sponsor engineer every week.",
       "Close the loop: code to the sponsor within two weeks, a letter for every finisher, and an email 30 days later about the next one.",
     ],
-    minutes: 8,
+    minutes: 3,
     actions: [
       { label: "Pitch a Sponsor", sub: "One request, or your own", anchor: "#pitch-a-sponsor" },
       { label: "Run the Lab", sub: "Four to eight weeks", anchor: "#run-the-lab" },
@@ -258,9 +258,9 @@ export const PLAYBOOKS: PlaybookMeta[] = [
     headline: "Give Your Members a Company's Real Problem, and a Shot at the Job Behind It",
     photo: "./public/playbooks/innovation-labs/lab-brady.jpg",
     why: [
-      { value: "5–10", label: "students a sponsor usually hires from each Lab, at the founding chapter" },
-      { value: "400+", label: "students signed up for the founding chapter's fall 2026 Lab" },
-      { value: "$5K", label: "the default prize pool, from the sponsor's budget" },
+      { value: "5–10", label: "students a sponsor usually hires" },
+      { value: "400+", label: "signed up for one Lab" },
+      { value: "$5K", label: "default prize pool" },
     ],
   },
   {
@@ -276,7 +276,7 @@ export const PLAYBOOKS: PlaybookMeta[] = [
     </svg>`,
     accent: "#f472b6",
     track: "The Depth",
-    tagline: "A 48-hour build around one nonprofit's real problem, ending in code the nonprofit can keep. The founding chapter calls its version Hacksgiving.",
+    tagline: "One nonprofit's real problem, 48 hours, and code they can keep.",
     stats: [
       { value: "48 hours", label: "in person" },
       { value: "2 to 7", label: "students a team" },
@@ -287,7 +287,7 @@ export const PLAYBOOKS: PlaybookMeta[] = [
       "Announce it on the first slide of the semester, though registration opens at week minus four. A new chapter runs a hackathon or an Innovation Lab first, not both.",
       "Prize money never passes through a chapter account or a Venmo: the Foundation or your university pays it out. Sort that before you announce a figure.",
     ],
-    minutes: 4,
+    minutes: 3,
     actions: [
       { label: "Plan It", sub: "One request, or ten weeks", anchor: "#plan-it" },
       { label: "Run It", sub: "48 hours on the clock", anchor: "#run-it" },
@@ -297,9 +297,9 @@ export const PLAYBOOKS: PlaybookMeta[] = [
     headline: "Build Something a Nonprofit Keeps, in One Weekend",
     photo: "./public/web/student-collaboration.jpg",
     why: [
-      { value: "3", label: "Hacksgivings since 2023, each for one nonprofit" },
-      { value: "70", label: "students in ten teams built for Discovery World in one weekend" },
-      { value: "$6K", label: "the founding chapter's pool, split 3/2/1, from a faculty endowed chair" },
+      { value: "4", label: "Hacksgivings since 2023" },
+      { value: "70", label: "students in one weekend" },
+      { value: "$6K", label: "our founding chapter's prize pool" },
     ],
   },
   {

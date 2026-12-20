@@ -1,16 +1,12 @@
 # Innovation Labs
 
-A company brings a real problem, mixed teams build for four to eight weeks, and the company leaves with a working prototype. The easiest way into hands-on work.
-
-Innovation Labs are 4- to 8-week industry-sponsored competitions, eight by default, kicked off at the week 5 project kick-off. Sell it to students as a company's name on their project, teammates a few years ahead of them, and a portfolio piece before Christmas break. No experience needed.
+A company brings a real problem. Student teams build a working prototype in four to eight weeks.
 
 :::stories[Labs the founding chapter has run]
-- ![A Brady engineer sets out the problem at the first Lab's kick-off](https://all-ai-network.org/public/playbooks/innovation-labs/lab-brady.jpg) ![Brady](https://all-ai-network.org/public/playbooks/innovation-labs/logo-brady.png) **Brady Corporation, Fall 2024.** The first Lab: 60 MSOE and UWM students predicted the volume of liquid in a container from a single photo.
-- ![Students from Juno's Lab](https://all-ai-network.org/public/playbooks/innovation-labs/lab-juno.jpg) ![Juno](https://all-ai-network.org/public/playbooks/innovation-labs/logo-juno.svg) **Juno, Spring 2025.** Juno hired seven students from the Lab.
-- ![The kick-off of the Rockwell Automation and NVIDIA Lab](https://all-ai-network.org/public/playbooks/innovation-labs/lab-rockwell.jpg) ![Rockwell Automation](https://all-ai-network.org/public/playbooks/innovation-labs/logo-rockwell.svg) ![NVIDIA](https://all-ai-network.org/public/playbooks/innovation-labs/logo-nvidia.svg) **Rockwell Automation with NVIDIA, Fall 2026.** Four weeks, run with UW-Milwaukee. 400+ students signed up for it.
+- ![A Brady engineer sets out the problem at the first Lab's kick-off](https://all-ai-network.org/public/playbooks/innovation-labs/lab-brady.jpg) ![Brady](https://all-ai-network.org/public/playbooks/innovation-labs/logo-brady.png) **Brady Corporation, Fall 2024.** 60 students measured liquid from a single photo.
+- ![Students from Juno's Lab](https://all-ai-network.org/public/playbooks/innovation-labs/lab-juno.jpg) ![Juno](https://all-ai-network.org/public/playbooks/innovation-labs/logo-juno.svg) **Juno, Spring 2025.** Seven students hired.
+- ![The kick-off of the Rockwell Automation and NVIDIA Lab](https://all-ai-network.org/public/playbooks/innovation-labs/lab-rockwell.jpg) ![Rockwell Automation](https://all-ai-network.org/public/playbooks/innovation-labs/logo-rockwell.svg) ![NVIDIA](https://all-ai-network.org/public/playbooks/innovation-labs/logo-nvidia.svg) **Rockwell Automation with NVIDIA, Fall 2026.** 400+ students signed up.
 :::
-
-The founding chapter has also run Labs with Xorbix (Fall 2025) and with Persistent Systems and Databricks.
 
 ## Start here
 
@@ -20,7 +16,7 @@ The founding chapter has also run Labs with Xorbix (Fall 2025) and with Persiste
 
 ## Pitch a sponsor
 
-**Send ALL's team one request, free, and they find the sponsor and its problem with you. Have a sponsor already? Run the Lab yourself with the same tools.**
+**One free request. ALL's team finds the sponsor with you.**
 
 :::steps[One request, five small steps]
 1. **Start it.** **Events → New Event → Innovation Lab** asks roughly when, where and about how many students.
@@ -96,21 +92,21 @@ Prizes were $8,000 in cash plus NVIDIA hardware, across overall winner, runner-u
 
 ## Run the lab
 
-**One clear problem, a baseline, four to eight weeks, and the sponsor's engineer every week.**
+**Four to eight weeks, with the sponsor's engineer every week.**
 
 ![A Lab's timeline on the screen at a kick-off](https://all-ai-network.org/public/playbooks/innovation-labs/kickoff-stage.jpg)
 
 | Week | What happens |
 |---|---|
-| 0 | The kick-off: teams, the mentor, the problem brief and the baseline code |
-| 1–3 | Explore the problem, first results. Weekly office hours start |
-| 4 | Mid-point check-in: every team gives a 2-minute update, live |
-| 5–7 | Build, then practice the demo |
-| 8 (Showcase) | Final presentations, judging, results |
-
-Eight weeks is the default, and New Event also offers six or four. A shorter Lab keeps the same beats, closer together.
+| 0 | Kick-off: teams, brief, baseline code |
+| 1–3 | First results, weekly office hours |
+| 4 | A 2-minute update from every team |
+| 5–7 | Build and practice the demo |
+| 8 (Showcase) | Demos, judging, results |
 
 :::cards[What makes it work]
+- **The length.** Eight weeks is the default, from the week 5 kick-off. New Event also offers six or four: the same beats, closer together.
+- **The pitch to students.** A company's name on their project, teammates a few years ahead of them, and a portfolio piece before Christmas break. No experience needed.
 - **Team composition (6–9 members).** One or two experienced ML students per team, the rest learning. Mix years, and schools if you can.
 - **The brief.** The problem in plain English, why the sponsor cares, the data, the baseline, the metric, the constraints. [Three real ones](#example-problem-statements).
 - **The mentor.** Holds weekly office hours, answers async, and never writes the code.
@@ -128,14 +124,14 @@ Eight weeks is the default, and New Event also offers six or four. A shorter Lab
 
 ## Showcase and handoff
 
-**The final day is a pitch event. The sponsor gets the code within two weeks.**
+**Teams pitch, judges pick, and the sponsor gets the code.**
 
 ![A winning team from the first Lab with its prize](https://all-ai-network.org/public/playbooks/innovation-labs/showcase-winners.jpg)
 
 :::numbers
-- **5 + 3 min.** Each team demos for 5 minutes, then takes 3 of questions. The questions matter most. Book a room for the day.
-- **3 judges.** Three judges is the right number: an officer, at least one from the sponsor, and a seat that flexes (a professor if they'd genuinely add something).
-- **Same day.** Announce the results before anyone leaves.
+- **5 + 3 min.** Demo, then questions.
+- **3 judges.** An officer, the sponsor, and one more.
+- **Same day.** Results before anyone leaves.
 :::
 
 :::split[Rubric printed and visible]
@@ -150,12 +146,17 @@ Eight weeks is the default, and New Event also offers six or four. A shorter Lab
 - **20%** Third place
 :::
 
-**Prizes never pass through a chapter account.** They pay out like a hackathon's.
+:::cards[For the final day]
+- **The room.** Book it for the whole day. The questions after each demo matter most.
+- **The third judge.** A flexible seat: a professor, if they'd genuinely add something.
+- **The code.** Cleaned up, with setup notes and what the team trained on.
+- **Prizes.** They never pass through a chapter account. They pay out like a hackathon's.
+:::
 
 :::steps[After the showcase]
-1. **Code within 2 weeks.** Cleaned-up code from the top teams, setup notes, and what they trained on.
-2. **A letter for every finisher.** Every student who completed the Lab gets one.
-3. **30 days after showcase.** Email the sponsor about running another.
+1. **Code within 2 weeks.** From the top teams, with setup notes.
+2. **A letter for every finisher.** Everyone who completes the Lab.
+3. **30 days after showcase.** Ask the sponsor about another.
 :::
 
 **In the dashboard:** the **Final** row in Deliverables owns the submission link. Under **Members → Badges**, **New Certificate** makes one for finishers to add to LinkedIn.

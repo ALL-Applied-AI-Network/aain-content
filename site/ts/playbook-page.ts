@@ -89,7 +89,7 @@ function renderStoryHeader(meta: PlaybookMeta): string {
     })
     .join("");
   return `
-    <section class="pbh" style="--pb-accent: ${meta.accent};">
+    <section class="pbh${requestFor(meta.slug) ? " is-short" : ""}" style="--pb-accent: ${meta.accent};">
       <div class="pbh__top">
         <span class="pbh__name"><span class="pbh__icon" aria-hidden="true">${meta.icon}</span>${escapeHtml(meta.title)}<em>Playbook &middot; ${escapeHtml(meta.track)}</em></span>
         <span class="pbh__meta">${CLOCK}${meta.minutes} min read${meta.film ? ` &middot; ${meta.film.runtime} film` : ""}</span>
@@ -108,10 +108,10 @@ function renderStoryHeader(meta: PlaybookMeta): string {
         <div class="pbh__nums">${why}</div>
         <a class="pbh__src" href="./about.html#numbers">Where these numbers come from &rarr;</a>
       </div>
-      <section class="pbf-help pbh__band" id="start-here" aria-label="What you'll take away">
+      ${requestFor(meta.slug) ? "" : `<section class="pbf-help pbh__band" id="start-here" aria-label="What you'll take away">
         <div class="pbf-help__t"><span>What You'll Take Away</span><small>If you read nothing else</small></div>
         <ol class="pbf-help__steps">${keys}</ol>
-      </section>
+      </section>`}
     </section>
   `;
 }

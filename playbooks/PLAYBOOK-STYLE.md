@@ -56,7 +56,7 @@ On the website, the first `:::steps` block in chapter one of these two, with the
 - **The film is the real dashboard.** A cursor makes every click in New Event on a demo chapter, through Send, like every other "Show me" clip. Never a drawn copy of a screen.
 - **Keep that `:::steps` block and its link first in the chapter.** Everywhere else, the dashboard included, they read as a numbered list and a link, so they have to stand on their own.
 - **When New Event changes, film it again** and put the new step times in `playbook-request.ts`. The stages' words there are the dashboard's too.
-- **Company names stay true.** The header's two rows are Lab sponsors, and places members were hired. A company nobody has worked with only appears in the film as a chapter's wish, under Any Sponsors in Mind?
+- **Company names stay true.** The header's rows are Lab sponsors, the partners hackathons built for (not sponsors), and places members were hired. A company nobody has worked with only appears in the film as a chapter's wish, under Any Sponsors in Mind?
 - **Sections it folds, and the stories it moves to the end**, are listed by heading in the same file.
 
 ## What the dashboard depends on

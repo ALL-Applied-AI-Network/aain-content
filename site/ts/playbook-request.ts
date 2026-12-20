@@ -3,17 +3,14 @@
  *
  * A chapter makes one in New Event, picks With ALL's Team, and sends a single request. This
  * shows that as a film of the real dashboard (a demo chapter, a real cursor making every click,
- * like the "Show me" clips), with a button per step that jumps the film to it. Under it, the
- * stages on the event page the request opens.
+ * like the "Show me" clips), with a button per step that jumps the film to it.
  *
  * The film comes from the markdown: the "[Show me, 0:41](…/film/how/x.mp4)" line right after the
  * first :::steps block in chapter one. Anyone reading the markdown elsewhere gets the numbered
  * list and the link. A new film needs its step times here (KINDS[slug].at).
  *
- * The stages' words are the dashboard's own (network-api src/lib/project-planning.ts LAB_STAGES).
- *
- * It also tidies these two playbooks: reference sections fold, the example briefs are tabs,
- * and the founding chapter's own stories close the page.
+ * It also keeps these two playbooks short: each chapter shows its photo, timeline and numbers,
+ * the rest waits behind "The Details", the example briefs are tabs, and the founding chapter's own stories close the page.
  */
 
 import { HIRED } from "./hired";
@@ -34,6 +31,8 @@ interface RequestKind {
   ownLink: string;
   /** Heading ids that wait behind a tap, with the line that says what's inside. */
   folds: Record<string, string>;
+  /** Per chapter: what waits under its timeline and numbers, behind "The Details". */
+  details: Record<string, string>;
   /** The heading over the founding chapter's stories, at the end of the page. */
   storiesTitle: string;
   talk: string;
@@ -45,10 +44,14 @@ const KINDS: Record<string, RequestKind> = {
     article: "an Innovation Lab",
     at: [0, 6.3, 9.6, 13.4, 16.4, 20.9, 29.1, 32.8],
     ownHref: "#bringing-your-own-sponsor",
-    ownLink: "How to bring your own sponsor",
+    ownLink: "Bring your own sponsor",
     folds: {
       "bringing-your-own-sponsor": "Three meetings, the NDA talk, and where to find companies",
       "example-problem-statements": "What a good brief has, and three real ones",
+    },
+    details: {
+      "run-the-lab": "Teams, the mentor, and the dashboard steps",
+      "showcase-and-handoff": "Judges, prizes and certificates",
     },
     storiesTitle: "Labs We've Run",
     talk: "./talk.html?topic=chapter",
@@ -60,6 +63,11 @@ const KINDS: Record<string, RequestKind> = {
     ownHref: "#the-ten-week-countdown",
     ownLink: "The ten-week countdown",
     folds: {},
+    details: {
+      "plan-it": "A good problem, teams, sign-ups and the dashboard steps",
+      "run-it": "Kickoff, shifts, food and check-in",
+      "wrap-it": "The close-out list, and paying winners",
+    },
     storiesTitle: "Hackathons We've Run",
     talk: "./talk.html?topic=chapter",
   },
@@ -68,57 +76,18 @@ const KINDS: Record<string, RequestKind> = {
 /** The film's steps: the button, and the line under the film while it plays. */
 const STEPS: Array<[name: string, line: string]> = [
   ["Start", "Events, then New Event, then the kind you're making."],
-  ["When", "A month is enough. The organizer meeting sets the real dates."],
-  ["Where", "In person, virtual or hybrid. Your best guess at the room is fine."],
-  ["Students", "About how many. Not Sure Yet works too."],
-  ["ALL's Help", "Pick With ALL's Team. It's free, and they work with you at every stage."],
-  ["Sponsors", "Name one and ALL's team reaches out to them first. Leave it empty and they find them."],
-  ["Send", "Check the card and send. That's the whole request."],
-  ["Event Page", "A draft your chapter and ALL's team both edit. Next is one organizer meeting."],
+  ["When", "A month is enough."],
+  ["Where", "Your best guess is fine."],
+  ["Students", "About how many."],
+  ["ALL's Help", "Pick With ALL's Team. It's free."],
+  ["Sponsors", "Dream big, or leave it empty. ALL's team reaches out."],
+  ["Send", "That's the whole request."],
+  ["Event Page", "You and ALL's team share it from here."],
 ];
 
 export function requestFor(slug: string): RequestKind | undefined {
   return KINDS[slug];
 }
-
-/* ── The event page's stages ───────────────────────────────────────────── */
-
-interface Stage {
-  short: string;
-  label: string;
-  hint: string;
-}
-
-const STAGES: Array<{ group: string; stages: Stage[] }> = [
-  {
-    group: "Planning",
-    stages: [
-      { short: "Request", label: "Request Sent", hint: "One request to the team at ALL. It ticks itself when it's sent." },
-      {
-        short: "Meeting",
-        label: "Organizer Meeting",
-        hint: "Everyone organizing the event meets once, ALL's team included, to settle the dates, sponsors, size, rooms and funding.",
-      },
-      { short: "Sponsors", label: "Outreach to Sponsors", hint: "Reaching out to sponsors who want this event." },
-    ],
-  },
-  {
-    group: "Getting Ready",
-    stages: [
-      { short: "Tracks", label: "Problem Definition", hint: "The problem statements teams pick from, and the rubric they're judged by." },
-      { short: "Sign-Ups", label: "Event Sign-Ups", hint: "Mentors and students sign up at the event link. Tell students the kind of problem, the prize pool, and that they'll be put on a team." },
-    ],
-  },
-  {
-    group: "During the Event",
-    stages: [
-      { short: "Kickoff", label: "Kickoff Event", hint: "Show the problem statements and share the teams." },
-      { short: "Midpoint", label: "Midpoint Checkpoint", hint: "See how each team is doing and follow up with any that are stuck." },
-      { short: "Hand-In", label: "Submission Deadline", hint: "Teams hand in their repository and presentation, as the rubric asks." },
-      { short: "Final", label: "Final Event", hint: "Top teams present to everyone. The rest show their work in a poster session first." },
-    ],
-  },
-];
 
 /* ── Icons ─────────────────────────────────────────────────────────────── */
 
@@ -146,28 +115,51 @@ export function renderRequestActions(slug: string): string {
 
 /* ── The companies ─────────────────────────────────────────────────────── */
 
-/** Only what's true of each name: these sponsored a Lab (the Labs playbook names all five)... */
-const LAB_SPONSORS = ["Rockwell Automation", "NVIDIA", "OpenAI", "Brady", "Juno"];
-/** ...and members were hired at these (hired.ts says where each one comes from). Neither list is the other. */
+interface Company { name: string; file?: string; w?: number; h?: number; size?: number; mono?: boolean; kind?: string }
+
+/**
+ * Only what's true of each name. These eight sponsored a Lab: Brady (fall 2024), Juno (spring 2025),
+ * Xorbix (fall 2025), Persistent Systems with Databricks, then Rockwell Automation, NVIDIA and OpenAI
+ * (fall 2026). about.html lists the same ones.
+ */
+const LAB_SPONSORS = ["Rockwell Automation", "NVIDIA", "OpenAI", "Databricks", "Persistent Systems", "Xorbix Technologies", "Brady", "Juno"];
+/**
+ * Who each hackathon built for: partners with the problem, not sponsors (the prize money came from
+ * elsewhere). 2023, 2024, 2025, Hack 4 Health in January 2026, and 2026. A partner with no logo file
+ * of its own shows as its name; never draw one.
+ */
+const HACKATHON_PARTNERS: Company[] = [
+  { name: "Discovery World", file: "./public/logos/partners/discovery-world.svg", w: 277, h: 293, size: 48, mono: true },
+  { name: "Milwaukee Domes Alliance", file: "./public/logos/partners/milwaukee-domes.png", w: 500, h: 500, size: 48, kind: "tile" },
+  hired("Medical College of Wisconsin"),
+  { name: "Next Step Clinic" },
+  { name: "ComForce MKE" },
+];
+/** Members were hired at these (hired.ts says where each one comes from). */
 const HIRED_AT = ["NASA", "SpaceX", "Google", "Apple"];
 
-/** In the header, under the film: who has backed a Lab, and where members went. */
+function hired(name: string): Company {
+  return HIRED.find((l) => l.name === name) ?? { name };
+}
+
+/** In the header, under the film: who has backed a Lab, who the hackathons built for, where members went. */
 export function renderCompanies(slug: string): string {
   if (!requestFor(slug)) return "";
-  const row = (title: string, names: string[]): string => `
+  const mark = (c: Company): string => {
+    if (!c.file || !c.w || !c.h) return `<li class="rqc__name">${c.name}</li>`;
+    const h = Math.round((c.size ?? 26) * 1.08);
+    const cls = [c.mono && "is-mono", c.kind === "tile" && "is-tile"].filter(Boolean).join(" ");
+    return `<li><img src="${c.file}" alt="${c.name}" title="${c.name}" width="${Math.round((c.w / c.h) * h)}" height="${h}"${cls ? ` class="${cls}"` : ""} loading="lazy" decoding="async" /></li>`;
+  };
+  const row = (title: string, list: Company[]): string => `
       <div class="rqc__g">
         <p>${title}</p>
-        <ul>${names
-          .map((n) => HIRED.find((l) => l.name === n))
-          .map((l) => {
-            if (!l) return "";
-            const h = Math.round((l.size ?? 26) * 0.92);
-            return `<li><img src="${l.file}" alt="${l.name}" width="${Math.round((l.w / l.h) * h)}" height="${h}"${l.mono ? ' class="is-mono"' : ""} loading="lazy" decoding="async" /></li>`;
-          })
-          .join("")}</ul>
+        <ul>${list.map(mark).join("")}</ul>
       </div>`;
+  const labs = row("Lab sponsors", LAB_SPONSORS.map(hired));
+  const hacks = row("Hackathon partners", HACKATHON_PARTNERS);
   return `
-    <div class="rqc">${row("They've sponsored our Innovation Labs", LAB_SPONSORS)}${row("Our members have been hired at", HIRED_AT)}
+    <div class="rqc">${slug === "hackathons" ? hacks + labs : labs + hacks}${row("Members hired at", HIRED_AT.map(hired))}
     </div>`;
 }
 
@@ -183,7 +175,7 @@ function buildRequest(kind: RequestKind, src: string, runtime: string): HTMLElem
   box.innerHTML = `
     <header class="rq__bar">
       <p class="rq__name"><b>New Event</b><span>${kind.label}</span></p>
-      <p class="rq__note">The real dashboard, start to finish${runtime ? ` in ${runtime}` : ""}. Silent.</p>
+      <p class="rq__note">The real dashboard${runtime ? `, ${runtime}` : ""}</p>
     </header>
     <div class="rq__film">
       <video muted playsinline loop preload="none" poster="${src.replace(/\.mp4$/i, ".jpg")}" src="${src}"
@@ -195,14 +187,9 @@ function buildRequest(kind: RequestKind, src: string, runtime: string): HTMLElem
     </div>
     <ol class="pbf-rq rq__steps">${STEPS.map(([name], i) => `<li><button type="button"><i aria-hidden="true"></i><span aria-hidden="true">${i + 1}</span>${name}</button></li>`).join("")}</ol>
     <p class="rq__line"></p>
-    <div class="rq__after">
-      <p class="rq__after-t">Then <b>one shared page</b>, ticked off by you and ALL's team</p>
-      <div class="rq__track"></div>
-      <p class="rq__hint" aria-live="polite"></p>
-    </div>
     <footer class="rq__foot">
       ${goButton(NEW_EVENT_URL, "Start Your Request")}
-      <p>Running it yourself? Pick <b>On Your Own</b>: the same event page, free, and no request goes out. <a href="${kind.ownHref}">${kind.ownLink}</a>.<br />No chapter yet? <a href="${START_CHAPTER_URL}" rel="noopener">Start one</a>. Questions first? <a href="${kind.talk}">Talk with us</a>.</p>
+      <p><a href="${kind.ownHref}">${kind.ownLink}</a><a href="${START_CHAPTER_URL}" rel="noopener">Start a chapter</a><a href="${kind.talk}">Talk with us</a></p>
     </footer>`;
   const q = <T extends HTMLElement>(sel: string): T => box.querySelector<T>(sel)!;
   const video = q<HTMLVideoElement>("video");
@@ -276,32 +263,6 @@ function buildRequest(kind: RequestKind, src: string, runtime: string): HTMLElem
   face();
   mark(0);
 
-  /* What follows: the event page's stages, each a tap from its one line. */
-  const track = q(".rq__track");
-  let i = 0;
-  STAGES.forEach((g) => {
-    const col = document.createElement("div");
-    col.className = "rq__grp";
-    col.style.setProperty("--n", String(g.stages.length));
-    col.innerHTML = `<span class="rq__grp-t">${g.group}</span><ol class="pbf-rq"></ol>`;
-    g.stages.forEach((x) => {
-      const li = document.createElement("li");
-      li.style.setProperty("--i", String(i++));
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "rq__stop";
-      b.innerHTML = `<span aria-hidden="true"></span>${x.short}`;
-      b.addEventListener("click", () => pick(b, x));
-      li.appendChild(b);
-      col.querySelector("ol")!.appendChild(li);
-    });
-    track.appendChild(col);
-  });
-  const pick = (b: Element, x: Stage): void => {
-    track.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
-    q(".rq__hint").innerHTML = `<b>${x.label}.</b> ${x.hint}`;
-  };
-  pick(track.querySelector("button")!, STAGES[0].stages[0]);
   return box;
 }
 
@@ -425,6 +386,41 @@ function moveStories(root: HTMLElement, title: string): void {
   root.append(h2, ...before);
 }
 
+/** What a chapter shows at a glance. Everything else in it waits in one fold. */
+const AT_A_GLANCE = "h3, .pbf--timeline, .pbf--numbers, .pbf--split, .pbf--steps, .pbf-photo, .rq, .rqm, .rqf, .pbr-lead";
+
+/** Each chapter: its photo carries the heading, then the drawn parts, then "The Details". */
+function shortenChapters(root: HTMLElement, details: Record<string, string>): void {
+  for (const [id, line] of Object.entries(details)) {
+    const h2 = root.querySelector<HTMLElement>(`h2[id="${id}"]`);
+    if (!h2) continue;
+    const rest: Element[] = [];
+    let photo: Element | null = null;
+    let last: Element = h2;
+    for (let n = h2.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) {
+      if (n.matches(".pbf-photo")) photo ??= n;
+      if (!n.matches(AT_A_GLANCE)) rest.push(n);
+      last = n;
+    }
+    if (rest.length) {
+      const h3 = document.createElement("h3");
+      h3.id = `${id}-details`;
+      h3.textContent = "The Details";
+      last.after(h3, ...rest);
+      foldSection(h3, line);
+    }
+    if (photo) {
+      const lead = h2.nextElementSibling?.matches(".pbr-lead") ? h2.nextElementSibling : null;
+      const top = document.createElement("div");
+      top.className = "rqx pbf--wide";
+      h2.before(top);
+      photo.querySelector(".pbf-photo__cap")?.remove();
+      top.append(photo, h2);
+      if (lead) top.append(lead);
+    }
+  }
+}
+
 export function dressRequest(root: HTMLElement, meta: PlaybookMeta): void {
   const kind = requestFor(meta.slug);
   if (!kind) return;
@@ -438,12 +434,14 @@ export function dressRequest(root: HTMLElement, meta: PlaybookMeta): void {
     steps.replaceWith(buildRequest(kind, src, link.textContent?.match(/\d+:\d{2}/)?.[0] ?? ""));
     line.remove();
   }
+  root.querySelector(".pbf-help")?.remove(); // the chapters are short enough to be their own summary
   drawMoney(root);
   moveStories(root, kind.storiesTitle);
   for (const [id, line] of Object.entries(kind.folds)) {
     const h3 = root.querySelector<HTMLElement>(`h3[id="${id}"]`);
     if (h3) tabBriefs(foldSection(h3, line).querySelector<HTMLElement>(".rqf__body")!);
   }
+  shortenChapters(root, kind.details);
   document.addEventListener("click", (e) => {
     const href = (e.target as Element | null)?.closest?.("a[href^='#']")?.getAttribute("href");
     const target = href && href.length > 1 ? document.getElementById(decodeURIComponent(href.slice(1))) : null;
