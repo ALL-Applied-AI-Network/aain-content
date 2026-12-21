@@ -1,7 +1,8 @@
 /**
  * talk.ts — talk.html, "Talk with us". Every contact button on the site lands here as ./talk.html?topic=<topic>.
  *
- *   topic   "Let's talk about ___": a dropdown (a native select) in the headline, grouped by reader. The address's
+ *   topic   "Let's talk about ___": a dropdown in the headline, grouped by reader: a select that opens our own list where
+ *           there is a mouse and the phone's own picker on a phone (topic-menu.ts). The address's
  *           ?topic= picks it (talk-topic.ts). Choosing one sets the page's colour, the symbol beside the dropdown,
  *           the line under it, the document title, the URL, the note's organisation label and the message's starter
  *           (only while the visitor hasn't written their own words), and the calendar.
@@ -18,6 +19,7 @@
 import "./page";
 import { mountLoops } from "./film-loop";
 import { TOPICS, isTopic, topicFrom, type Topic } from "./talk-topic";
+import { mountTopicMenu } from "./topic-menu";
 
 /* ═══════════════════════════════ BOOKING: one scheduler per topic ═══════════════════════════════
    A Cal.com event link for each topic, written as Cal.com shows it after cal.com/: "<username>/<event-slug>"
@@ -440,6 +442,7 @@ function start(): void {
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("tk-ready")));
 
   pick?.addEventListener("change", () => { if (isTopic(pick.value)) choose(pick.value, { animate: true, fromUser: true }); });
+  if (pick && pickBox) mountTopicMenu(pick, pickBox);
 
   // the caret waits at the end of the starter, ready to carry on
   field.message?.addEventListener("focus", () => {

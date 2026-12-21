@@ -83,6 +83,31 @@
 .tk-pick__ic svg { width: .62em; height: .62em; }
 .tk-pick__chev { right: .5em; width: .62em; height: .62em; transition: translate .25s var(--tk-ease); }
 .tk-pick:hover .tk-pick__chev { translate: 0 -38%; }
+.tk-pick.is-open .tk-pick__sel { background: color-mix(in srgb, var(--tk-c) 14%, transparent); box-shadow: inset 0 0 0 1.5px var(--tk-c), 0 0 0 4px color-mix(in srgb, var(--tk-c) 22%, transparent); }
+.tk-pick.is-open .tk-pick__chev { translate: 0 -50%; rotate: 180deg; }
+/* its open list, where there is a mouse (ts/topic-menu.ts builds it on the body and places it under the pill) */
+.tk-menu {
+  position: absolute; z-index: 30; display: grid; grid-template-columns: repeat(2, max-content); gap: 0 .5rem;
+  max-width: calc(100vw - 20px); padding: .6rem; overflow-y: auto; overscroll-behavior: contain; outline: none;
+  border-radius: 20px; border: 1px solid color-mix(in srgb, var(--tk-c) 34%, transparent); background: rgba(20, 21, 24, .97);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 34px 70px -22px rgba(0, 0, 0, .95), 0 0 0 1px rgba(0, 0, 0, .4);
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent;
+  opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.985); transform-origin: top left;
+  transition: opacity .16s, transform .22s var(--tk-ease), visibility 0s linear .22s;
+}
+.tk-menu.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .16s, transform .22s var(--tk-ease), visibility 0s; }
+.tk-menu__k { margin: 0; padding: .6rem .7rem .4rem; font: 500 .78rem/1.3 var(--tk-body); color: #9d9da8; }
+.tk-menu__o { display: flex; align-items: center; gap: .7rem; padding: .42rem .7rem .42rem .5rem; border-radius: 12px; cursor: pointer; font: 500 1rem/1.25 var(--tk-body); color: #e6e6ec; }
+.tk-menu__ic { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); }
+.tk-menu__ic svg { width: 1.1rem; height: 1.1rem; }
+.tk-menu__ok { flex: none; width: 1.05rem; height: 1.05rem; margin-left: auto; color: var(--c); visibility: hidden; }
+.tk-menu__o.is-active { color: #fff; background: color-mix(in srgb, var(--c) 17%, transparent); }
+.tk-menu__o[aria-selected="true"] { color: var(--c); }
+.tk-menu__o[aria-selected="true"] .tk-menu__ic { color: #111113; background: var(--c); }
+.tk-menu.is-open .tk-menu__o[aria-selected="true"] .tk-menu__ok { visibility: visible; }
+@media (max-width: 700px) { .tk-menu { grid-template-columns: minmax(0, 1fr); min-width: min(20rem, calc(100vw - 20px)); } }
+@media (forced-colors: active) { .tk-menu__o.is-active { outline: 2px solid Highlight; outline-offset: -2px; } }
 .tk-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .tk-head__copy { margin-top: .95rem; }
 .tk-lede {
@@ -93,7 +118,7 @@
 .tk-lede.is-out { opacity: 0; translate: 0 -6px; }
 .tk-lede:not(.is-out) { transition: opacity .45s var(--tk-ease), translate .45s var(--tk-ease); }
 @media (prefers-reduced-motion: reduce) {
-  .tk-lede, .tk-lede:not(.is-out), .tk-pick__sel, .tk-pick__chev { transition: none; }
+  .tk-lede, .tk-lede:not(.is-out), .tk-pick__sel, .tk-pick__chev, .tk-menu, .tk-menu.is-open { transition: none; }
   .tk-lede.is-out { opacity: 1; translate: none; }
 }
 
