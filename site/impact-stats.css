@@ -23,7 +23,8 @@
        <div class="ist__cell ist__cell--pay">
          <div class="ist__art" data-ist-art="coins" aria-hidden="true"></div>
          <div class="ist__n" data-ist-count="38">+38%</div>
-         <p class="ist__l">higher average starting salary for active members<sup><a href="./about.html#numbers" aria-label="Where this number comes from">1</a></sup></p>
+         <p class="ist__tag">Higher starting salary</p>
+         <p class="ist__l">average for active members, compared with non-members from the same university and&nbsp;majors<sup><a href="./about.html#numbers" aria-label="Where this number comes from">1</a></sup></p>
        </div>
      </div>
 
@@ -71,10 +72,12 @@
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
 }
 .ist__tag + .ist__l { margin-top: clamp(.55rem, 1.1vw, .85rem); }
+/* the 38% cell's label in its own number's violet-to-pink, to match HIGH-QUALITY HIRES beside it */
+.ist__cell--pay .ist__tag { background-image: linear-gradient(120deg, #e9d5ff 0%, #a855f7 50%, #ec4899 100%); }
 
 /* side by side, the pay line takes two lines at 24ch; the hires line is longer and sits under its label, so it
    runs wider (32ch) to keep to about two lines too, and the two cells stay close in height */
-@media (min-width: 701px) { .ist__cell--hires .ist__l { max-width: 32ch; } }
+@media (min-width: 701px) { .ist__cell--hires .ist__l, .ist__cell--pay .ist__l { max-width: 32ch; } }
 
 /* ------------------------------------------------------------ the pictures */
 /* Behind the number, small, low in the right corner and faint: there when you look for it, never ahead of the

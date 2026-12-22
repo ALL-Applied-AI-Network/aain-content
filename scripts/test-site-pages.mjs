@@ -642,14 +642,16 @@ test("Dec 21: the cubes turn once each, left to right, 250 ms apart, the first t
 
 test("Dec 21: the impact card's 5–10 carries HIGH-QUALITY HIRES right under the number, and its line says the sponsor already worked with them through a whole Lab, the same on every page", () => {
   const HIRES = '<div class="ist__cell ist__cell--hires"> <div class="ist__art" data-ist-art="handshake" aria-hidden="true"></div> <div class="ist__n" data-ist-range="5,10">5&ndash;10</div> <p class="ist__tag">High-quality hires</p> <p class="ist__l">students a sponsor usually hires after working with them through a whole&nbsp;Lab</p> </div>';
-  const PAY = '<div class="ist__n" data-ist-count="38">+38%</div> <p class="ist__l">higher average starting salary for active members<sup><a href="./about.html#numbers" aria-label="Where this number comes from">1</a></sup></p>';
+  // Ben, Dec 21: the 38% matches it, HIGHER STARTING SALARY in its own neon, then who it compares (the About page's
+  // source: Spring 2025 MSOE computing graduates, active members against non-members of the same majors)
+  const PAY = '<div class="ist__n" data-ist-count="38">+38%</div> <p class="ist__tag">Higher starting salary</p> <p class="ist__l">average for active members, compared with non-members from the same university and&nbsp;majors<sup><a href="./about.html#numbers" aria-label="Where this number comes from">1</a></sup></p>';
   const carry = pages.filter((p) => read(`site/${p}`).includes('class="ist__cell ist__cell--hires"'));
   for (const p of ["index.html", "schools.html", "students.html", "supporters.html"]) assert.ok(carry.includes(p), `${p} carries the card`);
   for (const page of carry) {
     const html = read(`site/${page}`);
     const cell = /<div class="ist__cell ist__cell--hires">[\s\S]*?<\/p>\s*<\/div>/.exec(html)?.[0].replace(/\s+/g, " ");
     assert.equal(cell, HIRES, `${page}: the hires cell, word for word`);
-    assert.ok(html.replace(/\s+/g, " ").includes(PAY), `${page}: the 38% cell and its footnote as they were`);
+    assert.ok(html.replace(/\s+/g, " ").includes(PAY), `${page}: the 38% cell says HIGHER STARTING SALARY and who it compares, with its footnote`);
     assert.doesNotMatch(words(html), /after one Innovation Lab/, `${page}: the old line is gone`);
   }
   const line = words(/<p class="ist__l">(students a sponsor[^<]*)<\/p>/.exec(HIRES)[1]);
