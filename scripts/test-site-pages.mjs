@@ -481,7 +481,7 @@ test("Dec 21: the band's one button is START HERE, right under Free, opening the
   // side by side: the row under the cards, in Free's column; stacked: back in the page's order, as wide as the list
   const css = read("site/home-partners.css");
   assert.match(css, /\n\.tp \{ display: grid; grid-template-columns: repeat\(5, minmax\(0, 1fr\)\);/, "five columns");
-  assert.match(css, /\n\.tp__start \{ grid-column: 1; grid-row: 2; justify-self: start;/, "START HERE under Free");
+  assert.match(css, /\n\.tp__start \{ grid-column: 1; grid-row: 2; justify-self: center;/, "START HERE centred under Free");
   const phone = /@media \(max-width: 760px\) \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? "";
   assert.match(phone, /\.tp \{ grid-template-columns: minmax\(0, 1fr\);/, "phones: one card a row");
   assert.match(phone, /\.tp__start \{ grid-column: auto; grid-row: auto; justify-self: stretch;/, "phones: START HERE in the page's order, right under Free");

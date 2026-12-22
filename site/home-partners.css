@@ -44,8 +44,8 @@
 .tp-tier__name { font: 700 clamp(.98rem, 1.4vw, 1.15rem)/1.15 var(--v-display); letter-spacing: -.015em; }
 .tp-tier__price { font: 700 clamp(1.1rem, 1.8vw, 1.4rem)/1.1 var(--v-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 /* the page has it right after Free, so on a phone it stacks right under Free; here it moves to the row under the
-   cards, left edge on Free's (where a column is narrower than the button, it runs on under Member) */
-.tp__start { grid-column: 1; grid-row: 2; justify-self: start; margin-top: .4rem; letter-spacing: .04em; }
+   cards, centred under Free (where a column is narrower than the button, it runs a little past Free's edges) */
+.tp__start { grid-column: 1; grid-row: 2; justify-self: center; white-space: nowrap; margin-top: .4rem; letter-spacing: .04em; }
 
 .hp__go { display: flex; justify-content: center; margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
 /* the site's neon pill, bold and white on the gradient */
