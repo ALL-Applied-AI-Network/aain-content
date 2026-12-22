@@ -122,7 +122,8 @@
 
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 700px) {
-  .ist { grid-template-columns: minmax(0, 1fr); }
+  /* stacked, the two cells keep one height so the hairline at 50% sits between them (the hires cell has a label row more) */
+  .ist { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
   .ist::before { left: 10%; right: 10%; top: 50%; bottom: auto; width: auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .2), transparent); }
   .ist__cell { padding: 1.9rem 1.5rem 2rem; }
   .ist__n { font-size: clamp(4rem, 21vw, 5.4rem); }

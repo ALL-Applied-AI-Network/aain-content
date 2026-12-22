@@ -566,7 +566,7 @@ test("Dec 21: the cubes turn once each, left to right, 250 ms apart, the first t
     // the player: holds each turn until the test ends it, as a real turn runs for 1.5 s
     const turns = [];
     mountTierTurns(doc, win, (svg, key, done) => { turns.push({ key, at: win.now, svg, done }); });
-    const fire = (k, type, onImg = false) => doc.dispatch(onImg ? cards[k].querySelector("img") : cards[k], new MiniEvent(type, { bubbles: type !== "pointerleave" }));
+    const fire = (k, type, onImg = false, how = {}) => doc.dispatch(onImg ? cards[k].querySelector("img") : cards[k], new MiniEvent(type, { bubbles: type !== "pointerleave", pointerType: "mouse", movementX: 3, movementY: 1, ...how }));
     const end = () => { for (const t of turns) t.done(); };
     return { doc, win, ios, root, cards, turns, fire, end };
   };
@@ -583,11 +583,12 @@ test("Dec 21: the cubes turn once each, left to right, 250 ms apart, the first t
   assert.deepEqual(b.ios[0].watched, [b.root], "it watches the band");
   assert.equal(b.ios[0].init.threshold, 0.5);
   b.win.advance(5000);
-  b.ios[0].cb([{ isIntersecting: false }]);
+  b.ios[0].cb([{ isIntersecting: false, intersectionRatio: 0 }]);
+  b.ios[0].cb([{ isIntersecting: true, intersectionRatio: 0.02 }]);
   b.win.advance(5000);
-  assert.equal(b.turns.length, 0, "nothing turns before the band is on screen");
+  assert.equal(b.turns.length, 0, "nothing turns before half the band is on screen (a browser calls in as its first pixel arrives)");
   // the first arrival: left to right, STAGGER_MS apart, once
-  b.ios[0].cb([{ isIntersecting: true }]);
+  b.ios[0].cb([{ isIntersecting: true, intersectionRatio: 0.6 }]);
   assert.ok(b.ios[0].off, "it stops watching");
   const t0 = b.win.now;
   b.win.advance(4 * STAGGER_MS);
@@ -603,7 +604,7 @@ test("Dec 21: the cubes turn once each, left to right, 250 ms apart, the first t
   assert.equal(b.turns.length, 5, "a cube already turning is left to finish");
   b.end();
   for (const k of TIER_KEYS) assert.ok(!b.cards[k].querySelector("svg") && b.cards[k].querySelector("img").style.display === "", `${k}: the file comes back`);
-  b.ios[0].cb([{ isIntersecting: true }]);
+  b.ios[0].cb([{ isIntersecting: true, intersectionRatio: 1 }]);
   b.win.advance(5000);
   assert.equal(b.turns.length, 5, "once a page load");
 
@@ -628,6 +629,13 @@ test("Dec 21: the cubes turn once each, left to right, 250 ms apart, the first t
   // a card sliding under a still pointer (a layout shift) fires enter and over events, never a move
   for (const type of ["pointerenter", "pointerover", "mouseenter", "mouseover"]) b.fire("title", type);
   assert.equal(n(), 8, "a layout shift turns nothing");
+  b.fire("title", "pointermove", false, { movementX: 0, movementY: 0 });
+  assert.equal(n(), 8, "nor the move with no movement some browsers send when the page scrolls under a still cursor");
+  b.fire("title", "pointermove", false, { pointerType: "touch" });
+  assert.equal(n(), 8, "a finger scrolling the list turns nothing");
+  b.fire("title", "pointermove", false, { pointerType: "pen" });
+  assert.equal(n(), 9, "a pen moving onto it does");
+  b.end();
 });
 
 /* ───────────────────────────── Dec 21 · the impact card: 5–10 HIGH-QUALITY HIRES ───────────────────────────── */
