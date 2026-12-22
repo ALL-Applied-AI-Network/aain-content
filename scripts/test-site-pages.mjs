@@ -5,15 +5,15 @@
 //   node --import tsx --test scripts/test-site-pages.mjs        (npm run test:site; also part of npm run validate)
 //
 // R4_ROOT=<a checkout> runs the same checks against another copy of the repository (used to show each one fails
-// on the code before the change). The two B4 tests are a guard, and say so: no sentence on a page states a tier's
-// price (since Dec 17 the supporter tiers' picker lists them, checked exactly against the sponsor portal's prices), so
-// the second can't fail on either; the first shows the check fires on wrong prices.
+// on the code before the change). The two B4 tests are a guard, and say so: no page states a tier's price (since
+// Dec 21 not even the supporter tiers' band, which names the tiers with Free's $0 only; the sponsor site has the
+// prices), so the second can't fail on either; the first shows the check fires on wrong prices.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { MiniDocument, MiniWindow, makeUser } from "./mini-dom.mjs";
+import { MiniDocument, MiniWindow, MiniEvent, makeUser } from "./mini-dom.mjs";
 
 const root = process.env.R4_ROOT ? resolve(process.env.R4_ROOT) : resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const site = join(root, "site");
@@ -410,35 +410,84 @@ test("A5: every $2,000 on the site says the decided words: a semester in 2027 wi
   }
 });
 
-/* ───────────────────────────── A6, S1 · the supporter tiers (Dec 17: one picker, Free first) ───────────────────────────── */
+/* ───────────────────────────── A6, S1 · the supporter tiers (Dec 17: Free first; Dec 21: no prices, START HERE under Free) ───────────────────────────── */
 
 const TIER_KEYS = ["free", "member", "network", "national", "title"];
 const TIER_NAMES = ["Free", "Member", "Network Partner", "National Partner", "Title Partner"];
 const SIDES = { free: 4, member: 6, network: 8, national: 10, title: 12 };
-const PORTAL = "https://sponsors.all-ai-network.org/guest/sponsorship";
-/** The picker's tier cards: [whole, checked, key, gem file's key, name, price, per, Labs] (the match's groups). */
-const pickerCards = (band) => [...band.matchAll(/<button type="button" role="radio" aria-checked="(true|false)" tabindex="(?:0|-1)" class="tp-tier" data-tier="([a-z]+)"><img class="tp-tier__gem" src="\.\/public\/brand\/tier-([a-z]+)\.svg" alt="" width="120" height="120"[^>]*\/><span class="tp-tier__name">([^<]+)<\/span><span class="tp-tier__price">([^<]+)(?:<small> ([^<]+)<\/small>)?<\/span><span class="tp-tier__labs">([^<]+)<\/span><\/button>/g)];
-/** The picker itself, from its first line to the band's links under it. */
-const pickerOf = (band) => band.slice(band.indexOf('<div class="tp rv" data-tier-picker'), band.indexOf('<div class="hp__go rv">'));
-test("S1, Dec 17: the landing page's supporter tiers are one picker after the support ask, Free first, in the five gems", () => {
+/** The sponsor site's front door: GUEST (browse as a guest) or JOIN US (start a free account). */
+const SPONSOR_SITE = "https://sponsors.all-ai-network.org/";
+/** The band's tier cards: [whole, key, gem file's key, name, price] (the match's groups). */
+const tierCards = (band) => [...band.matchAll(/<div class="tp-tier" data-tier="([a-z]+)"><img class="tp-tier__gem" src="\.\/public\/brand\/tier-([a-z]+)\.svg" alt="" width="120" height="120"[^>]*\/><span class="tp-tier__name">([^<]+)<\/span>(?:<span class="tp-tier__price">([^<]+)<\/span>)?<\/div>/g)];
+/** The tiers themselves (the cards and START HERE), from their row to the band's links under it. */
+const tiersOf = (html) => {
+  const at = html.indexOf('<div class="tp rv" data-tier-band>');
+  return at < 0 ? "" : html.slice(at, html.indexOf('<div class="hp__go rv">', at));
+};
+const BANDS = [["index.html", "partners"], ["supporters.html", "tiers"]];
+
+test("S1, Dec 17 and Dec 21: the landing page's supporter tiers follow the support ask, Free first, each in its cube, plain cards with nothing to pick", () => {
   const html = read("site/index.html");
   const band = section(html, "partners");
   assert.ok(band, "the landing page has a #partners band");
   assert.ok(html.indexOf('id="next"') < html.indexOf('id="partners"'), "it follows Where it's going and its support ask");
   assert.ok(html.indexOf('id="partners"') < html.indexOf('id="start"'), "and comes before the doors and the footer");
-  const cards = pickerCards(band);
-  assert.deepEqual(cards.map((m) => m[2]), TIER_KEYS, "Free, then the four partnerships, lowest on the left");
-  assert.deepEqual(cards.map((m) => m[3]), TIER_KEYS, "each in its own gem");
-  assert.deepEqual(cards.map((m) => m[4]), TIER_NAMES);
-  assert.deepEqual(cards.filter((m) => m[1] === "true").map((m) => m[2]), ["member"], "the page starts on Member");
-  assert.match(band, /<div class="tp__tiers" role="radiogroup" aria-label="Tiers, lowest first">/);
-  assert.equal((band.match(/class="hp-btn"/g) ?? []).length, 1, "one button: the picker's");
-  assert.doesNotMatch(band, /Become a Partner/, "the band's own button is the picker's now");
-  assert.match(html, /<link rel="stylesheet" href="\.\/home-partners\.css" \/>/);
-  assert.match(read("site/ts/home.ts"), /mountTierPickers\(\);/, "the home page mounts the picker");
+  for (const [page, id] of BANDS) {
+    const b = section(read(`site/${page}`), id);
+    const cards = tierCards(b);
+    assert.deepEqual(cards.map((m) => m[1]), TIER_KEYS, `${page}: Free, then the four partnerships, lowest on the left`);
+    assert.deepEqual(cards.map((m) => m[2]), TIER_KEYS, `${page}: each in its own cube`);
+    assert.deepEqual(cards.map((m) => m[3]), TIER_NAMES, `${page}: the names`);
+    assert.deepEqual(cards.map((m) => m[4] ?? null), ["$0", null, null, null, null], `${page}: Free keeps its $0, and no other tier shows a price`);
+    // nothing is picked: no radios, no focus stops, no picked state, no buttons in the cards
+    assert.doesNotMatch(b, /role="radio(?:group)?"|aria-checked|tabindex|<button\b|data-tier-picker|data-tp-/, `${page}: the cards are plain, not a radio group`);
+    assert.match(read(`site/${page}`), /<link rel="stylesheet" href="\.\/home-partners\.css" \/>/);
+  }
+  const css = read("site/home-partners.css");
+  assert.doesNotMatch(css, /aria-checked|cursor: pointer|\.tp-tier:hover|\.tp-tier:focus/, "no picked, hover or focus look on a card");
+  // the picker's script and its price data went with it
+  assert.ok(!has("site/ts/tier-picker.ts"), "ts/tier-picker.ts is gone");
+  for (const f of readdirSync(join(site, "ts")).filter((f) => f.endsWith(".ts"))) {
+    assert.doesNotMatch(read(`site/ts/${f}`), /mountTierPickers|from "\.\/tier-picker"/, `${f}: no picker left to mount`);
+  }
 });
 
-test("Dec 18: the tier cubes: each tier a cube with one more dimension than the one below, drawn from the portal's one source, and the picked one turns once", async () => {
+test("Dec 21: no tier's price in either band, only the heading, the five names, Free's $0, START HERE and the link under it", () => {
+  const index = words(section(read("site/index.html"), "partners"));
+  assert.equal(index, "Interested in Supporting? Pick the Tier That's Right for You Free $0 START HERE Member Network Partner National Partner Title Partner Questions first? Talk with us");
+  const supporters = words(section(read("site/supporters.html"), "tiers"));
+  assert.equal(supporters, "Interested in Supporting? Pick the Tier That's Right for You Free $0 START HERE Member Network Partner National Partner Title Partner Or give any amount");
+  for (const [page, id] of BANDS) {
+    const band = section(read(`site/${page}`), id);
+    const text = words(band);
+    assert.deepEqual(text.match(/\$[\d,]+/g), ["$0"], `${page}: the one figure is Free's $0`);
+    assert.doesNotMatch(text, /school year|\bLabs?\b|Total|\bFrom\b|included/, `${page}: no term, no Labs, no total`);
+    assert.doesNotMatch(band, /<img(?![^>]*public\/brand\/tier-)[^>]*>/, `${page}: no logo other than the tier cubes (the site has no record of who holds which tier)`);
+  }
+});
+
+test("Dec 21: the band's one button is START HERE, right under Free, opening the sponsor site (browse as a guest, or start a free account)", () => {
+  const start = `<a class="hp-btn tp__start" href="${SPONSOR_SITE}" rel="noopener"><span>START HERE</span>`;
+  for (const [page, id] of BANDS) {
+    const band = section(read(`site/${page}`), id);
+    assert.equal((band.match(/class="hp-btn\b/g) ?? []).length, 1, `${page}: one button`);
+    assert.ok(band.includes(start), `${page}: START HERE opens ${SPONSOR_SITE}`);
+    // in the page it comes right after Free, so where the cards stack (phones) it sits right under Free
+    const tiers = tiersOf(read(`site/${page}`));
+    assert.match(tiers, /<div class="tp-tier" data-tier="free">[^\n]*?<\/div>\s*<a class="hp-btn tp__start" [^>]*>[\s\S]*?<\/a>\s*<div class="tp-tier" data-tier="member">/, `${page}: START HERE follows Free, before Member`);
+  }
+  assert.match(section(read("site/index.html"), "partners"), /<a class="talk-link" href="\.\/talk\.html\?topic=support">[\s\S]*?<small>Questions first\?<\/small><b>Talk with us/, "the home band keeps Questions first? Talk with us");
+  assert.match(section(read("site/supporters.html"), "tiers"), /<a class="su-give" href="\.\/donate\.html">Or give any amount<\/a>/, "the Supporters band keeps Or give any amount");
+  // side by side: the row under the cards, in Free's column; stacked: back in the page's order, as wide as the list
+  const css = read("site/home-partners.css");
+  assert.match(css, /\n\.tp \{ display: grid; grid-template-columns: repeat\(5, minmax\(0, 1fr\)\);/, "five columns");
+  assert.match(css, /\n\.tp__start \{ grid-column: 1; grid-row: 2; justify-self: start;/, "START HERE under Free");
+  const phone = /@media \(max-width: 760px\) \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? "";
+  assert.match(phone, /\.tp \{ grid-template-columns: minmax\(0, 1fr\);/, "phones: one card a row");
+  assert.match(phone, /\.tp__start \{ grid-column: auto; grid-row: auto; justify-self: stretch;/, "phones: START HERE in the page's order, right under Free");
+});
+
+test("Dec 18: the tier cubes: each tier a cube with one more dimension than the one below, drawn from the portal's one source", async () => {
   // a square, a cube, a tesseract, a 5-cube, a 6-cube: their outlines have 4, 6, 8, 10 and 12 sides, and a cube in d dimensions has d·2^(d-1) edges
   const DIMS = { free: 2, member: 3, network: 4, national: 5, title: 6 };
   const cube = await import(pathToFileURL(join(site, "ts/tier-cube.ts")).href);
@@ -456,145 +505,156 @@ test("Dec 18: the tier cubes: each tier a cube with one more dimension than the 
     const d = DIMS[k];
     assert.equal((svg.match(/<line [^>]*stroke-opacity/g) ?? []).length, d * 2 ** (d - 1), `tier-${k}.svg: all ${d * 2 ** (d - 1)} edges of a ${d}-cube`);
   }
-  // the turn: both pages mount it after the picker, and it holds still under reduced motion
-  for (const f of ["home.ts", "aud-support.ts"]) assert.match(read(`site/ts/${f}`), /mountTierPickers\(\);\n\s*mountTierTurns\(\);/, `${f}: the turn mounts with the picker`);
-  const turn = read("site/ts/tier-turn.ts");
-  assert.match(turn, /prefers-reduced-motion: reduce/, "still under reduced motion");
-  assert.match(turn, /from "\.\/tier-cube"/, "drawn by the same source as the files");
   // the accents match the materials
   const css = read("site/home-partners.css");
   for (const [k, hex] of [["free", "#c4cad2"], ["member", "#dcb35c"], ["network", "#a77ee0"], ["national", "#3dbb85"], ["title", "#e4ecf5"]]) {
     // --t-rgb is the same colour as --t (the washes and edges use it), so the two can't drift apart
     const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ");
-    assert.match(css, new RegExp(`\\.tp\\[data-tier="${k}"\\], \\.tp-tier\\[data-tier="${k}"\\] \\{ --t: ${hex}; --t-rgb: ${rgb}; \\}`), `${k}: ${hex} (${rgb})`);
+    assert.match(css, new RegExp(`\\n\\.tp-tier\\[data-tier="${k}"\\] \\{ --t: ${hex}; --t-rgb: ${rgb}; \\}`), `${k}: ${hex} (${rgb})`);
   }
-  const tierRules = css.split("\n").filter((l) => /data-tier=|^\.tp \{/.test(l)).join("\n");
+  const tierRules = css.split("\n").filter((l) => /data-tier=/.test(l)).join("\n");
   for (const old of ["#34d399", "#22d3ee", "#a855f7", "#ec4899", "#e7e5f4"]) assert.ok(!tierRules.includes(old), `no old tier colour ${old} on a tier`);
   // the cubes are the only tier art: no page draws the round 7 crystals' box any more
   for (const page of ["index.html", "supporters.html"]) assert.doesNotMatch(read(`site/${page}`), /tier-[a-z]+\.svg" alt="" width="200" height="230"/, `${page}: no crystals`);
 });
 
-test("S1: the band's heading asks Interested in Supporting? with Pick the Tier That's Right for You in neon, and nothing else", () => {
-  const band = section(read("site/index.html"), "partners");
-  assert.match(band, /<h2 class="v-h2" id="hp-h">Interested in Supporting\? <span class="hp__l2 v-grad">Pick the Tier That&rsquo;s Right for&nbsp;You<\/span><\/h2>/);
-  assert.doesNotMatch(band, /The Partner Program|v-eyebrow/, "no kicker");
-  assert.doesNotMatch(words(band), /Every tier runs Innovation Labs/, "no line under the heading");
-  assert.match(read("site/home-partners.css"), /\.hp__l2 \{ display: block;/, "the neon line sits on its own line");
-});
-
-test("Dec 17: the picker's prices are the sponsor portal's, and the page starts where the module does", async () => {
-  const tp = await import(pathToFileURL(join(site, "ts/tier-picker.ts")).href);
-  // the portal's src/lib/sponsorship.ts TIERS: Free $0 (pay per Lab, up to 3), Member $15,000 with one Lab (up to 3),
-  // Network Partner $50,000 with 3 (up to 9), National Partner $100,000 with 4, Title Partner from $250,000 with 10
-  assert.deepEqual(tp.TIERS.map((t) => [t.key, t.name, t.price, t.priceLabel, t.from, t.labs, t.maxLabs]), [
-    ["free", "Free", 0, "$0", false, 0, 3],
-    ["member", "Member", 15_000, "$15,000", false, 1, 3],
-    ["network", "Network Partner", 50_000, "$50,000", false, 3, 9],
-    ["national", "National Partner", 100_000, "$100,000", false, 4, null],
-    ["title", "Title Partner", 250_000, "From $250,000", true, 10, null],
-  ]);
-  assert.equal(tp.LAB_PRICE, 10_000);
-  assert.equal(tp.ADD_LAB_MAX, 20);
-  assert.equal(tp.PORTAL, PORTAL);
-  assert.equal(tp.COMBINE_LINE, "Add Labs to any tier at $10,000 each, or combine them into one bigger Lab.");
-  for (const page of ["index.html", "supporters.html"]) {
-    const band = pickerOf(read(`site/${page}`));
-    const cards = pickerCards(band);
-    assert.deepEqual(cards.map((m) => [m[2], m[5], m[6] ?? null, m[7]]), tp.TIERS.map((t) => [t.key, t.priceLabel, t.labs ? "a school year" : null, t.labs ? `${tp.labsWord(t.labs)} included` : "Pay per Lab"]), `${page}: each card's price and Labs are the module's`);
-    // the starting pick, as the module draws it (so the page reads right before the script runs)
-    const m = tp.tierOf(tp.START);
-    assert.equal(tp.START, "member");
-    assert.match(band, new RegExp(`<output class="tp__n" data-tp-labs aria-live="polite">${m.labs}</output>`), `${page}: Member's one Lab`);
-    assert.ok(band.includes(`<span class="tp__note" data-tp-note>${tp.noteWords(m)}</span>`), `${page}: what each Lab more costs`);
-    assert.ok(band.includes(`<output class="tp__price" data-tp-total aria-live="polite">${tp.totalWords(m, m.labs)}</output><span class="tp__per" data-tp-per>Member · ${tp.perWords(m, m.labs)}</span>`), `${page}: the total`);
-    assert.ok(band.includes(`<a class="hp-btn" data-tp-go href="${tp.hrefFor(m, m.labs)}" rel="noopener"><span data-tp-action>${tp.actionWords(m, m.labs)}</span>`), `${page}: the one button opens the portal with the pick`);
-    assert.ok(band.includes(`</span>${tp.COMBINE_LINE}</p>`), `${page}: Labs can be combined into one bigger Lab`);
-    assert.match(band, /data-tp-less aria-label="One Lab fewer" aria-disabled="true" title="Member includes 1 Lab\."/, `${page}: the − rests at Member's own Lab and says why`);
+test("Dec 21: the turn is mounted on both pages, drawn by the cubes' own source, and holds still under reduced motion", () => {
+  for (const f of ["home.ts", "aud-support.ts"]) {
+    const src = read(`site/ts/${f}`);
+    assert.match(src, /import \{ mountTierTurns \} from "\.\/tier-turn";/, `${f}: imports the turn`);
+    assert.match(src, /\n  mountTierTurns\(\);\n/, `${f}: mounts it`);
   }
+  const turn = read("site/ts/tier-turn.ts");
+  const code = turn.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "");
+  assert.match(code, /matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches\) return;/, "still under reduced motion");
+  assert.match(code, /from "\.\/tier-cube"/, "drawn by the same source as the files");
+  assert.match(code, /addEventListener\("pointermove"/, "a pointer's real movement turns a card");
+  assert.doesNotMatch(code, /pointerenter|mouseenter|mouseover|pointerover|setInterval|\binfinite\b/, "never an enter event (a layout shift fires those), and nothing loops");
 });
 
-test("Dec 17: a tier puts the Labs back to its own; − and + move them within what it holds; the button keeps the pick", async () => {
-  const tp = await import(pathToFileURL(join(site, "ts/tier-picker.ts")).href);
-  const t = (k) => tp.tierOf(k);
-  // the sums and the words, as the portal's own picker says them
-  assert.deepEqual([0, 1, 2, 3, 9].map((n) => tp.totalWords(t("free"), n)), ["$0", "$10,000", "$20,000", "$30,000", "$30,000"], "Free: $10,000 a Lab, up to 3");
-  assert.deepEqual([1, 2, 3, 4].map((n) => tp.totalWords(t("member"), n)), ["$15,000", "$25,000", "$35,000", "$35,000"], "Member: $25,000 with two Labs, up to 3");
-  assert.equal(tp.totalWords(t("title"), 12), "From $270,000");
-  assert.equal(tp.totalWords(t("network"), 0), "$50,000", "never below the tier's own Labs");
-  assert.deepEqual([0, 1, 2].map((n) => tp.actionWords(t("free"), n)), ["Start Free", "Request a Lab", "Request 2 Labs"]);
-  assert.deepEqual(TIER_KEYS.slice(1).map((k) => tp.actionWords(t(k), t(k).labs)), ["Start Member", "Start Network Partner", "Start National Partner", "Start Title Partner"]);
-  assert.deepEqual([0, 2].map((n) => tp.perWords(t("free"), n)), ["Your company account", "2 Labs at $10,000 each"]);
-  assert.equal(tp.perWords(t("network"), 5), "5 Labs this school year");
-  assert.equal(tp.hrefFor(t("free"), 0), `${PORTAL}?tier=free#partner`);
-  assert.equal(tp.hrefFor(t("free"), 2), `${PORTAL}?tier=free&add=2#run-a-lab`, "Free's Labs land on the portal's Labs number");
-  assert.equal(tp.hrefFor(t("member"), 3), `${PORTAL}?tier=member&add=2#partner`, "the portal reads ?add= as the Labs on top of the tier's own");
-  assert.equal(tp.hrefFor(t("title"), 12), `${PORTAL}?tier=title&add=2#partner`);
-  assert.deepEqual(["free", "member", "network", "national", "title"].map((k) => tp.capWords(t(k), t(k).maxLabs ?? 99)), ["Free holds up to 3 Labs. For more, pick Network Partner.", "Member holds up to 3 Labs. For more, pick Network Partner.", "Network Partner holds up to 9 Labs. For more, pick National Partner.", null, null]);
-  assert.equal(tp.capWords(t("member"), 2), null, "only at the limit");
+test("Dec 21: the cubes turn once each, left to right, 250 ms apart, the first time the band comes into view; a card turns when a pointer moves onto it, never on a layout shift and never mid-turn", async () => {
+  const { mountTierTurns, STAGGER_MS } = await import(pathToFileURL(join(site, "ts/tier-turn.ts")).href);
+  assert.equal(STAGGER_MS, 250);
+  const band = ({ reducedMotion = false } = {}) => {
+    const doc = new MiniDocument();
+    doc.createElementNS = (_ns, tag) => doc.createElement(tag);
+    const win = new MiniWindow({ reducedMotion });
+    const ios = [];
+    win.IntersectionObserver = class {
+      constructor(cb, init) { Object.assign(this, { cb, init, watched: [], off: false }); ios.push(this); }
+      observe(el) { this.watched.push(el); }
+      disconnect() { this.off = true; }
+    };
+    const root = doc.createElement("div");
+    root.className = "tp rv";
+    root.setAttribute("data-tier-band", "");
+    const cards = {};
+    for (const k of TIER_KEYS) {
+      const card = doc.createElement("div");
+      card.className = "tp-tier";
+      card.setAttribute("data-tier", k);
+      const img = doc.createElement("img");
+      img.className = "tp-tier__gem";
+      card.append(img);
+      root.append(card);
+      cards[k] = card;
+    }
+    const start = doc.createElement("a");
+    start.className = "hp-btn tp__start";
+    cards.free.after(start);
+    doc.body.append(root);
+    // the player: holds each turn until the test ends it, as a real turn runs for 1.5 s
+    const turns = [];
+    mountTierTurns(doc, win, (svg, key, done) => { turns.push({ key, at: win.now, svg, done }); });
+    const fire = (k, type, onImg = false) => doc.dispatch(onImg ? cards[k].querySelector("img") : cards[k], new MiniEvent(type, { bubbles: type !== "pointerleave" }));
+    const end = () => { for (const t of turns) t.done(); };
+    return { doc, win, ios, root, cards, turns, fire, end };
+  };
 
-  // the picker in a small DOM: the page's markup, driven by clicks and keys
-  const doc = new MiniDocument();
-  const el = (tag, attrs = {}, text = "") => { const e = doc.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text) e.textContent = text; return e; };
-  const root = el("div", { class: "tp", "data-tier-picker": "", "data-tier": "member" });
-  const group = el("div", { class: "tp__tiers", role: "radiogroup" });
-  const radios = Object.fromEntries(TIER_KEYS.map((k) => [k, el("button", { type: "button", role: "radio", "aria-checked": k === "member" ? "true" : "false", tabindex: k === "member" ? "0" : "-1", "data-tier": k })]));
-  group.append(...Object.values(radios));
-  const less = el("button", { "data-tp-less": "", "aria-disabled": "true" });
-  const more = el("button", { "data-tp-more": "" });
-  const labs = el("output", { "data-tp-labs": "" }, "1");
-  const note = el("span", { "data-tp-note": "" });
-  const cap = el("p", { "data-tp-cap": "", hidden: "" });
-  const capText = el("span", { "data-tp-cap-text": "" });
-  const up = el("button", { "data-tp-up": "" });
-  cap.append(capText, up);
-  const total = el("output", { "data-tp-total": "" });
-  const per = el("span", { "data-tp-per": "" });
-  const go = el("a", { "data-tp-go": "" });
-  const action = el("span", { "data-tp-action": "" });
-  go.append(action);
-  root.append(group, less, labs, more, note, cap, total, per, go);
-  doc.body.append(root);
-  tp.mountTierPickers(doc);
-  const user = makeUser(doc);
-  const state = () => ({ tier: root.getAttribute("data-tier"), labs: labs.textContent, total: total.textContent, per: per.textContent, action: action.textContent, href: go.href, less: less.getAttribute("aria-disabled") === "true", more: more.getAttribute("aria-disabled") === "true", cap: cap.hidden ? null : capText.textContent });
+  // reduced motion: nothing turns, and nothing is watched
+  const still = band({ reducedMotion: true });
+  assert.equal(still.ios.length, 0);
+  still.fire("member", "pointermove");
+  still.win.advance(5000);
+  assert.equal(still.turns.length, 0, "still under reduced motion");
 
-  assert.deepEqual(state(), { tier: "member", labs: "1", total: "$15,000", per: "Member · 1 Lab this school year", action: "Start Member", href: `${PORTAL}?tier=member#partner`, less: true, more: false, cap: null });
-  user.click(more); user.click(more);
-  assert.deepEqual(state(), { tier: "member", labs: "3", total: "$35,000", per: "Member · 3 Labs this school year", action: "Start Member", href: `${PORTAL}?tier=member&add=2#partner`, less: false, more: true, cap: "Member holds up to 3 Labs. For more, pick Network Partner." });
-  assert.equal(more.title, "Member holds up to 3 Labs. For more, pick Network Partner.", "the + says why it stops");
-  user.click(more);
-  assert.equal(labs.textContent, "3", "and stops");
-  // See Network Partner: the next tier with the Lab the visitor was reaching for
-  user.click(up);
-  assert.deepEqual([state().tier, state().labs, state().total, radios.network.getAttribute("aria-checked"), radios.member.getAttribute("aria-checked")], ["network", "4", "$60,000", "true", "false"]);
-  // a new tier starts from its own Labs
-  user.click(radios.national);
-  assert.deepEqual([state().tier, state().labs, state().total, state().less], ["national", "4", "$100,000", true]);
-  user.click(radios.free);
-  assert.deepEqual(state(), { tier: "free", labs: "0", total: "$0", per: "Free · Your company account", action: "Start Free", href: `${PORTAL}?tier=free#partner`, less: true, more: false, cap: null });
-  assert.equal(less.title, "No Labs yet.");
-  user.click(more); user.click(more);
-  assert.deepEqual([state().labs, state().total, state().action, state().href], ["2", "$20,000", "Request 2 Labs", `${PORTAL}?tier=free&add=2#run-a-lab`]);
-  user.click(less);
-  assert.deepEqual([state().labs, state().action], ["1", "Request a Lab"]);
-  // the arrow keys move the pick, and the focus with it
-  user.tabTo(radios.free);
-  user.key("ArrowRight");
-  assert.deepEqual([state().tier, state().labs, doc.activeElement === radios.member, radios.member.getAttribute("tabindex"), radios.free.getAttribute("tabindex")], ["member", "1", true, "0", "-1"]);
-  user.key("End");
-  assert.equal(state().tier, "title");
-  assert.equal(state().total, "From $250,000");
-  user.key("ArrowRight");
-  assert.equal(state().tier, "free", "and wraps round");
+  const b = band();
+  assert.equal(b.ios.length, 1);
+  assert.deepEqual(b.ios[0].watched, [b.root], "it watches the band");
+  assert.equal(b.ios[0].init.threshold, 0.5);
+  b.win.advance(5000);
+  b.ios[0].cb([{ isIntersecting: false }]);
+  b.win.advance(5000);
+  assert.equal(b.turns.length, 0, "nothing turns before the band is on screen");
+  // the first arrival: left to right, STAGGER_MS apart, once
+  b.ios[0].cb([{ isIntersecting: true }]);
+  assert.ok(b.ios[0].off, "it stops watching");
+  const t0 = b.win.now;
+  b.win.advance(4 * STAGGER_MS);
+  assert.deepEqual(b.turns.map((t) => [t.key, t.at - t0]), TIER_KEYS.map((k, i) => [k, i * STAGGER_MS]), "Free, then Member, ... Title Partner, 250 ms apart");
+  for (const k of TIER_KEYS) {
+    const img = b.cards[k].querySelector("img");
+    const svg = b.cards[k].querySelector("svg");
+    assert.ok(svg && img.style.display === "none", `${k}: the inline copy turns in the file's place`);
+    assert.deepEqual(["class", "viewBox", "aria-hidden"].map((a) => svg.getAttribute(a)), ["tp-tier__gem", "0 0 120 120", "true"], `${k}: in the same box`);
+  }
+  // never while it is already turning
+  b.fire("member", "pointermove");
+  assert.equal(b.turns.length, 5, "a cube already turning is left to finish");
+  b.end();
+  for (const k of TIER_KEYS) assert.ok(!b.cards[k].querySelector("svg") && b.cards[k].querySelector("img").style.display === "", `${k}: the file comes back`);
+  b.ios[0].cb([{ isIntersecting: true }]);
+  b.win.advance(5000);
+  assert.equal(b.turns.length, 5, "once a page load");
+
+  // a pointer moving onto a card turns it once; moving about inside it doesn't turn it again
+  const n = () => b.turns.length;
+  b.fire("network", "pointerleave"); // (the earlier move rested on Member; start clean)
+  b.fire("member", "pointerleave");
+  b.fire("network", "pointermove");
+  assert.equal(b.turns.at(-1).key, "network");
+  assert.equal(n(), 6);
+  b.end();
+  b.fire("network", "pointermove");
+  b.fire("network", "pointermove", true);
+  assert.equal(n(), 6, "moving about on the same card turns it once");
+  b.fire("network", "pointerleave");
+  b.fire("network", "pointermove");
+  assert.equal(n(), 7, "after the pointer leaves, coming back turns it again");
+  b.end();
+  b.fire("national", "pointermove");
+  assert.deepEqual([n(), b.turns.at(-1).key], [8, "national"], "moving card to card turns each");
+  b.end();
+  // a card sliding under a still pointer (a layout shift) fires enter and over events, never a move
+  for (const type of ["pointerenter", "pointerover", "mouseenter", "mouseover"]) b.fire("title", type);
+  assert.equal(n(), 8, "a layout shift turns nothing");
 });
 
-test("A6: no sponsor is named under a tier (the site has no record of who holds which tier)", () => {
-  const band = section(read("site/index.html"), "partners");
-  const text = words(band);
-  // the band's only words: its heading, the five tiers, the Labs, the total, the button and the talk link under it
-  const allowed = /^Interested in Supporting\? Pick the Tier That's Right for You Free \$0 Pay per Lab Member \$15,000 a school year 1 Lab included Network Partner \$50,000 a school year 3 Labs included National Partner \$100,000 a school year 4 Labs included Title Partner From \$250,000 a school year 10 Labs included Labs 1 1 Lab included, then \$10,000 each Add Labs to any tier at \$10,000 each, or combine them into one bigger Lab\. Total \$15,000 Member · 1 Lab this school year Start Member Questions first\? Talk with us$/;
-  assert.match(text, allowed, `unexpected words in the band: "${text}"`);
-  assert.doesNotMatch(band, /<img(?![^>]*public\/brand\/tier-)[^>]*>/, "no logo other than the tier gems");
+/* ───────────────────────────── Dec 21 · the impact card: 5–10 HIGH-QUALITY HIRES ───────────────────────────── */
+
+test("Dec 21: the impact card's 5–10 carries HIGH-QUALITY HIRES right under the number, and its line says the sponsor already worked with them through a whole Lab, the same on every page", () => {
+  const HIRES = '<div class="ist__cell ist__cell--hires"> <div class="ist__art" data-ist-art="handshake" aria-hidden="true"></div> <div class="ist__n" data-ist-range="5,10">5&ndash;10</div> <p class="ist__tag">High-quality hires</p> <p class="ist__l">students a sponsor usually hires after working with them through a whole&nbsp;Lab</p> </div>';
+  const PAY = '<div class="ist__n" data-ist-count="38">+38%</div> <p class="ist__l">higher average starting salary for active members<sup><a href="./about.html#numbers" aria-label="Where this number comes from">1</a></sup></p>';
+  const carry = pages.filter((p) => read(`site/${p}`).includes('class="ist__cell ist__cell--hires"'));
+  for (const p of ["index.html", "schools.html", "students.html", "supporters.html"]) assert.ok(carry.includes(p), `${p} carries the card`);
+  for (const page of carry) {
+    const html = read(`site/${page}`);
+    const cell = /<div class="ist__cell ist__cell--hires">[\s\S]*?<\/p>\s*<\/div>/.exec(html)?.[0].replace(/\s+/g, " ");
+    assert.equal(cell, HIRES, `${page}: the hires cell, word for word`);
+    assert.ok(html.replace(/\s+/g, " ").includes(PAY), `${page}: the 38% cell and its footnote as they were`);
+    assert.doesNotMatch(words(html), /after one Innovation Lab/, `${page}: the old line is gone`);
+  }
+  const line = words(/<p class="ist__l">(students a sponsor[^<]*)<\/p>/.exec(HIRES)[1]);
+  assert.ok(line.split(" ").length <= 13, `the line stays short: "${line}"`);
+  // the count-up rewrites the number's own text, so the label sits beside it, never inside it
+  assert.match(read("site/ts/impact-stats.ts"), /if \(el\.dataset\.istRange\) \{/, "5–10 still counts up from data-ist-range");
+  const css = read("site/impact-stats.css");
+  const tag = /\n\.ist__tag \{([^}]*)\}/.exec(css)?.[1] ?? "";
+  assert.match(tag, /text-transform: uppercase;/, "uppercase: HIGH-QUALITY HIRES");
+  const cyan = /\.ist__cell--hires \.ist__n \{ background-image: (linear-gradient\([^;]+\)); \}/.exec(css)?.[1];
+  assert.ok(cyan && tag.includes(`background-image: ${cyan};`), "in the number's own cyan");
+  assert.match(tag, /background-clip: text;/);
+  assert.doesNotMatch(tag, /shadow|filter|blur/, "no glow of its own");
 });
 
 /* ───────────────────────────── B3, B4 · terms and prices wherever the site or the legal pages state them ───────────────────────────── */
@@ -647,9 +707,9 @@ function tierPriceProblems(text) {
 }
 
 test("B4 (a guard): the price check catches a wrong Member price, a wrong Lab price and two Labs included", () => {
-  // no sentence on a site or legal page states a tier's price today (the supporter tiers' picker lists them, checked
-  // exactly above; the legal pages point to the sponsor portal), so the check on the pages below can only guard; these
-  // lines show it fires on the old prices and passes the new ones
+  // no sentence on a site or legal page states a tier's price today (the supporter tiers' band shows Free's $0 only,
+  // checked exactly above; the legal pages point to the sponsor site), so the check on the pages below can only guard;
+  // these lines show it fires on the old prices and passes the new ones
   for (const bad of [
     "Member: $25,000 a year, 2 Labs included.",
     "Members start at $20,000 for the school year.",
@@ -665,11 +725,11 @@ test("B4 (a guard): the price check catches a wrong Member price, a wrong Lab pr
 });
 
 test("B4 (a guard): no page states a Member price or Labs per tier other than $15,000 with one Lab, Labs at $10,000", () => {
-  // the supporter tiers' picker lists every tier's price side by side, so its words are checked exactly against the
-  // sponsor portal's prices (the Dec 17 tests above); every other sentence on every page goes through the guard
-  const withoutPicker = (html) => html.replace(pickerOf(html), " ");
-  for (const page of pages) assert.deepEqual(tierPriceProblems(words(withoutPicker(read(`site/${page}`)))), [], page);
-  assert.ok(pickerOf(read("site/index.html")) && pickerOf(read("site/supporters.html")), "the picker is found on both pages");
+  // the supporter tiers' cards name the tiers side by side with Free's $0, in no sentence, so their words are checked
+  // exactly above (no price but $0); every sentence on every page goes through the guard
+  const withoutTiers = (html) => html.replace(tiersOf(html), " ");
+  for (const page of pages) assert.deepEqual(tierPriceProblems(words(withoutTiers(read(`site/${page}`)))), [], page);
+  assert.ok(tiersOf(read("site/index.html")) && tiersOf(read("site/supporters.html")), "the tiers are found on both pages");
 });
 
 /* ───────────────────────────── S2 to S13 · Ben's round 5 notes (Dec 16 2026) ───────────────────────────── */
@@ -822,10 +882,10 @@ test("S12: Pick the help that fits you gains a fifth way, Back us financially, w
   const at = (id) => html.indexOf(`id="${id}"`);
   assert.ok(at("help") < at("tiers") && at("tiers") < at("compute"), "right under Pick the help that fits you");
   const home = section(read("site/index.html"), "partners");
-  assert.ok(pickerOf(tiers).length > 1000, "the picker is there");
-  assert.equal(pickerOf(tiers), pickerOf(home), "the same picker as the home page, its button opening the portal with the pick");
-  assert.match(words(tiers), /^Interested in Supporting\? Pick the Tier That's Right for You Free \$0 Pay per Lab Member [^]*? Start Member Or give any amount$/);
-  assert.match(read("site/ts/aud-support.ts"), /mountTierPickers\(\);/, "the Supporters page mounts the picker");
+  assert.ok(tiersOf(tiers).length > 1000, "the tiers are there");
+  assert.equal(tiersOf(tiers), tiersOf(home), "the same tiers as the home page, START HERE under Free");
+  assert.match(words(tiers), /^Interested in Supporting\? Pick the Tier That's Right for You Free \$0 START HERE Member [^]*? Title Partner Or give any amount$/);
+  assert.match(read("site/ts/aud-support.ts"), /\n  mountTierTurns\(\);/, "the Supporters page mounts the turn");
   assert.match(html, /<link rel="stylesheet" href="\.\/home-partners\.css" \/>/);
   // the stair's line reaches the fifth step on every layout (rows of any length, then a snake on tablets)
   assert.match(read("site/ts/aud-support.ts"), /const snake = !vertical && rows\.length > 1;/);

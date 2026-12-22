@@ -3,7 +3,9 @@
    side by side in one dark card, each over a faint isometric picture of
    what it means (a handshake for students hired, two coin stacks under a
    rising arrow for the higher salary), small and quiet in the corner so the
-   numbers carry the card. The pictures are drawn by
+   numbers carry the card. The hires number carries its label right under
+   it, HIGH-QUALITY HIRES, in the number's own cyan: students a sponsor has
+   worked with through a whole Lab. The pictures are drawn by
    ts/impact-stats.ts, which also counts the numbers up and builds the
    pictures in when the card comes into view.
 
@@ -15,7 +17,8 @@
        <div class="ist__cell ist__cell--hires">
          <div class="ist__art" data-ist-art="handshake" aria-hidden="true"></div>
          <div class="ist__n" data-ist-range="5,10">5&ndash;10</div>
-         <p class="ist__l">students a sponsor usually hires after one Innovation&nbsp;Lab</p>
+         <p class="ist__tag">High-quality hires</p>
+         <p class="ist__l">students a sponsor usually hires after working with them through a whole&nbsp;Lab</p>
        </div>
        <div class="ist__cell ist__cell--pay">
          <div class="ist__art" data-ist-art="coins" aria-hidden="true"></div>
@@ -59,9 +62,19 @@
 .ist__l sup { margin-left: .12em; font: 500 .6em/1 var(--ist-mono); vertical-align: super; }
 .ist__l sup a { display: inline-block; padding: .1em .2em; color: var(--ist-ink-3); text-decoration: none; border-bottom: 1px dotted currentColor; transition: color .2s; }
 .ist__l sup a:hover, .ist__l sup a:focus-visible { color: var(--ist-ink); }
+/* the hires number's label, right under it: uppercase, in the number's own cyan, with no glow of its own; the
+   gradient spans the words only (fit-content), as the number's spans its digits */
+.ist__tag {
+  position: relative; z-index: 1; width: fit-content; margin: clamp(.4rem, .9vw, .65rem) 0 0;
+  font: 700 clamp(1rem, 1.6vw, 1.3rem)/1.15 var(--ist-display); letter-spacing: .08em; text-transform: uppercase;
+  background-image: linear-gradient(120deg, #a5f3fc 0%, #22d3ee 55%, #3b9bf6 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.ist__tag + .ist__l { margin-top: clamp(.55rem, 1.1vw, .85rem); }
 
-/* side by side, both labels take two lines (24ch holds "students a sponsor usually hires after one Innovation Lab"
-   in two at every width), so the card's foot is even */
+/* side by side, the pay line takes two lines at 24ch; the hires line is longer and sits under its label, so it
+   runs wider (32ch) to keep to about two lines too, and the two cells stay close in height */
+@media (min-width: 701px) { .ist__cell--hires .ist__l { max-width: 32ch; } }
 
 /* ------------------------------------------------------------ the pictures */
 /* Behind the number, small, low in the right corner and faint: there when you look for it, never ahead of the

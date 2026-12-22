@@ -10,7 +10,7 @@
  *           then the shared outcomes card (ts/impact-stats.ts) and the hired-at logo band.
  *   help    four cards on silent loops, stepping up like stairs; a line draws along their tops
  *           (a snake through a 2×2 grid on tablets, down the left edge on phones)
- *   tiers   the supporter tiers as one picker (ts/tier-picker.ts): a tier, then its Labs, the total and one button
+ *   tiers   the supporter tiers, Free first, with START HERE under Free; their cubes turn (ts/tier-turn.ts)
  *   doors   the other readers' pages, the same doors as the schools page.
  *
  * Reveals and tilt come from page.ts. Reduced motion: no footage plays (the poster stays, and a chapter click shows a
@@ -20,7 +20,6 @@ import "./page";
 import { mountLoops } from "./film-loop";
 import { mountHired } from "./hired";
 import { mountImpactStats } from "./impact-stats";
-import { mountTierPickers } from "./tier-picker";
 import { mountTierTurns } from "./tier-turn";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -350,6 +349,5 @@ document.addEventListener("DOMContentLoaded", () => {
   mountTrack();
   mountFlow();
   mountLoops();
-  mountTierPickers();
   mountTierTurns();
 });

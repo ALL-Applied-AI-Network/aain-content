@@ -157,7 +157,8 @@
         <div class="ist__cell ist__cell--hires">
           <div class="ist__art" data-ist-art="handshake" aria-hidden="true"></div>
           <div class="ist__n" data-ist-range="5,10">5&ndash;10</div>
-          <p class="ist__l">students a sponsor usually hires after one Innovation&nbsp;Lab</p>
+          <p class="ist__tag">High-quality hires</p>
+          <p class="ist__l">students a sponsor usually hires after working with them through a whole&nbsp;Lab</p>
         </div>
         <div class="ist__cell ist__cell--pay">
           <div class="ist__art" data-ist-art="coins" aria-hidden="true"></div>
@@ -261,45 +262,25 @@
   </section>
 
   <!-- ═══════════ 2a · THE PARTNER TIERS: where Back Us Financially leads. The home page's band (home-partners.css,
-       ts/tier-picker.ts): the five tiers as one picker, Free first, then the Labs with the total and one button that
-       opens the sponsor portal's page with the same pick. ═══════════ -->
+       ts/tier-turn.ts): the five tiers, Free first, with no price but Free's $0, and one button, START HERE under
+       Free, that opens the sponsor site. ═══════════ -->
   <section class="v-sec hp su-tiers" id="tiers" aria-labelledby="su-tiers-h">
     <div class="v-in">
       <div class="hp__head rv">
         <h2 class="v-h2" id="su-tiers-h">Interested in Supporting? <span class="hp__l2 v-grad">Pick the Tier That&rsquo;s Right for&nbsp;You</span></h2>
       </div>
-      <!-- the picker (ts/tier-picker.ts): the five tiers lowest first, each marked by a cube with one more dimension
-           than the tier before (public/brand/tier-*.svg, the sponsor portal's files; ts/tier-turn.ts), then the
-           Labs under them with the total and one button beside the number. Picking a tier puts the Labs back to its own;
-           the button opens the sponsor portal's Support ALL page with the same pick. Prices are the portal's. -->
-      <div class="tp rv" data-tier-picker data-tier="member">
-        <div class="tp__tiers" role="radiogroup" aria-label="Tiers, lowest first">
-          <button type="button" role="radio" aria-checked="false" tabindex="-1" class="tp-tier" data-tier="free"><img class="tp-tier__gem" src="./public/brand/tier-free.svg" alt="" width="120" height="120" loading="lazy" decoding="async" /><span class="tp-tier__name">Free</span><span class="tp-tier__price">$0</span><span class="tp-tier__labs">Pay per Lab</span></button>
-          <button type="button" role="radio" aria-checked="true" tabindex="0" class="tp-tier" data-tier="member"><img class="tp-tier__gem" src="./public/brand/tier-member.svg" alt="" width="120" height="120" loading="lazy" decoding="async" /><span class="tp-tier__name">Member</span><span class="tp-tier__price">$15,000<small> a school year</small></span><span class="tp-tier__labs">1 Lab included</span></button>
-          <button type="button" role="radio" aria-checked="false" tabindex="-1" class="tp-tier" data-tier="network"><img class="tp-tier__gem" src="./public/brand/tier-network.svg" alt="" width="120" height="120" loading="lazy" decoding="async" /><span class="tp-tier__name">Network Partner</span><span class="tp-tier__price">$50,000<small> a school year</small></span><span class="tp-tier__labs">3 Labs included</span></button>
-          <button type="button" role="radio" aria-checked="false" tabindex="-1" class="tp-tier" data-tier="national"><img class="tp-tier__gem" src="./public/brand/tier-national.svg" alt="" width="120" height="120" loading="lazy" decoding="async" /><span class="tp-tier__name">National Partner</span><span class="tp-tier__price">$100,000<small> a school year</small></span><span class="tp-tier__labs">4 Labs included</span></button>
-          <button type="button" role="radio" aria-checked="false" tabindex="-1" class="tp-tier" data-tier="title"><img class="tp-tier__gem" src="./public/brand/tier-title.svg" alt="" width="120" height="120" loading="lazy" decoding="async" /><span class="tp-tier__name">Title Partner</span><span class="tp-tier__price">From $250,000<small> a school year</small></span><span class="tp-tier__labs">10 Labs included</span></button>
-        </div>
-        <div class="tp__bar">
-          <div class="tp__labs">
-            <p class="tp__k">Labs</p>
-            <div class="tp__row">
-              <span class="tp__stepper" role="group" aria-label="Labs">
-                <button type="button" class="tp__step" data-tp-less aria-label="One Lab fewer" aria-disabled="true" title="Member includes 1 Lab."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
-                <output class="tp__n" data-tp-labs aria-live="polite">1</output>
-                <button type="button" class="tp__step" data-tp-more aria-label="One Lab more, $10,000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
-              </span>
-              <span class="tp__note" data-tp-note>1 Lab included, then $10,000 each</span>
-            </div>
-            <p class="tp__combine"><span class="tp__combine-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>Add Labs to any tier at $10,000 each, or combine them into one bigger Lab.</p>
-            <p class="tp__cap" data-tp-cap hidden><span data-tp-cap-text></span> <button type="button" class="tp__up" data-tp-up></button></p>
-          </div>
-          <div class="tp__total">
-            <p class="tp__k">Total</p>
-            <p class="tp__sum"><output class="tp__price" data-tp-total aria-live="polite">$15,000</output><span class="tp__per" data-tp-per>Member · 1 Lab this school year</span></p>
-            <a class="hp-btn" data-tp-go href="https://sponsors.all-ai-network.org/guest/sponsorship?tier=member#partner" rel="noopener"><span data-tp-action>Start Member</span><span class="hp-btn__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
-          </div>
-        </div>
+      <!-- the five tiers lowest first, each marked by its cube (public/brand/tier-*.svg, the sponsor portal's files;
+           ts/tier-turn.ts turns them), and under Free the band's one button, START HERE, to the sponsor site. Plain
+           cards with no price but Free's $0: nothing here is picked. The button follows Free in the page, so on a
+           phone, where the cards stack, it sits right under Free; on wider screens home-partners.css puts it in the
+           row under the cards, in Free's column. -->
+      <div class="tp rv" data-tier-band>
+        <div class="tp-tier" data-tier="free"><img class="tp-tier__gem" src="./public/brand/tier-free.svg" alt="" width="120" height="120" loading="lazy" decoding="async" /><span class="tp-tier__name">Free</span><span class="tp-tier__price">$0</span></div>
+        <a class="hp-btn tp__start" href="https://sponsors.all-ai-network.org/" rel="noopener"><span>START HERE</span><span class="hp-btn__arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
+        <div class="tp-tier" data-tier="member"><img class="tp-tier__gem" src="./public/brand/tier-member.svg" alt="" width="120" height="120" loading="lazy" decoding="async" /><span class="tp-tier__name">Member</span></div>
+        <div class="tp-tier" data-tier="network"><img class="tp-tier__gem" src="./public/brand/tier-network.svg" alt="" width="120" height="120" loading="lazy" decoding="async" /><span class="tp-tier__name">Network Partner</span></div>
+        <div class="tp-tier" data-tier="national"><img class="tp-tier__gem" src="./public/brand/tier-national.svg" alt="" width="120" height="120" loading="lazy" decoding="async" /><span class="tp-tier__name">National Partner</span></div>
+        <div class="tp-tier" data-tier="title"><img class="tp-tier__gem" src="./public/brand/tier-title.svg" alt="" width="120" height="120" loading="lazy" decoding="async" /><span class="tp-tier__name">Title Partner</span></div>
       </div>
       <div class="hp__go rv">
         <a class="su-give" href="./donate.html">Or give any amount</a>

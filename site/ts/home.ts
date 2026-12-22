@@ -3,7 +3,7 @@
  * Mounts the hero mark (untouched) and the hero that follows its footage (ts/hero-words.ts), the reveals, the
  * two-number impact card (shared: ts/impact-stats.ts), How it works (the Lab film, then three steps on one line,
  * the last of them the résumé pile), the Where it's going map that plays by itself with its support ask
- * (ts/home-going.ts), the supporter tiers' picker (ts/tier-picker.ts), and the effects (the rail, tilt).
+ * (ts/home-going.ts), the supporter tiers' cubes that turn (ts/tier-turn.ts), and the effects (the rail, tilt).
  */
 import { mountFx } from "./fx";
 import { storiesByDate, fmtDate } from "./stories";
@@ -15,7 +15,6 @@ import { mountHeroWords } from "./hero-words";
 import { mountGoing } from "./home-going";
 import { mountImpactStats } from "./impact-stats";
 import { mountShareAll } from "./share-all";
-import { mountTierPickers } from "./tier-picker";
 import { mountTierTurns } from "./tier-turn";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -459,7 +458,6 @@ document.addEventListener("DOMContentLoaded", () => {
   mountLoops();
   mountHeroWords();
   mountShareAll();
-  mountTierPickers();
   mountTierTurns();
   mountFilmButtons();
   mountFx();

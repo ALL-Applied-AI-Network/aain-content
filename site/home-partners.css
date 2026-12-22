@@ -1,14 +1,15 @@
 /* ========================================================================
    home-partners.css: the supporter tiers band (#partners) on the home page,
    under "Where it's going" and its support ask, and on the Supporters page
-   under Back Us Financially (#tiers). One picker (ts/tier-picker.ts): the
-   five tiers, Free first, each marked by a cube with one more dimension than
-   the tier before (public/brand/tier-*.svg, the sponsor portal's files: a
-   square, a cube, a tesseract, a 5-cube, a 6-cube), then the Labs number with
-   the total and the one button beside it. The cards stay quiet so the cubes carry the tier: a
-   hairline in the tier's colour, the picked one washed in it, nothing
-   glowing past its own edge. The button is the band's one glow. No sponsor
-   names: the site has no record of who holds which tier.
+   under Back Us Financially (#tiers). The five tiers, Free first, each
+   marked by a cube with one more dimension than the tier before
+   (public/brand/tier-*.svg, the sponsor portal's files: a square, a cube, a
+   tesseract, a 5-cube, a 6-cube; ts/tier-turn.ts turns them), and one button,
+   START HERE, under Free. No price but Free's $0: the sponsor site has the
+   rest. The cards are plain, nothing to pick, and stay quiet so the cubes
+   carry the tier: a hairline in the tier's colour, nothing glowing past its
+   own edge. The button is the band's one glow. No sponsor names: the site
+   has no record of who holds which tier.
    ======================================================================== */
 
 .hp { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
@@ -20,74 +21,31 @@
 /* the second line, in the neon, on its own line */
 .hp__l2 { display: block; padding-bottom: .06em; }
 
-/* ── the picker ─────────────────────────────────────────────────────────── */
+/* ── the tiers ──────────────────────────────────────────────────────────── */
 /* the tiers' accents are their cubes' colours (the sponsor portal's sponsorship.module.css):
    Free silver, Member gold, Network Partner amethyst, National Partner emerald, Title Partner diamond
    (a cool white) */
-.tp { --t: #dcb35c; --t-rgb: 220, 179, 92; display: grid; gap: clamp(1rem, 2vw, 1.4rem); }
-.tp[data-tier="free"], .tp-tier[data-tier="free"] { --t: #c4cad2; --t-rgb: 196, 202, 210; }
-.tp[data-tier="member"], .tp-tier[data-tier="member"] { --t: #dcb35c; --t-rgb: 220, 179, 92; }
-.tp[data-tier="network"], .tp-tier[data-tier="network"] { --t: #a77ee0; --t-rgb: 167, 126, 224; }
-.tp[data-tier="national"], .tp-tier[data-tier="national"] { --t: #3dbb85; --t-rgb: 61, 187, 133; }
-.tp[data-tier="title"], .tp-tier[data-tier="title"] { --t: #e4ecf5; --t-rgb: 228, 236, 245; }
+.tp-tier[data-tier="free"] { --t: #c4cad2; --t-rgb: 196, 202, 210; }
+.tp-tier[data-tier="member"] { --t: #dcb35c; --t-rgb: 220, 179, 92; }
+.tp-tier[data-tier="network"] { --t: #a77ee0; --t-rgb: 167, 126, 224; }
+.tp-tier[data-tier="national"] { --t: #3dbb85; --t-rgb: 61, 187, 133; }
+.tp-tier[data-tier="title"] { --t: #e4ecf5; --t-rgb: 228, 236, 245; }
 
-/* the five tiers, lowest on the left; a card is a radio (ts/tier-picker.ts) */
-.tp__tiers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.5rem, 1.2vw, 1rem); }
+/* the five tiers, lowest on the left, in one row; START HERE in the row under them, in Free's column */
+.tp { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.5rem, 1.2vw, 1rem); }
 .tp-tier {
-  position: relative; display: grid; grid-template-rows: auto auto auto 1fr; justify-items: center; align-content: start; gap: .3rem;
+  position: relative; display: grid; justify-items: center; align-content: start; gap: .3rem;
   padding: clamp(.8rem, 1.6vw, 1.1rem) .6rem 1rem; border-radius: 18px; border: 1px solid rgba(var(--t-rgb), .16);
   background: linear-gradient(180deg, rgba(var(--t-rgb), .045), rgba(255, 255, 255, .012) 62%), #121215;
-  color: var(--v-ink); font: inherit; text-align: center; cursor: pointer;
-  transition: border-color .3s, background-color .3s, transform .35s cubic-bezier(.2, .8, .2, 1);
+  color: var(--v-ink); text-align: center;
 }
-.tp-tier:hover { border-color: rgba(var(--t-rgb), .45); transform: translateY(-2px); }
-.tp-tier[aria-checked="true"] {
-  border-color: rgba(var(--t-rgb), .75);
-  background: linear-gradient(180deg, rgba(var(--t-rgb), .06), rgba(var(--t-rgb), .15)), #121215;
-  box-shadow: inset 0 0 0 1px rgba(var(--t-rgb), .35);
-}
-.tp-tier:focus-visible { outline: 2px solid var(--t); outline-offset: 3px; }
-.tp-tier__gem { display: block; width: min(100%, 128px); height: auto; aspect-ratio: 1; margin-bottom: .35rem; transition: transform .5s cubic-bezier(.2, 1.3, .4, 1); }
-.tp-tier[aria-checked="true"] .tp-tier__gem { transform: translateY(-3px) scale(1.05); }
+/* the img, and the inline copy ts/tier-turn.ts swaps in while the cube turns, take the same box */
+.tp-tier__gem { display: block; width: min(100%, 128px); height: auto; aspect-ratio: 1; margin-bottom: .35rem; }
 .tp-tier__name { font: 700 clamp(.98rem, 1.4vw, 1.15rem)/1.15 var(--v-display); letter-spacing: -.015em; }
-.tp-tier[aria-checked="true"] .tp-tier__name { color: var(--t); }
 .tp-tier__price { font: 700 clamp(1.1rem, 1.8vw, 1.4rem)/1.1 var(--v-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.tp-tier__price small { display: block; margin-top: .25rem; font: 500 .74rem/1 var(--v-body); letter-spacing: 0; color: var(--v-ink-3); }
-.tp-tier__labs { align-self: end; font: 600 .74rem/1.3 var(--v-mono); letter-spacing: .02em; color: var(--v-ink-2); }
-
-/* under the tiers: the Labs number on the left, the total and the one button on the right, in the picked tier's colour */
-.tp__bar {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 360px); border-radius: 20px; overflow: hidden;
-  background: radial-gradient(70% 120% at 0% 0%, rgba(var(--t-rgb), .1), transparent 62%), #121215;
-  box-shadow: inset 0 0 0 1px rgba(var(--t-rgb), .35); transition: box-shadow .35s;
-}
-.tp__labs, .tp__total { min-width: 0; display: flex; flex-direction: column; gap: .8rem; padding: clamp(1rem, 2vw, 1.4rem); }
-.tp__total { border-left: 1px solid rgba(var(--t-rgb), .25); background: rgba(10, 10, 13, .35); }
-.tp__k { margin: 0; font: 500 .7rem/1.2 var(--v-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--v-ink-3); }
-.tp__row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
-.tp__stepper { display: inline-flex; align-items: center; gap: .4rem; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
-.tp__step { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; color: var(--v-ink); background: rgba(255, 255, 255, .07); cursor: pointer; transition: background-color .2s, transform .15s; }
-.tp__step svg { width: 18px; height: 18px; }
-.tp__step:hover:not([aria-disabled="true"]) { background: rgba(var(--t-rgb), .26); }
-.tp__step:active:not([aria-disabled="true"]) { transform: scale(.92); }
-/* a step that can't go further is dimmed by colour and says why on hover (its title) */
-.tp__step[aria-disabled="true"] { cursor: default; color: #55555f; background: transparent; }
-.tp__step:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
-.tp__n { min-width: 1.6ch; text-align: center; font: 700 2.2rem/1 var(--v-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #fff; }
-.tp__note { font: 500 .9rem/1.35 var(--v-body); color: var(--v-ink-2); }
-/* Labs can be combined into one bigger Lab: the approved line, by the number */
-.tp__combine { margin: 0; display: flex; align-items: flex-start; gap: .55rem; font: 500 .9rem/1.45 var(--v-body); color: var(--v-ink-2); }
-.tp__combine-ic { flex: none; width: 24px; height: 24px; margin-top: -1px; border-radius: 7px; display: grid; place-items: center; color: #bfdbfe; background: rgba(59, 130, 246, .16); box-shadow: inset 0 0 0 1px rgba(96, 165, 250, .4); }
-.tp__combine-ic svg { width: 14px; height: 14px; }
-.tp__cap { margin: 0; padding: .5rem .7rem; border-radius: 10px; font: 500 .86rem/1.4 var(--v-body); color: var(--v-ink-2); background: rgba(255, 255, 255, .04); }
-.tp__cap[hidden] { display: none; }
-.tp__up { padding: 0; border: 0; background: none; cursor: pointer; font: 600 .86rem/1.4 var(--v-body); color: var(--v-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .35); }
-.tp__up:hover, .tp__up:focus-visible { text-decoration-color: currentColor; }
-.tp__up:focus-visible { outline: 2px solid var(--t); outline-offset: 3px; border-radius: 4px; }
-.tp__sum { margin: 0; display: grid; gap: .35rem; }
-.tp__price { font: 700 clamp(2rem, 3.4vw, 2.5rem)/1 var(--v-display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: #fff; }
-.tp__per { font: 500 .86rem/1.35 var(--v-body); color: var(--v-ink-3); }
-.tp__total .hp-btn { align-self: flex-start; margin-top: .2rem; }
+/* the page has it right after Free, so on a phone it stacks right under Free; here it moves to the row under the
+   cards, left edge on Free's (where a column is narrower than the button, it runs on under Member) */
+.tp__start { grid-column: 1; grid-row: 2; justify-self: start; margin-top: .4rem; letter-spacing: .04em; }
 
 .hp__go { display: flex; justify-content: center; margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
 /* the site's neon pill, bold and white on the gradient */
@@ -105,28 +63,19 @@
 .hp-btn:active { transform: scale(.98); }
 .hp-btn:focus-visible { outline: 2px solid var(--v-cyan); outline-offset: 4px; }
 
-/* inside the picker the button's light stays small, so it never spills past the total's box */
-.tp__total .hp-btn { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 12px 28px -16px rgba(var(--v-violet-rgb), .9); }
-.tp__total .hp-btn:hover, .tp__total .hp-btn:focus-visible { box-shadow: 0 0 0 1px rgba(255, 255, 255, .28), 0 14px 30px -16px rgba(var(--v-pink-rgb), .9); }
-
-@media (max-width: 860px) {
-  .tp__bar { grid-template-columns: minmax(0, 1fr); }
-  .tp__total { border-left: 0; border-top: 1px solid rgba(var(--t-rgb), .25); }
-}
-/* phones: the tiers are one list, a row each (the gem, its name and Labs, its price) */
+/* phones: the tiers are one list, a row each (the cube, its name, Free's $0), and START HERE right under Free,
+   as wide as the list */
 @media (max-width: 760px) {
-  .tp__tiers { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .tp { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .tp-tier {
-    grid-template-columns: 56px minmax(0, 1fr) auto; grid-template-rows: auto auto; grid-template-areas: "gem name price" "gem labs price";
-    justify-items: start; align-items: center; column-gap: .85rem; row-gap: .15rem; padding: .6rem .85rem; text-align: left;
+    grid-template-columns: 56px minmax(0, 1fr) auto; grid-template-areas: "gem name price";
+    justify-items: start; align-items: center; column-gap: .85rem; padding: .6rem .85rem; text-align: left;
   }
   .tp-tier__gem { grid-area: gem; width: 56px; margin: 0; }
   .tp-tier__name { grid-area: name; }
-  .tp-tier__labs { grid-area: labs; align-self: start; }
   .tp-tier__price { grid-area: price; justify-self: end; text-align: right; font-size: 1.1rem; }
-  .tp__total .hp-btn { align-self: stretch; justify-content: space-between; }
+  .tp__start { grid-column: auto; grid-row: auto; justify-self: stretch; justify-content: space-between; margin: .1rem 0 .4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tp-tier, .tp-tier__gem, .tp__step, .tp__bar, .hp-btn, .hp-btn__arr svg { transition: none; }
-  .tp-tier:hover { transform: none; }
+  .hp-btn, .hp-btn__arr svg { transition: none; }
 }
