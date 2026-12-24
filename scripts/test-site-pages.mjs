@@ -1071,8 +1071,8 @@ test("Legal pages, Dec 24: the pages that promise notice still promise it, and s
   }
   assert.match(page("sponsor-terms"), /The version in effect when your gift is made governs that gift\./);
   assert.match(page("security"), /Research you began under an earlier version stays covered by that version's safe harbor\./);
-  // and how what we already hold may be used is still the reader's to agree to
-  assert.match(page("privacy"), /We will not use personal information we already hold in a materially different way than this policy described when we collected it, unless you agree\./);
+  // and how what we already hold may be used is still the reader's to agree to, measured from the first version after the pilot
+  assert.match(page("privacy"), /We will not use personal information we already hold in a materially different way than the version of this policy in effect when we collected it, unless you agree\. For information collected during the pilot described below, that version is the December 24, 2026 version\./);
 });
 
 test("Legal pages, Dec 24: who is listed without an account, and what a judge sees and gives", () => {
