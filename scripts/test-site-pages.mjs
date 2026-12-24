@@ -1024,15 +1024,20 @@ test("Legal pages, Dec 24: a membership is 12 months from its start date, ends b
   assert.match(term, /Invoiced\. The membership starts on the start date on the invoice or in the signed order form/);
   // the end, and a renewal the company chooses
   assert.match(term, /ends by itself after its last day, and ALL's team turns off one that ALL invoiced\. It does not renew by itself, and ALL does not charge Partner for another 12 months unless Partner chooses to buy them/);
-  assert.match(term, /starting 90 days before its last day\. The new 12 months start on the day after that last day/);
+  assert.match(term, /starting 90 days before its last day\. The new 12 months start on the day after that last day\. If the payment arrives later than that, they start on the day it arrives, and the membership is off in between\./);
+  // the Labs are the one thing that doesn't wait for the start date: the sponsor site offers to plan them once they're paid for
+  assert.match(term, /begins on its start date\. Its Labs can be planned and run sooner, once the payment has arrived \(Section 9\.2\)\./);
   // section 9: the summary, the Labs, and what the money is
   assert.match(partner, /9\. Fees \(Partner Program\) In short [^]*?A membership lasts 12 months from its start date, ends by itself, and never renews or charges you again by itself\.[^]*?9\.1 Free\./);
-  assert.match(partner, /any it has not run by then carry over once, for the next 12 months\. Partner will plan a Lab it buys without a membership within 12 months from the day the payment arrives/);
+  assert.match(partner, /Partner may plan and run the Labs it bought with a membership from the day the payment arrives or the membership's start date, whichever comes first, through the membership's last day\. Any it has not run by then carry over once, for the next 12 months\./);
+  // a Lab bought on its own is planned within 12 months, whoever buys it: a Member's added Lab doesn't carry over
+  assert.match(partner, /Partner will plan a Lab it buys on its own, including one it adds while on a membership, within 12 months from the day the payment arrives, and that Lab does not carry over\./);
   assert.match(partner, /9\.3 Not a gift\.[^]*?ALL does not give tax advice[^]*?make a donation can do so at all-ai-network\.org\/donate[^]*?9\.4 Invoices/);
   assert.match(read("site/partner-terms.html"), /<a href="https:\/\/all-ai-network\.org\/donate">/);
   assert.match(partner, /one whose membership has not started yet or has ended, reaches only the Students in \(c\)/);
   // students read the same term where the pages say when a company stops seeing them
-  for (const name of ["terms", "privacy"]) assert.match(page(name), /lasts 12 months from its start date, or the term in a signed order form\. One paid for online then ends by itself, and ALL's team turns off one that ALL invoiced/, name);
+  // (when it is off, not when its term ends: an invoiced one stays on until ALL's team turns it off)
+  for (const name of ["terms", "privacy"]) assert.match(page(name), /lasts 12 months from its start date, or the term in a signed order form\. One paid for online then ends by itself, and ALL's team turns off one that ALL invoiced\. Once it is off, the company (no longer sees the profiles the membership added|keeps the students from its own events)/, name);
   // the only school year left on a legal page is the outreach allowance
   for (const name of LEGAL) {
     const text = page(name);
@@ -1053,15 +1058,19 @@ test("Legal pages, Dec 24: the pages that promise notice still promise it, and s
     privacy: /If we make a material change, we will notify you by email or in the Services before it takes effect/,
     subprocessors: /We post any new provider that will handle personal information from the Services on this page at least 30 days before it starts doing so/,
   };
-  const pilot = /ALL ran as a pilot before the December 24, 2026 version of (these Partner Terms|this Agreement|these Terms|this policy|this page)\. That version replaced everything posted during the pilot and took effect when it was posted\./g;
+  // each page speaks only for itself: a gift, and security research, keep the version they began under
+  const pilot = /ALL ran as a pilot before the December 24, 2026 version of (these Partner Terms|this Agreement|these Terms|this policy|this page)\. That version replaced every version of \1 posted during the pilot and took effect when it was posted\./g;
   for (const name of LEGAL) {
     const text = page(name);
     const said = text.match(pilot) ?? [];
     assert.equal(said.length, promises[name] ? 1 : 0, `${name}: the pilot line, once, only beside a promise of notice`);
     if (promises[name]) assert.match(text, promises[name], `${name}: the promise about future changes stays`);
+    assert.doesNotMatch(text, /replaced everything/i, `${name}: no page replaces another page's earlier versions`);
     // nobody was told of the change, so no page says they were
     assert.doesNotMatch(text, /we (notified|told|emailed) (you|everyone|partners|members)|(never|not) (posted|published) (before|earlier)/i, name);
   }
+  assert.match(page("sponsor-terms"), /The version in effect when your gift is made governs that gift\./);
+  assert.match(page("security"), /Research you began under an earlier version stays covered by that version's safe harbor\./);
   // and how what we already hold may be used is still the reader's to agree to
   assert.match(page("privacy"), /We will not use personal information we already hold in a materially different way than this policy described when we collected it, unless you agree\./);
 });
