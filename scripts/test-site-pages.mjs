@@ -688,9 +688,9 @@ test("B3: no page offers a membership longer than one school year", () => {
 
 test("B3: the Partner Terms that changed carry the new version and date, and the sitemap says so", () => {
   const html = read("site/partner-terms.html");
-  assert.match(html, /Effective <time datetime="2026-12-17">December 17, 2026<\/time>/);
-  assert.match(html, /Version 2026-12-17/);
-  assert.match(read("public/sitemap.xml"), /<loc>https:\/\/all-ai-network\.org\/partner-terms<\/loc>\s*<lastmod>2026-12-17<\/lastmod>/);
+  assert.match(html, /Effective <time datetime="2026-12-24">December 24, 2026<\/time>/);
+  assert.match(html, /Version 2026-12-24/);
+  assert.match(read("public/sitemap.xml"), /<loc>https:\/\/all-ai-network\.org\/partner-terms<\/loc>\s*<lastmod>2026-12-24<\/lastmod>/);
 });
 
 /**
@@ -981,7 +981,43 @@ test("Terms 5.1 and 6.1 follow the event's Sponsors section (built from collater
   assert.match(terms, /On any of its events, a Chapter can add the companies it would like as sponsors: a company on the Platform, which ALL's team may then introduce to the Chapter, or a company the Chapter contacts itself\. Adding a company does not by itself make it an Event Sponsor\./);
   assert.match(terms, /For a project event the Chapter chooses to organize with ALL's team, such as an Innovation Lab, ALL's team also helps the Chapter organize it/);
   assert.doesNotMatch(terms, /asking ALL for a sponsor|judges, speakers and mentors/);
-  assert.match(terms, /Version 2026-12-17/, "the version line stays");
+  assert.match(terms, /Version 2026-12-24/, "the version line stays");
+});
+
+/* ───────────────────────────── Dec 24 · companies search students, pay online, and judges read hand-ins ───────────────────────────── */
+
+test("Legal pages, Dec 24: talent search is open to companies on a membership, and nothing still says it isn't", () => {
+  const CHANGED = ["terms", "privacy", "partner-terms", "talent-terms", "security", "dpa", "sponsor-terms", "subprocessors"];
+  for (const page of CHANGED) {
+    const text = words(read(`site/${page}.html`));
+    assert.match(text, /[Vv]ersion 2026-12-24/, `${page}: the new version`);
+    assert.match(read("public/sitemap.xml"), new RegExp(`/${page}</loc>\\s*<lastmod>2026-12-24</lastmod>`), `${page}: the sitemap's date`);
+    assert.doesNotMatch(text, /Coming Soon|not (yet )?open to compan|isn't open to company|only (to )?ALL's own staff (today|use)|(once|if|before|until) (it|talent search) opens|until they open(?! student)|does not take payment for them|Nothing is charged on the Sponsor Site/i, `${page}: search is open and a company can pay online`);
+    assert.doesNotMatch(text, /on the rosters? of/i, `${page}: people without an account are listed only if they came to or signed up for an event`);
+  }
+  const terms = words(read("site/terms.html")), privacy = words(read("site/privacy.html")), partner = words(read("site/partner-terms.html"));
+  // how sharing is put to students, and how to turn it off
+  for (const text of [terms, privacy]) {
+    assert.match(text, /on by default, to help you get recruited/);
+    assert.match(text, /make an account and switch it off in Settings/);
+    assert.match(text, /those judges can read the teams' final submissions and code but can't change them, and their access ends within 30 days after the event/);
+  }
+  // who can write first, and how many times: the sponsor site's src/lib/sponsorship.ts numbers (25, and 100 from National Partner up)
+  assert.match(terms, /Network Partner membership can send 25 first messages a school year, and one on a National Partner or Title Partner membership 100/);
+  assert.match(partner, /up to 25 first messages a school year on a Network Partner membership, and up to 100 on a National Partner or Title Partner membership/);
+  // paying: 9.3 and 9.6 stay as they were
+  assert.match(partner, /may pay for a Member membership and for Labs online on the Sponsor Site, by card or US bank account through Stripe/);
+  assert.match(partner, /through June 30, or for the term in a signed order form/);
+  assert.match(partner, /9\.3 Not a gift\. The price of a Lab and a Partner Program membership fee pay for a service and are not charitable gifts\./);
+  assert.match(partner, /9\.6 Refunds\. If Partner ends a membership or a Lab before its term ends \(Section 17\.2\), ALL does not refund fees already paid for that term\./);
+});
+
+test("Playbooks follow the Terms, Dec 24: students own their work, and a sponsor gets the code only if the team agrees", () => {
+  const lab = read("playbooks/innovation-labs/index.md").replace(/\s+/g, " ");
+  assert.doesNotMatch(lab, /the sponsor gets the code|code to the sponsor within two weeks and/);
+  assert.match(lab, /students own what they built/);
+  assert.match(lab, /The sponsor gets it only if the team agrees in writing/);
+  assert.match(lab, /The judges you name can read teams' final hand-ins and code once hand-ins close, but can't change them\./);
 });
 
 test("Find your chapter (Ben, Dec 17): each row shows the chapter's own logo and brand colour from the feed, and today's look without them", async () => {
