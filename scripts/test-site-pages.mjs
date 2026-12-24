@@ -671,7 +671,7 @@ test("Dec 21: the impact card's 5–10 carries HIGH-QUALITY HIRES right under th
 
 const LEGAL = ["terms", "privacy", "cookies", "partner-terms", "talent-terms", "sponsor-terms", "dpa", "subprocessors", "security", "accessibility", "event-code-of-conduct"];
 
-test("B3: no page offers a membership longer than one school year", () => {
+test("B3: no page offers a membership longer than 12 months", () => {
   const multiYear = /\b(?:two|three|2|3)[- ]years?\b(?:[^.]{0,40}\b(?:term|commitment|membership|partner))|\bmulti-?year\b|longer term|unless the tier shows/i;
   for (const page of pages) {
     const text = words(read(`site/${page}`));
@@ -683,7 +683,7 @@ test("B3: no page offers a membership longer than one school year", () => {
     }
   }
   const partner = words(read("site/partner-terms.html"));
-  assert.match(partner, /17\.1 Term\.[^]*?which is one school year for every tier/, "Partner Terms 17.1: every tier is one school year");
+  assert.match(partner, /17\.1 Term\.[^]*?A Partner Program membership, on every tier, lasts 12 months from its start date/, "Partner Terms 17.1: every tier is 12 months");
 });
 
 test("B3: the Partner Terms that changed carry the new version and date, and the sitemap says so", () => {
@@ -1007,13 +1007,63 @@ test("Legal pages, Dec 24: talent search is open to companies on a membership, a
   assert.match(partner, /up to 25 first messages a school year on a Network Partner membership, and up to 100 on a National Partner or Title Partner membership/);
   // paying: 9.3 and 9.6 stay as they were
   assert.match(partner, /may pay for a Member membership and for Labs online on the Sponsor Site, by card or US bank account through Stripe/);
-  assert.match(partner, /through June 30, or for the term in a signed order form/);
   assert.match(partner, /9\.3 Not a gift\. The price of a Lab and a Partner Program membership fee pay for a service and are not charitable gifts\./);
   assert.match(partner, /9\.6 Refunds\. If Partner ends a membership or a Lab before its term ends \(Section 17\.2\), ALL does not refund fees already paid for that term\./);
-  // a membership doesn't turn itself off on June 30: ALL's team does it
-  assert.match(privacy, /through June 30, or the term in a signed order form, and ALL's team then turns it off by hand/);
-  for (const text of [terms, partner]) assert.match(text, /ALL's team turns a membership off when its term ends/);
   assert.match(words(read("site/cookies.html")), /Gift, sponsorship, event-funding, membership and Lab checkouts and bank-account verification open on Stripe's own pages/);
+});
+
+test("Legal pages, Dec 24: a membership is 12 months from its start date, ends by itself and never charges again by itself", () => {
+  const page = (name) => words(read(`site/${name}.html`));
+  const partner = page("partner-terms");
+  const term = /17\.1 Term\.([^]*?)17\.2 Termination by Partner\./.exec(partner)?.[1] ?? "";
+  assert.match(term, /lasts 12 months from its start date, unless a signed order form sets a different term/);
+  assert.match(term, /a membership that starts on January 1, 2027 runs through December 31, 2027/);
+  // the start: the day the money arrives, or the later date picked, and never earlier than the money
+  assert.match(term, /starts on the day the payment arrives or, if Partner picks one of the later start dates the Sponsor Site offers at checkout, on that date/);
+  assert.match(term, /If a payment arrives after the date Partner picked, the membership starts on the day it arrives/);
+  assert.match(term, /Invoiced\. The membership starts on the start date on the invoice or in the signed order form/);
+  // the end, and a renewal the company chooses
+  assert.match(term, /ends by itself after its last day, and ALL's team turns off one that ALL invoiced\. It does not renew by itself, and ALL does not charge Partner for another 12 months unless Partner chooses to buy them/);
+  assert.match(term, /starting 90 days before its last day\. The new 12 months start on the day after that last day/);
+  // section 9: the summary, the Labs, and what the money is
+  assert.match(partner, /9\. Fees \(Partner Program\) In short [^]*?A membership lasts 12 months from its start date, ends by itself, and never renews or charges you again by itself\.[^]*?9\.1 Free\./);
+  assert.match(partner, /any it has not run by then carry over once, for the next 12 months\. Partner will plan a Lab it buys without a membership within 12 months from the day the payment arrives/);
+  assert.match(partner, /9\.3 Not a gift\.[^]*?ALL does not give tax advice[^]*?make a donation can do so at all-ai-network\.org\/donate[^]*?9\.4 Invoices/);
+  assert.match(read("site/partner-terms.html"), /<a href="https:\/\/all-ai-network\.org\/donate">/);
+  assert.match(partner, /one whose membership has not started yet or has ended, reaches only the Students in \(c\)/);
+  // students read the same term where the pages say when a company stops seeing them
+  for (const name of ["terms", "privacy"]) assert.match(page(name), /lasts 12 months from its start date, or the term in a signed order form\. One paid for online then ends by itself, and ALL's team turns off one that ALL invoiced/, name);
+  // the only school year left on a legal page is the outreach allowance
+  for (const name of LEGAL) {
+    const text = page(name);
+    assert.doesNotMatch(text, /June 30/i, `${name}: no membership ends on June 30`);
+    for (const m of text.matchAll(/school[- ]year/gi)) assert.match(text.slice(Math.max(0, m.index - 60), m.index), /first messages a $|write first to a student you find, 25 a $/, `${name}: "${text.slice(Math.max(0, m.index - 60), m.index + 40)}"`);
+  }
+  const supporters = words(read("site/supporters.html"));
+  assert.match(supporters, /Become a partner for a year, or give any amount/);
+  assert.doesNotMatch(supporters, /school year/i);
+});
+
+test("Legal pages, Dec 24: the pages that promise notice still promise it, and say the version before was a pilot's", () => {
+  const page = (name) => words(read(`site/${name}.html`));
+  const promises = {
+    "partner-terms": /ALL will give at least 30 days' notice by email to Partner's Company Admins or on the Sponsor Site before the change takes effect/,
+    "talent-terms": /ALL will give Partner at least 30 days' notice of a material change/,
+    terms: /If we make a material change, we will notify you by email or in the Services before it takes effect/,
+    privacy: /If we make a material change, we will notify you by email or in the Services before it takes effect/,
+    subprocessors: /We post any new provider that will handle personal information from the Services on this page at least 30 days before it starts doing so/,
+  };
+  const pilot = /ALL ran as a pilot before the December 24, 2026 version of (these Partner Terms|this Agreement|these Terms|this policy|this page)\. That version replaced everything posted during the pilot and took effect when it was posted\./g;
+  for (const name of LEGAL) {
+    const text = page(name);
+    const said = text.match(pilot) ?? [];
+    assert.equal(said.length, promises[name] ? 1 : 0, `${name}: the pilot line, once, only beside a promise of notice`);
+    if (promises[name]) assert.match(text, promises[name], `${name}: the promise about future changes stays`);
+    // nobody was told of the change, so no page says they were
+    assert.doesNotMatch(text, /we (notified|told|emailed) (you|everyone|partners|members)|(never|not) (posted|published) (before|earlier)/i, name);
+  }
+  // and how what we already hold may be used is still the reader's to agree to
+  assert.match(page("privacy"), /We will not use personal information we already hold in a materially different way than this policy described when we collected it, unless you agree\./);
 });
 
 test("Legal pages, Dec 24: who is listed without an account, and what a judge sees and gives", () => {
