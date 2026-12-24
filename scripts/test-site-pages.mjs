@@ -987,7 +987,7 @@ test("Terms 5.1 and 6.1 follow the event's Sponsors section (built from collater
 /* ───────────────────────────── Dec 24 · companies search students, pay online, and judges read hand-ins ───────────────────────────── */
 
 test("Legal pages, Dec 24: talent search is open to companies on a membership, and nothing still says it isn't", () => {
-  const CHANGED = ["terms", "privacy", "partner-terms", "talent-terms", "security", "dpa", "sponsor-terms", "subprocessors"];
+  const CHANGED = ["terms", "privacy", "partner-terms", "talent-terms", "security", "dpa", "sponsor-terms", "subprocessors", "cookies"];
   for (const page of CHANGED) {
     const text = words(read(`site/${page}.html`));
     assert.match(text, /[Vv]ersion 2026-12-24/, `${page}: the new version`);
@@ -1010,6 +1010,31 @@ test("Legal pages, Dec 24: talent search is open to companies on a membership, a
   assert.match(partner, /through June 30, or for the term in a signed order form/);
   assert.match(partner, /9\.3 Not a gift\. The price of a Lab and a Partner Program membership fee pay for a service and are not charitable gifts\./);
   assert.match(partner, /9\.6 Refunds\. If Partner ends a membership or a Lab before its term ends \(Section 17\.2\), ALL does not refund fees already paid for that term\./);
+  // a membership doesn't turn itself off on June 30: ALL's team does it
+  assert.match(privacy, /through June 30, or the term in a signed order form, and ALL's team then turns it off by hand/);
+  for (const text of [terms, partner]) assert.match(text, /ALL's team turns a membership off when its term ends/);
+  assert.match(words(read("site/cookies.html")), /Gift, sponsorship, event-funding, membership and Lab checkouts and bank-account verification open on Stripe's own pages/);
+});
+
+test("Legal pages, Dec 24: who is listed without an account, and what a judge sees and gives", () => {
+  const page = (name) => words(read(`site/${name}.html`));
+  // it is the person's own chapter that has to be in the directory, not the event's
+  for (const name of ["terms", "privacy", "partner-terms", "talent-terms", "security", "dpa"]) {
+    assert.match(page(name), /checked in to or signed up for an event and (whose|their) chapter is listed in (the network|our) directory/i, name);
+    assert.doesNotMatch(page(name), /signed up for an event at a (listed chapter|chapter listed)/i, name);
+  }
+  for (const name of ["terms", "privacy", "partner-terms", "security", "dpa"]) assert.match(page(name), /(leaves|leaving) out anyone recorded on an event only as a judge, mentor, organizer, speaker or sponsor contact/, `${name}: not listed in search`);
+  const privacy = page("privacy");
+  assert.match(privacy, /A Chapter administrator can also name an event's judges, by entering each judge's name and email address/);
+  assert.match(privacy, /With the switch off, your entry is numbered instead, such as (?:"|&quot;)Entry 3,(?:"|&quot;) and without an Account it shows your first name and last initial/);
+  for (const text of [privacy, page("terms")]) assert.match(text, /a judge's personal link to an event's entries/);
+  assert.doesNotMatch(privacy, /Join pages rely on each Chapter's/, "a chapter's join page is public");
+});
+
+test("Start a Chapter doesn't call the dashboard open source: its code is private", () => {
+  const start = words(read("site/start-a-chapter.html"));
+  assert.doesNotMatch(start, /open-source, end to end|Dashboard, chapter site, playbooks/i);
+  assert.match(start, /The chapter site, playbooks and learning tree are public on GitHub ?\./);
 });
 
 test("Playbooks follow the Terms, Dec 24: students own their work, and a sponsor gets the code only if the team agrees", () => {
