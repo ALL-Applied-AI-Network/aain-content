@@ -101,7 +101,7 @@ One nonprofit's real problem, 48 hours, and code they can keep.
 :::cards[The close-out list]
 - **Within 2 hours of demos ending.** Submit the winner list for payout. Give the top 3 teams the nonprofit's contact and a two-week clean-up timeline.
 - **Within 48 hours.** Thank every judge, sponsor and nonprofit leader, with photos and the attendance.
-- **Within 2 weeks.** Top-3 teams deliver cleaned-up code. Recommendation letters for the teams that delivered. A written 30-minute retro.
+- **Within 2 weeks.** Top-3 teams deliver cleaned-up code, if they agree to share it. Recommendation letters for the teams that finished. A written 30-minute retro.
 - **Within 30 days.** Ask the nonprofit about next year, and tell ALL's team how it went so they can talk to the sponsors. Pitch your university's news office.
 :::
 
