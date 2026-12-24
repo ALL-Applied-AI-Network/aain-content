@@ -246,7 +246,7 @@ export const PLAYBOOKS: PlaybookMeta[] = [
     keys: [
       "Send ALL's team one request from New Event. It's free, and they find the sponsor and its problem with you.",
       "Four to eight weeks from the week 5 kick-off, teams of six to nine across years, and a sponsor engineer every week.",
-      "Close the loop: code to the sponsor within two weeks and a letter for every finisher. ALL's team talks to the sponsor about the next one.",
+      "Close the loop: a letter for every finisher, and code to the sponsor within two weeks from teams that agree to share it. ALL's team talks to the sponsor about the next one.",
     ],
     minutes: 3,
     actions: [

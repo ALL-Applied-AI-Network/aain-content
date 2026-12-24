@@ -200,7 +200,7 @@ const LABS: Part[] = [
         title: "They said yes. We sort the paperwork.",
         line: "Everything is agreed before your members see the brief, and nobody signs an NDA.",
         draw: `<div class="tale-deal">
-          <div class="tale-paper"><h4>Agreed up front</h4><ul><li>What data they share</li><li>Who owns the code</li><li>What can go public</li></ul></div>
+          <div class="tale-paper"><h4>Agreed up front</h4><ul><li>What data they share</li><li>Students own the code</li><li>What can go public</li></ul></div>
           <div class="tale-paper is-void"><h4>Student NDA</h4><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><b>Skip it</b></div>
         </div>`,
       },

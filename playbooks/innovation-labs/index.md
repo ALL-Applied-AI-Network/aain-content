@@ -12,7 +12,7 @@ A company brings a real problem. Student teams build a working prototype in four
 
 1. Send ALL's team one request from New Event. It's free, and they find the sponsor and its problem with you.
 2. Four to eight weeks from the week 5 kick-off, teams of six to nine across years, and a sponsor engineer every week.
-3. Close the loop: code to the sponsor within two weeks and a letter for every finisher. ALL's team talks to the sponsor about the next one.
+3. Close the loop: a letter for every finisher, and code to the sponsor within two weeks from teams that agree to share it. ALL's team talks to the sponsor about the next one.
 
 ## Pitch a sponsor
 
@@ -34,7 +34,7 @@ A company brings a real problem. Student teams build a working prototype in four
 
 Already know a company? Name it in the request, under **Any Sponsors in Mind?**, and ALL's team opens the conversation with you. **On Your Own** in New Event is for a sponsor that has already said yes.
 
-**Students don't sign NDAs.** What data the sponsor shares, who owns what, and whether code can be public are agreed before students see the brief. ALL's team works that out with you and the sponsor.
+**Students don't sign NDAs, and they own what they build.** What data the sponsor shares and what can go public are agreed before students see the brief. ALL's team works that out with you and the sponsor. A team's code goes to the sponsor, or goes public, only if the team agrees.
 
 **In the dashboard:** changed your mind? In the Lab's **Sponsors** section, **Organize This With ALL's Team** has ALL's team find the sponsor, write the problem statements with you and work out the funding.
 
@@ -82,7 +82,7 @@ Teams get the brief at the kick-off. ALL's team writes it with you and the spons
 
 ## Showcase and handoff
 
-**Teams pitch, judges pick, and the sponsor gets the code.**
+**Teams pitch, judges pick, and students own what they built.**
 
 ![A winning team from the first Lab with its prize](https://all-ai-network.org/public/playbooks/innovation-labs/showcase-winners.jpg)
 
@@ -106,13 +106,13 @@ Teams get the brief at the kick-off. ALL's team writes it with you and the spons
 
 :::cards[For the final day]
 - **The room.** Book it for the whole day. The questions after each demo matter most.
-- **The judges.** Three judges is the right number. The third is a flexible seat: a professor, if they'd genuinely add something.
-- **The code.** Cleaned up, with setup notes and what the team trained on.
+- **The judges.** Three judges is the right number. The third is a flexible seat: a professor, if they'd genuinely add something. The judges you name can read teams' final hand-ins and code once hand-ins close, but can't change them.
+- **The code.** It belongs to the students. The sponsor gets it only if the team agrees in writing: cleaned up, with setup notes and what the team trained on.
 - **Prizes.** They never pass through a chapter account. They pay out like a hackathon's.
 :::
 
 :::steps[After the showcase]
-1. **Code within 2 weeks.** From the top teams, with setup notes.
+1. **Code within 2 weeks.** From the top teams that agree to share it, with setup notes.
 2. **A letter for every finisher.** Every student who completed the Lab gets one.
 3. **The next Lab.** Tell ALL's team how it went. They talk to the sponsor about another.
 :::

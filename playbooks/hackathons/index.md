@@ -87,14 +87,14 @@ One nonprofit's real problem, 48 hours, and code they can keep.
 
 ## Wrap it
 
-**The nonprofit gets the code. That's the real prize.**
+**The nonprofit gets the code from the teams that agree to share it. That's the real prize.**
 
 ![A student at the first Hacksgiving, built for Next Step Clinic](https://all-ai-network.org/public/web/educator-hackathon.jpg)
 
 :::steps[Close the loop on a clock]
 1. **2 hours.** Winners and a group photo.
 2. **48 hours.** Thank-yous, with photos.
-3. **2 weeks.** Code to the nonprofit.
+3. **2 weeks.** Code to the nonprofit, from the teams that agree.
 4. **30 days.** Ask about next year.
 :::
 
