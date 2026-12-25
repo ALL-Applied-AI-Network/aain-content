@@ -359,6 +359,11 @@ test("S7: the Talk page is one panel, the calendar first and the note beside it,
   assert.match(h1, /<select class="tk-pick__sel" id="tk-topic" name="topic" data-tk-topic aria-describedby="tk-lede">/);
   assert.deepEqual([...h1.matchAll(/<optgroup label="([^"]+)">/g)].map((m) => m[1]), ["For campuses", "For companies and nonprofits", "For supporters", "Anything else"]);
   assert.equal((h1.match(/<option /g) ?? []).length, 12);
+  // with a mouse the select opens the page's own list, built from its options; a phone keeps its own picker
+  const menu = read("site/ts/topic-menu.ts");
+  assert.match(read("site/ts/talk.ts"), /mountTopicMenu\(pick, pickBox\)/);
+  assert.match(menu, /matchMedia\("\(hover: hover\) and \(pointer: fine\)"\)/);
+  for (const [, t] of h1.matchAll(/<option value="([a-z]+)"/g)) assert.ok(html.includes(`id="tk-i-${t}"`), `the list has a symbol for ${t}`);
   const panel = /<section class="tk-panel"[\s\S]*?<\/section>/.exec(html)?.[0] ?? "";
   assert.ok(panel, "one panel");
   const cal = panel.indexOf("data-tk-cal"), note = panel.indexOf("data-tk-form");
