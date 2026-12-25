@@ -1007,7 +1007,7 @@ test("Legal pages, Dec 24: talent search is open to companies on a membership, a
   assert.match(partner, /up to 25 first messages a school year on a Network Partner membership, and up to 100 on a National Partner or Title Partner membership/);
   // paying: 9.3 and 9.6 stay as they were
   assert.match(partner, /may pay for a Member membership and for Labs online on the Sponsor Site, by card or US bank account through Stripe/);
-  assert.match(partner, /9\.3 Not a gift\. The price of a Lab and a Partner Program membership fee pay for a service and are not charitable gifts\./);
+  assert.match(partner, /9\.3 Purchases and gifts\. The price of a Lab and a Partner Program membership fee pay for the benefits that come with them, so ALL issues an invoice for them, not a donation receipt[^]*?only what Partner pays above that value is the Gift\. A Gift never buys talent access/);
   assert.match(partner, /9\.6 Refunds\. If Partner ends a membership or a Lab before its term ends \(Section 17\.2\), ALL does not refund fees already paid for that term\./);
   assert.match(words(read("site/cookies.html")), /Gift, sponsorship, event-funding, membership and Lab checkouts and bank-account verification open on Stripe's own pages/);
 });
@@ -1032,7 +1032,7 @@ test("Legal pages, Dec 24: a membership is 12 months from its start date, ends b
   assert.match(partner, /Partner may plan and run the Labs it bought with a membership from the day the payment arrives or the membership's start date, whichever comes first, through the membership's last day\. Any it has not run by then carry over once, for the next 12 months\./);
   // a Lab bought on its own is planned within 12 months, whoever buys it: a Member's added Lab doesn't carry over
   assert.match(partner, /Partner will plan a Lab it buys on its own, including one it adds while on a membership, within 12 months from the day the payment arrives, and that Lab does not carry over\./);
-  assert.match(partner, /9\.3 Not a gift\.[^]*?ALL does not give tax advice[^]*?make a donation can do so at all-ai-network\.org\/donate[^]*?9\.4 Invoices/);
+  assert.match(partner, /9\.3 Purchases and gifts\.[^]*?ALL does not give tax advice[^]*?make a donation can do so at all-ai-network\.org\/donate[^]*?9\.4 Invoices/);
   assert.match(read("site/partner-terms.html"), /<a href="https:\/\/all-ai-network\.org\/donate">/);
   assert.match(partner, /one whose membership has not started yet or has ended, reaches only the Students in \(c\)/);
   // students read the same term where the pages say when a company stops seeing them
